@@ -44,6 +44,13 @@
         {{-- Session Status --}}
         <x-auth-session-status class="mb-5" :status="session('status')"/>
 
+        @if (session('error'))
+            <div class="mb-5 flex items-center gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-medium text-amber-800 dark:text-amber-300" role="alert">
+                <x-icon name="alert-triangle" class="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400"/>
+                <span>{{ session('error') }}</span>
+            </div>
+        @endif
+
         @if ($teamInvitation)
             <div class="mb-5">
                 <x-team-invitation-alert :invitation="$teamInvitation" :action="__('Log in')"/>
@@ -245,6 +252,7 @@
             </div>
         </div>
 
+        @if (\App\Models\Setting::get('auth.registration_enabled', true) && Route::has('register'))
         <p class="mt-6 text-center text-sm text-muted-foreground">
             {{ __("Don't have an account?") }}
             <a
@@ -256,6 +264,7 @@
                 {{ __('Sign up') }}
             </a>
         </p>
+        @endif
     </div>
 
     <script>

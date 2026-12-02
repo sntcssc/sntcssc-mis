@@ -4,6 +4,7 @@
         @include('partials.head')
     </head>
     <body class="min-h-full bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground flex flex-col justify-between">
+        <x-site-mode-banner/>
         @isset($slot)
             {{ $slot }}
         @else

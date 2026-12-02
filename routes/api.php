@@ -32,6 +32,8 @@ use App\Http\Controllers\Api\StudyMaterialApiController;
 use App\Http\Controllers\Api\SystemSettingsApiController;
 use App\Http\Controllers\Api\TicketApiController;
 use App\Http\Controllers\Api\UserApiController;
+use App\Http\Controllers\Api\V1\AppMetaApiController;
+use App\Http\Controllers\Api\V1\SiteModeApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -61,8 +63,37 @@ Route::prefix('v1/captcha')->middleware(['throttle:120,1'])->group(function () {
     Route::get('/status', [CaptchaApiController::class, 'status'])->name('api.v1.captcha.status');
 });
 
+// Public App Meta (SEO, Auth Toggles, Developer Info)
+Route::prefix('v1/app')->middleware(['throttle:60,1'])->group(function () {
+    Route::get('/meta', [AppMetaApiController::class, 'meta'])->name('api.v1.app.meta');
+});
+
+// Public Site Mode Status & Access Verification
+Route::prefix('v1/site-mode')->middleware(['throttle:60,1'])->group(function () {
+    Route::get('/status', [SiteModeApiController::class, 'status'])->name('api.v1.site-mode.status');
+    Route::post('/verify-token', [SiteModeApiController::class, 'verifyToken'])->middleware('throttle:10,1')->name('api.v1.site-mode.verify-token');
+});
+
 // Authenticated API Key RESTful Services (Enforced API Key requirement)
 Route::prefix('v1')->middleware(['auth.api_key'])->group(function () {
+    Route::get('/site-mode/policies', [SiteModeApiController::class, 'policies'])->name('api.v1.site-mode.policies');
+    Route::post('/site-mode/policies', [SiteModeApiController::class, 'storePolicy'])->name('api.v1.site-mode.policies.store');
+    Route::put('/site-mode/policies/{id}', [SiteModeApiController::class, 'updatePolicy'])->whereNumber('id')->name('api.v1.site-mode.policies.update');
+    Route::delete('/site-mode/policies/{id}', [SiteModeApiController::class, 'destroyPolicy'])->whereNumber('id')->name('api.v1.site-mode.policies.destroy');
+    Route::post('/site-mode/policies/{id}/restore', [SiteModeApiController::class, 'restorePolicy'])->whereNumber('id')->name('api.v1.site-mode.policies.restore');
+    Route::post('/site-mode/policies/{id}/bypass-token', [SiteModeApiController::class, 'generateBypassToken'])->whereNumber('id')->name('api.v1.site-mode.policies.bypass-token');
+    Route::get('/site-mode/rules', [SiteModeApiController::class, 'rules'])->name('api.v1.site-mode.rules');
+    Route::post('/site-mode/rules', [SiteModeApiController::class, 'storeRule'])->name('api.v1.site-mode.rules.store');
+    Route::delete('/site-mode/rules/{id}', [SiteModeApiController::class, 'destroyRule'])->whereNumber('id')->name('api.v1.site-mode.rules.destroy');
+    Route::get('/site-mode/logs', [SiteModeApiController::class, 'logs'])->name('api.v1.site-mode.logs');
+    Route::put('/site-mode/guardrails', [SiteModeApiController::class, 'updateGuardrails'])->name('api.v1.site-mode.guardrails');
+    Route::post('/site-mode/switch', [SiteModeApiController::class, 'switchMode'])->name('api.v1.site-mode.switch');
+    Route::get('/site-mode/stats', [SiteModeApiController::class, 'stats'])->name('api.v1.site-mode.stats');
+
+    Route::get('/settings/auth-toggles', [AppMetaApiController::class, 'authToggles'])->name('api.v1.settings.auth-toggles');
+    Route::put('/settings/auth-toggles', [AppMetaApiController::class, 'updateAuthToggles'])->name('api.v1.settings.auth-toggles.update');
+    Route::get('/settings/seo-developer', [AppMetaApiController::class, 'seoDeveloper'])->name('api.v1.settings.seo-developer');
+    Route::put('/settings/seo-developer', [AppMetaApiController::class, 'updateSeoDeveloper'])->name('api.v1.settings.seo-developer.update');
     // 1. Diagnostics, Handshake & Metadata
     Route::get('/ping', [ApiKeyIntegrationApiController::class, 'ping'])
         ->middleware('api.scope:ping')

@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             SettingsSeeder::class,
+            SiteModeSeeder::class,
             LanguageSeeder::class,
             MessageTemplateSeeder::class,
             PageSeeder::class,

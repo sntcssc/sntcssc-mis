@@ -4,8 +4,10 @@
         @include('partials.head', ['title' => __('Welcome')])
     </head>
     <body class="min-h-full bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground flex flex-col justify-between">
-        {{-- Top Navigation Bar --}}
-        <header class="sticky top-0 z-40 w-full border-b border-border/80 bg-background/80 backdrop-blur-md">
+        <div class="w-full">
+            <x-site-mode-banner/>
+            {{-- Top Navigation Bar --}}
+            <header class="sticky top-0 z-40 w-full border-b border-border/80 bg-background/80 backdrop-blur-md">
             <div class="max-w-7xl mx-auto flex h-16 sm:h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center gap-3">
                     <x-app-logo :href="route('home')"/>
@@ -61,6 +63,7 @@
                 </div>
             </div>
         </header>
+        </div>
 
         {{-- Main Landing Content --}}
         <main class="flex-1">

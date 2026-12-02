@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\AuthenticateApiKey;
 use App\Http\Middleware\CheckMaintenanceMode;
+use App\Http\Middleware\CheckSiteMode;
 use App\Http\Middleware\EnsurePhoneAndEmailVerified;
 use App\Http\Middleware\EnsureStudentProfileComplete;
 use App\Http\Middleware\EnsureUserIsAdmin;
@@ -32,8 +33,13 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web(append: [
             CheckMaintenanceMode::class,
+            CheckSiteMode::class,
             SetAppLocale::class,
             SetTeamUrlDefaults::class,
+        ]);
+
+        $middleware->api(append: [
+            CheckSiteMode::class,
         ]);
 
         $middleware->alias([

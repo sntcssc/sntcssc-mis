@@ -112,6 +112,12 @@
             'route' => 'admin.settings.system',
             'permission' => 'settings.general',
         ],
+        'site-modes' => [
+            'label' => __('Site Modes'),
+            'icon' => 'shield-alert',
+            'route' => 'admin.settings.site-modes',
+            'permission' => 'site-modes.view',
+        ],
         'backup' => [
             'label' => __('Database & Backups'),
             'icon' => 'database',

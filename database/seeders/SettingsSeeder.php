@@ -292,6 +292,19 @@ class SettingsSeeder extends Seeder
             ['key' => 'otr.default_batch_id', 'value' => 1, 'group' => 'otr', 'type' => Setting::TYPE_NUMBER, 'label' => 'Default Academic Batch for Imports'],
             ['key' => 'otr.download_documents', 'value' => false, 'group' => 'otr', 'type' => Setting::TYPE_BOOLEAN, 'label' => 'Download and Store Document Files to MIS Storage'],
             ['key' => 'otr.update_existing_profiles', 'value' => true, 'group' => 'otr', 'type' => Setting::TYPE_BOOLEAN, 'label' => 'Update Student Dossier If Candidate Already Exists'],
+
+            /* ------------------------------------------------------- *
+             *  Authentication & Access Controls
+             * ------------------------------------------------------- */
+            ['key' => 'auth.registration_enabled', 'value' => true, 'group' => 'auth', 'type' => Setting::TYPE_BOOLEAN, 'label' => 'Enable User Registration / Sign Up'],
+            ['key' => 'auth.passkey_login_enabled', 'value' => true, 'group' => 'auth', 'type' => Setting::TYPE_BOOLEAN, 'label' => 'Enable Sign In with Passkey'],
+
+            /* ------------------------------------------------------- *
+             *  Site Modes & Environment Guardrails
+             * ------------------------------------------------------- */
+            ['key' => 'site_mode.current', 'value' => 'production', 'group' => 'site_mode', 'type' => Setting::TYPE_STRING, 'label' => 'Current Site Mode'],
+            ['key' => 'site_mode.warn_non_production', 'value' => true, 'group' => 'site_mode', 'type' => Setting::TYPE_BOOLEAN, 'label' => 'Warn in Non-Production Environments'],
+            ['key' => 'site_mode.restrict_non_production', 'value' => false, 'group' => 'site_mode', 'type' => Setting::TYPE_BOOLEAN, 'label' => 'Restrict Non-Production Environments'],
         ];
     }
 }

@@ -16,6 +16,7 @@ use App\Http\Controllers\Payment\CCAVenueController;
 use App\Http\Controllers\PaymentReceiptController;
 use App\Http\Controllers\Public\StudyMaterialShareController;
 use App\Http\Controllers\Public\UnsubscribeController;
+use App\Http\Controllers\SiteModeAccessController;
 use App\Http\Controllers\StudentIdCardController;
 use App\Http\Controllers\StudentInformationSheetController;
 use App\Http\Controllers\StudentTestDownloadController;
@@ -28,6 +29,12 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\PasswordResetLinkController;
 
 Route::view('/', 'welcome')->name('home');
+
+Route::post('/site-mode/unlock', [SiteModeAccessController::class, 'unlock'])
+    ->middleware('throttle:10,1')
+    ->name('site-mode.unlock');
+Route::post('/site-mode/lock', [SiteModeAccessController::class, 'lock'])
+    ->name('site-mode.lock');
 
 // Top-level /dashboard fallback route to redirect to the user's active team dashboard
 Route::get('dashboard', function (Request $request) {
@@ -255,6 +262,7 @@ Route::prefix('{current_team}')
         Route::livewire('system/settings/captcha', 'pages::admin.settings.captcha')->name('admin.settings.captcha')->middleware('can:settings.captcha');
         Route::livewire('system/settings/storage', 'pages::admin.settings.storage')->name('admin.settings.storage')->middleware('can:settings.storage');
         Route::livewire('system/settings/otr', 'pages::admin.settings.otr')->name('admin.settings.otr')->middleware('can:settings.general');
+        Route::livewire('system/settings/site-modes', 'pages::admin.settings.site-modes')->name('admin.settings.site-modes')->middleware('can:site-modes.view');
 
         // Comprehensive Dynamic Attendance Management System
         Route::livewire('attendance', 'pages::admin.attendance.index')->name('admin.attendance.index')->middleware('can:attendance.view');

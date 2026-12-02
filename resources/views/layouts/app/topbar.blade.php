@@ -71,6 +71,21 @@
     </div>
 
     <div class="flex items-center gap-1 sm:gap-2">
+        @php
+            $topbarSiteMode = $siteModeContext['mode'] ?? app(\App\Services\SiteModeService::class)->getCurrentMode();
+        @endphp
+        @if (! $topbarSiteMode->isLive() || ! app()->isProduction())
+            <a
+                href="{{ Route::has('admin.settings.site-modes') && ($user?->can('site-modes.view') || $user?->isAdmin()) ? route('admin.settings.site-modes') : '#' }}"
+                @if (Route::has('admin.settings.site-modes') && ($user?->can('site-modes.view') || $user?->isAdmin())) wire:navigate @endif
+                class="hidden md:inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition-opacity hover:opacity-85 {{ $topbarSiteMode->isLive() ? 'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400' : 'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400' }}"
+                title="{{ __('Active Site Mode: :mode (:env)', ['mode' => $topbarSiteMode->label(), 'env' => strtoupper(app()->environment())]) }}"
+            >
+                <span class="h-1.5 w-1.5 rounded-full {{ $topbarSiteMode->isLive() ? 'bg-amber-500' : 'bg-rose-500 animate-pulse' }}"></span>
+                {{ $topbarSiteMode->isLive() ? strtoupper(app()->environment()) : $topbarSiteMode->shortLabel() }}
+            </a>
+        @endif
+
         {{-- Mobile Search Trigger --}}
         <button
             type="button"

@@ -9,6 +9,7 @@ use App\Support\Toast;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
@@ -56,8 +57,13 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
     public string $previewSelectedCourse = 'CC';
     public string $previewSelectedSection = '';
 
+    public bool $registrationEnabled = true;
+    public bool $passkeyLoginEnabled = true;
+
     public function mount(): void
     {
+        $this->registrationEnabled = (bool) Setting::get('auth.registration_enabled', true);
+        $this->passkeyLoginEnabled = (bool) Setting::get('auth.passkey_login_enabled', true);
         $settings = Setting::query()->where('group', 'system')->get()->keyBy('key');
 
         foreach ($this->form as $key => $default) {
@@ -269,6 +275,8 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
             'studentIdConfig.default_fallback_identifier' => ['required', 'string', 'max:2'],
             'studentIdConfig.course_identifiers' => ['array'],
             'studentIdConfig.section_identifiers' => ['array'],
+            'registrationEnabled' => ['boolean'],
+            'passkeyLoginEnabled' => ['boolean'],
         ]);
 
         try {
@@ -382,6 +390,8 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
             'studentIdConfig.default_fallback_identifier' => ['required', 'string', 'max:2'],
             'studentIdConfig.course_identifiers' => ['array'],
             'studentIdConfig.section_identifiers' => ['array'],
+            'registrationEnabled' => ['boolean'],
+            'passkeyLoginEnabled' => ['boolean'],
         ]);
 
         try {
@@ -419,6 +429,8 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
                 $oldStudentIdConfig = Setting::get('student_id_config', []);
                 Setting::set('student_id_config', $this->studentIdConfig, $userId);
                 Setting::set('test_leaderboard_limit', (int) ($this->form['test_leaderboard_limit'] ?? 10), $userId);
+                Setting::set('auth.registration_enabled', $this->registrationEnabled, $userId);
+                Setting::set('auth.passkey_login_enabled', $this->passkeyLoginEnabled, $userId);
 
                 Setting::flushCache();
 
@@ -557,6 +569,24 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
                         :label="__('Allow User Account Self-Deletion')"
                         :description="__('When disabled (default), users and students cannot delete their accounts or associated resources from profile settings. When enabled, users are permitted to permanently delete their own account and all associated data.')"
                         :checked="(bool) $form['allow_account_deletion']"
+                    />
+                </div>
+
+                <div class="p-4 rounded-lg border border-border bg-secondary/10 space-y-2">
+                    <x-ui.switch
+                        wire:model="registrationEnabled"
+                        :label="__('Enable User Registration / Sign Up')"
+                        :description="__('When disabled, the public registration page is closed and the Sign Up link is hidden from the login page.')"
+                        :checked="(bool) $registrationEnabled"
+                    />
+                </div>
+
+                <div class="p-4 rounded-lg border border-border bg-secondary/10 space-y-2">
+                    <x-ui.switch
+                        wire:model="passkeyLoginEnabled"
+                        :label="__('Enable Sign In with Passkey')"
+                        :description="__('When disabled, the Passkey / WebAuthn sign-in option is hidden on the login screen.')"
+                        :checked="(bool) $passkeyLoginEnabled"
                     />
                 </div>
             </div>

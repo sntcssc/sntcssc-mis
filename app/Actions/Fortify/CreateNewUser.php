@@ -6,6 +6,7 @@ use App\Actions\Teams\CreateTeam;
 use App\Concerns\PasswordValidationRules;
 use App\Concerns\ProfileValidationRules;
 use App\Models\OtpCode;
+use App\Models\Setting;
 use App\Models\User;
 use App\Services\Captcha\CaptchaService;
 use App\Services\EmailService;
@@ -37,6 +38,12 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
+        if (! Setting::get('auth.registration_enabled', true)) {
+            throw ValidationException::withMessages([
+                'email' => [__('New user registration is currently disabled by the administrator.')],
+            ]);
+        }
+
         if (CaptchaService::isEnabled('register')) {
             $captchaResult = CaptchaService::verifyRequest(request(), 'register');
             if ($captchaResult->isFailure()) {

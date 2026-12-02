@@ -5,6 +5,7 @@ use App\Services\AuditLogService;
 use App\Services\FileUploadService;
 use App\Support\Toast;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -26,6 +27,8 @@ new #[Layout('layouts.app')] #[Title('SEO Settings')] class extends Component {
     ];
 
     public $ogImageFile = null;
+
+    public bool $showRemoveOgModal = false;
 
     public function mount(): void
     {
@@ -102,6 +105,36 @@ new #[Layout('layouts.app')] #[Title('SEO Settings')] class extends Component {
         } catch (\Throwable $e) {
             Log::error('Failed to save SEO settings: '.$e->getMessage(), ['exception' => $e]);
             Toast::dispatch($this, 'error', __('Failed to save SEO settings.'));
+        }
+    }
+
+    public function removeOgImage(): void
+    {
+        Gate::authorize('settings.general');
+
+        try {
+            DB::transaction(function (): void {
+                if (! empty($this->form['og_image'])) {
+                    FileUploadService::delete($this->form['og_image']);
+                }
+
+                $this->form['og_image'] = '';
+                $this->ogImageFile = null;
+
+                Setting::set('seo.og_image', '', auth()->id());
+
+                AuditLogService::log(
+                    event: 'setting_updated',
+                    description: 'Removed SEO Open Graph share image.',
+                    userId: auth()->id()
+                );
+            });
+
+            $this->showRemoveOgModal = false;
+            Toast::dispatch($this, 'success', __('SEO share image removed.'));
+        } catch (\Throwable $e) {
+            Log::error('Failed to remove SEO share image: '.$e->getMessage(), ['exception' => $e]);
+            Toast::dispatch($this, 'error', __('Failed to remove SEO share image.'));
         }
     }
 }; ?>
@@ -197,7 +230,7 @@ new #[Layout('layouts.app')] #[Title('SEO Settings')] class extends Component {
                     icon="hash"
                 />
 
-                <div class="sm:col-span-2">
+                <div class="sm:col-span-2 space-y-2">
                     <x-ui.file-upload
                         wire:model="ogImageFile"
                         :file="$ogImageFile"
@@ -208,6 +241,14 @@ new #[Layout('layouts.app')] #[Title('SEO Settings')] class extends Component {
                         folder="settings/seo"
                         hint="{{ __('Recommended: 1200x630px JPG or PNG for high-res cards on Facebook, Twitter, WhatsApp.') }}"
                     />
+                    @if (! empty($form['og_image']))
+                        <div class="flex justify-end">
+                            <x-ui.button type="button" size="xs" variant="destructive" wire:click="$set('showRemoveOgModal', true)">
+                                <x-icon name="trash-2" class="h-3.5 w-3.5 mr-1"/>
+                                {{ __('Remove OG Image') }}
+                            </x-ui.button>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -250,4 +291,16 @@ new #[Layout('layouts.app')] #[Title('SEO Settings')] class extends Component {
             </x-ui.button>
         </div>
     </form>
+
+    <div x-data="{ open: @entangle('showRemoveOgModal') }" x-show="open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" x-on:keydown.escape.window="open = false">
+        <div class="fixed inset-0 bg-black/50" x-on:click="open = false"></div>
+        <div class="relative z-10 w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-xl space-y-4">
+            <h3 class="text-base font-semibold">{{ __('Remove Open Graph Image') }}</h3>
+            <p class="text-sm text-muted-foreground">{{ __('Are you sure you want to remove the custom Open Graph share image? Pages will fall back to the site logo.') }}</p>
+            <div class="flex justify-end gap-2">
+                <x-ui.button variant="outline" wire:click="$set('showRemoveOgModal', false)">{{ __('Cancel') }}</x-ui.button>
+                <x-ui.button variant="destructive" wire:click="removeOgImage">{{ __('Remove Image') }}</x-ui.button>
+            </div>
+        </div>
+    </div>
 </div>

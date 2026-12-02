@@ -6,6 +6,7 @@
     'separator' => __('Or continue with email'),
 ])
 
+@if (\App\Models\Setting::get('auth.passkey_login_enabled', true))
 @assets
 @vite('resources/js/passkeys.js')
 @endassets
@@ -71,3 +72,4 @@
         </div>
     </template>
 </div>
+@endif

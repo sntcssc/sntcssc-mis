@@ -61,6 +61,8 @@
 
                 @include('layouts.app.topbar')
 
+                <x-site-mode-banner/>
+
                 <main class="flex-1 p-3 sm:p-4 lg:p-6 space-y-4 sm:space-y-6 max-w-[1440px] w-full">
                     {{ $slot }}
                 </main>

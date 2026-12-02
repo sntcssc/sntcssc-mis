@@ -12,13 +12,35 @@
     $canonicalUrl = \App\Models\Setting::get('seo.canonical_url', request()->url());
     $ogImage = \App\Models\Setting::get('seo.og_image');
     $ogImageUrl = $ogImage ? \App\Services\FileUploadService::url((string) $ogImage) : $siteLogo;
+    if ($ogImageUrl && ! str_starts_with($ogImageUrl, 'http://') && ! str_starts_with($ogImageUrl, 'https://')) {
+        $ogImageUrl = url($ogImageUrl);
+    }
+    if (! $ogImageUrl) {
+        foreach (['images/og-image.jpg', 'logo.jpg', 'images/logo.png', 'apple-touch-icon.png'] as $fallbackAsset) {
+            if (file_exists(public_path($fallbackAsset))) {
+                $ogImageUrl = url($fallbackAsset);
+                break;
+            }
+        }
+    }
     $twitterHandle = \App\Models\Setting::get('seo.twitter_handle', '@sntcssc');
     $gaId = \App\Models\Setting::get('seo.google_analytics_id');
+    $developedBy = (string) \App\Models\Setting::get('system.developed_by', 'SNT CSSC IT Team');
+    $developerGithub = (string) \App\Models\Setting::get('system.developer_github', '');
+    $ogLocale = app()->getLocale() === 'bn' ? 'bn_IN' : 'en_IN';
 @endphp
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="csrf-token" content="{{ csrf_token() }}" />
+@if ($developedBy !== '')
+    <meta name="author" content="{{ $developedBy }}" />
+    <meta name="developer" content="{{ $developedBy }}" />
+@endif
+@if ($developerGithub !== '')
+    <meta name="developer:github" content="{{ $developerGithub }}" />
+    <link rel="author" href="{{ $developerGithub }}" />
+@endif
 @php
     $chatTransportDriver = (string) \App\Models\Setting::get('chat.transport_driver', 'hybrid');
     $broadcastDriver = config('broadcasting.default');
@@ -65,6 +87,8 @@
 <link rel="canonical" href="{{ $canonicalUrl }}" />
 
 <!-- Open Graph / Social Cards -->
+<meta property="og:site_name" content="{{ $siteName }}" />
+<meta property="og:locale" content="{{ $ogLocale }}" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="{{ $canonicalUrl }}" />
 <meta property="og:title" content="{{ filled($title ?? null) ? $title.' - '.$pageTitleSuffix : $metaTitle }}" />
@@ -73,6 +97,13 @@
 @endif
 @if ($ogImageUrl)
     <meta property="og:image" content="{{ $ogImageUrl }}" />
+    @if (str_starts_with($ogImageUrl, 'https://'))
+        <meta property="og:image:secure_url" content="{{ $ogImageUrl }}" />
+    @endif
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ filled($title ?? null) ? $title.' - '.$pageTitleSuffix : $metaTitle }}" />
+    <meta itemprop="image" content="{{ $ogImageUrl }}" />
 @endif
 
 <!-- Twitter Cards -->
@@ -84,6 +115,7 @@
 @endif
 @if ($ogImageUrl)
     <meta name="twitter:image" content="{{ $ogImageUrl }}" />
+    <meta name="twitter:image:alt" content="{{ filled($title ?? null) ? $title.' - '.$pageTitleSuffix : $metaTitle }}" />
 @endif
 
 <link rel="icon" href="{{ $faviconUrl }}" sizes="any">

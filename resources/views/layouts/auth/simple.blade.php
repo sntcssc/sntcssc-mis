@@ -4,6 +4,7 @@
         @include('partials.head')
     </head>
     <body class="bg-background">
+        <x-site-mode-banner/>
         <div class="min-h-screen flex flex-col bg-background">
             <div class="fixed top-4 left-4 z-50">
                 <x-ui.theme-toggle/>
