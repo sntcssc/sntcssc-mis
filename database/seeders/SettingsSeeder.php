@@ -82,8 +82,10 @@ class SettingsSeeder extends Seeder
              * ------------------------------------------------------- */
             ['key' => 'appearance.logo', 'value' => null, 'group' => 'appearance', 'type' => Setting::TYPE_IMAGE, 'label' => 'Dashboard logo'],
             ['key' => 'appearance.icon', 'value' => null, 'group' => 'appearance', 'type' => Setting::TYPE_IMAGE, 'label' => 'Dashboard icon (favicon / tile)'],
-            ['key' => 'appearance.primary_color', 'value' => '#10b981', 'group' => 'appearance', 'type' => Setting::TYPE_STRING, 'label' => 'Primary accent color'],
-            ['key' => 'appearance.dark_mode', 'value' => 'system', 'group' => 'appearance', 'type' => Setting::TYPE_SELECT, 'label' => 'Default dark mode', 'options' => ['system' => 'System', 'light' => 'Light', 'dark' => 'Dark']],
+            ['key' => 'appearance.theme_preset', 'value' => 'pure_saffron', 'group' => 'appearance', 'type' => Setting::TYPE_STRING, 'label' => 'Theme preset'],
+            ['key' => 'appearance.primary_color', 'value' => '#c2410c', 'group' => 'appearance', 'type' => Setting::TYPE_STRING, 'label' => 'Primary accent color'],
+            ['key' => 'appearance.primary_dark_color', 'value' => '#fb923c', 'group' => 'appearance', 'type' => Setting::TYPE_STRING, 'label' => 'Primary dark accent color'],
+            ['key' => 'appearance.dark_mode', 'value' => 'light', 'group' => 'appearance', 'type' => Setting::TYPE_SELECT, 'label' => 'Default dark mode', 'options' => ['light' => 'Light', 'system' => 'System', 'dark' => 'Dark']],
             ['key' => 'appearance.sidebar_theme', 'value' => 'default', 'group' => 'appearance', 'type' => Setting::TYPE_SELECT, 'label' => 'Sidebar theme', 'options' => ['default' => 'Default', 'dark' => 'Dark', 'light' => 'Light']],
             ['key' => 'appearance.font_family', 'value' => 'Inter', 'group' => 'appearance', 'type' => Setting::TYPE_STRING, 'label' => 'Font family'],
             ['key' => 'appearance.custom_css', 'value' => null, 'group' => 'appearance', 'type' => Setting::TYPE_TEXT, 'label' => 'Custom CSS'],

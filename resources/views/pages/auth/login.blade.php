@@ -88,7 +88,7 @@
 
                     @if (Route::has('password.request'))
                         <div class="text-right mt-2">
-                            <a href="{{ route('password.request') }}" wire:navigate class="text-sm text-emerald-500 hover:underline">
+                            <a href="{{ route('password.request') }}" wire:navigate class="text-sm text-primary hover:underline">
                                 {{ __('Forgot password?') }}
                             </a>
                         </div>
@@ -123,8 +123,8 @@
                 <span x-text="errorMessage"></span>
             </div>
 
-            <div x-show="statusMessage" x-cloak class="flex items-center gap-2.5 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-xs text-emerald-600 dark:text-emerald-400">
-                <x-icon name="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-500"/>
+            <div x-show="statusMessage" x-cloak class="flex items-center gap-2.5 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-xs text-primary">
+                <x-icon name="check-circle-2" class="h-4 w-4 shrink-0 text-primary"/>
                 <span x-text="statusMessage"></span>
             </div>
 
@@ -195,7 +195,7 @@
                     <button
                         type="button"
                         x-on:click="step = 'request'; errorMessage = ''; statusMessage = ''; refreshOtpCaptcha()"
-                        class="text-[11px] text-emerald-500 hover:underline mt-1 cursor-pointer"
+                        class="text-[11px] text-primary hover:underline mt-1 cursor-pointer"
                     >
                         {{ __('Change number or email') }}
                     </button>
@@ -243,7 +243,7 @@
                         <button
                             type="button"
                             x-on:click="sendOtp()"
-                            class="text-emerald-500 hover:underline font-medium cursor-pointer"
+                            class="text-primary hover:underline font-medium cursor-pointer"
                         >
                             {{ __('Resend Code') }}
                         </button>
@@ -259,7 +259,7 @@
                 href="{{ $teamInvitation ? route('register', ['invitation' => $teamInvitation['code']]) : route('register') }}"
                 data-test="register-link"
                 wire:navigate
-                class="text-emerald-500 hover:underline font-medium"
+                class="text-primary hover:underline font-medium"
             >
                 {{ __('Sign up') }}
             </a>

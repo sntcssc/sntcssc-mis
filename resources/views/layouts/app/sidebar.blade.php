@@ -1,23 +1,14 @@
 @php
     $user = auth()->user();
-    $openTicketsCount = $user ? $user->openTicketsCount() : 0;
-    $pendingProfileRequestsCount = \App\Models\ProfileUpdateRequest::where('status', 'pending')->count();
-    $pendingWithdrawalsCount = \App\Models\CourseWithdrawalRequest::where('status', 'pending')->count();
-    $pendingOfflinePaymentsCount = ($user && ($user->can('payments.verify') || $user->hasRole('Super Administrator')))
-        ? \App\Models\PaymentTransaction::where('is_offline', true)->where('status', 'under_review')->count()
-        : 0;
-    $pendingLibraryRefundsCount = ($user && ($user->can('library_deposit.manage') || $user->hasRole('Super Administrator')))
-        ? \App\Models\LibraryDeposit::where('status', 'refund_requested')->count()
-        : 0;
-    $pendingLeaveApplicationsCount = ($user && ($user->can('leaves.manage') || $user->hasRole('Super Administrator')))
-        ? \App\Models\LeaveApplication::where('status', 'pending')->count()
-        : 0;
-    $pendingHostelRequestsCount = ($user && ($user->can('hostel.requests.manage') || $user->hasRole('Super Administrator')))
-        ? \App\Models\HostelExtensionRequest::where('status', 'pending')->count()
-        : 0;
-    $pendingOptionalSubjectRequestsCount = ($user && ($user->can('optional_subjects.requests') || $user->hasRole('Super Administrator') || $user->hasRole('Administrator')))
-        ? \App\Models\OptionalSubjectChangeRequest::where('status', 'pending')->count()
-        : 0;
+    $badges = \App\Services\DashboardStatsService::sidebarBadges($user);
+    $openTicketsCount = $badges['open_tickets'] ?? 0;
+    $pendingProfileRequestsCount = $badges['pending_profile_requests'] ?? 0;
+    $pendingWithdrawalsCount = $badges['pending_withdrawals'] ?? 0;
+    $pendingOfflinePaymentsCount = $badges['pending_offline_payments'] ?? 0;
+    $pendingLibraryRefundsCount = $badges['pending_library_refunds'] ?? 0;
+    $pendingLeaveApplicationsCount = $badges['pending_leaves'] ?? 0;
+    $pendingHostelRequestsCount = $badges['pending_hostel_requests'] ?? 0;
+    $pendingOptionalSubjectRequestsCount = $badges['pending_optional_subjects'] ?? 0;
 
     $isStudent = $user && $user->isStudent();
     $hasHostelHistory = $user && $user->hostelAllocations()->exists();
@@ -59,7 +50,7 @@
 
     $hasChatAccess = $chatEnabled && $user && ($user->can('chat.access') || $user->hasRole('Super Administrator'));
     $hasMeetingsAccess = $meetingsEnabled && $user && ($user->can('meetings.view') || $user->hasRole('Super Administrator'));
-    $unreadChatCount = ($hasChatAccess && $user) ? $user->unreadChatMessagesCount() : 0;
+    $unreadChatCount = $hasChatAccess ? ($badges['unread_chat'] ?? 0) : 0;
 
     if ($hasChatAccess) {
         $mainNavItems[] = ['icon' => 'message-square', 'label' => __('Live Chat'), 'href' => route('admin.chat.index'), 'active' => request()->routeIs('admin.chat.*') || request()->routeIs('chat.*'), 'badge' => $unreadChatCount > 0 ? ($unreadChatCount > 99 ? '99+' : (string) $unreadChatCount) : null];

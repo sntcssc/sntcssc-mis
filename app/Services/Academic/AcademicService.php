@@ -373,22 +373,30 @@ class AcademicService
                 foreach ($data['courses'] as $courseInput) {
                     $courseId = is_array($courseInput) ? ($courseInput['course_id'] ?? null) : $courseInput;
                     if ($courseId) {
-                        $capacity = is_array($courseInput) ? ($courseInput['capacity'] ?? null) : null;
-                        $fee = is_array($courseInput) ? ($courseInput['fee'] ?? null) : null;
+                        $course = Course::find((int) $courseId);
+                        $capacity = is_array($courseInput) ? ($courseInput['capacity'] ?? $course?->capacity) : $course?->capacity;
+                        $fee = is_array($courseInput) && array_key_exists('fee', $courseInput) ? $courseInput['fee'] : $course?->fee;
+                        $inaugurationDate = is_array($courseInput) && ! empty($courseInput['inauguration_date']) ? Carbon::parse($courseInput['inauguration_date']) : null;
                         $startDate = is_array($courseInput) && ! empty($courseInput['start_date']) ? Carbon::parse($courseInput['start_date']) : $batch->start_date;
                         $endDate = is_array($courseInput) && ! empty($courseInput['end_date']) ? Carbon::parse($courseInput['end_date']) : $batch->end_date;
-                        $status = is_array($courseInput) ? ($courseInput['status'] ?? 'active') : 'active';
-                        $remarks = is_array($courseInput) ? ($courseInput['remarks'] ?? null) : null;
 
                         BatchCourse::updateOrCreate(
                             ['batch_id' => $batch->id, 'course_id' => (int) $courseId],
                             [
-                                'capacity' => $capacity ? (int) $capacity : null,
-                                'fee' => $fee !== null ? (float) $fee : null,
+                                'capacity' => $capacity !== null && $capacity !== '' ? (int) $capacity : null,
+                                'fee' => $fee !== null && $fee !== '' ? (float) $fee : null,
+                                'inauguration_date' => $inaugurationDate,
+                                'inauguration_type' => is_array($courseInput) ? ($courseInput['inauguration_type'] ?? 'inauguration') : 'inauguration',
+                                'mode' => is_array($courseInput) ? ($courseInput['mode'] ?? 'offline') : 'offline',
                                 'start_date' => $startDate,
                                 'end_date' => $endDate,
-                                'status' => $status,
-                                'remarks' => $remarks,
+                                'is_end_date_expected' => is_array($courseInput) ? (bool) ($courseInput['is_end_date_expected'] ?? false) : false,
+                                'schedule_label' => is_array($courseInput) && ! empty($courseInput['schedule_label']) ? trim((string) $courseInput['schedule_label']) : null,
+                                'milestones' => is_array($courseInput) && ! empty($courseInput['milestones']) ? $courseInput['milestones'] : null,
+                                'status' => is_array($courseInput) ? ($courseInput['status'] ?? 'active') : 'active',
+                                'remarks' => is_array($courseInput) && ! empty($courseInput['remarks']) ? trim((string) $courseInput['remarks']) : null,
+                                'created_by' => $userId,
+                                'updated_by' => $userId,
                             ]
                         );
                     }
@@ -430,24 +438,46 @@ class AcademicService
                 'updated_by' => $userId,
             ]);
 
-            // Sync courses if provided
+            // Sync courses if provided (preserving existing schedule fields unless explicitly overridden)
             if (isset($data['courses']) && is_array($data['courses'])) {
-                $processedCourseIds = [];
                 foreach ($data['courses'] as $courseInput) {
                     $courseId = is_array($courseInput) ? ($courseInput['course_id'] ?? null) : $courseInput;
                     if ($courseId) {
-                        $processedCourseIds[] = (int) $courseId;
-                        BatchCourse::updateOrCreate(
-                            ['batch_id' => $batch->id, 'course_id' => (int) $courseId],
-                            [
-                                'capacity' => is_array($courseInput) && ! empty($courseInput['capacity']) ? (int) $courseInput['capacity'] : null,
-                                'fee' => is_array($courseInput) && isset($courseInput['fee']) ? (float) $courseInput['fee'] : null,
-                                'start_date' => is_array($courseInput) && ! empty($courseInput['start_date']) ? Carbon::parse($courseInput['start_date']) : $batch->start_date,
-                                'end_date' => is_array($courseInput) && ! empty($courseInput['end_date']) ? Carbon::parse($courseInput['end_date']) : $batch->end_date,
-                                'status' => is_array($courseInput) ? ($courseInput['status'] ?? 'active') : 'active',
-                                'remarks' => is_array($courseInput) ? ($courseInput['remarks'] ?? null) : null,
-                            ]
-                        );
+                        $existing = BatchCourse::where('batch_id', $batch->id)->where('course_id', (int) $courseId)->first();
+                        $course = Course::find((int) $courseId);
+
+                        if (is_array($courseInput)) {
+                            BatchCourse::updateOrCreate(
+                                ['batch_id' => $batch->id, 'course_id' => (int) $courseId],
+                                [
+                                    'capacity' => array_key_exists('capacity', $courseInput) ? ($courseInput['capacity'] !== '' && $courseInput['capacity'] !== null ? (int) $courseInput['capacity'] : null) : ($existing?->capacity ?? $course?->capacity),
+                                    'fee' => array_key_exists('fee', $courseInput) ? ($courseInput['fee'] !== '' && $courseInput['fee'] !== null ? (float) $courseInput['fee'] : null) : ($existing?->fee ?? $course?->fee),
+                                    'inauguration_date' => array_key_exists('inauguration_date', $courseInput) ? (! empty($courseInput['inauguration_date']) ? Carbon::parse($courseInput['inauguration_date']) : null) : $existing?->inauguration_date,
+                                    'inauguration_type' => $courseInput['inauguration_type'] ?? $existing?->inauguration_type ?? 'inauguration',
+                                    'mode' => $courseInput['mode'] ?? $existing?->mode ?? 'offline',
+                                    'start_date' => array_key_exists('start_date', $courseInput) ? (! empty($courseInput['start_date']) ? Carbon::parse($courseInput['start_date']) : null) : ($existing?->start_date ?? $batch->start_date),
+                                    'end_date' => array_key_exists('end_date', $courseInput) ? (! empty($courseInput['end_date']) ? Carbon::parse($courseInput['end_date']) : null) : ($existing?->end_date ?? $batch->end_date),
+                                    'is_end_date_expected' => array_key_exists('is_end_date_expected', $courseInput) ? (bool) $courseInput['is_end_date_expected'] : ($existing?->is_end_date_expected ?? false),
+                                    'schedule_label' => array_key_exists('schedule_label', $courseInput) ? (! empty($courseInput['schedule_label']) ? trim((string) $courseInput['schedule_label']) : null) : $existing?->schedule_label,
+                                    'milestones' => array_key_exists('milestones', $courseInput) ? $courseInput['milestones'] : $existing?->milestones,
+                                    'status' => $courseInput['status'] ?? $existing?->status ?? 'active',
+                                    'remarks' => array_key_exists('remarks', $courseInput) ? (! empty($courseInput['remarks']) ? trim((string) $courseInput['remarks']) : null) : $existing?->remarks,
+                                    'updated_by' => $userId,
+                                ]
+                            );
+                        } elseif (! $existing) {
+                            BatchCourse::create([
+                                'batch_id' => $batch->id,
+                                'course_id' => (int) $courseId,
+                                'capacity' => $course?->capacity,
+                                'fee' => $course?->fee,
+                                'start_date' => $batch->start_date,
+                                'end_date' => $batch->end_date,
+                                'status' => 'active',
+                                'created_by' => $userId,
+                                'updated_by' => $userId,
+                            ]);
+                        }
                     }
                 }
             }
@@ -511,22 +541,52 @@ class AcademicService
         $course = Course::findOrFail($courseId);
 
         return DB::transaction(function () use ($batch, $course, $offeringData, $userId) {
+            $existing = BatchCourse::where('batch_id', $batch->id)->where('course_id', $course->id)->first();
+            $oldValues = $existing?->toArray();
+
             $offering = BatchCourse::updateOrCreate(
                 ['batch_id' => $batch->id, 'course_id' => $course->id],
                 [
-                    'capacity' => ! empty($offeringData['capacity']) ? (int) $offeringData['capacity'] : $course->capacity,
-                    'fee' => isset($offeringData['fee']) ? (float) $offeringData['fee'] : $course->fee,
-                    'start_date' => ! empty($offeringData['start_date']) ? Carbon::parse($offeringData['start_date']) : $batch->start_date,
-                    'end_date' => ! empty($offeringData['end_date']) ? Carbon::parse($offeringData['end_date']) : $batch->end_date,
-                    'status' => $offeringData['status'] ?? 'active',
-                    'remarks' => ! empty($offeringData['remarks']) ? trim((string) $offeringData['remarks']) : null,
+                    'capacity' => array_key_exists('capacity', $offeringData)
+                        ? ($offeringData['capacity'] !== '' && $offeringData['capacity'] !== null ? (int) $offeringData['capacity'] : null)
+                        : ($existing?->capacity ?? $course->capacity),
+                    'fee' => array_key_exists('fee', $offeringData)
+                        ? ($offeringData['fee'] !== '' && $offeringData['fee'] !== null ? (float) $offeringData['fee'] : null)
+                        : ($existing?->fee ?? $course->fee),
+                    'inauguration_date' => array_key_exists('inauguration_date', $offeringData)
+                        ? (! empty($offeringData['inauguration_date']) ? Carbon::parse($offeringData['inauguration_date']) : null)
+                        : $existing?->inauguration_date,
+                    'inauguration_type' => $offeringData['inauguration_type'] ?? $existing?->inauguration_type ?? 'inauguration',
+                    'mode' => $offeringData['mode'] ?? $existing?->mode ?? 'offline',
+                    'start_date' => array_key_exists('start_date', $offeringData)
+                        ? (! empty($offeringData['start_date']) ? Carbon::parse($offeringData['start_date']) : null)
+                        : ($existing?->start_date ?? $batch->start_date),
+                    'end_date' => array_key_exists('end_date', $offeringData)
+                        ? (! empty($offeringData['end_date']) ? Carbon::parse($offeringData['end_date']) : null)
+                        : ($existing?->end_date ?? $batch->end_date),
+                    'is_end_date_expected' => array_key_exists('is_end_date_expected', $offeringData)
+                        ? (bool) $offeringData['is_end_date_expected']
+                        : ($existing?->is_end_date_expected ?? false),
+                    'schedule_label' => array_key_exists('schedule_label', $offeringData)
+                        ? (! empty($offeringData['schedule_label']) ? trim((string) $offeringData['schedule_label']) : null)
+                        : $existing?->schedule_label,
+                    'milestones' => array_key_exists('milestones', $offeringData)
+                        ? $offeringData['milestones']
+                        : $existing?->milestones,
+                    'status' => $offeringData['status'] ?? $existing?->status ?? 'active',
+                    'remarks' => array_key_exists('remarks', $offeringData)
+                        ? (! empty($offeringData['remarks']) ? trim((string) $offeringData['remarks']) : null)
+                        : $existing?->remarks,
+                    'created_by' => $existing?->created_by ?? $userId,
+                    'updated_by' => $userId,
                 ]
             );
 
             AuditLogService::log(
-                event: 'academic.batch_course.linked',
-                description: "Linked Course '{$course->name}' to Batch '{$batch->name}'",
+                event: $existing ? 'academic.batch_course.updated' : 'academic.batch_course.linked',
+                description: ($existing ? 'Updated' : 'Linked')." Course '{$course->name}' schedule in Batch '{$batch->name}'",
                 auditable: $offering,
+                oldValues: $oldValues,
                 newValues: $offering->toArray(),
                 userId: $userId
             );

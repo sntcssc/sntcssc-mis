@@ -16,8 +16,8 @@
         }"
     >
         <div class="flex flex-col items-center mb-6">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/20 mb-3">
-                <x-icon name="shield-check" class="h-6 w-6 text-emerald-500"/>
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 mb-3">
+                <x-icon name="shield-check" class="h-6 w-6 text-primary"/>
             </div>
             <h1 class="text-xl font-semibold" x-show="! showRecoveryInput">{{ __('Authentication code') }}</h1>
             <h1 class="text-xl font-semibold" x-show="showRecoveryInput" x-cloak>{{ __('Recovery code') }}</h1>

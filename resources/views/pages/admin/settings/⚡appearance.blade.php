@@ -17,14 +17,14 @@ new #[Layout('layouts.app')] #[Title('Appearance & Theme Settings')] class exten
     use WithFileUploads;
 
     public array $form = [
-        'theme_preset' => 'emerald',
-        'primary_color' => '#059669',
-        'primary_dark_color' => '#10b981',
+        'theme_preset' => 'pure_saffron',
+        'primary_color' => '#c2410c',
+        'primary_dark_color' => '#fb923c',
         'radius' => '0.625rem',
-        'dark_mode' => 'system',
+        'dark_mode' => 'light',
         'sidebar_theme' => 'default',
         'default_fullscreen' => 'normal',
-        'font_family' => 'Inter',
+        'font_family' => 'Geist',
         'logo' => '',
         'icon' => '',
         'custom_css' => '',
@@ -157,6 +157,7 @@ new #[Layout('layouts.app')] #[Title('Appearance & Theme Settings')] class exten
             });
 
             Toast::dispatch($this, 'success', __('Appearance settings saved and applied across entire application.'));
+            $this->dispatch('theme-css-updated', css: ThemePresets::generateCss(), defaultMode: $this->form['dark_mode']);
         } catch (\Throwable $e) {
             Log::error('Failed to save appearance settings: '.$e->getMessage(), ['exception' => $e]);
             Toast::dispatch($this, 'error', __('Failed to save appearance settings.'));
@@ -249,7 +250,7 @@ new #[Layout('layouts.app')] #[Title('Appearance & Theme Settings')] class exten
                         <x-ui.input
                             wire:model="form.primary_color"
                             class="flex-1 font-mono text-xs"
-                            placeholder="#059669"
+                            placeholder="#c2410c"
                         />
                     </div>
                 </div>
@@ -265,7 +266,7 @@ new #[Layout('layouts.app')] #[Title('Appearance & Theme Settings')] class exten
                         <x-ui.input
                             wire:model="form.primary_dark_color"
                             class="flex-1 font-mono text-xs"
-                            placeholder="#10b981"
+                            placeholder="#fb923c"
                         />
                     </div>
                 </div>
@@ -417,7 +418,7 @@ new #[Layout('layouts.app')] #[Title('Appearance & Theme Settings')] class exten
                 :label="__('Custom CSS')"
                 rows="5"
                 class="font-mono text-xs"
-                placeholder="/* Custom CSS rules */&#10;:root {&#10;    --primary: #059669;&#10;}"
+                placeholder="/* Custom CSS rules */&#10;:root {&#10;    --primary: #c2410c;&#10;}"
             />
         </div>
 

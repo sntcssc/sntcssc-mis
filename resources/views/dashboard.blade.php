@@ -13,153 +13,8 @@
     $hour = now()->hour;
     $greeting = $hour < 12 ? __('Good morning') : ($hour < 17 ? __('Good afternoon') : __('Good evening'));
 
-    // Real dynamic financial & academic metrics
-    $dbTodayCollections = (float) \App\Models\PaymentTransaction::whereDate('created_at', today())->where('status', 'successful')->sum('amount');
-    $dbTodayPayments = \App\Models\PaymentTransaction::whereDate('created_at', today())->where('status', 'successful')->count();
-    if ($dbTodayPayments === 0) {
-        $dbTodayCollections = (float) \App\Models\Enrollment::whereDate('updated_at', today())->where('fee_status', 'paid')->sum('fee_amount');
-        $dbTodayPayments = \App\Models\Enrollment::whereDate('updated_at', today())->where('fee_status', 'paid')->count();
-    }
-    $dbPendingInstallments = \App\Models\StudentFeeInvoice::whereIn('status', ['pending', 'partial', 'overdue'])->count();
-    if ($dbPendingInstallments === 0) {
-        $dbPendingInstallments = \App\Models\Enrollment::whereIn('fee_status', ['pending', 'partial'])->count();
-    }
-    $totalPaidRevenue = (float) \App\Models\PaymentTransaction::where('status', 'successful')->sum('amount');
-    if ($totalPaidRevenue === 0.0) {
-        $totalPaidRevenue = (float) \App\Models\Enrollment::where('fee_status', 'paid')->sum('fee_amount');
-    }
-    $dbAvgCollection = $dbTodayPayments > 0 ? (int) round($dbTodayCollections / $dbTodayPayments) : 0;
-    $totalActiveEnrollments = \App\Models\Enrollment::where('status', 'active')->count();
-    $activeBatchesCount = \App\Models\Batch::where('status', 'active')->count();
-    $totalCoursesCount = \App\Models\Course::where('status', 'active')->count();
-
-    // Query real courses for top courses breakdown
-    $dbCourses = \App\Models\Course::with(['batches'])
-        ->withCount(['enrollments' => fn ($q) => $q->where('status', 'active')])
-        ->orderByDesc('enrollments_count')
-        ->take(6)
-        ->get();
-
-    $topCourses = $dbCourses->isNotEmpty()
-        ? $dbCourses->map(function ($c, $idx) {
-            $isFree = $c->isFree() || $c->fee_type === 'free';
-            $rev = (float) $c->enrollments()->where('fee_status', 'paid')->sum('fee_amount');
-            return [
-                'rank' => $idx + 1,
-                'name' => $c->name,
-                'code' => $c->code,
-                'category' => $c->category,
-                'is_free' => $isFree,
-                'enrolled' => $c->enrollments_count,
-                'batch' => $c->batches->first()?->name ?? 'All Batches',
-                'revenue' => $rev,
-            ];
-        })->all()
-        : [
-            ['rank' => 1, 'name' => 'Composite Course (CC)', 'code' => 'CC', 'category' => 'UPSC CSE - Prelims Cum Mains', 'is_free' => false, 'enrolled' => 184, 'batch' => '2026-2027', 'revenue' => 2760000],
-            ['rank' => 2, 'name' => 'Prelims Crash Course (PCC)', 'code' => 'PCC', 'category' => 'UPSC CSE - Prelims Special', 'is_free' => false, 'enrolled' => 126, 'batch' => '2026-2027', 'revenue' => 945000],
-            ['rank' => 3, 'name' => 'Free UPSC CSE Foundation Seminar', 'code' => 'FOS', 'category' => 'UPSC CSE - Foundation / Seminar', 'is_free' => true, 'enrolled' => 98, 'batch' => '2026-2027', 'revenue' => 0],
-        ];
-
-    // Real batches fill rate
-    $dbBatches = \App\Models\Batch::withCount(['enrollments' => fn ($q) => $q->where('status', 'active')])
-        ->where('status', 'active')
-        ->take(4)
-        ->get();
-
-    $lowFillBatches = $dbBatches->isNotEmpty()
-        ? $dbBatches->map(function ($b) {
-            $capacity = $b->max_students ?: 200;
-            $occupied = $b->enrollments_count;
-            $seatsLeft = max(0, $capacity - $occupied);
-            return [
-                'name' => "{$b->name} ({$b->academic_year})",
-                'seats' => $seatsLeft,
-                'capacity' => $capacity,
-            ];
-        })->all()
-        : [
-            ['name' => 'Batch 2026-2027 (Composite Course)', 'seats' => 16, 'capacity' => 200],
-            ['name' => 'Batch 2027-2028 (Upcoming Cohort)', 'seats' => 180, 'capacity' => 200],
-        ];
-
-    // Chart slices
-    $colors = ['#10b981', '#06b6d4', '#f59e0b', '#8b5cf6', '#f43f5e', '#ec4899', '#f97316', '#14b8a6'];
-    $courseMix = $dbCourses->isNotEmpty()
-        ? $dbCourses->map(function ($c, $idx) use ($colors) {
-            return [
-                'name' => $c->name,
-                'value' => max(1, $c->enrollments_count),
-                'color' => $colors[$idx % count($colors)],
-            ];
-        })->all()
-        : [
-            ['name' => 'Composite Course (CC)', 'value' => 184, 'color' => '#10b981'],
-            ['name' => 'Prelims Crash Course (PCC)', 'value' => 126, 'color' => '#06b6d4'],
-            ['name' => 'Free UPSC Foundation (FOS)', 'value' => 98, 'color' => '#f59e0b'],
-        ];
-
-    $performanceData = [
-        ['label' => 'Aug 07', 'current' => 12, 'previous' => 8],
-        ['label' => 'Aug 08', 'current' => 18, 'previous' => 10],
-        ['label' => 'Aug 09', 'current' => 9, 'previous' => 12],
-        ['label' => 'Aug 10', 'current' => 22, 'previous' => 14],
-        ['label' => 'Aug 11', 'current' => 28, 'previous' => 18],
-        ['label' => 'Aug 12', 'current' => 24, 'previous' => 20],
-        ['label' => 'Aug 13', 'current' => 35, 'previous' => 22],
-        ['label' => 'Aug 14', 'current' => 31, 'previous' => 26],
-        ['label' => 'Aug 15', 'current' => 42, 'previous' => 28],
-        ['label' => 'Aug 16', 'current' => 38, 'previous' => 30],
-        ['label' => 'Aug 17', 'current' => 48, 'previous' => 32],
-        ['label' => 'Aug 18', 'current' => 45, 'previous' => 36],
-        ['label' => 'Aug 19', 'current' => 56, 'previous' => 40],
-        ['label' => 'Aug 20', 'current' => 29, 'previous' => 22],
-    ];
-
-    $recentLogs = \App\Models\AuditLog::with('user')->latest()->take(6)->get();
-    $activities = $recentLogs->isNotEmpty()
-        ? $recentLogs->map(function ($log) {
-            return [
-                'user' => $log->user?->name ?? __('System'),
-                'action' => str_replace('_', ' ', $log->event),
-                'amount' => $log->description ?: '',
-                'time' => $log->created_at->diffForHumans(),
-            ];
-        })->all()
-        : [
-            ['user' => 'Admissions Desk', 'action' => 'verified student in', 'amount' => 'Composite Course (Section A)', 'time' => '10 mins ago'],
-            ['user' => 'Academic Cell', 'action' => 'updated cohort section', 'amount' => 'Section B (Capacity: 100)', 'time' => '1 hour ago'],
-            ['user' => 'Accounts Desk', 'action' => 'verified fee exemption for', 'amount' => 'Free UPSC CSE Foundation Seminar', 'time' => '2 hours ago'],
-        ];
-
-    $activeStaff = \App\Models\User::whereHas('roles', fn ($q) => $q->whereIn('name', ['Super Administrator', 'Administrator', 'Admissions Officer', 'Faculty', 'Accountant', 'Staff']))
-        ->take(4)
-        ->get();
-
-    $recentLogins = $activeStaff->isNotEmpty()
-        ? $activeStaff->map(function ($st) {
-            $initials = strtoupper(substr($st->first_name ?: $st->name, 0, 1) . substr($st->last_name ?: '', 0, 1));
-            return [
-                'initials' => $initials ?: 'U',
-                'name' => $st->name,
-                'status' => $st->isOnline() ? 'Online' : 'Offline',
-                'detail' => $st->getRoleNames()->first() ?? __('Staff Member'),
-                'ip' => 'Internal LAN',
-            ];
-        })->all()
-        : [
-            ['initials' => 'SA', 'name' => 'Super Administrator', 'status' => 'Online', 'detail' => 'Root Administrator', 'ip' => '127.0.0.1'],
-        ];
-
-    $heatmapData = [
-        'Mon' => [9 => 0.3, 10 => 0.5, 11 => 0.7, 12 => 0.9, 13 => 0.6, 14 => 0.5, 15 => 0.6, 16 => 0.4, 17 => 0.8, 18 => 0.7],
-        'Tue' => [9 => 0.2, 10 => 0.6, 11 => 0.8, 12 => 0.7, 13 => 0.5, 14 => 0.4, 15 => 0.7, 16 => 0.5, 17 => 0.6, 18 => 0.9],
-        'Wed' => [9 => 0.4, 10 => 0.5, 11 => 0.6, 12 => 0.8, 13 => 0.7, 14 => 0.6, 15 => 0.5, 16 => 0.3, 17 => 0.5, 18 => 0.6],
-        'Thu' => [9 => 0.3, 10 => 0.7, 11 => 0.9, 12 => 1.0, 13 => 0.8, 14 => 0.5, 15 => 0.6, 16 => 0.4, 17 => 0.7, 18 => 0.8],
-        'Fri' => [9 => 0.5, 10 => 0.6, 11 => 0.8, 12 => 0.9, 13 => 0.6, 14 => 0.7, 15 => 0.8, 16 => 0.6, 17 => 0.9, 18 => 1.0],
-        'Sat' => [10 => 0.4, 11 => 0.6, 12 => 0.8, 13 => 0.7, 14 => 0.6, 15 => 0.5, 16 => 0.4, 17 => 0.3],
-        'Sun' => [11 => 0.2, 12 => 0.3, 13 => 0.4, 14 => 0.3, 15 => 0.2],
-    ];
+    $overview = \App\Services\DashboardStatsService::adminOverview();
+    extract($overview);
 @endphp
 
 <x-layouts::app :title="__('Admin Dashboard')">
@@ -260,8 +115,8 @@
             <div class="grid grid-cols-1 xs:grid-cols-3 gap-2 sm:gap-3">
                 @if($user->can('students.view') || $user->hasRole('Super Administrator'))
                     <a href="{{ route('admin.profile-requests.index') }}" wire:navigate class="flex items-center gap-3 rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 sm:px-4 py-2.5 sm:py-3 hover:bg-amber-500/10 transition-colors group">
-                        <span class="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-amber-500/15 text-amber-500 font-bold text-base sm:text-lg shrink-0">
-                            {{ \App\Models\ProfileUpdateRequest::where('status', 'pending')->count() }}
+                        <span class="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold text-base sm:text-lg shrink-0">
+                            {{ $pendingProfileRequestsCount }}
                         </span>
                         <div class="text-left">
                             <p class="text-xs sm:text-sm font-semibold text-foreground">{{ __('Profile Requests') }}</p>
@@ -314,7 +169,7 @@
                 </div>
                 <div class="flex items-center justify-between text-xs">
                     <span class="text-muted-foreground">{{ __('Sections Capacity') }}</span>
-                    <span class="font-semibold">{{ \App\Models\Section::where('status', 'active')->sum('capacity') }} {{ __('seats') }}</span>
+                    <span class="font-semibold">{{ $sectionsCapacity }} {{ __('seats') }}</span>
                 </div>
             </div>
         </div>
@@ -343,12 +198,12 @@
                 </div>
                 <div class="min-w-[120px]">
                     <p class="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Intake Capacity') }}</p>
-                    <p class="text-base sm:text-lg font-bold mt-0.5">{{ \App\Models\Batch::where('status', 'active')->sum('max_students') ?: 200 }}</p>
+                    <p class="text-base sm:text-lg font-bold mt-0.5">{{ $batchesCapacity }}</p>
                     <p class="text-xs text-primary font-medium">{{ __('Total Cohort Seats') }}</p>
                 </div>
             </div>
 
-            <x-chart.bar :data="$performanceData" :currentLabel="__('Admissions')" :previousLabel="__('Applications')"/>
+            <x-chart.bar :data="$performanceData" :prefix="''" :currentLabel="__('Admissions')" :previousLabel="__('Applications')"/>
         </div>
 
         <div class="rounded-xl border border-border bg-card p-4 sm:p-5">
@@ -377,14 +232,14 @@
                 <div>
                     <p class="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-2">{{ __('Top Academic Courses') }}</p>
                     <div class="space-y-1.5">
-                        @foreach ($topCourses as $course)
+                        @forelse ($topCourses as $course)
                             <div class="flex items-center gap-3 bg-secondary/30 rounded-lg px-3 py-2.5">
                                 <span class="flex h-7 w-7 items-center justify-center rounded-md bg-primary/15 text-primary text-xs font-bold shrink-0">{{ $course['rank'] }}</span>
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center gap-1.5">
                                         <p class="text-xs sm:text-sm font-medium truncate">{{ $course['name'] }}</p>
                                         @if(!empty($course['is_free']))
-                                            <span class="px-1.5 py-0.2 text-[9px] rounded font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                                            <span class="px-1.5 py-0.2 text-[9px] rounded font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
                                                 {{ __('Free') }}
                                             </span>
                                         @endif
@@ -393,30 +248,34 @@
                                 </div>
                                 <span class="text-xs font-semibold shrink-0">
                                     @if(!empty($course['is_free']))
-                                        <span class="text-emerald-600 dark:text-emerald-400">₹0.00</span>
+                                        <span class="text-emerald-700 dark:text-emerald-400">₹0.00</span>
                                     @else
                                         ₹{{ number_format($course['revenue'], 2) }}
                                     @endif
                                 </span>
                             </div>
-                        @endforeach
+                        @empty
+                            <p class="text-xs text-muted-foreground py-4 text-center rounded-lg border border-dashed border-border">{{ __('No active courses found.') }}</p>
+                        @endforelse
                     </div>
                 </div>
 
                 <div>
                     <p class="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-2">{{ __('Batches Capacity & Vacancy') }}</p>
                     <div class="space-y-1.5">
-                        @foreach ($lowFillBatches as $batch)
+                        @forelse ($lowFillBatches as $batch)
                             <div class="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 border {{ $batch['seats'] === 0 ? 'border-rose-500/20 bg-rose-500/5' : 'border-amber-500/20 bg-amber-500/5' }}">
                                 <div class="min-w-0">
                                     <p class="text-xs sm:text-sm font-medium truncate">{{ $batch['name'] }}</p>
                                     <p class="text-[10px] sm:text-xs text-muted-foreground">{{ $batch['capacity'] }} {{ __('seats total') }}</p>
                                 </div>
-                                <span class="text-xs font-semibold shrink-0 {{ $batch['seats'] === 0 ? 'text-rose-500' : 'text-amber-500' }}">
+                                <span class="text-xs font-semibold shrink-0 {{ $batch['seats'] === 0 ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400' }}">
                                     {{ $batch['seats'] }} {{ __('vacant') }}
                                 </span>
                             </div>
-                        @endforeach
+                        @empty
+                            <p class="text-xs text-muted-foreground py-4 text-center rounded-lg border border-dashed border-border">{{ __('No active batches found.') }}</p>
+                        @endforelse
                         @if($user->can('batches.manage') || $user->hasRole('Super Administrator'))
                             <a href="{{ route('admin.batches.index') }}" wire:navigate class="block text-center text-xs text-primary hover:underline font-medium pt-1">
                                 {{ __('Manage batches & capacity') }} →
@@ -433,7 +292,7 @@
                 <span class="text-xs text-muted-foreground">{{ __('Recent') }}</span>
             </div>
             <div class="space-y-3">
-                @foreach ($activities as $activity)
+                @forelse ($activities as $activity)
                     <div class="flex items-start gap-3">
                         <span class="mt-1.5 h-2 w-2 rounded-full bg-primary shrink-0"></span>
                         <div class="min-w-0">
@@ -445,7 +304,9 @@
                             <p class="text-[10px] sm:text-xs text-muted-foreground mt-0.5">{{ $activity['time'] }}</p>
                         </div>
                     </div>
-                @endforeach
+                @empty
+                    <p class="text-xs text-muted-foreground py-4 text-center rounded-lg border border-dashed border-border">{{ __('No recent activity recorded yet.') }}</p>
+                @endforelse
             </div>
         </div>
     </div>
@@ -468,7 +329,7 @@
                 @endif
             </div>
             <div class="space-y-2">
-                @foreach ($recentLogins as $login)
+                @forelse ($recentLogins as $login)
                     <div class="flex items-center gap-3 rounded-lg border border-border px-3 py-2.5">
                         <x-ui.avatar :name="$login['name']" :initials="$login['initials']" size="size-8 text-xs"/>
                         <div class="min-w-0 flex-1">
@@ -479,7 +340,9 @@
                             {{ __($login['status']) }}
                         </x-ui.badge>
                     </div>
-                @endforeach
+                @empty
+                    <p class="text-xs text-muted-foreground py-4 text-center rounded-lg border border-dashed border-border">{{ __('No staff sessions found.') }}</p>
+                @endforelse
             </div>
         </div>
     </div>

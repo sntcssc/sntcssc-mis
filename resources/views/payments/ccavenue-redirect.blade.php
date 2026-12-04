@@ -50,6 +50,16 @@
             </p>
         </div>
 
+        {{-- Offline Error Banner (replaces browser alert) --}}
+        <div id="ccavenue-offline-banner" class="hidden flex items-start gap-2.5 p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-left">
+            <svg class="h-4 w-4 text-rose-600 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p class="text-[11px] text-rose-800 dark:text-rose-300 leading-snug">
+                {{ __('You appear to be offline. A stable internet connection is required to proceed with CCAvenue payments.') }}
+            </p>
+        </div>
+
         {{-- Auto-Submitting Form --}}
         <form id="ccavenue-redirect-form" method="POST" action="{{ $orderData['endpoint'] }}">
             <input type="hidden" name="encRequest" value="{{ $orderData['enc_request'] }}">
@@ -67,7 +77,10 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             if (!navigator.onLine) {
-                alert("{{ __('You appear to be offline. A stable internet connection is required to proceed with CCAvenue payments.') }}");
+                var offlineBanner = document.getElementById('ccavenue-offline-banner');
+                if (offlineBanner) {
+                    offlineBanner.classList.remove('hidden');
+                }
                 return;
             }
             setTimeout(function() {

@@ -18,7 +18,7 @@
     }
 
     function defaultSetting() {
-        return window.APP_DEFAULT_THEME || 'system';
+        return window.APP_DEFAULT_THEME || 'light';
     }
 
     function systemPrefersDark() {
@@ -44,7 +44,7 @@
 
     window.SntcsscTheme = {
         get() {
-            return storedTheme() || 'system';
+            return storedTheme() || defaultSetting();
         },
         set(theme) {
             try {

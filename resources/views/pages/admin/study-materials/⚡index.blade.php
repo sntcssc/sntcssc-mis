@@ -2049,7 +2049,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                         <div class="flex items-center gap-2">
                             <input type="text" readonly value="{{ $sharingMaterial->public_share_url }}"
                                    class="w-full px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-xs font-mono select-all" />
-                            <button type="button" @click="navigator.clipboard.writeText('{{ $sharingMaterial->public_share_url }}'); alert('Link copied to clipboard!');"
+                            <button type="button" @click="navigator.clipboard.writeText('{{ $sharingMaterial->public_share_url }}'); $dispatch('toast', { type: 'success', message: @js(__('Link copied to clipboard!')) });"
                                     class="px-3 py-1.5 rounded-lg bg-card border border-border hover:bg-muted font-semibold text-foreground text-xs shrink-0 flex items-center gap-1">
                                 <x-icon name="copy" class="w-3.5 h-3.5" />
                                 <span>{{ __('Copy') }}</span>

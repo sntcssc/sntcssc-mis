@@ -118,9 +118,9 @@
         }"
     >
         <div class="flex flex-col items-center mb-6">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/20 mb-3">
-                <x-icon name="shield-check" class="h-6 w-6 text-emerald-500" x-show="! verified"/>
-                <x-icon name="check-circle-2" class="h-6 w-6 text-emerald-500" x-show="verified" x-cloak/>
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 mb-3">
+                <x-icon name="shield-check" class="h-6 w-6 text-primary" x-show="! verified"/>
+                <x-icon name="check-circle-2" class="h-6 w-6 text-primary" x-show="verified" x-cloak/>
             </div>
             <h1 class="text-xl font-semibold">
                 <span x-show="! verified">
@@ -184,7 +184,7 @@
                     <span>{{ __('Resend code in') }} <span class="font-medium text-foreground tabular-nums" x-text="countdown"></span> {{ __('seconds') }}</span>
                 </template>
                 <template x-if="countdown === 0">
-                    <button type="button" x-on:click="sendOtp()" :disabled="resending" class="text-emerald-500 hover:underline font-medium cursor-pointer">
+                    <button type="button" x-on:click="sendOtp()" :disabled="resending" class="text-primary hover:underline font-medium cursor-pointer">
                         <span x-show="! resending">{{ __('Resend code') }}</span>
                         <span x-show="resending" x-cloak>{{ __('Sending...') }}</span>
                     </button>
@@ -211,7 +211,7 @@
                     </button>
                 </form>
             @else
-                <a href="{{ route('login') }}" wire:navigate class="inline-flex items-center gap-1.5 text-emerald-500 hover:underline font-medium text-xs">
+                <a href="{{ route('login') }}" wire:navigate class="inline-flex items-center gap-1.5 text-primary hover:underline font-medium text-xs">
                     <x-icon name="arrow-left" class="h-3.5 w-3.5"/>
                     {{ __('Back to sign in') }}
                 </a>

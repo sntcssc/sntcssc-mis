@@ -6,8 +6,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- | Design tokens ported from the "Hyper POS" NextJS admin template
- | (emerald primary, slate neutrals in light mode, zinc in dark mode).
+ | Design tokens for SNT CSSC MIS
+ | (Saffron primary & shades, clean light neutrals in light mode, zinc in dark mode).
  */
 @theme inline {
     --breakpoint-xs: 475px;
@@ -57,71 +57,71 @@
 
 :root {
     --radius: 0.625rem;
-    --background: #ffffff;
-    --foreground: #0f172a;
+    --background: #fffbf5;
+    --foreground: #2d160b;
     --card: #ffffff;
-    --card-foreground: #0f172a;
+    --card-foreground: #2d160b;
     --popover: #ffffff;
-    --popover-foreground: #0f172a;
-    --primary: #059669;
+    --popover-foreground: #2d160b;
+    --primary: #c2410c;
     --primary-foreground: #ffffff;
-    --secondary: #f1f5f9;
-    --secondary-foreground: #0f172a;
-    --muted: #f1f5f9;
-    --muted-foreground: #64748b;
-    --accent: #f1f5f9;
-    --accent-foreground: #0f172a;
+    --secondary: #fff7ed;
+    --secondary-foreground: #2d160b;
+    --muted: #fff7ed;
+    --muted-foreground: #7c4a2d;
+    --accent: #fdba74;
+    --accent-foreground: #2d160b;
     --destructive: #ef4444;
-    --border: #e2e8f0;
-    --input: #e2e8f0;
-    --ring: #059669;
-    --chart-1: #10b981;
-    --chart-2: #06b6d4;
-    --chart-3: #f59e0b;
-    --chart-4: #8b5cf6;
-    --chart-5: #f43f5e;
-    --sidebar: #f8fafc;
-    --sidebar-foreground: #334155;
-    --sidebar-primary: #059669;
+    --border: #fed7aa;
+    --input: #fed7aa;
+    --ring: #c2410c;
+    --chart-1: #c2410c;
+    --chart-2: #ea580c;
+    --chart-3: #fdba74;
+    --chart-4: #f59e0b;
+    --chart-5: #9a3412;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #2d160b;
+    --sidebar-primary: #c2410c;
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #e2e8f0;
-    --sidebar-accent-foreground: #0f172a;
-    --sidebar-border: #e2e8f0;
-    --sidebar-ring: #059669;
+    --sidebar-accent: #fff7ed;
+    --sidebar-accent-foreground: #c2410c;
+    --sidebar-border: #fed7aa;
+    --sidebar-ring: #c2410c;
 }
 
 .dark {
-    --background: #09090b;
-    --foreground: #fafafa;
-    --card: #18181b;
-    --card-foreground: #fafafa;
-    --popover: #18181b;
-    --popover-foreground: #fafafa;
-    --primary: #10b981;
-    --primary-foreground: #09090b;
-    --secondary: #1f2937;
-    --secondary-foreground: #fafafa;
-    --muted: #27272a;
-    --muted-foreground: #a1a1aa;
-    --accent: #1f2937;
-    --accent-foreground: #fafafa;
+    --background: #110c09;
+    --foreground: #fff7ed;
+    --card: #1a120d;
+    --card-foreground: #fff7ed;
+    --popover: #1a120d;
+    --popover-foreground: #fff7ed;
+    --primary: #fb923c;
+    --primary-foreground: #110c09;
+    --secondary: #261a13;
+    --secondary-foreground: #ffedd5;
+    --muted: #261a13;
+    --muted-foreground: #d6b49b;
+    --accent: #2e1f16;
+    --accent-foreground: #fff7ed;
     --destructive: #ef4444;
-    --border: rgba(255, 255, 255, 0.08);
-    --input: rgba(255, 255, 255, 0.1);
-    --ring: #10b981;
-    --chart-1: #10b981;
-    --chart-2: #06b6d4;
-    --chart-3: #f59e0b;
-    --chart-4: #8b5cf6;
-    --chart-5: #f43f5e;
-    --sidebar: #0f0f12;
-    --sidebar-foreground: #d4d4d8;
-    --sidebar-primary: #10b981;
-    --sidebar-primary-foreground: #fafafa;
-    --sidebar-accent: rgba(255, 255, 255, 0.06);
-    --sidebar-accent-foreground: #fafafa;
-    --sidebar-border: rgba(255, 255, 255, 0.06);
-    --sidebar-ring: #10b981;
+    --border: rgba(251, 146, 60, 0.16);
+    --input: rgba(251, 146, 60, 0.22);
+    --ring: #fb923c;
+    --chart-1: #fb923c;
+    --chart-2: #f97316;
+    --chart-3: #fdba74;
+    --chart-4: #f59e0b;
+    --chart-5: #ea580c;
+    --sidebar: #140e0a;
+    --sidebar-foreground: #e7d3c4;
+    --sidebar-primary: #fb923c;
+    --sidebar-primary-foreground: #110c09;
+    --sidebar-accent: rgba(251, 146, 60, 0.14);
+    --sidebar-accent-foreground: #fff7ed;
+    --sidebar-border: rgba(251, 146, 60, 0.14);
+    --sidebar-ring: #fb923c;
 }
 
 @layer base {

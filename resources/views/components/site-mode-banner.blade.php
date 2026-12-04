@@ -17,7 +17,7 @@
 
         $palette = match ($severity) {
             'danger' => 'bg-rose-600 text-white border-rose-700 dark:bg-rose-900/95 dark:border-rose-700',
-            'info' => 'bg-indigo-600 text-white border-indigo-700 dark:bg-indigo-900/95 dark:border-indigo-700',
+            'info' => 'bg-primary text-primary-foreground border-primary/80 dark:bg-primary/90 dark:border-primary',
             'amber', 'warning' => 'bg-amber-500 text-amber-950 border-amber-600 dark:bg-amber-600 dark:text-white dark:border-amber-700',
             default => 'bg-slate-800 text-white border-slate-700',
         };
@@ -46,10 +46,10 @@
         x-cloak
         role="region"
         aria-label="{{ __('Environment Notice') }}"
-        class="relative z-40 border-b px-3 sm:px-4 lg:px-6 py-2 text-xs shadow-sm {{ $palette }}"
+        class="relative z-20 border-b px-3 sm:px-4 lg:px-6 py-2 text-xs shadow-sm {{ $palette }}"
     >
         <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0 flex-1">
+            <div class="flex items-start sm:items-center gap-2 min-w-0 flex-1">
                 <span class="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0 {{ $badgePalette }}">
                     <x-icon name="alert-triangle" class="h-3 w-3"/>
                     {{ $shortLabel }}
@@ -67,7 +67,7 @@
                     </span>
                 @endif
 
-                <p class="truncate font-medium">
+                <p class="line-clamp-2 sm:truncate font-medium leading-snug">
                     @if (! empty($banner['title']))
                         <strong class="font-semibold">{{ $banner['title'] }}:</strong>
                     @endif
@@ -89,7 +89,7 @@
                     </form>
                 @endif
 
-                @if (auth()->user()?->can('site-modes.view') && Route::has('admin.settings.site-modes'))
+                @if ((auth()->user()?->can('site-modes.view') || auth()->user()?->isAdmin()) && Route::has('admin.settings.site-modes') && ! request()->routeIs('admin.settings.site-modes'))
                     <a
                         href="{{ route('admin.settings.site-modes') }}"
                         wire:navigate

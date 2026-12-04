@@ -165,7 +165,7 @@
                         <button
                             type="button"
                             x-on:click="sendOtp()"
-                            class="text-emerald-500 hover:underline font-medium cursor-pointer"
+                            class="text-primary hover:underline font-medium cursor-pointer"
                         >
                             {{ __('Resend Code') }}
                         </button>
@@ -203,7 +203,7 @@
         </div>
 
         <p class="mt-6 text-center text-sm text-muted-foreground">
-            <a href="{{ route('login') }}" wire:navigate class="inline-flex items-center gap-1.5 text-emerald-500 hover:underline font-medium">
+            <a href="{{ route('login') }}" wire:navigate class="inline-flex items-center gap-1.5 text-primary hover:underline font-medium">
                 <x-icon name="arrow-left" class="h-3.5 w-3.5"/>
                 {{ __('Back to sign in') }}
             </a>

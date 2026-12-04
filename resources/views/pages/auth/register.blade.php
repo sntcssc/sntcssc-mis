@@ -98,7 +98,7 @@
                 href="{{ $teamInvitation ? route('login', ['invitation' => $teamInvitation['code']]) : route('login') }}"
                 data-test="team-invitation-login-link"
                 wire:navigate
-                class="text-emerald-500 hover:underline font-medium"
+                class="text-primary hover:underline font-medium"
             >
                 {{ __('Sign in') }}
             </a>

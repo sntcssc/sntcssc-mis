@@ -474,7 +474,23 @@ class AcademicApiController extends Controller
             'enrollments as active_enrollments_count' => fn (Builder $q) => $q->where('status', 'active'),
         ]);
 
-        $query->with(['courses:id,name,code,category,fee']);
+        $query->with([
+            'courses' => fn ($c) => $c->select('courses.id', 'courses.name', 'courses.code', 'courses.category', 'courses.fee')
+                ->withPivot([
+                    'capacity',
+                    'fee',
+                    'inauguration_date',
+                    'inauguration_type',
+                    'mode',
+                    'start_date',
+                    'end_date',
+                    'is_end_date_expected',
+                    'schedule_label',
+                    'milestones',
+                    'status',
+                    'remarks',
+                ]),
+        ]);
 
         // Sorting
         $sortBy = $request->input('sort_by', 'academic_year');
@@ -512,6 +528,20 @@ class AcademicApiController extends Controller
                     'code' => $c->code,
                     'category' => $c->category,
                     'fee' => (float) $c->fee,
+                    'offering' => [
+                        'capacity' => $c->pivot->capacity,
+                        'fee' => $c->pivot->fee !== null ? (float) $c->pivot->fee : null,
+                        'inauguration_date' => $c->pivot->inauguration_date ? Carbon::parse($c->pivot->inauguration_date)->format('Y-m-d') : null,
+                        'inauguration_type' => $c->pivot->inauguration_type,
+                        'mode' => $c->pivot->mode,
+                        'start_date' => $c->pivot->start_date ? Carbon::parse($c->pivot->start_date)->format('Y-m-d') : null,
+                        'end_date' => $c->pivot->end_date ? Carbon::parse($c->pivot->end_date)->format('Y-m-d') : null,
+                        'is_end_date_expected' => (bool) $c->pivot->is_end_date_expected,
+                        'schedule_label' => $c->pivot->schedule_label,
+                        'milestones' => is_string($c->pivot->milestones) ? json_decode($c->pivot->milestones, true) : $c->pivot->milestones,
+                        'status' => $c->pivot->status,
+                        'remarks' => $c->pivot->remarks,
+                    ],
                 ]),
                 'created_at' => $batch->created_at?->toIso8601String(),
                 'updated_at' => $batch->updated_at?->toIso8601String(),
@@ -580,7 +610,20 @@ class AcademicApiController extends Controller
         }
 
         $batch->load([
-            'courses' => fn ($c) => $c->withPivot(['capacity', 'fee', 'start_date', 'end_date', 'status', 'remarks']),
+            'courses' => fn ($c) => $c->withPivot([
+                'capacity',
+                'fee',
+                'inauguration_date',
+                'inauguration_type',
+                'mode',
+                'start_date',
+                'end_date',
+                'is_end_date_expected',
+                'schedule_label',
+                'milestones',
+                'status',
+                'remarks',
+            ]),
             'sections' => fn ($s) => $s->withCount(['enrollments as active_enrolled_count' => fn ($q) => $q->where('status', 'active')]),
             'creator:id,name,email',
             'updater:id,name,email',
@@ -611,8 +654,14 @@ class AcademicApiController extends Controller
                 'offering' => [
                     'capacity' => $c->pivot->capacity,
                     'fee' => $c->pivot->fee !== null ? (float) $c->pivot->fee : null,
+                    'inauguration_date' => $c->pivot->inauguration_date ? Carbon::parse($c->pivot->inauguration_date)->format('Y-m-d') : null,
+                    'inauguration_type' => $c->pivot->inauguration_type,
+                    'mode' => $c->pivot->mode,
                     'start_date' => $c->pivot->start_date ? Carbon::parse($c->pivot->start_date)->format('Y-m-d') : null,
                     'end_date' => $c->pivot->end_date ? Carbon::parse($c->pivot->end_date)->format('Y-m-d') : null,
+                    'is_end_date_expected' => (bool) $c->pivot->is_end_date_expected,
+                    'schedule_label' => $c->pivot->schedule_label,
+                    'milestones' => is_string($c->pivot->milestones) ? json_decode($c->pivot->milestones, true) : $c->pivot->milestones,
                     'status' => $c->pivot->status,
                     'remarks' => $c->pivot->remarks,
                 ],
@@ -731,8 +780,15 @@ class AcademicApiController extends Controller
                     'category' => $bc->course?->category,
                     'capacity' => $bc->capacity ?: $bc->course?->capacity,
                     'fee' => $bc->fee !== null ? (float) $bc->fee : (float) $bc->course?->fee,
+                    'inauguration_date' => $bc->inauguration_date?->format('Y-m-d'),
+                    'inauguration_type' => $bc->inauguration_type,
+                    'mode' => $bc->mode,
                     'start_date' => $bc->start_date?->format('Y-m-d'),
                     'end_date' => $bc->end_date?->format('Y-m-d'),
+                    'is_end_date_expected' => (bool) $bc->is_end_date_expected,
+                    'schedule_label' => $bc->schedule_label,
+                    'milestones' => $bc->milestones,
+                    'schedule_phase' => $bc->schedulePhase(),
                     'status' => $bc->status,
                     'remarks' => $bc->remarks,
                     'active_enrolled_count' => $enrolled,
@@ -753,13 +809,25 @@ class AcademicApiController extends Controller
             return $this->error('BATCH_NOT_FOUND', "Batch matching '{$batchIdentifier}' could not be found.", 404);
         }
 
+        if (! Course::whereKey($courseId)->exists()) {
+            return $this->error('COURSE_NOT_FOUND', "Course with ID '{$courseId}' could not be found.", 404);
+        }
+
         $validator = Validator::make($request->all(), [
             'course_id' => 'required|exists:courses,id',
             'capacity' => 'nullable|integer|min:1',
             'fee' => 'nullable|numeric|min:0',
+            'inauguration_date' => 'nullable|date',
+            'inauguration_type' => 'nullable|string|in:inauguration,orientation,session',
+            'mode' => 'nullable|string|in:offline,online,hybrid',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
-            'status' => 'nullable|string|in:active,inactive',
+            'is_end_date_expected' => 'nullable|boolean',
+            'schedule_label' => 'nullable|string|max:150',
+            'milestones' => 'nullable|array',
+            'milestones.*.title' => 'required_with:milestones|string|max:120',
+            'milestones.*.date' => 'nullable|date',
+            'status' => 'nullable|string|in:active,upcoming,completed,inactive',
             'remarks' => 'nullable|string|max:500',
         ]);
 
@@ -777,6 +845,14 @@ class AcademicApiController extends Controller
                 'course_id' => $offering->course_id,
                 'capacity' => $offering->capacity,
                 'fee' => $offering->fee !== null ? (float) $offering->fee : null,
+                'inauguration_date' => $offering->inauguration_date?->format('Y-m-d'),
+                'inauguration_type' => $offering->inauguration_type,
+                'mode' => $offering->mode,
+                'start_date' => $offering->start_date?->format('Y-m-d'),
+                'end_date' => $offering->end_date?->format('Y-m-d'),
+                'is_end_date_expected' => (bool) $offering->is_end_date_expected,
+                'schedule_label' => $offering->schedule_label,
+                'milestones' => $offering->milestones,
                 'status' => $offering->status,
             ], ['message' => 'Course linked to batch successfully.'], 201);
         } catch (Throwable $e) {
@@ -795,12 +871,24 @@ class AcademicApiController extends Controller
             return $this->error('BATCH_NOT_FOUND', "Batch matching '{$batchIdentifier}' could not be found.", 404);
         }
 
+        if (! Course::whereKey($courseId)->exists()) {
+            return $this->error('COURSE_NOT_FOUND', "Course with ID '{$courseId}' could not be found.", 404);
+        }
+
         $validator = Validator::make($request->all(), [
             'capacity' => 'nullable|integer|min:1',
             'fee' => 'nullable|numeric|min:0',
+            'inauguration_date' => 'nullable|date',
+            'inauguration_type' => 'nullable|string|in:inauguration,orientation,session',
+            'mode' => 'nullable|string|in:offline,online,hybrid',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
-            'status' => 'nullable|string|in:active,inactive',
+            'is_end_date_expected' => 'nullable|boolean',
+            'schedule_label' => 'nullable|string|max:150',
+            'milestones' => 'nullable|array',
+            'milestones.*.title' => 'required_with:milestones|string|max:120',
+            'milestones.*.date' => 'nullable|date',
+            'status' => 'nullable|string|in:active,upcoming,completed,inactive',
             'remarks' => 'nullable|string|max:500',
         ]);
 
@@ -818,6 +906,14 @@ class AcademicApiController extends Controller
                 'course_id' => $offering->course_id,
                 'capacity' => $offering->capacity,
                 'fee' => $offering->fee !== null ? (float) $offering->fee : null,
+                'inauguration_date' => $offering->inauguration_date?->format('Y-m-d'),
+                'inauguration_type' => $offering->inauguration_type,
+                'mode' => $offering->mode,
+                'start_date' => $offering->start_date?->format('Y-m-d'),
+                'end_date' => $offering->end_date?->format('Y-m-d'),
+                'is_end_date_expected' => (bool) $offering->is_end_date_expected,
+                'schedule_label' => $offering->schedule_label,
+                'milestones' => $offering->milestones,
                 'status' => $offering->status,
             ], ['message' => 'Course offering terms updated successfully.']);
         } catch (Throwable $e) {
@@ -834,6 +930,10 @@ class AcademicApiController extends Controller
 
         if (! $batch) {
             return $this->error('BATCH_NOT_FOUND', "Batch matching '{$batchIdentifier}' could not be found.", 404);
+        }
+
+        if (! Course::whereKey($courseId)->exists()) {
+            return $this->error('COURSE_NOT_FOUND', "Course with ID '{$courseId}' could not be found.", 404);
         }
 
         try {
@@ -1202,7 +1302,18 @@ class AcademicApiController extends Controller
 
         $courses = $query->with([
             'batches' => fn ($b) => $b->where('batches.status', '!=', 'archived')
-                ->select('batches.id', 'batches.name', 'batches.code', 'batches.academic_year', 'batches.status', 'batches.start_date', 'batches.end_date'),
+                ->select('batches.id', 'batches.name', 'batches.code', 'batches.academic_year', 'batches.status', 'batches.start_date', 'batches.end_date')
+                ->withPivot([
+                    'inauguration_date',
+                    'inauguration_type',
+                    'mode',
+                    'start_date',
+                    'end_date',
+                    'is_end_date_expected',
+                    'schedule_label',
+                    'milestones',
+                    'status',
+                ]),
         ])
             ->orderBy('name')
             ->get(['id', 'name', 'code', 'category', 'description', 'duration', 'fee', 'fee_type', 'fee_reserved', 'fee_structure', 'capacity', 'has_sections', 'admit_once_only'])
@@ -1228,6 +1339,17 @@ class AcademicApiController extends Controller
                         'status' => $b->status,
                         'start_date' => $b->start_date?->format('Y-m-d'),
                         'end_date' => $b->end_date?->format('Y-m-d'),
+                        'course_schedule' => [
+                            'inauguration_date' => $b->pivot->inauguration_date ? Carbon::parse($b->pivot->inauguration_date)->format('Y-m-d') : null,
+                            'inauguration_type' => $b->pivot->inauguration_type,
+                            'mode' => $b->pivot->mode,
+                            'start_date' => $b->pivot->start_date ? Carbon::parse($b->pivot->start_date)->format('Y-m-d') : null,
+                            'end_date' => $b->pivot->end_date ? Carbon::parse($b->pivot->end_date)->format('Y-m-d') : null,
+                            'is_end_date_expected' => (bool) $b->pivot->is_end_date_expected,
+                            'schedule_label' => $b->pivot->schedule_label,
+                            'milestones' => is_string($b->pivot->milestones) ? json_decode($b->pivot->milestones, true) : $b->pivot->milestones,
+                            'status' => $b->pivot->status,
+                        ],
                     ]),
                 ];
             });
@@ -1248,7 +1370,18 @@ class AcademicApiController extends Controller
 
         $course->load([
             'batches' => fn ($b) => $b->where('batches.status', '!=', 'archived')
-                ->select('batches.id', 'batches.name', 'batches.code', 'batches.academic_year', 'batches.status', 'batches.start_date', 'batches.end_date'),
+                ->select('batches.id', 'batches.name', 'batches.code', 'batches.academic_year', 'batches.status', 'batches.start_date', 'batches.end_date')
+                ->withPivot([
+                    'inauguration_date',
+                    'inauguration_type',
+                    'mode',
+                    'start_date',
+                    'end_date',
+                    'is_end_date_expected',
+                    'schedule_label',
+                    'milestones',
+                    'status',
+                ]),
         ]);
 
         return $this->success([
@@ -1274,6 +1407,17 @@ class AcademicApiController extends Controller
                 'status' => $b->status,
                 'start_date' => $b->start_date?->format('Y-m-d'),
                 'end_date' => $b->end_date?->format('Y-m-d'),
+                'course_schedule' => [
+                    'inauguration_date' => $b->pivot->inauguration_date ? Carbon::parse($b->pivot->inauguration_date)->format('Y-m-d') : null,
+                    'inauguration_type' => $b->pivot->inauguration_type,
+                    'mode' => $b->pivot->mode,
+                    'start_date' => $b->pivot->start_date ? Carbon::parse($b->pivot->start_date)->format('Y-m-d') : null,
+                    'end_date' => $b->pivot->end_date ? Carbon::parse($b->pivot->end_date)->format('Y-m-d') : null,
+                    'is_end_date_expected' => (bool) $b->pivot->is_end_date_expected,
+                    'schedule_label' => $b->pivot->schedule_label,
+                    'milestones' => is_string($b->pivot->milestones) ? json_decode($b->pivot->milestones, true) : $b->pivot->milestones,
+                    'status' => $b->pivot->status,
+                ],
             ]),
         ]);
     }

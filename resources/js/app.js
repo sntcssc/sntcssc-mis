@@ -79,12 +79,12 @@ function initAlpineStores() {
     try {
         if (!alpine.store('theme')) {
             alpine.store('theme', {
-                current: window.SntcsscTheme ? window.SntcsscTheme.get() : 'system',
+                current: window.SntcsscTheme ? window.SntcsscTheme.get() : (window.APP_DEFAULT_THEME || 'light'),
 
                 init() {
                     window.addEventListener('theme-changed', (event) => {
                         const payload = extractEventPayload(event.detail);
-                        this.current = payload.theme || event.detail?.theme || payload.value || 'system';
+                        this.current = payload.theme || event.detail?.theme || payload.value || (window.APP_DEFAULT_THEME || 'light');
                     });
                 },
 

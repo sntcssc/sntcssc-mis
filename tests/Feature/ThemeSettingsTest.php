@@ -15,10 +15,13 @@ beforeEach(function () {
 /*  ThemePresets Unit Tests */
 /* -------------------------------------------------------------------------- */
 
-test('ThemePresets::presets returns 8 presets with required keys', function () {
+test('ThemePresets::presets returns 10 presets including pure_saffron with required keys', function () {
     $presets = ThemePresets::presets();
 
-    expect($presets)->toHaveCount(8);
+    expect($presets)->toHaveCount(10)
+        ->toHaveKey('pure_saffron');
+
+    expect(ThemePresets::DEFAULT)->toBe('pure_saffron');
 
     foreach ($presets as $preset) {
         expect($preset)->toHaveKeys(['name', 'colors', 'dark']);
@@ -33,10 +36,12 @@ test('ThemePresets::generateCss returns non-empty CSS string with :root block', 
         ->toContain('--primary');
 });
 
-test('ThemePresets::generateCss generates dark variant when dark colors set', function () {
+test('ThemePresets::generateCss generates dark variant with dark surface overrides', function () {
     $css = ThemePresets::generateCss();
 
-    expect($css)->toContain('.dark');
+    expect($css)->toContain('.dark')
+        ->toContain('--background: #110c09')
+        ->toContain('--foreground: #fff7ed');
 });
 
 test('ThemePresets::get returns a valid preset by key', function () {
@@ -62,12 +67,14 @@ test('appearance settings page renders and loads current preset', function () {
         ->assertOk();
 });
 
-test('appearance page applyPreset updates appearance settings', function () {
+test('appearance page applyPreset updates appearance settings to pure_saffron', function () {
     Livewire::test('pages::admin.settings.appearance')
-        ->call('applyPreset', 'emerald')
-        ->assertDispatched('toast');
+        ->call('applyPreset', 'pure_saffron')
+        ->assertDispatched('toast')
+        ->assertDispatched('theme-css-updated');
 
-    expect(Setting::get('appearance.theme_preset'))->toBe('emerald');
+    expect(Setting::get('appearance.theme_preset'))->toBe('pure_saffron');
+    expect(Setting::get('appearance.primary_color'))->toBe('#C2410C');
 });
 
 test('appearance page save persists custom colour and font settings', function () {

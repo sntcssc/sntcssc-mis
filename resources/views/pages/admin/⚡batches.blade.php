@@ -2,9 +2,11 @@
 
 use App\Models\AuditLog;
 use App\Models\Batch;
+use App\Models\BatchCourse;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Section;
+use App\Services\Academic\AcademicService;
 use App\Services\AcademicImportService;
 use App\Services\StudentImportExportService;
 use App\Support\Toast;
@@ -69,6 +71,25 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
 
     // Delete Modal state
     public ?int $deleteId = null;
+
+    // Course Schedule Modal state
+    public ?int $managingScheduleBatchId = null;
+    public ?int $editingOfferingCourseId = null;
+    public array $offeringForm = [
+        'course_id' => '',
+        'inauguration_date' => '',
+        'inauguration_type' => 'inauguration',
+        'mode' => 'offline',
+        'start_date' => '',
+        'end_date' => '',
+        'is_end_date_expected' => false,
+        'schedule_label' => '',
+        'capacity' => '',
+        'fee' => '',
+        'status' => 'active',
+        'remarks' => '',
+        'milestones' => [],
+    ];
 
     // Import Modal state
     public $importFile = null;
@@ -190,6 +211,7 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
 
     public function create(): void
     {
+        $this->authorize('batches.manage');
         $this->editingId = null;
         $currentYear = date('Y');
         $this->form = [
@@ -208,6 +230,7 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
 
     public function edit(int $id): void
     {
+        $this->authorize('batches.manage');
         $batch = Batch::with('courses')->findOrFail($id);
         $this->editingId = $batch->id;
         $this->form = [
@@ -235,6 +258,7 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
 
     public function save(): void
     {
+        $this->authorize('batches.manage');
         $this->validate([
             'form.name' => 'required|string|max:150',
             'form.code' => 'required|string|max:50|unique:batches,code,'.($this->editingId ?? 'NULL'),
@@ -263,36 +287,59 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
                 $batch = Batch::findOrFail($this->editingId);
                 $batch->update($data);
 
-                // Sync courses preserving capacities and fee schedules
-                $courseIds = array_filter(array_map('intval', $this->form['courses']));
-                $syncData = [];
-                foreach ($courseIds as $cid) {
+                // Sync courses while preserving existing schedule/fee/capacity metadata
+                $courseIds = array_values(array_unique(array_filter(array_map('intval', $this->form['courses']))));
+                $existingIds = $batch->courses()->pluck('courses.id')->map(fn ($id) => (int) $id)->all();
+
+                $toAttach = array_diff($courseIds, $existingIds);
+                $toDetach = array_diff($existingIds, $courseIds);
+
+                foreach ($toAttach as $cid) {
                     $c = Course::find($cid);
-                    $syncData[$cid] = [
-                        'capacity' => $c?->capacity,
-                        'fee' => $c?->fee,
-                        'status' => 'active',
-                    ];
+                    if ($c) {
+                        BatchCourse::create([
+                            'batch_id' => $batch->id,
+                            'course_id' => $c->id,
+                            'capacity' => $c->capacity,
+                            'fee' => $c->fee,
+                            'start_date' => $batch->start_date,
+                            'end_date' => $batch->end_date,
+                            'status' => $batch->status === 'completed' ? 'completed' : 'active',
+                        ]);
+                    }
                 }
-                $batch->courses()->sync($syncData);
+
+                if (! empty($toDetach)) {
+                    foreach ($toDetach as $cid) {
+                        $activeCount = Enrollment::where('batch_id', $batch->id)
+                            ->where('course_id', $cid)
+                            ->where('status', 'active')
+                            ->count();
+                        if ($activeCount === 0) {
+                            BatchCourse::where('batch_id', $batch->id)->where('course_id', $cid)->delete();
+                        }
+                    }
+                }
 
                 Toast::dispatch($this, 'success', __('Batch ":name" updated successfully.', ['name' => $batch->name]));
             } else {
                 $batch = Batch::create($data);
 
                 // Attach courses
-                $courseIds = array_filter(array_map('intval', $this->form['courses']));
-                if (! empty($courseIds)) {
-                    $syncData = [];
-                    foreach ($courseIds as $cid) {
-                        $c = Course::find($cid);
-                        $syncData[$cid] = [
-                            'capacity' => $c?->capacity,
-                            'fee' => $c?->fee,
-                            'status' => 'active',
-                        ];
+                $courseIds = array_values(array_unique(array_filter(array_map('intval', $this->form['courses']))));
+                foreach ($courseIds as $cid) {
+                    $c = Course::find($cid);
+                    if ($c) {
+                        BatchCourse::create([
+                            'batch_id' => $batch->id,
+                            'course_id' => $c->id,
+                            'capacity' => $c->capacity,
+                            'fee' => $c->fee,
+                            'start_date' => $batch->start_date,
+                            'end_date' => $batch->end_date,
+                            'status' => $batch->status === 'completed' ? 'completed' : 'active',
+                        ]);
                     }
-                    $batch->courses()->sync($syncData);
                 }
 
                 Toast::dispatch($this, 'success', __('Batch ":name" created successfully.', ['name' => $batch->name]));
@@ -306,8 +353,155 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
         }
     }
 
+    public function manageCourseSchedules(int $batchId, ?int $courseId = null): void
+    {
+        $this->authorize('batches.manage');
+        $this->managingScheduleBatchId = $batchId;
+        $this->editingOfferingCourseId = null;
+        $this->resetErrorBag();
+
+        if ($courseId) {
+            $this->editCourseOffering($courseId);
+        }
+
+        $this->dispatch('modal-open', name: 'batch-course-schedules-modal');
+    }
+
+    #[Computed]
+    public function scheduleBatch(): ?Batch
+    {
+        if (! $this->managingScheduleBatchId) {
+            return null;
+        }
+
+        return Batch::with(['courses' => fn ($q) => $q->orderBy('courses.name')])
+            ->find($this->managingScheduleBatchId);
+    }
+
+    public function editCourseOffering(int $courseId): void
+    {
+        $this->authorize('batches.manage');
+        if (! $this->managingScheduleBatchId) {
+            return;
+        }
+
+        $offering = BatchCourse::where('batch_id', $this->managingScheduleBatchId)
+            ->where('course_id', $courseId)
+            ->first();
+
+        $course = Course::findOrFail($courseId);
+        $this->editingOfferingCourseId = $courseId;
+
+        $this->offeringForm = [
+            'course_id' => (string) $courseId,
+            'inauguration_date' => $offering?->inauguration_date?->format('Y-m-d') ?? '',
+            'inauguration_type' => $offering?->inauguration_type ?? 'inauguration',
+            'mode' => $offering?->mode ?? 'offline',
+            'start_date' => $offering?->start_date?->format('Y-m-d') ?? '',
+            'end_date' => $offering?->end_date?->format('Y-m-d') ?? '',
+            'is_end_date_expected' => (bool) ($offering?->is_end_date_expected ?? false),
+            'schedule_label' => $offering?->schedule_label ?? '',
+            'capacity' => $offering?->capacity !== null ? (string) $offering->capacity : ($course->capacity !== null ? (string) $course->capacity : ''),
+            'fee' => $offering?->fee !== null ? (string) $offering->fee : (string) $course->fee,
+            'status' => $offering?->status ?? 'active',
+            'remarks' => $offering?->remarks ?? '',
+            'milestones' => is_array($offering?->milestones) ? array_values($offering->milestones) : [],
+        ];
+
+        $this->resetErrorBag();
+    }
+
+    public function cancelOfferingEdit(): void
+    {
+        $this->editingOfferingCourseId = null;
+        $this->resetErrorBag();
+    }
+
+    public function addMilestone(): void
+    {
+        $this->offeringForm['milestones'][] = ['title' => '', 'date' => ''];
+    }
+
+    public function removeMilestone(int $index): void
+    {
+        unset($this->offeringForm['milestones'][$index]);
+        $this->offeringForm['milestones'] = array_values($this->offeringForm['milestones']);
+    }
+
+    public function saveCourseOffering(): void
+    {
+        $this->authorize('batches.manage');
+
+        if (! $this->managingScheduleBatchId || ! $this->editingOfferingCourseId) {
+            return;
+        }
+
+        $this->validate([
+            'offeringForm.inauguration_date' => ['nullable', 'date'],
+            'offeringForm.inauguration_type' => ['required', 'in:inauguration,orientation,session'],
+            'offeringForm.mode' => ['required', 'in:offline,online,hybrid'],
+            'offeringForm.start_date' => ['nullable', 'date'],
+            'offeringForm.end_date' => ['nullable', 'date', 'after_or_equal:offeringForm.start_date'],
+            'offeringForm.is_end_date_expected' => ['boolean'],
+            'offeringForm.schedule_label' => ['nullable', 'string', 'max:150'],
+            'offeringForm.capacity' => ['nullable', 'integer', 'min:1'],
+            'offeringForm.fee' => ['nullable', 'numeric', 'min:0'],
+            'offeringForm.status' => ['required', 'in:active,upcoming,completed,inactive'],
+            'offeringForm.remarks' => ['nullable', 'string', 'max:500'],
+            'offeringForm.milestones' => ['nullable', 'array'],
+            'offeringForm.milestones.*.title' => ['required', 'string', 'max:120'],
+            'offeringForm.milestones.*.date' => ['nullable', 'date'],
+        ]);
+
+        try {
+            $batch = Batch::findOrFail($this->managingScheduleBatchId);
+            $milestones = collect($this->offeringForm['milestones'] ?? [])
+                ->filter(fn ($m) => ! empty(trim((string) ($m['title'] ?? ''))))
+                ->map(fn ($m) => [
+                    'title' => trim((string) $m['title']),
+                    'date' => ! empty($m['date']) ? $m['date'] : null,
+                ])
+                ->values()
+                ->all();
+
+            app(AcademicService::class)->attachCourseToBatch(
+                $batch,
+                $this->editingOfferingCourseId,
+                [
+                    'inauguration_date' => $this->offeringForm['inauguration_date'] ?: null,
+                    'inauguration_type' => $this->offeringForm['inauguration_type'],
+                    'mode' => $this->offeringForm['mode'],
+                    'start_date' => $this->offeringForm['start_date'] ?: null,
+                    'end_date' => $this->offeringForm['end_date'] ?: null,
+                    'is_end_date_expected' => (bool) $this->offeringForm['is_end_date_expected'],
+                    'schedule_label' => $this->offeringForm['schedule_label'] ?: null,
+                    'capacity' => $this->offeringForm['capacity'] !== '' ? (int) $this->offeringForm['capacity'] : null,
+                    'fee' => $this->offeringForm['fee'] !== '' ? (float) $this->offeringForm['fee'] : null,
+                    'status' => $this->offeringForm['status'],
+                    'remarks' => $this->offeringForm['remarks'] ?: null,
+                    'milestones' => ! empty($milestones) ? $milestones : null,
+                ],
+                auth()->user()
+            );
+
+            $this->editingOfferingCourseId = null;
+            unset($this->scheduleBatch);
+
+            if ($this->viewingId === $batch->id) {
+                $this->viewingBatch = Batch::with(['courses', 'sections', 'enrollments.user', 'enrollments.course', 'enrollments.section'])
+                    ->withCount(['enrollments' => fn ($q) => $q->where('status', 'active')])
+                    ->find($batch->id);
+            }
+
+            Toast::dispatch($this, 'success', __('Course schedule updated and audited successfully.'));
+        } catch (\Throwable $e) {
+            Toast::dispatch($this, 'error', __('Failed to update course schedule: :err', ['err' => $e->getMessage()]));
+        }
+    }
+
     public function manageSections(int $batchId): void
     {
+        $this->authorize('batches.manage');
         $this->managingSectionsBatchId = $batchId;
         $batch = Batch::with(['courses', 'sections.course'])->findOrFail($batchId);
         $this->editingSectionId = null;
@@ -326,6 +520,7 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
 
     public function saveSection(): void
     {
+        $this->authorize('batches.manage');
         $this->validate([
             'sectionForm.course_id' => 'required|exists:courses,id',
             'sectionForm.name' => 'required|string|max:100',
@@ -371,6 +566,7 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
 
     public function editSection(int $sectionId): void
     {
+        $this->authorize('batches.manage');
         $section = Section::findOrFail($sectionId);
         $this->editingSectionId = $section->id;
         $this->sectionForm = [
@@ -386,6 +582,7 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
 
     public function deleteSection(int $sectionId): void
     {
+        $this->authorize('batches.manage');
         $section = Section::findOrFail($sectionId);
         if ($section->enrollments()->where('status', 'active')->exists()) {
             Toast::dispatch($this, 'error', __('Cannot delete section with active student enrollments.'));
@@ -398,12 +595,14 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
 
     public function selectForDelete(int $id): void
     {
+        $this->authorize('batches.delete');
         $this->deleteId = $id;
         $this->dispatch('modal-open', name: 'batch-delete-modal');
     }
 
     public function deleteSelected(): void
     {
+        $this->authorize('batches.delete');
         if (! $this->deleteId) {
             return;
         }
@@ -418,14 +617,21 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
             return;
         }
 
-        $batch->delete();
-        Toast::dispatch($this, 'success', __('Batch ":name" deleted successfully.', ['name' => $batch->name]));
-        $this->deleteId = null;
-        $this->dispatch('modal-close', name: 'batch-delete-modal');
+        try {
+            DB::transaction(function () use ($batch): void {
+                $batch->delete();
+            });
+            Toast::dispatch($this, 'success', __('Batch ":name" deleted successfully.', ['name' => $batch->name]));
+            $this->deleteId = null;
+            $this->dispatch('modal-close', name: 'batch-delete-modal');
+        } catch (\Throwable $e) {
+            Toast::dispatch($this, 'error', __('Failed to delete batch: :err', ['err' => $e->getMessage()]));
+        }
     }
 
     public function export(string $format = 'csv')
     {
+        $this->authorize('batches.export');
         $batches = Batch::with(['courses', 'sections'])
             ->withCount(['enrollments' => fn ($q) => $q->where('status', 'active')])
             ->get();
@@ -739,6 +945,9 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
                                     </button>
 
                                     @can('batches.manage')
+                                    <button type="button" wire:click="manageCourseSchedules({{ $batch->id }})" title="{{ __('Course Schedules & Dates') }}" class="p-1 rounded-md text-primary hover:text-primary/80 hover:bg-primary/10 cursor-pointer transition-colors">
+                                        <x-icon name="calendar-days" class="h-4 w-4"/>
+                                    </button>
                                     <button type="button" wire:click="edit({{ $batch->id }})" title="{{ __('Edit Batch') }}" class="p-1 rounded-md text-sky-600 hover:text-sky-700 hover:bg-sky-500/10 cursor-pointer transition-colors">
                                         <x-icon name="edit" class="h-4 w-4"/>
                                     </button>
@@ -913,31 +1122,128 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
 
                 {{-- Courses Offered Tab --}}
                 <div>
-                    <h3 class="text-xs font-bold uppercase text-muted-foreground mb-2 flex items-center gap-1.5">
-                        <x-icon name="book-open" class="h-3.5 w-3.5 text-primary" />
-                        {{ __('Programmes Conducted (:count)', ['count' => $viewingBatch->courses->count()]) }}
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xs font-bold uppercase text-muted-foreground flex items-center gap-1.5">
+                            <x-icon name="book-open" class="h-3.5 w-3.5 text-primary" />
+                            {{ __('Programmes Conducted (:count)', ['count' => $viewingBatch->courses->count()]) }}
+                        </h3>
+                        @can('batches.manage')
+                            <button
+                                type="button"
+                                wire:click="manageCourseSchedules({{ $viewingBatch->id }})"
+                                class="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline cursor-pointer"
+                            >
+                                <x-icon name="calendar-days" class="h-3.5 w-3.5"/>
+                                {{ __('Manage Schedules') }}
+                            </button>
+                        @endcan
+                    </div>
+                    <div class="grid grid-cols-1 gap-2.5">
                         @forelse($viewingBatch->courses as $c)
-                            <div class="p-2.5 border border-border rounded-lg bg-card flex justify-between items-center text-xs">
-                                <div>
-                                    <div class="font-semibold text-foreground">{{ $c->name }}</div>
-                                    <div class="text-muted-foreground text-[11px]">
-                                        {{ $c->category }} · {{ $c->duration }} ·
-                                        <span class="font-medium text-foreground">
-                                            {{ $c->pivot->capacity ? __('Cap: :cap', ['cap' => $c->pivot->capacity]) : ($c->capacity ? __('Cap: :cap', ['cap' => $c->capacity]) : __('Unlimited intake')) }}
+                            @php
+                                $piv = $c->pivot;
+                                $milestones = is_string($piv->milestones) ? json_decode($piv->milestones, true) : ($piv->milestones ?? []);
+                                $modeBadge = match($piv->mode ?? 'offline') {
+                                    'online' => 'sky',
+                                    'hybrid' => 'amber',
+                                    default => 'secondary',
+                                };
+                                $offeringStatusColor = match($piv->status ?? 'active') {
+                                    'active' => 'emerald',
+                                    'upcoming' => 'sky',
+                                    'completed' => 'secondary',
+                                    default => 'amber',
+                                };
+                            @endphp
+                            <div class="p-3 border border-border rounded-xl bg-card space-y-2 text-xs">
+                                <div class="flex flex-wrap items-start justify-between gap-2">
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span class="font-semibold text-foreground">{{ $c->name }}</span>
+                                            <x-ui.badge color="sky" class="text-[10px]">{{ $c->code }}</x-ui.badge>
+                                            <x-ui.badge :color="$modeBadge" class="text-[10px]">{{ ucfirst($piv->mode ?? 'offline') }}</x-ui.badge>
+                                            <x-ui.badge :color="$offeringStatusColor" class="text-[10px]">{{ ucfirst($piv->status ?? 'active') }}</x-ui.badge>
+                                        </div>
+                                        <div class="text-muted-foreground text-[11px] mt-0.5">
+                                            {{ $c->category }} · {{ $c->duration }} ·
+                                            <span class="font-medium text-foreground">
+                                                {{ $piv->capacity ? __('Cap: :cap', ['cap' => $piv->capacity]) : ($c->capacity ? __('Cap: :cap', ['cap' => $c->capacity]) : __('Unlimited intake')) }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="text-right">
+                                            <div class="font-mono font-bold text-emerald-600 dark:text-emerald-400">₹{{ number_format($piv->fee ?? $c->fee, 2) }}</div>
+                                            @if($c->has_sections)
+                                                <x-ui.badge color="sky" class="text-[9px]">{{ __('Has Sections') }}</x-ui.badge>
+                                            @endif
+                                        </div>
+                                        @can('batches.manage')
+                                            <button
+                                                type="button"
+                                                wire:click="manageCourseSchedules({{ $viewingBatch->id }}, {{ $c->id }})"
+                                                title="{{ __('Edit Course Schedule') }}"
+                                                class="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-primary hover:border-primary/40 cursor-pointer transition-colors"
+                                            >
+                                                <x-icon name="edit" class="h-3.5 w-3.5"/>
+                                            </button>
+                                        @endcan
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-border/60 text-[11px]">
+                                    <div>
+                                        <span class="text-muted-foreground">{{ ucfirst($piv->inauguration_type ?? 'inauguration') }}:</span>
+                                        <span class="font-semibold text-foreground ml-1">
+                                            {{ $piv->inauguration_date ? \Illuminate\Support\Carbon::parse($piv->inauguration_date)->format('d M Y') : '—' }}
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <span class="text-muted-foreground">{{ __('Classes Start:') }}</span>
+                                        <span class="font-semibold text-foreground ml-1">
+                                            {{ $piv->start_date ? \Illuminate\Support\Carbon::parse($piv->start_date)->format('d M Y') : '—' }}
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <span class="text-muted-foreground">{{ __('Classes End:') }}</span>
+                                        <span class="font-semibold text-foreground ml-1">
+                                            @if($piv->end_date)
+                                                {{ \Illuminate\Support\Carbon::parse($piv->end_date)->format('d M Y') }}
+                                                @if($piv->is_end_date_expected)
+                                                    <span class="text-[10px] text-amber-600 dark:text-amber-400 font-medium">({{ __('Expected') }})</span>
+                                                @endif
+                                            @elseif($piv->schedule_label)
+                                                {{ $piv->schedule_label }}
+                                            @else
+                                                —
+                                            @endif
                                         </span>
                                     </div>
                                 </div>
-                                <div class="text-right">
-                                    <div class="font-mono font-bold text-emerald-600">₹{{ number_format($c->fee, 2) }}</div>
-                                    @if($c->has_sections)
-                                        <x-ui.badge color="sky" class="text-[9px]">{{ __('Has Sections') }}</x-ui.badge>
-                                    @endif
-                                </div>
+
+                                @if($piv->schedule_label && $piv->end_date)
+                                    <div class="text-[11px] text-primary font-medium flex items-center gap-1">
+                                        <x-icon name="clock" class="h-3 w-3 shrink-0"/>
+                                        <span>{{ $piv->schedule_label }}</span>
+                                    </div>
+                                @endif
+
+                                @if(! empty($milestones))
+                                    <div class="flex flex-wrap gap-1.5 pt-1">
+                                        @foreach($milestones as $ms)
+                                            <span class="inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-[10px] font-medium text-foreground border border-border">
+                                                <x-icon name="calendar-check" class="h-3 w-3 text-primary"/>
+                                                <span>{{ $ms['title'] ?? '' }}</span>
+                                                @if(! empty($ms['date']))
+                                                    <span class="text-muted-foreground">· {{ \Illuminate\Support\Carbon::parse($ms['date'])->format('d M Y') }}</span>
+                                                @endif
+                                            </span>
+                                        @endforeach
+                                    </div>
+                                @endif
                             </div>
                         @empty
-                            <div class="text-xs text-muted-foreground italic col-span-2">{{ __('No courses attached to this batch.') }}</div>
+                            <div class="text-xs text-muted-foreground italic">{{ __('No courses attached to this batch.') }}</div>
                         @endforelse
                     </div>
                 </div>
@@ -1187,5 +1493,208 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
                 </x-ui.button>
             </div>
         </div>
+    </x-ui.modal>
+
+    {{-- Batch Course Schedules Modal --}}
+    <x-ui.modal
+        name="batch-course-schedules-modal"
+        max-width="max-w-3xl"
+        :title="$this->scheduleBatch ? __('Course Schedules: :name', ['name' => $this->scheduleBatch->name]) : __('Course Schedules')"
+        :description="__('Configure inauguration/orientation dates, class start & end dates, delivery mode, and key milestones for each programme in this batch.')"
+    >
+        @if($this->scheduleBatch)
+            <div class="space-y-4 max-h-[75vh] overflow-y-auto pr-1">
+                @if($editingOfferingCourseId)
+                    @php
+                        $editingCourse = $this->scheduleBatch->courses->firstWhere('id', $editingOfferingCourseId);
+                    @endphp
+                    <form wire:submit="saveCourseOffering" class="space-y-4 p-4 rounded-xl border border-primary/30 bg-primary/5">
+                        <div class="flex items-center justify-between border-b border-border pb-2">
+                            <div>
+                                <h4 class="text-sm font-bold text-foreground">
+                                    {{ $editingCourse?->name }} ({{ $editingCourse?->code }})
+                                </h4>
+                                <p class="text-[11px] text-muted-foreground">{{ __('Edit batch-specific schedule, dates, and milestones') }}</p>
+                            </div>
+                            <button type="button" wire:click="cancelOfferingEdit" class="text-xs text-muted-foreground hover:text-foreground cursor-pointer">
+                                {{ __('Back to list') }}
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Inauguration / Orientation Date') }}</label>
+                                <input type="date" wire:model="offeringForm.inauguration_date" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+                                @error('offeringForm.inauguration_date') <span class="text-destructive text-[11px]">{{ $message }}</span> @enderror
+                            </div>
+
+                            <div>
+                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Session Type') }}</label>
+                                <select wire:model="offeringForm.inauguration_type" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
+                                    <option value="inauguration">{{ __('Inauguration') }}</option>
+                                    <option value="orientation">{{ __('Orientation') }}</option>
+                                    <option value="session">{{ __('Inaugural Session') }}</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Delivery Mode') }}</label>
+                                <select wire:model="offeringForm.mode" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
+                                    <option value="offline">{{ __('Offline (Classroom)') }}</option>
+                                    <option value="online">{{ __('Online') }}</option>
+                                    <option value="hybrid">{{ __('Hybrid') }}</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Classes Start Date') }}</label>
+                                <input type="date" wire:model="offeringForm.start_date" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+                                @error('offeringForm.start_date') <span class="text-destructive text-[11px]">{{ $message }}</span> @enderror
+                            </div>
+
+                            <div>
+                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Classes End Date') }}</label>
+                                <input type="date" wire:model="offeringForm.end_date" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+                                @error('offeringForm.end_date') <span class="text-destructive text-[11px]">{{ $message }}</span> @enderror
+                            </div>
+
+                            <div>
+                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Offering Status') }}</label>
+                                <select wire:model="offeringForm.status" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
+                                    <option value="active">{{ __('Active') }}</option>
+                                    <option value="upcoming">{{ __('Upcoming') }}</option>
+                                    <option value="completed">{{ __('Completed') }}</option>
+                                    <option value="inactive">{{ __('Inactive') }}</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                            <label class="flex items-center gap-2 text-xs cursor-pointer pt-2">
+                                <input type="checkbox" wire:model="offeringForm.is_end_date_expected" class="rounded border-input text-primary focus:ring-primary/50" />
+                                <span class="font-medium text-foreground">{{ __('End Date is Expected / Tentative') }}</span>
+                            </label>
+
+                            <div>
+                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Capacity Override') }}</label>
+                                <input type="number" min="1" wire:model="offeringForm.capacity" placeholder="{{ __('Unlimited') }}" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+                            </div>
+
+                            <div>
+                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Fee Override (₹)') }}</label>
+                                <input type="number" step="0.01" min="0" wire:model="offeringForm.fee" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Schedule Display Label') }}</label>
+                            <input type="text" wire:model="offeringForm.schedule_label" placeholder="{{ __('e.g. Expected April 2027, Orientation expected December 2026') }}" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+                        </div>
+
+                        {{-- Key Milestones (e.g., 1st Mock Interview, 2nd Mock Interview) --}}
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Key Milestones / Mock Interviews') }}</label>
+                                <button type="button" wire:click="addMilestone" class="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                                    <x-icon name="plus" class="h-3 w-3"/>
+                                    {{ __('Add Milestone') }}
+                                </button>
+                            </div>
+                            @forelse($offeringForm['milestones'] as $idx => $ms)
+                                <div class="flex items-center gap-2">
+                                    <input type="text" wire:model="offeringForm.milestones.{{ $idx }}.title" placeholder="{{ __('e.g. 1st Mock Interview') }}" class="h-8 flex-1 rounded-md border border-input bg-background px-2.5 text-xs outline-none focus-visible:border-ring" />
+                                    <input type="date" wire:model="offeringForm.milestones.{{ $idx }}.date" class="h-8 rounded-md border border-input bg-background px-2.5 text-xs outline-none focus-visible:border-ring" />
+                                    <button type="button" wire:click="removeMilestone({{ $idx }})" class="p-1.5 rounded-md text-rose-600 hover:bg-rose-500/10 cursor-pointer" aria-label="{{ __('Remove milestone') }}">
+                                        <x-icon name="trash" class="h-3.5 w-3.5"/>
+                                    </button>
+                                </div>
+                            @empty
+                                <p class="text-[11px] text-muted-foreground italic">{{ __('No milestones added. Click "Add Milestone" for orientation or mock interview dates.') }}</p>
+                            @endforelse
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Remarks / Notes') }}</label>
+                            <textarea wire:model="offeringForm.remarks" rows="2" class="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"></textarea>
+                        </div>
+
+                        <div class="flex items-center justify-end gap-2 pt-2 border-t border-border">
+                            <x-ui.button type="button" variant="outline" size="sm" wire:click="cancelOfferingEdit">
+                                {{ __('Cancel') }}
+                            </x-ui.button>
+                            <x-ui.button type="submit" size="sm">
+                                <x-icon name="save" class="h-3.5 w-3.5 mr-1"/>
+                                {{ __('Save Schedule') }}
+                            </x-ui.button>
+                        </div>
+                    </form>
+                @else
+                    <div class="space-y-2.5">
+                        @forelse($this->scheduleBatch->courses as $course)
+                            @php
+                                $piv = $course->pivot;
+                                $milestones = is_string($piv->milestones) ? json_decode($piv->milestones, true) : ($piv->milestones ?? []);
+                            @endphp
+                            <div class="p-3 rounded-xl border border-border bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                                <div class="space-y-1">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="font-bold text-foreground">{{ $course->name }}</span>
+                                        <x-ui.badge color="sky" class="text-[10px]">{{ $course->code }}</x-ui.badge>
+                                        <x-ui.badge color="secondary" class="text-[10px]">{{ ucfirst($piv->mode ?? 'offline') }}</x-ui.badge>
+                                    </div>
+                                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+                                        <span>
+                                            <strong>{{ ucfirst($piv->inauguration_type ?? 'Inauguration') }}:</strong>
+                                            {{ $piv->inauguration_date ? \Illuminate\Support\Carbon::parse($piv->inauguration_date)->format('d M Y') : '—' }}
+                                        </span>
+                                        <span>
+                                            <strong>{{ __('Start:') }}</strong>
+                                            {{ $piv->start_date ? \Illuminate\Support\Carbon::parse($piv->start_date)->format('d M Y') : '—' }}
+                                        </span>
+                                        <span>
+                                            <strong>{{ __('End:') }}</strong>
+                                            @if($piv->end_date)
+                                                {{ \Illuminate\Support\Carbon::parse($piv->end_date)->format('d M Y') }}
+                                                @if($piv->is_end_date_expected)
+                                                    <span class="text-amber-600 dark:text-amber-400">({{ __('Expected') }})</span>
+                                                @endif
+                                            @elseif($piv->schedule_label)
+                                                {{ $piv->schedule_label }}
+                                            @else
+                                                —
+                                            @endif
+                                        </span>
+                                    </div>
+                                    @if(! empty($milestones))
+                                        <div class="flex flex-wrap gap-1 pt-0.5">
+                                            @foreach($milestones as $ms)
+                                                <span class="inline-flex items-center gap-1 rounded bg-secondary px-1.5 py-0.5 text-[10px] text-foreground">
+                                                    {{ $ms['title'] ?? '' }}@if(! empty($ms['date'])) ({{ \Illuminate\Support\Carbon::parse($ms['date'])->format('d M Y') }})@endif
+                                                </span>
+                                            @endforeach
+                                        </div>
+                                    @endif
+                                </div>
+
+                                <x-ui.button type="button" variant="outline" size="sm" wire:click="editCourseOffering({{ $course->id }})" class="shrink-0">
+                                    <x-icon name="edit" class="h-3.5 w-3.5 mr-1"/>
+                                    {{ __('Edit Schedule') }}
+                                </x-ui.button>
+                            </div>
+                        @empty
+                            <div class="text-center py-6 text-xs text-muted-foreground">
+                                {{ __('No courses are attached to this batch yet. Edit the batch to attach courses first.') }}
+                            </div>
+                        @endforelse
+                    </div>
+                @endif
+
+                <div class="flex justify-end pt-2 border-t border-border">
+                    <x-ui.button type="button" variant="outline" size="sm" x-data x-on:click="$store.modals.close('batch-course-schedules-modal')">
+                        {{ __('Close') }}
+                    </x-ui.button>
+                </div>
+            </div>
+        @endif
     </x-ui.modal>
 </div>

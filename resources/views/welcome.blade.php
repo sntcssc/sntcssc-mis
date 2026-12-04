@@ -1,22 +1,30 @@
+@php
+    $appDarkMode = (string) \App\Models\Setting::get('appearance.dark_mode', 'light');
+    $cookieTheme = request()->cookie('theme');
+    $isDarkInitial = $cookieTheme === 'dark' || ($cookieTheme === null && $appDarkMode === 'dark');
+@endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['h-full', 'dark' => $isDarkInitial])>
     <head>
         @include('partials.head', ['title' => __('Welcome')])
     </head>
-    <body class="min-h-full bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground flex flex-col justify-between">
-        <div class="w-full">
-            <x-site-mode-banner/>
-            {{-- Top Navigation Bar --}}
-            <header class="sticky top-0 z-40 w-full border-b border-border/80 bg-background/80 backdrop-blur-md">
-            <div class="max-w-7xl mx-auto flex h-16 sm:h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center gap-3">
+    <body class="min-h-full bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground flex flex-col">
+        <x-site-mode-banner/>
+
+        {{-- Top Navigation Bar --}}
+        <header
+            x-data="{ mobileMenuOpen: false }"
+            class="sticky top-0 z-40 w-full border-b border-border/80 bg-background/85 backdrop-blur-md"
+        >
+            <div class="max-w-7xl mx-auto flex h-16 sm:h-20 items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-3 min-w-0">
                     <x-app-logo :href="route('home')"/>
                 </div>
 
                 {{-- Right Navigation Controls --}}
-                <div class="flex items-center gap-2 sm:gap-4">
-                    <nav class="hidden md:flex items-center gap-4 text-xs sm:text-sm font-medium text-muted-foreground mr-1">
-                        <a href="{{ route('home') }}" class="hover:text-foreground transition-colors">{{ __('Home') }}</a>
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-muted-foreground mr-1" aria-label="{{ __('Primary Navigation') }}">
+                        <a href="{{ route('home') }}" class="text-foreground font-semibold transition-colors">{{ __('Home') }}</a>
                         <a href="{{ route('public.page', 'about-us') }}" class="hover:text-foreground transition-colors">{{ __('About Us') }}</a>
                         <a href="{{ route('public.contact') }}" class="hover:text-foreground transition-colors">{{ __('Contact Us') }}</a>
                     </nav>
@@ -28,13 +36,13 @@
                     <x-ui.theme-switch/>
 
                     {{-- Authentication Actions --}}
-                    <div class="flex items-center gap-2 pl-1 sm:pl-2 border-l border-border/60">
+                    <div class="flex items-center gap-2 pl-1.5 sm:pl-2 border-l border-border/60">
                         @if (Route::has('login'))
                             @auth
                                 @php($dashUrl = auth()->user()?->currentTeam ? route('dashboard', auth()->user()->currentTeam->slug) : url('/dashboard'))
                                 <a
                                     href="{{ $dashUrl }}"
-                                    class="inline-flex items-center gap-2 rounded-lg bg-primary px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 transition-all cursor-pointer"
+                                    class="inline-flex items-center gap-2 rounded-lg bg-primary px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 transition-all cursor-pointer"
                                 >
                                     <x-icon name="layout-dashboard" class="h-4 w-4"/>
                                     <span class="hidden xs:inline">{{ __('Dashboard') }}</span>
@@ -42,7 +50,7 @@
                             @else
                                 <a
                                     href="{{ route('login') }}"
-                                    class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground hover:bg-secondary transition-colors cursor-pointer shadow-2xs"
+                                    class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground hover:bg-secondary transition-colors cursor-pointer shadow-2xs"
                                 >
                                     <x-icon name="log-in" class="h-3.5 w-3.5 text-muted-foreground"/>
                                     <span>{{ __('Log in') }}</span>
@@ -51,7 +59,7 @@
                                 @if (Route::has('register'))
                                     <a
                                         href="{{ route('register') }}"
-                                        class="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors cursor-pointer"
+                                        class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors cursor-pointer"
                                     >
                                         <span>{{ __('Register') }}</span>
                                         <x-icon name="arrow-right" class="h-3.5 w-3.5"/>
@@ -60,10 +68,75 @@
                             @endauth
                         @endif
                     </div>
+
+                    {{-- Mobile Menu Toggle --}}
+                    <button
+                        type="button"
+                        x-on:click="mobileMenuOpen = !mobileMenuOpen"
+                        :aria-expanded="mobileMenuOpen.toString()"
+                        aria-controls="welcome-mobile-nav"
+                        aria-label="{{ __('Toggle navigation menu') }}"
+                        class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-foreground hover:bg-secondary transition-colors cursor-pointer"
+                    >
+                        <x-icon x-show="!mobileMenuOpen" name="menu" class="h-4 w-4"/>
+                        <x-icon x-show="mobileMenuOpen" x-cloak name="x" class="h-4 w-4"/>
+                    </button>
                 </div>
             </div>
+
+            {{-- Mobile Navigation Drawer --}}
+            <div
+                id="welcome-mobile-nav"
+                x-show="mobileMenuOpen"
+                x-cloak
+                x-transition:enter="transition ease-out duration-150"
+                x-transition:enter-start="opacity-0 -translate-y-1"
+                x-transition:enter-end="opacity-100 translate-y-0"
+                x-transition:leave="transition ease-in duration-100"
+                x-transition:leave-start="opacity-100 translate-y-0"
+                x-transition:leave-end="opacity-0 -translate-y-1"
+                class="md:hidden border-t border-border/80 bg-background/95 backdrop-blur-md px-4 py-3 space-y-1"
+            >
+                <nav class="flex flex-col gap-1 text-sm font-medium" aria-label="{{ __('Mobile Navigation') }}">
+                    <a
+                        href="{{ route('home') }}"
+                        x-on:click="mobileMenuOpen = false"
+                        class="rounded-lg bg-primary/10 px-3 py-2 text-primary font-semibold"
+                    >
+                        {{ __('Home') }}
+                    </a>
+                    <a
+                        href="{{ route('public.page', 'about-us') }}"
+                        x-on:click="mobileMenuOpen = false"
+                        class="rounded-lg px-3 py-2 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+                    >
+                        {{ __('About Us') }}
+                    </a>
+                    <a
+                        href="{{ route('public.contact') }}"
+                        x-on:click="mobileMenuOpen = false"
+                        class="rounded-lg px-3 py-2 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+                    >
+                        {{ __('Contact Us') }}
+                    </a>
+
+                    @guest
+                        @if (Route::has('register'))
+                            <div class="pt-2 mt-1 border-t border-border/60 sm:hidden">
+                                <a
+                                    href="{{ route('register') }}"
+                                    x-on:click="mobileMenuOpen = false"
+                                    class="flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors"
+                                >
+                                    <span>{{ __('Register') }}</span>
+                                    <x-icon name="arrow-right" class="h-4 w-4"/>
+                                </a>
+                            </div>
+                        @endif
+                    @endguest
+                </nav>
+            </div>
         </header>
-        </div>
 
         {{-- Main Landing Content --}}
         <main class="flex-1">
@@ -132,15 +205,15 @@
                             <p class="text-xs sm:text-sm font-medium text-muted-foreground mt-1">{{ __('Digital Admissions') }}</p>
                         </div>
                         <div class="rounded-2xl border border-border bg-card/70 p-5 text-center shadow-2xs backdrop-blur-xs">
-                            <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">Multi-Branch</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">{{ __('Multi-Branch') }}</p>
                             <p class="text-xs sm:text-sm font-medium text-muted-foreground mt-1">{{ __('Campus Governance') }}</p>
                         </div>
                         <div class="rounded-2xl border border-border bg-card/70 p-5 text-center shadow-2xs backdrop-blur-xs">
-                            <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">Automated</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">{{ __('Automated') }}</p>
                             <p class="text-xs sm:text-sm font-medium text-muted-foreground mt-1">{{ __('Test Scorecards & Ranks') }}</p>
                         </div>
                         <div class="rounded-2xl border border-border bg-card/70 p-5 text-center shadow-2xs backdrop-blur-xs">
-                            <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">Enterprise</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">{{ __('Enterprise') }}</p>
                             <p class="text-xs sm:text-sm font-medium text-muted-foreground mt-1">{{ __('Security & Audit Logs') }}</p>
                         </div>
                     </div>

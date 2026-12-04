@@ -1,5 +1,5 @@
 @php
-    $appDarkMode = (string) \App\Models\Setting::get('appearance.dark_mode', 'system');
+    $appDarkMode = (string) \App\Models\Setting::get('appearance.dark_mode', 'light');
     $cookieTheme = request()->cookie('theme');
     $isDarkInitial = $cookieTheme === 'dark' || ($cookieTheme === null && $appDarkMode === 'dark');
 @endphp

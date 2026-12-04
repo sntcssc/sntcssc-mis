@@ -142,11 +142,11 @@
 @include('partials.theme-styles')
 
 @php
-    $appDarkMode = (string) \App\Models\Setting::get('appearance.dark_mode', 'system');
+    $appDarkMode = (string) \App\Models\Setting::get('appearance.dark_mode', 'light');
 @endphp
 <script>
     (function () {
-        var defaultTheme = @js($appDarkMode ?: 'system');
+        var defaultTheme = @js($appDarkMode ?: 'light');
         window.APP_DEFAULT_THEME = defaultTheme;
         var theme = defaultTheme;
         try {

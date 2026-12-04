@@ -6,7 +6,7 @@ use App\Models\Setting;
 
 class ThemePresets
 {
-    public const DEFAULT = 'emerald';
+    public const DEFAULT = 'pure_saffron';
 
     /**
      * @return array<string, array{
@@ -20,6 +20,55 @@ class ThemePresets
     public static function all(): array
     {
         $presets = [
+            'pure_saffron' => [
+                'name' => 'Pure Saffron Light',
+                'description' => 'Light-first Pure Saffron spectrum (#C2410C primary, #EA580C secondary, #FDBA74 accent, warm #FFFBF5/#FFF7ED surfaces, #2D160B text).',
+                'swatch' => '#C2410C',
+                'surfaces' => [
+                    'background' => '#FFFBF5',
+                    'foreground' => '#2D160B',
+                    'card' => '#FFFFFF',
+                    'secondary' => '#FFF7ED',
+                    'muted' => '#FFF7ED',
+                    'muted_foreground' => '#7C4A2D',
+                    'accent' => '#FDBA74',
+                    'accent_foreground' => '#2D160B',
+                    'border' => '#FED7AA',
+                ],
+                'light' => [
+                    'primary' => '#C2410C',
+                    'primary_foreground' => '#FFFFFF',
+                    'ring' => '#C2410C',
+                    'sidebar_primary' => '#C2410C',
+                    'chart' => ['#C2410C', '#EA580C', '#FDBA74', '#F59E0B', '#9A3412'],
+                ],
+                'dark' => [
+                    'primary' => '#FB923C',
+                    'primary_foreground' => '#09090B',
+                    'ring' => '#FB923C',
+                    'sidebar_primary' => '#FB923C',
+                    'chart' => ['#FB923C', '#F97316', '#FDBA74', '#F59E0B', '#EA580C'],
+                ],
+            ],
+            'saffron' => [
+                'name' => 'Saffron Classic',
+                'description' => 'Warm, vibrant saffron and golden-orange shades crafted for a clean, light institutional look.',
+                'swatch' => '#ea580c',
+                'light' => [
+                    'primary' => '#ea580c',
+                    'primary_foreground' => '#ffffff',
+                    'ring' => '#ea580c',
+                    'sidebar_primary' => '#ea580c',
+                    'chart' => ['#ea580c', '#f97316', '#f59e0b', '#fb923c', '#c2410c'],
+                ],
+                'dark' => [
+                    'primary' => '#fb923c',
+                    'primary_foreground' => '#09090b',
+                    'ring' => '#fb923c',
+                    'sidebar_primary' => '#fb923c',
+                    'chart' => ['#fb923c', '#f97316', '#f59e0b', '#fdba74', '#ea580c'],
+                ],
+            ],
             'emerald' => [
                 'name' => 'Emerald Classic',
                 'description' => 'Original clean emerald green theme with fresh accent tones.',
@@ -213,11 +262,17 @@ class ThemePresets
         $lightSidebarPrimary = $customPrimary ?: $preset['light']['sidebar_primary'];
         $darkSidebarPrimary = $darkPrimary ?: $preset['dark']['sidebar_primary'];
 
-        $chart1Light = $preset['light']['chart'][0] ?? '#10b981';
-        $chart2Light = $preset['light']['chart'][1] ?? '#06b6d4';
+        $chart1Light = $preset['light']['chart'][0] ?? '#ea580c';
+        $chart2Light = $preset['light']['chart'][1] ?? '#f97316';
         $chart3Light = $preset['light']['chart'][2] ?? '#f59e0b';
-        $chart4Light = $preset['light']['chart'][3] ?? '#8b5cf6';
-        $chart5Light = $preset['light']['chart'][4] ?? '#f43f5e';
+        $chart4Light = $preset['light']['chart'][3] ?? '#fb923c';
+        $chart5Light = $preset['light']['chart'][4] ?? '#c2410c';
+
+        $chart1Dark = $preset['dark']['chart'][0] ?? $darkPrimary;
+        $chart2Dark = $preset['dark']['chart'][1] ?? '#f97316';
+        $chart3Dark = $preset['dark']['chart'][2] ?? '#f59e0b';
+        $chart4Dark = $preset['dark']['chart'][3] ?? '#fdba74';
+        $chart5Dark = $preset['dark']['chart'][4] ?? '#ea580c';
 
         $fontRule = match ($fontFamily) {
             'Inter' => "'Inter', ui-sans-serif, system-ui, sans-serif",
@@ -238,11 +293,16 @@ class ThemePresets
     --sidebar-accent-foreground: #fafafa;',
             'light' => '
     --sidebar: #ffffff;
-    --sidebar-foreground: #0f172a;
-    --sidebar-border: #e2e8f0;
-    --sidebar-accent: #f1f5f9;
-    --sidebar-accent-foreground: #0f172a;',
-            default => '
+    --sidebar-foreground: #2d160b;
+    --sidebar-border: #fed7aa;
+    --sidebar-accent: #fff7ed;
+    --sidebar-accent-foreground: #c2410c;',
+            default => isset($preset['surfaces']) ? '
+    --sidebar: #ffffff;
+    --sidebar-foreground: #2d160b;
+    --sidebar-border: #fed7aa;
+    --sidebar-accent: #fff7ed;
+    --sidebar-accent-foreground: #c2410c;' : '
     --sidebar: #f8fafc;
     --sidebar-foreground: #334155;
     --sidebar-border: #e2e8f0;
@@ -250,8 +310,68 @@ class ThemePresets
     --sidebar-accent-foreground: #0f172a;',
         };
 
+        $surfaceLightCss = '';
+        if (! empty($preset['surfaces'])) {
+            $s = $preset['surfaces'];
+            $surfaceLightCss = "
+    --background: {$s['background']};
+    --foreground: {$s['foreground']};
+    --card: {$s['card']};
+    --card-foreground: {$s['foreground']};
+    --popover: {$s['card']};
+    --popover-foreground: {$s['foreground']};
+    --secondary: {$s['secondary']};
+    --secondary-foreground: {$s['foreground']};
+    --muted: {$s['muted']};
+    --muted-foreground: {$s['muted_foreground']};
+    --accent: {$s['accent']};
+    --accent-foreground: {$s['accent_foreground']};
+    --border: {$s['border']};
+    --input: {$s['border']};";
+        }
+
+        $darkSurfacesCss = isset($preset['surfaces']) ? '
+    --background: #110c09;
+    --foreground: #fff7ed;
+    --card: #1a120d;
+    --card-foreground: #fff7ed;
+    --popover: #1a120d;
+    --popover-foreground: #fff7ed;
+    --secondary: #261a13;
+    --secondary-foreground: #ffedd5;
+    --muted: #261a13;
+    --muted-foreground: #d6b49b;
+    --accent: #2e1f16;
+    --accent-foreground: #fff7ed;
+    --border: rgba(251, 146, 60, 0.16);
+    --input: rgba(251, 146, 60, 0.22);
+    --sidebar: #140e0a;
+    --sidebar-foreground: #e7d3c4;
+    --sidebar-border: rgba(251, 146, 60, 0.14);
+    --sidebar-accent: rgba(251, 146, 60, 0.14);
+    --sidebar-accent-foreground: #fff7ed;' : '
+    --background: #09090b;
+    --foreground: #fafafa;
+    --card: #18181b;
+    --card-foreground: #fafafa;
+    --popover: #18181b;
+    --popover-foreground: #fafafa;
+    --secondary: #1f2937;
+    --secondary-foreground: #fafafa;
+    --muted: #27272a;
+    --muted-foreground: #a1a1aa;
+    --accent: #1f2937;
+    --accent-foreground: #fafafa;
+    --border: rgba(255, 255, 255, 0.08);
+    --input: rgba(255, 255, 255, 0.1);
+    --sidebar: #0f0f12;
+    --sidebar-foreground: #d4d4d8;
+    --sidebar-border: rgba(255, 255, 255, 0.06);
+    --sidebar-accent: rgba(255, 255, 255, 0.06);
+    --sidebar-accent-foreground: #fafafa;';
+
         $css = "
-:root {
+:root {{$surfaceLightCss}
     --primary: {$lightPrimary};
     --primary-foreground: #ffffff;
     --ring: {$lightRing};
@@ -266,19 +386,18 @@ class ThemePresets
     --radius: {$customRadius};
     --font-sans: {$fontRule};{$sidebarLightCss}
 }
-.dark {
+.dark {{$darkSurfacesCss}
     --primary: {$darkPrimary};
-    --primary-foreground: #09090b;
+    --primary-foreground: #110c09;
     --ring: {$darkRing};
     --sidebar-primary: {$darkSidebarPrimary};
-    --sidebar-primary-foreground: #fafafa;
+    --sidebar-primary-foreground: #110c09;
     --sidebar-ring: {$darkRing};
-    --chart-1: {$darkPrimary};
-    --sidebar: #0f0f12;
-    --sidebar-foreground: #d4d4d8;
-    --sidebar-border: rgba(255, 255, 255, 0.06);
-    --sidebar-accent: rgba(255, 255, 255, 0.06);
-    --sidebar-accent-foreground: #fafafa;
+    --chart-1: {$chart1Dark};
+    --chart-2: {$chart2Dark};
+    --chart-3: {$chart3Dark};
+    --chart-4: {$chart4Dark};
+    --chart-5: {$chart5Dark};
 }
 body {
     font-family: var(--font-sans);

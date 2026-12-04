@@ -145,6 +145,7 @@ class RbacService
             ],
             'Class Routine & Faculty' => [
                 'classes.view' => 'View classes, lecture timetable, and routine schedules',
+                'classes.manage' => 'Manage class routines, schedules, and academic sessions',
                 'classes.create' => 'Schedule regular and optional classes, batch recurrences',
                 'classes.edit' => 'Modify class schedules, timings, faculty assignments, and rooms',
                 'classes.delete' => 'Cancel and delete class schedules',

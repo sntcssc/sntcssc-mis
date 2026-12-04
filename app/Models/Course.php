@@ -131,7 +131,21 @@ class Course extends Model
     public function batches(): BelongsToMany
     {
         return $this->belongsToMany(Batch::class, 'batch_courses')
-            ->withPivot(['id', 'capacity', 'fee', 'start_date', 'end_date', 'status', 'remarks'])
+            ->withPivot([
+                'id',
+                'capacity',
+                'fee',
+                'inauguration_date',
+                'inauguration_type',
+                'mode',
+                'start_date',
+                'end_date',
+                'is_end_date_expected',
+                'schedule_label',
+                'milestones',
+                'status',
+                'remarks',
+            ])
             ->withTimestamps();
     }
 
