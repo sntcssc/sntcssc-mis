@@ -397,7 +397,7 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
 
                                 <div class="mt-3 pt-2 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
                                     <span>{{ $act->department ?? __('Institutional') }}</span>
-                                    <span class="text-primary font-semibold hover:underline">{{ __('View Details &rarr;') }}</span>
+                                    <span class="text-primary font-semibold hover:underline">{{ __('View Details') }} &rarr;</span>
                                 </div>
                             </div>
                         @endforeach

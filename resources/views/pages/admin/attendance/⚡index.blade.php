@@ -263,6 +263,11 @@ new #[Layout('layouts.app')] #[Title('Attendance Command Center')] class extends
         <a href="{{ route('admin.attendance.calendar') }}" wire:navigate class="px-3 py-1.5 text-xs font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors">
             {{ __('Working Days & Holidays') }}
         </a>
+        @can('attendance.import')
+        <a href="{{ route('admin.attendance.import') }}" wire:navigate class="px-3 py-1.5 text-xs font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors">
+            {{ __('Smart Import') }}
+        </a>
+        @endcan
         <a href="{{ route('admin.leaves.index') }}" wire:navigate class="px-3 py-1.5 text-xs font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors">
             {{ __('Leaves Desk') }}
         </a>

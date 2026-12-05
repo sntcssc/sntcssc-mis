@@ -115,7 +115,7 @@ class StudentInformationSheetService
             }
         }
 
-        $photoDataUri = self::resolveImageDataUri($avatarPath, $photoUrl);
+        $photoDataUri = self::resolveImageDataUri($avatarPath);
 
         // Documents preparation
         $documentsList = $student->studentDocuments->map(function ($doc) use ($includeDocuments) {
@@ -281,16 +281,47 @@ class StudentInformationSheetService
      */
     public static function getMultipleStudentsData(iterable $students, bool $includeDocuments = false): Collection
     {
+        $items = collect($students);
+        if ($items->isEmpty()) {
+            return collect();
+        }
+
+        // Batch-load numeric IDs in a single eager-loaded query to avoid N+1 slowdowns
+        $numericIds = $items->filter(fn ($s) => is_numeric($s))->map(fn ($s) => (int) $s)->values()->all();
+        $loadedById = collect();
+
+        if (! empty($numericIds)) {
+            $loadedById = User::whereIn('id', $numericIds)
+                ->with([
+                    'studentProfile',
+                    'studentAddresses',
+                    'studentEducations' => fn ($q) => $q->orderBy('passing_year', 'desc')->orderBy('id', 'desc'),
+                    'studentEmployments' => fn ($q) => $q->orderBy('from_date', 'desc')->orderBy('id', 'desc'),
+                    'studentOtherDetails',
+                    'upscAttempts' => fn ($q) => $q->orderBy('exam_year', 'desc')->orderBy('id', 'desc'),
+                    'studentDocuments' => fn ($q) => $q->orderBy('created_at', 'desc'),
+                    'enrollments.batch',
+                    'enrollments.course',
+                    'enrollments.section',
+                    'activeEnrollments.batch',
+                    'activeEnrollments.course',
+                    'activeEnrollments.section',
+                    'studentDisciplinaryActions' => fn ($q) => $q->active(),
+                ])
+                ->get()
+                ->keyBy('id');
+        }
+
         $result = collect();
 
-        foreach ($students as $student) {
+        foreach ($items as $student) {
             if (is_array($student) && isset($student['id']) && isset($student['name'])) {
                 $result->push($student);
 
                 continue;
             }
             if (is_numeric($student)) {
-                $student = User::find($student);
+                $student = $loadedById->get((int) $student);
             }
             if ($student instanceof User) {
                 $result->push(self::getStudentData($student, $includeDocuments));
@@ -307,6 +338,11 @@ class StudentInformationSheetService
      */
     public static function generatePdf(iterable $students, bool $includeDocuments = false): \Barryvdh\DomPDF\PDF
     {
+        if (function_exists('set_time_limit')) {
+            @set_time_limit(300);
+        }
+        @ini_set('memory_limit', '512M');
+
         $metadata = self::getMetadata();
         $sheets = self::getMultipleStudentsData($students, $includeDocuments);
 
@@ -319,7 +355,7 @@ class StudentInformationSheetService
         return Pdf::loadView('pdf.student-information-sheet', $data)
             ->setPaper('a4', 'portrait')
             ->setOption('isHtml5ParserEnabled', true)
-            ->setOption('isRemoteEnabled', true);
+            ->setOption('isRemoteEnabled', false);
     }
 
     /**

@@ -274,8 +274,8 @@
                         </td>
                         <td rowspan="5" class="photo-cell" style="vertical-align: middle; text-align: center;">
                             <div class="photo-box">
-                                @if(!empty($sheet['photo_data_uri']) || !empty($sheet['photo_url']))
-                                    <img src="{{ $sheet['photo_data_uri'] ?: $sheet['photo_url'] }}" alt="{{ $sheet['name'] }}" class="photo-img"/>
+                                @if(!empty($sheet['photo_data_uri']))
+                                    <img src="{{ $sheet['photo_data_uri'] }}" alt="{{ $sheet['name'] }}" class="photo-img"/>
                                 @else
                                     <div class="photo-placeholder">{{ __('PHOTO') }}</div>
                                 @endif
@@ -589,8 +589,8 @@
                             {{ ucwords(str_replace('_', ' ', $doc['type'])) }} — {{ $doc['file_name'] }}
                         </div>
 
-                        @if($doc['is_image'] && (!empty($doc['data_uri']) || !empty($doc['web_url'])))
-                            <img src="{{ $doc['data_uri'] ?: $doc['web_url'] }}" alt="{{ $doc['type'] }}" class="doc-img"/>
+                        @if($doc['is_image'] && !empty($doc['data_uri']))
+                            <img src="{{ $doc['data_uri'] }}" alt="{{ $doc['type'] }}" class="doc-img"/>
                         @else
                             <div style="padding: 40px 20px; border: 1px dashed #cbd5e1; background-color: #f8fafc; margin: 15px 0;">
                                 <div style="font-size: 11px; font-weight: bold; color: #1e3a8a; margin-bottom: 6px;">

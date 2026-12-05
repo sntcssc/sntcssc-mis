@@ -3,6 +3,7 @@
 namespace App\Services\Payment;
 
 use App\Models\AppNotification;
+use App\Models\Enrollment;
 use App\Models\FeeSchedule;
 use App\Models\FeeType;
 use App\Models\LibraryDeposit;
@@ -1227,6 +1228,57 @@ class FeePaymentService
             );
 
             return $model;
+        });
+    }
+
+    /**
+     * Automatically cancel all pending, overdue, or partial unpaid invoices for a discontinued/cancelled enrollment.
+     */
+    public static function cancelUnpaidInvoicesForEnrollment(Enrollment $enrollment, ?string $reason = null, ?int $cancelledBy = null): int
+    {
+        $cancelledBy = $cancelledBy ?? auth()->id() ?? $enrollment->discontinued_by ?? $enrollment->updated_by;
+        $effectiveReason = $reason ?: "Course enrollment {$enrollment->enrollment_no} marked as {$enrollment->status}";
+
+        $unpaidInvoices = StudentFeeInvoice::query()
+            ->where('enrollment_id', $enrollment->id)
+            ->whereIn('status', [
+                StudentFeeInvoice::STATUS_PENDING,
+                StudentFeeInvoice::STATUS_OVERDUE,
+                StudentFeeInvoice::STATUS_PARTIAL,
+            ])
+            ->get();
+
+        if ($unpaidInvoices->isEmpty()) {
+            return 0;
+        }
+
+        return DB::transaction(function () use ($unpaidInvoices, $effectiveReason, $cancelledBy): int {
+            $count = 0;
+            $scheduleIds = [];
+
+            foreach ($unpaidInvoices as $invoice) {
+                static::cancelInvoice($invoice, $effectiveReason, $cancelledBy);
+                $count++;
+                if ($invoice->fee_schedule_id) {
+                    $scheduleIds[] = $invoice->fee_schedule_id;
+                }
+            }
+
+            foreach (array_unique($scheduleIds) as $scheduleId) {
+                $schedule = FeeSchedule::find($scheduleId);
+                if ($schedule) {
+                    $activeInvoices = StudentFeeInvoice::where('fee_schedule_id', $schedule->id)
+                        ->where('status', '!=', StudentFeeInvoice::STATUS_CANCELLED);
+
+                    $schedule->updateQuietly([
+                        'total_targeted_students' => (clone $activeInvoices)->count(),
+                        'total_invoiced_amount' => (float) (clone $activeInvoices)->sum('total_amount'),
+                        'total_collected_amount' => (float) (clone $activeInvoices)->sum('paid_amount'),
+                    ]);
+                }
+            }
+
+            return $count;
         });
     }
 

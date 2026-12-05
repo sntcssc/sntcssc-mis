@@ -728,7 +728,7 @@ new #[Layout('layouts.app')] #[Title('Student Financial Ledger & Statements')] c
                                             ID: {{ $st->student_id ?: 'N/A' }} &bull; {{ $st->enrollments->first()?->course?->name ?: __('General') }}
                                         </div>
                                     </div>
-                                    <span class="text-primary font-medium text-[11px]">{{ __('View Statement &rarr;') }}</span>
+                                    <span class="text-primary font-medium text-[11px]">{{ __('View Statement') }} &rarr;</span>
                                 </button>
                             @endforeach
                         </div>
@@ -1490,7 +1490,7 @@ new #[Layout('layouts.app')] #[Title('Student Financial Ledger & Statements')] c
                                                 class="text-xs text-primary hover:underline font-medium"
                                                 title="{{ __('View this student full ledger') }}"
                                             >
-                                                {{ __('Full Dossier &rarr;') }}
+                                                {{ __('Full Dossier') }} &rarr;
                                             </button>
                                         </td>
                                     </tr>

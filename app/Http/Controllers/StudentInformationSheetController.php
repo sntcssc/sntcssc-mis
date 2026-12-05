@@ -34,6 +34,7 @@ class StudentInformationSheetController extends Controller
         if (is_string($studentIds)) {
             $studentIds = array_filter(array_map('trim', explode(',', $studentIds)));
         }
+        $studentIds = is_array($studentIds) ? $studentIds : [];
 
         // If a student is downloading their own sheet
         if (! $canView) {

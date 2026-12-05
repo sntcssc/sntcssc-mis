@@ -147,6 +147,10 @@ class FeeReminderService
         $pendingInvoices = StudentFeeInvoice::query()
             ->where('fee_schedule_id', $model->id)
             ->whereIn('status', [StudentFeeInvoice::STATUS_PENDING, StudentFeeInvoice::STATUS_PARTIAL, StudentFeeInvoice::STATUS_OVERDUE])
+            ->where(function ($q) {
+                $q->whereNull('enrollment_id')
+                    ->orWhereHas('enrollment', fn ($eq) => $eq->activeForBilling());
+            })
             ->with(['user', 'feeType'])
             ->get();
 

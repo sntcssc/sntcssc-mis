@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\Auditable;
+use App\Services\Payment\FeePaymentService;
 use App\Services\StudentIdGeneratorService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -160,6 +161,16 @@ class Enrollment extends Model
             }
         });
 
+        static::updated(function (Enrollment $enrollment) {
+            if ($enrollment->wasChanged('status') && in_array($enrollment->status, [self::STATUS_DISCONTINUED, self::STATUS_CANCELLED], true)) {
+                FeePaymentService::cancelUnpaidInvoicesForEnrollment(
+                    $enrollment,
+                    $enrollment->cancellation_reason ?: "Enrollment marked as {$enrollment->status}",
+                    auth()->id() ?? $enrollment->discontinued_by ?? $enrollment->updated_by
+                );
+            }
+        });
+
         static::deleting(function (Enrollment $enrollment) {
             if (auth()->check() && ! $enrollment->isForceDeleting() && empty($enrollment->deleted_by)) {
                 $enrollment->deleted_by = auth()->id();
@@ -206,6 +217,14 @@ class Enrollment extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /**
+     * Scope enrollments eligible for recurring fee billing (active and not discontinued).
+     */
+    public function scopeActiveForBilling(Builder $query): Builder
+    {
+        return $query->where('status', self::STATUS_ACTIVE)->whereNull('discontinued_at');
     }
 
     public function getStudentIdAttribute($value): ?string

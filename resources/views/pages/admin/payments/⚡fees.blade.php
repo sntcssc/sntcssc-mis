@@ -25,6 +25,7 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
     public string $search = '';
     public string $statusFilter = 'all';
     public string $feeTypeFilter = 'all';
+    public string $monthFilter = 'all';
     public string $batchFilter = 'all';
     public string $courseFilter = 'all';
     public string $sectionFilter = 'all';
@@ -92,6 +93,31 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
         $this->resetPage();
     }
 
+    public function updatingFeeTypeFilter(mixed $value): void
+    {
+        $this->resetPage();
+        $ft = $value !== 'all' ? FeeType::find((int) $value) : null;
+        if (! $ft || ($ft->code !== 'tuition' && $ft->frequency !== 'monthly')) {
+            $this->monthFilter = 'all';
+        }
+    }
+
+    public function updatingMonthFilter(): void
+    {
+        $this->resetPage();
+    }
+
+    #[\Livewire\Attributes\Computed]
+    public function isMonthlyTuitionSelected(): bool
+    {
+        if ($this->feeTypeFilter === 'all') {
+            return false;
+        }
+        $ft = FeeType::find((int) $this->feeTypeFilter);
+
+        return $ft !== null && ($ft->code === 'tuition' || $ft->frequency === 'monthly');
+    }
+
     public function sort(string $column): void
     {
         if ($this->sortBy === $column) {
@@ -129,6 +155,7 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
                 }
             })
             ->when($this->feeTypeFilter !== 'all', fn (Builder $q) => $q->where('fee_type_id', (int) $this->feeTypeFilter))
+            ->when($this->isMonthlyTuitionSelected && $this->monthFilter !== 'all', fn (Builder $q) => $q->where('period_month', (int) $this->monthFilter))
             ->when($this->batchFilter !== 'all', fn (Builder $q) => $q->whereHas('enrollment', fn ($eq) => $eq->where('batch_id', (int) $this->batchFilter)))
             ->when($this->courseFilter !== 'all', fn (Builder $q) => $q->whereHas('enrollment', fn ($eq) => $eq->where('course_id', (int) $this->courseFilter)))
             ->when($this->sectionFilter !== 'all', fn (Builder $q) => $q->whereHas('enrollment', fn ($eq) => $eq->where('section_id', (int) $this->sectionFilter)))
@@ -633,6 +660,17 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
                     @endforeach
                 </select>
             </div>
+
+            @if($this->isMonthlyTuitionSelected)
+                <div>
+                    <select wire:model.live="monthFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs" aria-label="{{ __('Tuition Month') }}">
+                        <option value="all">{{ __('All Months') }}</option>
+                        @foreach(range(1, 12) as $mNum)
+                            <option value="{{ $mNum }}">{{ \Carbon\Carbon::create()->month($mNum)->format('F') }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            @endif
 
             <div>
                 <select wire:model.live="batchFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">

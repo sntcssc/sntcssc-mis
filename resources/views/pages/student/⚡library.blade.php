@@ -570,7 +570,7 @@ new #[Layout('layouts.app')] #[Title('Library & Book Catalog')] class extends Co
                                 wire:click="viewBook({{ $book->id }})"
                                 class="text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline"
                             >
-                                {{ __('Details & Hold &rarr;') }}
+                                {{ __('Details & Hold') }} &rarr;
                             </button>
                         </div>
                     </div>

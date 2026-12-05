@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Attendance;
 use App\Models\AttendanceHoliday;
+use App\Models\AttendanceImportLog;
 use App\Models\Batch;
 use App\Models\BiometricDevice;
 use App\Models\BiometricLog;
@@ -14,6 +15,7 @@ use App\Models\WorkingCalendar;
 use App\Services\Attendance\AttendanceImportExportService;
 use App\Services\Attendance\AttendanceNotificationService;
 use App\Services\Attendance\AttendanceService;
+use App\Services\Attendance\SmartAttendanceImportService;
 use App\Services\AuditLogService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -1808,5 +1810,120 @@ class AttendanceApiController extends Controller
     public function sampleCsv(): StreamedResponse
     {
         return AttendanceImportExportService::downloadSampleCsv();
+    }
+
+    /**
+     * Download predefined Excel template for Smart Attendance Import (Student or Staff).
+     */
+    public function smartTemplate(Request $request): StreamedResponse
+    {
+        $type = in_array($request->query('user_type'), ['student', 'staff'], true)
+            ? $request->query('user_type')
+            : 'student';
+
+        return SmartAttendanceImportService::downloadTemplate(
+            targetType: $type,
+            batchId: $request->query('batch_id') ? (int) $request->query('batch_id') : null,
+            courseId: $request->query('course_id') ? (int) $request->query('course_id') : null,
+            sectionId: $request->query('section_id') ? (int) $request->query('section_id') : null,
+            date: $request->query('date')
+        );
+    }
+
+    /**
+     * Analyze an uploaded attendance spreadsheet and return preview statistics without DB writes.
+     */
+    public function smartAnalyze(Request $request): JsonResponse
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:xlsx,xls,csv|max:10240',
+            'user_type' => 'nullable|in:student,staff',
+            'overwrite_existing' => 'nullable|boolean',
+            'batch_id' => 'nullable|integer|exists:batches,id',
+            'course_id' => 'nullable|integer|exists:courses,id',
+            'section_id' => 'nullable|integer|exists:sections,id',
+        ]);
+
+        try {
+            $analysis = SmartAttendanceImportService::analyzeFile(
+                $request->file('file')->getRealPath(),
+                $request->only(['user_type', 'overwrite_existing', 'batch_id', 'course_id', 'section_id'])
+            );
+
+            return $this->success($analysis);
+        } catch (Throwable $e) {
+            Log::error("Smart attendance analyze failed: {$e->getMessage()}", ['exception' => $e]);
+
+            return $this->error('ANALYZE_FAILED', $e->getMessage(), 422);
+        }
+    }
+
+    /**
+     * Confirm and commit an analyzed attendance import file to the database.
+     */
+    public function smartConfirm(Request $request): JsonResponse
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:xlsx,xls,csv|max:10240',
+            'user_type' => 'nullable|in:student,staff',
+            'overwrite_existing' => 'nullable|boolean',
+            'sync_calendar_holidays' => 'nullable|boolean',
+            'batch_id' => 'nullable|integer|exists:batches,id',
+            'course_id' => 'nullable|integer|exists:courses,id',
+            'section_id' => 'nullable|integer|exists:sections,id',
+        ]);
+
+        try {
+            $actor = $request->user();
+            $options = $request->only(['user_type', 'overwrite_existing', 'sync_calendar_holidays', 'batch_id', 'course_id', 'section_id']);
+            $analysis = SmartAttendanceImportService::analyzeFile($request->file('file')->getRealPath(), $options);
+            $log = SmartAttendanceImportService::confirmImport($analysis, $options, $actor?->id);
+
+            return $this->success($log, null, 201);
+        } catch (Throwable $e) {
+            Log::error("Smart attendance confirm failed: {$e->getMessage()}", ['exception' => $e]);
+
+            return $this->error('CONFIRM_FAILED', $e->getMessage(), 500);
+        }
+    }
+
+    /**
+     * Bidirectionally sync Attendance Holidays and Academic Calendar Holidays.
+     */
+    public function syncCalendarHolidays(Request $request): JsonResponse
+    {
+        try {
+            $result = SmartAttendanceImportService::syncCalendarsAndHolidays($request->user()?->id);
+
+            return $this->success($result);
+        } catch (Throwable $e) {
+            return $this->error('CALENDAR_SYNC_FAILED', $e->getMessage(), 500);
+        }
+    }
+
+    /**
+     * List Smart Attendance Import history logs.
+     */
+    public function importHistory(Request $request): JsonResponse
+    {
+        $logs = AttendanceImportLog::with(['importer:id,name,email', 'batch:id,name', 'course:id,name,code'])
+            ->latest('id')
+            ->paginate(min((int) $request->query('per_page', 20), 100));
+
+        return $this->success($logs);
+    }
+
+    /**
+     * Archive / revert a Smart Attendance Import log entry (soft-delete).
+     */
+    public function revertImport(Request $request, int $id): JsonResponse
+    {
+        try {
+            $log = SmartAttendanceImportService::revertLog($id, $request->user()?->id);
+
+            return $this->success($log);
+        } catch (Throwable $e) {
+            return $this->error('REVERT_FAILED', $e->getMessage(), 404);
+        }
     }
 }

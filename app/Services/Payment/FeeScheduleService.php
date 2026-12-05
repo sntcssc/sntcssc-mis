@@ -69,11 +69,11 @@ class FeeScheduleService
                 'created_by' => $createdBy,
             ]);
 
-            // 2. Fetch all active enrollments for this Batch and Course
+            // 2. Fetch all active, non-discontinued enrollments for this Batch and Course
             $enrollments = Enrollment::query()
                 ->where('batch_id', $batch->id)
                 ->where('course_id', $course->id)
-                ->where('status', 'active')
+                ->activeForBilling()
                 ->with(['user.studentProfile'])
                 ->get();
 

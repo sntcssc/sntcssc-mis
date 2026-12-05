@@ -33,6 +33,8 @@ class DatabaseSeeder extends Seeder
             RbacSeeder::class,
             SuperAdminSeeder::class,
             AcademicSeeder::class,
+            Batch2027ImportSeeder::class,
+            Batch2027TuitionFeesSeeder::class,
             ClassroomSeeder::class,
             FacultySeeder::class,
             PartnerInstituteSeeder::class,

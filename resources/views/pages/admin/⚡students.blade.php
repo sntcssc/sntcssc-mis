@@ -291,6 +291,17 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
         'activate_user' => true,
     ];
 
+    // Direct Withdraw / Discontinue Student Enrollment Modal State
+    public ?int $withdrawStudentId = null;
+    public ?User $withdrawStudent = null;
+    public array $withdrawForm = [
+        'enrollment_id' => '',
+        'action_status' => 'discontinued',
+        'effective_date' => '',
+        'reason' => '',
+        'deactivate_user' => false,
+    ];
+
     // Import State
     public $importFile = null;
     public ?array $importSummary = null;
@@ -2198,6 +2209,108 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
         $this->dispatch('modal-open', name: 'student-reinstate-enrollment-modal');
     }
 
+    public function openWithdrawModal(int $studentId): void
+    {
+        if (! auth()->user()?->can('students.edit') && ! auth()->user()?->can('enrollments.manage') && ! auth()->user()?->hasRole('Super Administrator')) {
+            Toast::dispatch($this, 'error', __('Unauthorized: You lack permission to withdraw or discontinue students.'));
+            return;
+        }
+
+        $student = User::with(['enrollments' => fn ($q) => $q->where('status', Enrollment::STATUS_ACTIVE)->with(['course', 'batch', 'section'])])->findOrFail($studentId);
+        $firstActive = $student->enrollments->first();
+
+        if (! $firstActive) {
+            Toast::dispatch($this, 'warning', __('This student has no active course enrollments to withdraw or discontinue.'));
+            return;
+        }
+
+        $this->withdrawStudentId = $student->id;
+        $this->withdrawStudent = $student;
+        $this->withdrawForm = [
+            'enrollment_id' => (string) $firstActive->id,
+            'action_status' => Enrollment::STATUS_DISCONTINUED,
+            'effective_date' => now()->format('Y-m-d'),
+            'reason' => '',
+            'deactivate_user' => false,
+        ];
+        $this->dispatch('modal-open', name: 'student-withdraw-enrollment-modal');
+    }
+
+    public function executeDirectWithdrawal(): void
+    {
+        if (! auth()->user()?->can('students.edit') && ! auth()->user()?->can('enrollments.manage') && ! auth()->user()?->hasRole('Super Administrator')) {
+            Toast::dispatch($this, 'error', __('Unauthorized: You lack permission to withdraw or discontinue students.'));
+            return;
+        }
+
+        $this->validate([
+            'withdrawForm.enrollment_id' => 'required|integer|exists:enrollments,id',
+            'withdrawForm.action_status' => 'required|in:discontinued,cancelled',
+            'withdrawForm.effective_date' => 'required|date',
+            'withdrawForm.reason' => 'required|string|min:5|max:1000',
+        ]);
+
+        if (! $this->withdrawStudentId) {
+            return;
+        }
+
+        DB::beginTransaction();
+        try {
+            $enrollment = Enrollment::with('user')
+                ->where('id', (int) $this->withdrawForm['enrollment_id'])
+                ->where('user_id', $this->withdrawStudentId)
+                ->firstOrFail();
+
+            $newStatus = $this->withdrawForm['action_status'];
+            $enrollment->update([
+                'status' => $newStatus,
+                'discontinued_at' => $this->withdrawForm['effective_date'],
+                'discontinued_by' => auth()->id(),
+                'cancellation_reason' => trim((string) $this->withdrawForm['reason']),
+            ]);
+
+            if (! empty($this->withdrawForm['deactivate_user']) && $enrollment->user) {
+                $hasOtherActive = Enrollment::where('user_id', $enrollment->user->id)
+                    ->where('id', '!=', $enrollment->id)
+                    ->where('status', Enrollment::STATUS_ACTIVE)
+                    ->exists();
+
+                if (! $hasOtherActive) {
+                    $enrollment->user->update(['status' => 'inactive']);
+                }
+            }
+
+            AuditLog::record(
+                action: 'student.direct_withdrawal_discontinuation',
+                details: [
+                    'enrollment_id' => $enrollment->id,
+                    'enrollment_no' => $enrollment->enrollment_no,
+                    'student_id' => $enrollment->user_id,
+                    'new_status' => $newStatus,
+                    'effective_date' => $this->withdrawForm['effective_date'],
+                    'reason' => $this->withdrawForm['reason'],
+                ],
+                userId: auth()->id(),
+                type: 'enrollment',
+                status: 'success'
+            );
+
+            DB::commit();
+
+            Toast::dispatch($this, 'success', __('Enrollment :no marked as :status. Any pending/overdue invoices have been cancelled.', [
+                'no' => $enrollment->enrollment_no,
+                'status' => ucfirst($newStatus),
+            ]));
+
+            $this->withdrawStudentId = null;
+            $this->withdrawStudent = null;
+            $this->dispatch('modal-close', name: 'student-withdraw-enrollment-modal');
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            Toast::dispatch($this, 'error', __('Failed to process withdrawal/discontinuation: :msg', ['msg' => $e->getMessage()]));
+        }
+    }
+
     public function closeReinstateModal(): void
     {
         $this->reinstateEnrollmentId = null;
@@ -2463,7 +2576,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
     <!-- Filters & Search Toolbar -->
     <div class="p-4 bg-card border border-border rounded-xl shadow-xs space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-7 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-3">
             <div class="md:col-span-2 relative">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
                 <input
@@ -2508,6 +2621,15 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                 <option value="OBCA">OBC-A</option>
                 <option value="OBCB">OBC-B</option>
                 <option value="EWS">EWS</option>
+            </select>
+
+            <select wire:model.live="statusFilter" aria-label="{{ __('Student Status') }}" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                <option value="">{{ __('All Statuses') }}</option>
+                <option value="active">{{ __('Active') }}</option>
+                <option value="inactive">{{ __('Inactive') }}</option>
+                <option value="discontinued">{{ __('Discontinued') }}</option>
+                <option value="suspended">{{ __('Suspended') }}</option>
+                <option value="banned">{{ __('Banned') }}</option>
             </select>
 
             <div class="flex items-center justify-end">
@@ -2700,6 +2822,19 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                                             <x-icon name="shield-check" class="w-4 h-4" />
                                         </button>
                                         @endcan
+                                    @endif
+
+                                    @if($student->enrollments->where('status', 'active')->isNotEmpty())
+                                        @if(auth()->user()?->can('students.edit') || auth()->user()?->can('enrollments.manage') || auth()->user()?->hasRole('Super Administrator'))
+                                        <button
+                                            type="button"
+                                            wire:click="openWithdrawModal({{ $student->id }})"
+                                            class="p-1 rounded-md text-orange-600 hover:text-orange-700 hover:bg-orange-50 dark:hover:bg-orange-950/40 cursor-pointer transition-colors"
+                                            title="{{ __('Withdraw / Discontinue Course') }}"
+                                        >
+                                            <x-icon name="user-x" class="w-4 h-4" />
+                                        </button>
+                                        @endif
                                     @endif
 
                                     @can('students.edit')
@@ -5750,6 +5885,84 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                     <x-ui.button type="submit" variant="default" class="bg-emerald-600 hover:bg-emerald-700 text-white">
                         <x-icon name="rotate-ccw" class="w-4 h-4 mr-1.5" />
                         {{ __('Confirm Reinstatement to Active') }}
+                    </x-ui.button>
+                </div>
+            </form>
+        @endif
+    </x-ui.modal>
+
+    {{-- Direct Withdraw / Discontinue Student Enrollment Modal --}}
+    <x-ui.modal
+        name="student-withdraw-enrollment-modal"
+        title="{{ __('Withdraw / Discontinue Student') }}"
+        description="{{ __('Mark an active course enrollment as discontinued or withdrawn. Any pending or overdue tuition invoices for this enrollment will be automatically cancelled.') }}"
+        maxWidth="lg"
+    >
+        @if($withdrawStudent)
+            <form wire:submit="executeDirectWithdrawal" class="space-y-4">
+                <div class="p-3 rounded-lg border border-border bg-muted/40 text-xs space-y-1">
+                    <div class="font-semibold text-foreground">{{ $withdrawStudent->name }}</div>
+                    <div class="text-muted-foreground">
+                        {{ __('Student ID:') }} <span class="font-mono text-foreground">{{ $withdrawStudent->student_id ?: 'N/A' }}</span>
+                        &bull; {{ $withdrawStudent->email }}
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-semibold text-foreground mb-1.5 block">{{ __('Active Course Enrollment *') }}</label>
+                    <select wire:model="withdrawForm.enrollment_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                        @foreach($withdrawStudent->enrollments->where('status', 'active') as $activeEnr)
+                            <option value="{{ $activeEnr->id }}">
+                                {{ $activeEnr->enrollment_no }} — {{ $activeEnr->course?->name }} ({{ $activeEnr->batch?->name }})
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-semibold text-foreground mb-1.5 block">{{ __('Action Type *') }}</label>
+                        <select wire:model="withdrawForm.action_status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                            <option value="discontinued">{{ __('Discontinued') }}</option>
+                            <option value="cancelled">{{ __('Withdrawn / Cancelled') }}</option>
+                        </select>
+                    </div>
+                    <x-ui.input
+                        type="date"
+                        wire:model="withdrawForm.effective_date"
+                        label="{{ __('Effective Date *') }}"
+                        required
+                    />
+                </div>
+
+                <x-ui.textarea
+                    wire:model="withdrawForm.reason"
+                    label="{{ __('Reason for Withdrawal / Discontinuation *') }}"
+                    placeholder="{{ __('Enter reason (e.g., student voluntarily discontinued, medical reasons, non-attendance)...') }}"
+                    rows="3"
+                    required
+                />
+
+                <div class="p-2.5 bg-muted/40 rounded-lg border border-border">
+                    <label class="flex items-center gap-2 cursor-pointer text-xs">
+                        <input
+                            type="checkbox"
+                            wire:model="withdrawForm.deactivate_user"
+                            class="rounded border-input text-primary focus:ring-ring"
+                        />
+                        <span class="font-medium text-foreground">
+                            {{ __('Also mark student account as "Inactive" (if no other active enrollments remain)') }}
+                        </span>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-border">
+                    <x-ui.button variant="outline" type="button" x-data x-on:click="$store.modals.close('student-withdraw-enrollment-modal')">
+                        {{ __('Cancel') }}
+                    </x-ui.button>
+                    <x-ui.button type="submit" variant="destructive">
+                        <x-icon name="user-x" class="w-4 h-4 mr-1.5" />
+                        {{ __('Confirm Discontinuation') }}
                     </x-ui.button>
                 </div>
             </form>

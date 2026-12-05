@@ -1512,6 +1512,26 @@ Route::prefix('v1')->middleware(['auth.api_key'])->group(function () {
             ->middleware('api.scope:write:attendance')
             ->name('api.v1.attendance.holidays.destroy');
 
+        // Smart Attendance Import & Calendar Sync
+        Route::get('/import/template', [AttendanceApiController::class, 'smartTemplate'])
+            ->middleware('api.scope:read:attendance')
+            ->name('api.v1.attendance.import.template');
+        Route::post('/import/analyze', [AttendanceApiController::class, 'smartAnalyze'])
+            ->middleware('api.scope:write:attendance')
+            ->name('api.v1.attendance.import.analyze');
+        Route::post('/import/confirm', [AttendanceApiController::class, 'smartConfirm'])
+            ->middleware('api.scope:write:attendance')
+            ->name('api.v1.attendance.import.confirm');
+        Route::post('/calendar/sync-holidays', [AttendanceApiController::class, 'syncCalendarHolidays'])
+            ->middleware('api.scope:write:attendance')
+            ->name('api.v1.attendance.calendar.sync-holidays');
+        Route::get('/import/history', [AttendanceApiController::class, 'importHistory'])
+            ->middleware('api.scope:read:attendance')
+            ->name('api.v1.attendance.import.history');
+        Route::post('/import/{id}/revert', [AttendanceApiController::class, 'revertImport'])
+            ->middleware('api.scope:write:attendance')
+            ->name('api.v1.attendance.import.revert');
+
         // Master Attendance Register (CRUD & Bulk Marking)
         Route::get('/register', [AttendanceApiController::class, 'index'])
             ->middleware('api.scope:read:attendance')

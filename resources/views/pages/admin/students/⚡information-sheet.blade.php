@@ -45,6 +45,7 @@ new #[Layout('layouts.app')] #[Title('Student Detailed Information Sheets')] cla
     public array $selectedStudentIds = [];
     public bool $selectAll = false;
     public bool $includeDocuments = false;
+    public int $perPage = 15;
 
     public function mount(): void
     {
@@ -145,7 +146,12 @@ new #[Layout('layouts.app')] #[Title('Student Detailed Information Sheets')] cla
             return null;
         }
 
-        return StudentInformationSheetService::downloadPdf($this->selectedStudentIds, $this->includeDocuments);
+        try {
+            return StudentInformationSheetService::downloadPdf($this->selectedStudentIds, $this->includeDocuments);
+        } catch (\Throwable $e) {
+            Toast::dispatch($this, 'error', __('Failed to generate PDF: :msg', ['msg' => $e->getMessage()]));
+            return null;
+        }
     }
 
     #[Computed]
@@ -217,7 +223,12 @@ new #[Layout('layouts.app')] #[Title('Student Detailed Information Sheets')] cla
     #[Computed]
     public function candidateList()
     {
-        return $this->studentsQuery()->paginate(15);
+        return $this->studentsQuery()->paginate($this->perPage);
+    }
+
+    public function updatedPerPage(): void
+    {
+        $this->resetPage();
     }
 
     #[Computed]
@@ -227,7 +238,10 @@ new #[Layout('layouts.app')] #[Title('Student Detailed Information Sheets')] cla
             return collect();
         }
 
-        $students = User::whereIn('id', $this->selectedStudentIds)
+        // Cap on-screen Livewire DOM preview to first 15 sheets to keep UI responsive; PDF export includes all selected
+        $previewIds = array_slice($this->selectedStudentIds, 0, 15);
+
+        $students = User::whereIn('id', $previewIds)
             ->with([
                 'studentProfile',
                 'studentAddresses',
@@ -510,9 +524,60 @@ new #[Layout('layouts.app')] #[Title('Student Detailed Information Sheets')] cla
                     @endforelse
                 </div>
 
-                @if($this->candidateList->hasPages())
-                    <div class="pt-2 text-xs border-t border-border">
-                        {{ $this->candidateList->links(data: ['scrollTo' => false]) }}
+                @if($this->candidateList->total() > 0)
+                    <div class="pt-2.5 border-t border-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                        <div class="flex items-center gap-1.5">
+                            <select
+                                wire:model.live="perPage"
+                                aria-label="{{ __('Rows per page') }}"
+                                class="h-7 rounded-md border border-input bg-card px-1.5 text-[11px] text-foreground outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[2px] focus-visible:ring-ring/50"
+                            >
+                                @foreach ([10, 15, 25, 50, 100] as $option)
+                                    <option value="{{ $option }}">{{ $option }}</option>
+                                @endforeach
+                            </select>
+                            <span class="tabular-nums">
+                                {{ $this->candidateList->firstItem() }}–{{ $this->candidateList->lastItem() }} {{ __('of') }} {{ $this->candidateList->total() }}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            @if ($this->candidateList->onFirstPage())
+                                <button type="button" disabled class="flex h-7 w-7 items-center justify-center rounded-md border border-border opacity-40 cursor-not-allowed" aria-label="{{ __('Previous page') }}">
+                                    <x-icon name="chevron-left" class="h-3.5 w-3.5" />
+                                </button>
+                            @else
+                                <button
+                                    type="button"
+                                    wire:click="previousPage('{{ $this->candidateList->getPageName() }}')"
+                                    wire:loading.attr="disabled"
+                                    class="flex h-7 w-7 items-center justify-center rounded-md border border-border bg-card text-foreground hover:bg-secondary transition-colors cursor-pointer"
+                                    aria-label="{{ __('Previous page') }}"
+                                >
+                                    <x-icon name="chevron-left" class="h-3.5 w-3.5" />
+                                </button>
+                            @endif
+
+                            <span class="rounded-md bg-secondary/60 px-2 py-1 text-[11px] font-medium text-foreground tabular-nums">
+                                {{ $this->candidateList->currentPage() }} / {{ $this->candidateList->lastPage() }}
+                            </span>
+
+                            @if ($this->candidateList->hasMorePages())
+                                <button
+                                    type="button"
+                                    wire:click="nextPage('{{ $this->candidateList->getPageName() }}')"
+                                    wire:loading.attr="disabled"
+                                    class="flex h-7 w-7 items-center justify-center rounded-md border border-border bg-card text-foreground hover:bg-secondary transition-colors cursor-pointer"
+                                    aria-label="{{ __('Next page') }}"
+                                >
+                                    <x-icon name="chevron-right" class="h-3.5 w-3.5" />
+                                </button>
+                            @else
+                                <button type="button" disabled class="flex h-7 w-7 items-center justify-center rounded-md border border-border opacity-40 cursor-not-allowed" aria-label="{{ __('Next page') }}">
+                                    <x-icon name="chevron-right" class="h-3.5 w-3.5" />
+                                </button>
+                            @endif
+                        </div>
                     </div>
                 @endif
             </div>

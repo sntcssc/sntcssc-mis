@@ -270,6 +270,7 @@ Route::prefix('{current_team}')
         Route::livewire('attendance/reports', 'pages::admin.attendance.reports')->name('admin.attendance.reports')->middleware('can:attendance.view');
         Route::livewire('attendance/biometric', 'pages::admin.attendance.biometric')->name('admin.attendance.biometric')->middleware('can:attendance.biometric');
         Route::livewire('attendance/calendar', 'pages::admin.attendance.calendar')->name('admin.attendance.calendar')->middleware('can:attendance.settings');
+        Route::livewire('attendance/import', 'pages::admin.attendance.import')->name('admin.attendance.import')->middleware('can:attendance.import');
 
         // Dynamic Leave Management System (Staff & Students)
         Route::livewire('leaves', 'pages::admin.leaves.index')->name('admin.leaves.index')->middleware('can:leaves.view');
