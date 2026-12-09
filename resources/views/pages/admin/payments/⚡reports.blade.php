@@ -520,7 +520,7 @@ new #[Layout('layouts.app')] #[Title('Payment & Fee Collection Reports')] class 
             </div>
 
             <div>
-                <select wire:model.live="feeTypeFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Fee Type Filter" name="feeTypeFilter" wire:model.live="feeTypeFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Fee Heads / Types') }}</option>
                     @foreach($feeTypes as $ft)
                         <option value="{{ $ft->id }}">{{ $ft->name }} ({{ strtoupper($ft->code) }})</option>
@@ -529,7 +529,7 @@ new #[Layout('layouts.app')] #[Title('Payment & Fee Collection Reports')] class 
             </div>
 
             <div>
-                <select wire:model.live="monthFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Month Filter" name="monthFilter" wire:model.live="monthFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Billing Months') }}</option>
                     @for($m = 1; $m <= 12; $m++)
                         <option value="{{ $m }}">{{ \Carbon\Carbon::create(null, $m, 1)->format('F') }}</option>
@@ -538,7 +538,7 @@ new #[Layout('layouts.app')] #[Title('Payment & Fee Collection Reports')] class 
             </div>
 
             <div>
-                <select wire:model.live="yearFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Year Filter" name="yearFilter" wire:model.live="yearFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Billing Years') }}</option>
                     @foreach([2024, 2025, 2026, 2027, 2028] as $y)
                         <option value="{{ $y }}">{{ $y }}</option>
@@ -549,7 +549,7 @@ new #[Layout('layouts.app')] #[Title('Payment & Fee Collection Reports')] class 
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2 border-t border-border/60">
             <div>
-                <select wire:model.live="statusFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Payment Statuses') }}</option>
                     <option value="paid">{{ __('Paid (Full Clearance)') }}</option>
                     <option value="unpaid">{{ __('Unpaid (All Pending & Due)') }}</option>
@@ -559,7 +559,7 @@ new #[Layout('layouts.app')] #[Title('Payment & Fee Collection Reports')] class 
             </div>
 
             <div>
-                <select wire:model.live="courseFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Courses') }}</option>
                     @foreach($courses as $c)
                         <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -568,7 +568,7 @@ new #[Layout('layouts.app')] #[Title('Payment & Fee Collection Reports')] class 
             </div>
 
             <div>
-                <select wire:model.live="batchFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Batches') }}</option>
                     @foreach($batches as $b)
                         <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -577,7 +577,7 @@ new #[Layout('layouts.app')] #[Title('Payment & Fee Collection Reports')] class 
             </div>
 
             <div>
-                <select wire:model.live="sectionFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Section Filter" name="sectionFilter" wire:model.live="sectionFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Sections') }}</option>
                     @foreach($sections as $sec)
                         <option value="{{ $sec->id }}">{{ $sec->name }}</option>

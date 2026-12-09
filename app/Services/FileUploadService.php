@@ -75,18 +75,11 @@ class FileUploadService
 
             // Slugify original client filename (without extension) for readability
             $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
-            $originalSlug = Str::slug($originalName, '-');
-            // Limit to 40 chars to avoid overly long filenames
-            $originalSlug = Str::limit($originalSlug, 40, '');
+            $originalSlug = trim(Str::limit(Str::slug($originalName, '-'), 40, ''), '-');
 
-            $cleanPrefix = $prefix ? Str::slug($prefix, '_') : 'file';
-            $filename = sprintf(
-                '%s_%s_%s.%s',
-                $cleanPrefix,
-                $originalSlug,
-                now()->format('Ymd_His'),
-                $extension
-            );
+            $cleanPrefix = $prefix ? trim(Str::slug($prefix, '_'), '_') : 'file';
+            $parts = array_filter([$cleanPrefix, $originalSlug, now()->format('Ymd_His')], fn (string $part): bool => $part !== '');
+            $filename = implode('_', $parts).'.'.$extension;
 
             $path = $file->storeAs($folder, $filename, $targetDisk);
 

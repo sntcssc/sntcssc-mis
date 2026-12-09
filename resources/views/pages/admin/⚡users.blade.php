@@ -734,7 +734,7 @@ new #[Layout('layouts.app')] #[Title('Users Management')] class extends Componen
             {{-- Search input --}}
             <div class="relative lg:col-span-2">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search by name, email, URN, phone, roll, ID…') }}"
@@ -748,7 +748,7 @@ new #[Layout('layouts.app')] #[Title('Users Management')] class extends Componen
             </div>
 
             {{-- Role Filter --}}
-            <select
+            <select aria-label="Role Filter" name="roleFilter"
                 wire:model.live="roleFilter"
                 class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground"
             >
@@ -759,7 +759,7 @@ new #[Layout('layouts.app')] #[Title('Users Management')] class extends Componen
             </select>
 
             {{-- Status Filter --}}
-            <select
+            <select aria-label="Status Filter" name="statusFilter"
                 wire:model.live="statusFilter"
                 class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground"
             >
@@ -773,7 +773,7 @@ new #[Layout('layouts.app')] #[Title('Users Management')] class extends Componen
             </select>
 
             {{-- Trashed Filter --}}
-            <select
+            <select aria-label="Trashed Filter" name="trashedFilter"
                 wire:model.live="trashedFilter"
                 class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground"
             >
@@ -783,7 +783,7 @@ new #[Layout('layouts.app')] #[Title('Users Management')] class extends Componen
             </select>
 
             {{-- Per Page --}}
-            <select
+            <select aria-label="Per Page" name="perPage"
                 wire:model.live="perPage"
                 class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground"
             >
@@ -839,7 +839,7 @@ new #[Layout('layouts.app')] #[Title('Users Management')] class extends Componen
                 <thead>
                     <tr class="border-b border-border bg-muted/40 text-muted-foreground">
                         <th class="w-10 px-4 py-3 text-left">
-                            <input
+                            <input aria-label="Select All" name="selectAll"
                                 type="checkbox"
                                 wire:model.live="selectAll"
                                 class="rounded border-input text-primary focus:ring-ring cursor-pointer"
@@ -878,7 +878,7 @@ new #[Layout('layouts.app')] #[Title('Users Management')] class extends Componen
                     @forelse ($this->users as $u)
                         <tr class="hover:bg-secondary/30 transition-colors {{ $u->trashed() ? 'opacity-60 bg-muted/20' : '' }}" wire:key="usr-row-{{ $u->id }}">
                             <td class="px-4 py-3.5">
-                                <input
+                                <input aria-label="Selected User Ids" name="selectedUserIds"
                                     type="checkbox"
                                     value="{{ $u->id }}"
                                     wire:model.live="selectedUserIds"
@@ -1170,7 +1170,7 @@ new #[Layout('layouts.app')] #[Title('Users Management')] class extends Componen
                                     <x-icon name="upload" class="w-3.5 h-3.5" />
                                     {{ ($avatarFile || $editingUser?->avatar) ? __('Replace Photo') : __('Upload Photo') }}
                                 </span>
-                                <input type="file" wire:model="avatarFile" accept="image/png,image/jpeg,image/jpg,image/webp" class="sr-only" />
+                                <input name="avatarFile" type="file" wire:model="avatarFile" accept="image/png,image/jpeg,image/jpg,image/webp" class="sr-only" />
                             </label>
 
                             @if ($avatarFile)
@@ -1200,8 +1200,8 @@ new #[Layout('layouts.app')] #[Title('Users Management')] class extends Componen
                         <x-ui.input wire:model="form.email" :label="__('Email Address') .' *'" type="email" required :error="$errors->first('form.email')"/>
 
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Assigned Role') }} *</label>
-                            <select
+                            <label for="fld-pages-admin-users-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Assigned Role') }} *</label>
+                            <select id="fld-pages-admin-users-1" aria-label="Role" name="form.role"
                                 wire:model="form.role"
                                 class="mt-1 h-9 w-full rounded-md border {{ $errors->has('form.role') ? 'border-destructive' : 'border-input' }} bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:border-ring"
                             >
@@ -1221,8 +1221,8 @@ new #[Layout('layouts.app')] #[Title('Users Management')] class extends Componen
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Account Status') }} *</label>
-                            <select
+                            <label for="fld-pages-admin-users-2" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Account Status') }} *</label>
+                            <select id="fld-pages-admin-users-2" aria-label="Status" name="form.status"
                                 wire:model="form.status"
                                 class="mt-1 h-9 w-full rounded-md border {{ $errors->has('form.status') ? 'border-destructive' : 'border-input' }} bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:border-ring"
                             >
@@ -1532,8 +1532,8 @@ new #[Layout('layouts.app')] #[Title('Users Management')] class extends Componen
             </div>
 
             <div class="space-y-2">
-                <label class="text-xs font-semibold text-foreground">{{ __('Select CSV or Excel File (.csv, .xlsx)') }} *</label>
-                <input
+                <label for="fld-pages-admin-users-3" class="text-xs font-semibold text-foreground">{{ __('Select CSV or Excel File (.csv, .xlsx)') }} *</label>
+                <input id="fld-pages-admin-users-3" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"

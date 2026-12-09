@@ -209,7 +209,7 @@ new #[Layout('layouts.app')] #[Title('My UPSC Mock Interviews')] class extends C
         <!-- Search Bar -->
         <div class="relative w-full md:w-64">
             <x-icon name="search" class="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground"/>
-            <input
+            <input aria-label="Search" name="search"
                 type="text"
                 wire:model.live.debounce.300ms="search"
                 placeholder="{{ __('Search session or date...') }}"

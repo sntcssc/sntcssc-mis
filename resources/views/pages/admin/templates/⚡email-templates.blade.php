@@ -358,7 +358,7 @@ new #[Layout('layouts.app')] #[Title('Email Templates Management')] class extend
         <div class="flex items-center gap-2.5 w-full lg:w-auto">
             <div class="relative flex-1 sm:w-64">
                 <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search templates...') }}"
@@ -550,10 +550,10 @@ new #[Layout('layouts.app')] #[Title('Email Templates Management')] class extend
                         </div>
 
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5">
+                            <label for="fld-pages-admin-templates-email-temp-1" class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5">
                                 {{ __('Email Body (HTML / Responsive Markup)') }} *
                             </label>
-                            <textarea
+                            <textarea id="fld-pages-admin-templates-email-temp-1" aria-label="<p>Hello {name}, your code is {otp}</p>" name="form.body"
                                 wire:model="form.body"
                                 rows="8"
                                 placeholder="<p>Hello {name}, your code is {otp}</p>"
@@ -651,8 +651,8 @@ new #[Layout('layouts.app')] #[Title('Email Templates Management')] class extend
                             <div class="grid grid-cols-2 gap-2">
                                 @foreach ($testVariables as $key => $val)
                                     <div>
-                                        <label class="text-[11px] font-mono text-muted-foreground">{ {{ $key }} }</label>
-                                        <input
+                                        <label for="fld-pages-admin-templates-email-temp-2-{{ $loop->index }}" class="text-[11px] font-mono text-muted-foreground">{ {{ $key }} }</label>
+                                        <input id="fld-pages-admin-templates-email-temp-2-{{ $loop->index }}" aria-label="Key" name="testVariables.____key___"
                                             type="text"
                                             wire:model="testVariables.{{ $key }}"
                                             class="h-8 w-full rounded border border-input bg-transparent px-2 text-xs outline-none"

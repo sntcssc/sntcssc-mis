@@ -459,7 +459,7 @@ new #[Layout('layouts.app')] #[Title('Profile Correction Requests')] class exten
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
             <div class="relative">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search request #, student name, ID...') }}"
@@ -473,7 +473,7 @@ new #[Layout('layouts.app')] #[Title('Profile Correction Requests')] class exten
             </div>
 
             <div>
-                <select wire:model.live="statusFilter" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                     <option value="">{{ __('All Statuses') }}</option>
                     <option value="pending">{{ __('Pending Review') }}</option>
                     <option value="approved">{{ __('Approved') }}</option>
@@ -482,7 +482,7 @@ new #[Layout('layouts.app')] #[Title('Profile Correction Requests')] class exten
             </div>
 
             <div>
-                <select wire:model.live="sectionFilter" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                <select aria-label="Section Filter" name="sectionFilter" wire:model.live="sectionFilter" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                     <option value="">{{ __('All Sections') }}</option>
                     <option value="account">{{ __('1. Account & Identity') }}</option>
                     <option value="profile">{{ __('2. Profile & Family') }}</option>
@@ -629,7 +629,7 @@ new #[Layout('layouts.app')] #[Title('Profile Correction Requests')] class exten
                             <x-icon name="paperclip" class="w-4 h-4 text-primary" />
                             <span class="font-medium text-foreground">{{ __('Supporting Document / Proof Attached') }}</span>
                         </div>
-                        <a href="{{ Storage::url($reviewingRequest->document_proof) }}" target="_blank" class="inline-flex items-center gap-1 text-primary hover:underline font-semibold">
+                        <a href="{{ \App\Services\FileUploadService::url($reviewingRequest->document_proof) }}" target="_blank" class="inline-flex items-center gap-1 text-primary hover:underline font-semibold">
                             <x-icon name="external-link" class="w-3.5 h-3.5" />
                             {{ __('View / Download Proof') }}
                         </a>
@@ -676,8 +676,8 @@ new #[Layout('layouts.app')] #[Title('Profile Correction Requests')] class exten
 
                 <!-- Admin Notes -->
                 <div class="space-y-1.5">
-                    <label class="text-xs font-medium text-foreground">{{ __('Administrator Notes / Decision Reason') }}</label>
-                    <textarea
+                    <label for="fld-pages-admin-profile-requests-1" class="text-xs font-medium text-foreground">{{ __('Administrator Notes / Decision Reason') }}</label>
+                    <textarea id="fld-pages-admin-profile-requests-1" aria-label="Admin Notes" name="adminNotes"
                         wire:model="adminNotes"
                         rows="3"
                         placeholder="{{ __('Required for rejection; optional for approval...') }}"

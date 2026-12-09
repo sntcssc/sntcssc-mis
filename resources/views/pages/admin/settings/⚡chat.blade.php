@@ -340,10 +340,10 @@ new #[Layout('layouts.app')] #[Title('Live Chat & WebRTC Call Settings')] class 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Chat Transport Mode -->
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <label for="fld-pages-admin-settings-chat-1" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Chat Realtime Driver') }}
                 </label>
-                <select wire:model.live="form.transport_driver" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <select id="fld-pages-admin-settings-chat-1" aria-label="Transport Driver" name="form.transport_driver" wire:model.live="form.transport_driver" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="hybrid">{{ __('Hybrid (Reverb WebSockets + Fallback Polling)') }}</option>
                     <option value="polling">{{ __('Livewire Polling Only (wire:poll.3s)') }}</option>
                     <option value="broadcasting">{{ __('Broadcasting / Reverb WebSockets Only') }}</option>
@@ -355,10 +355,10 @@ new #[Layout('layouts.app')] #[Title('Live Chat & WebRTC Call Settings')] class 
 
             <!-- Polling Heartbeat Rate -->
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <label for="fld-pages-admin-settings-chat-2" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Polling Heartbeat Rate') }}
                 </label>
-                <select wire:model.live="form.poll_interval" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <select id="fld-pages-admin-settings-chat-2" aria-label="Poll Interval" name="form.poll_interval" wire:model.live="form.poll_interval" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="3s">3 {{ __('Seconds (Recommended / Fast Realtime)') }}</option>
                     <option value="5s">5 {{ __('Seconds') }}</option>
                     <option value="10s">10 {{ __('Seconds') }}</option>
@@ -371,10 +371,10 @@ new #[Layout('layouts.app')] #[Title('Live Chat & WebRTC Call Settings')] class 
 
             <!-- WebRTC Signaling Driver -->
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <label for="fld-pages-admin-settings-chat-3" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('WebRTC Signaling Driver') }}
                 </label>
-                <select wire:model.live="form.webrtc_signaling_driver" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <select id="fld-pages-admin-settings-chat-3" aria-label="Webrtc Signaling Driver" name="form.webrtc_signaling_driver" wire:model.live="form.webrtc_signaling_driver" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="reverb">{{ __('Laravel Reverb / WebSockets (Instant Peer Handshake)') }}</option>
                     <option value="internal_poll">{{ __('Internal Database / Polling Exchange (No 3rd Party)') }}</option>
                 </select>
@@ -413,32 +413,32 @@ new #[Layout('layouts.app')] #[Title('Live Chat & WebRTC Call Settings')] class 
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('STUN Server URL') }}
-                </label>
+                </span>
                 <x-ui.input wire:model="form.webrtc_stun_server" placeholder="stun:stun.l.google.com:19302" />
                 <p class="text-[11px] text-muted-foreground mt-1">{{ __('Public free STUN for NAT discovery.') }}</p>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('TURN Server URL (Optional)') }}
-                </label>
+                </span>
                 <x-ui.input wire:model="form.webrtc_turn_server" placeholder="turn:turn.yourdomain.com:3478" />
                 <p class="text-[11px] text-muted-foreground mt-1">{{ __('Relay server for restrictive firewalls.') }}</p>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('TURN Username') }}
-                </label>
+                </span>
                 <x-ui.input wire:model="form.webrtc_turn_username" placeholder="turnuser" />
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('TURN Credential / Password') }}
-                </label>
+                </span>
                 <x-ui.input type="password" wire:model="form.webrtc_turn_credential" placeholder="Password" />
             </div>
         </div>
@@ -458,24 +458,24 @@ new #[Layout('layouts.app')] #[Title('Live Chat & WebRTC Call Settings')] class 
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Max Attachment Size (MB)') }}
-                </label>
+                </span>
                 <x-ui.input type="number" wire:model="form.max_file_size_mb" min="1" max="100" />
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Message Edit Time Limit (Minutes)') }}
-                </label>
+                </span>
                 <x-ui.input type="number" wire:model="form.edit_time_limit_minutes" min="0" max="1440" />
                 <p class="text-[11px] text-muted-foreground mt-1">{{ __('Set 0 for unlimited edit window.') }}</p>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Allowed Attachment Formats') }}
-                </label>
+                </span>
                 <x-ui.input wire:model="form.allowed_file_types" />
                 <p class="text-[11px] text-muted-foreground mt-1">{{ __('Comma-separated extension list.') }}</p>
             </div>

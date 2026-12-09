@@ -420,7 +420,7 @@ new #[Layout('layouts.app')] #[Title('Library Overdue & Penalties Desk')] class 
     <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col sm:flex-row items-center gap-3">
         <div class="relative flex-1 w-full">
             <x-icon name="magnifying-glass" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
+            <input aria-label="Search" name="search"
                 type="text"
                 wire:model.live.debounce.300ms="search"
                 placeholder="{{ __('Search by fine #, member name, card #, or book title...') }}"
@@ -429,7 +429,7 @@ new #[Layout('layouts.app')] #[Title('Library Overdue & Penalties Desk')] class 
         </div>
 
         <div class="flex items-center gap-2 w-full sm:w-auto">
-            <select
+            <select aria-label="Type Filter" name="typeFilter"
                 wire:model.live="typeFilter"
                 class="w-full sm:w-36 px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-amber-500"
             >
@@ -440,7 +440,7 @@ new #[Layout('layouts.app')] #[Title('Library Overdue & Penalties Desk')] class 
                 <option value="manual">{{ __('Manual') }}</option>
             </select>
 
-            <select
+            <select aria-label="Status Filter" name="statusFilter"
                 wire:model.live="statusFilter"
                 class="w-full sm:w-36 px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-amber-500"
             >
@@ -600,10 +600,10 @@ new #[Layout('layouts.app')] #[Title('Library Overdue & Penalties Desk')] class 
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-admin-library-fines-1" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Collection Amount (₹) *') }}
                         </label>
-                        <input
+                        <input id="fld-pages-admin-library-fines-1" aria-label="Payment Amount" name="paymentAmount"
                             type="number"
                             step="0.01"
                             wire:model="paymentAmount"
@@ -612,10 +612,10 @@ new #[Layout('layouts.app')] #[Title('Library Overdue & Penalties Desk')] class 
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-admin-library-fines-2" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Payment Channel *') }}
                         </label>
-                        <select
+                        <select id="fld-pages-admin-library-fines-2" aria-label="Payment Method" name="paymentMethod"
                             wire:model="paymentMethod"
                             class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-emerald-500"
                         >
@@ -626,10 +626,10 @@ new #[Layout('layouts.app')] #[Title('Library Overdue & Penalties Desk')] class 
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-admin-library-fines-3" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Transaction Reference / Receipt No') }}
                         </label>
-                        <input
+                        <input id="fld-pages-admin-library-fines-3" aria-label="Payment Reference" name="paymentReference"
                             type="text"
                             wire:model="paymentReference"
                             placeholder="{{ __('e.g., UPI Ref / Manual Receipt #') }}"
@@ -680,10 +680,10 @@ new #[Layout('layouts.app')] #[Title('Library Overdue & Penalties Desk')] class 
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-admin-library-fines-4" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Waiver Amount (₹) *') }}
                         </label>
-                        <input
+                        <input id="fld-pages-admin-library-fines-4" aria-label="Waive Amount" name="waiveAmount"
                             type="number"
                             step="0.01"
                             wire:model="waiveAmount"
@@ -692,10 +692,10 @@ new #[Layout('layouts.app')] #[Title('Library Overdue & Penalties Desk')] class 
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-admin-library-fines-5" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Mandatory Justification / Waiver Reason *') }}
                         </label>
-                        <textarea
+                        <textarea id="fld-pages-admin-library-fines-5" aria-label="Waiver Reason" name="waiverReason"
                             wire:model="waiverReason"
                             rows="2"
                             placeholder="{{ __('State approved reason e.g., authorized by Principal due to medical leave...') }}"
@@ -741,9 +741,9 @@ new #[Layout('layouts.app')] #[Title('Library Overdue & Penalties Desk')] class 
 
                 <div class="p-6 space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <span class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Select Member *') }}
-                        </label>
+                        </span>
                         @if($penaltyMember)
                             <div class="p-3 rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/50 dark:bg-amber-950/20 flex items-center justify-between">
                                 <div>
@@ -756,7 +756,7 @@ new #[Layout('layouts.app')] #[Title('Library Overdue & Penalties Desk')] class 
                             </div>
                         @else
                             <div class="relative">
-                                <input
+                                <input aria-label="Member Search Query" name="memberSearchQuery"
                                     type="text"
                                     wire:model.live.debounce.300ms="memberSearchQuery"
                                     placeholder="{{ __('Type member name or card number...') }}"
@@ -782,10 +782,10 @@ new #[Layout('layouts.app')] #[Title('Library Overdue & Penalties Desk')] class 
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                            <label for="fld-pages-admin-library-fines-6" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                 {{ __('Penalty Type *') }}
                             </label>
-                            <select
+                            <select id="fld-pages-admin-library-fines-6" aria-label="Penalty Type" name="penaltyType"
                                 wire:model="penaltyType"
                                 class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-amber-500"
                             >
@@ -797,10 +797,10 @@ new #[Layout('layouts.app')] #[Title('Library Overdue & Penalties Desk')] class 
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                            <label for="fld-pages-admin-library-fines-7" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                 {{ __('Amount (₹) *') }}
                             </label>
-                            <input
+                            <input id="fld-pages-admin-library-fines-7" aria-label="Penalty Amount" name="penaltyAmount"
                                 type="number"
                                 step="0.01"
                                 wire:model="penaltyAmount"
@@ -810,10 +810,10 @@ new #[Layout('layouts.app')] #[Title('Library Overdue & Penalties Desk')] class 
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-admin-library-fines-8" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Reason & Description *') }}
                         </label>
-                        <textarea
+                        <textarea id="fld-pages-admin-library-fines-8" aria-label="Penalty Reason" name="penaltyReason"
                             wire:model="penaltyReason"
                             rows="2"
                             placeholder="{{ __('Specify reason, e.g., spine torn, pages missing, water damage...') }}"

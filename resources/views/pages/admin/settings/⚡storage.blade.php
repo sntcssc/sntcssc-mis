@@ -557,10 +557,10 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {{-- Default Storage Disk Selector --}}
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-medium text-foreground mb-1.5">
+                        <label for="fld-pages-admin-settings-storage-1" class="block text-xs font-medium text-foreground mb-1.5">
                             {{ __('Default Storage Disk') }} <span class="text-rose-500">*</span>
                         </label>
-                        <select
+                        <select id="fld-pages-admin-settings-storage-1" aria-label="Default Disk" name="form.default_disk"
                             wire:model.defer="form.default_disk"
                             class="w-full text-xs rounded-lg border-border bg-background px-3 py-2 text-foreground focus:ring-1 focus:ring-primary focus:border-primary shadow-xs"
                         >
@@ -576,11 +576,11 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
 
                     {{-- Target Bucket Name --}}
                     <div>
-                        <label class="block text-xs font-medium text-foreground mb-1.5">
+                        <label for="fld-pages-admin-settings-storage-2" class="block text-xs font-medium text-foreground mb-1.5">
                             {{ __('Target S3 Bucket Name') }} <span class="text-rose-500">*</span>
                         </label>
                         <div class="relative">
-                            <input
+                            <input id="fld-pages-admin-settings-storage-2" aria-label="e.g. sntcssc-production-storage" name="form.s3_bucket"
                                 type="text"
                                 wire:model.defer="form.s3_bucket"
                                 placeholder="e.g. sntcssc-production-storage"
@@ -592,14 +592,14 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
 
                     {{-- Region Selector --}}
                     <div>
-                        <label class="block text-xs font-medium text-foreground mb-1.5">
+                        <label for="fld-pages-admin-settings-storage-3" class="block text-xs font-medium text-foreground mb-1.5">
                             {{ __('Datacenter / Region') }} <span class="text-rose-500">*</span>
                         </label>
                         @php
                             $currentPreset = $this->providerPresets[$form['provider']] ?? null;
                             $regions = $currentPreset['regions'] ?? ['us-east-1' => 'US East (N. Virginia)'];
                         @endphp
-                        <input
+                        <input id="fld-pages-admin-settings-storage-3" aria-label="e.g. ap-south-1, us-east-1, auto" name="form.s3_region"
                             type="text"
                             wire:model.defer="form.s3_region"
                             list="provider-regions-list"
@@ -616,10 +616,10 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
 
                     {{-- Access Key ID --}}
                     <div>
-                        <label class="block text-xs font-medium text-foreground mb-1.5">
+                        <label for="fld-pages-admin-settings-storage-4" class="block text-xs font-medium text-foreground mb-1.5">
                             {{ __('Access Key ID') }}
                         </label>
-                        <input
+                        <input id="fld-pages-admin-settings-storage-4" aria-label="e.g. AKIAIOSFODNN7EXAMPLE" name="form.s3_key"
                             type="text"
                             wire:model.defer="form.s3_key"
                             placeholder="e.g. AKIAIOSFODNN7EXAMPLE"
@@ -631,7 +631,7 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
                     {{-- Secret Access Key --}}
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label class="block text-xs font-medium text-foreground">
+                            <label for="fld-pages-admin-settings-storage-5" class="block text-xs font-medium text-foreground">
                                 {{ __('Secret Access Key') }}
                             </label>
                             @if($this->isSecretConfigured)
@@ -642,7 +642,7 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
                             @endif
                         </div>
                         <div class="relative">
-                            <input
+                            <input id="fld-pages-admin-settings-storage-5" aria-label="S3 Secret" name="form.s3_secret"
                                 type="{{ $revealSecret ? 'text' : 'password' }}"
                                 wire:model.defer="form.s3_secret"
                                 placeholder="{{ $this->isSecretConfigured ? '•••••••••••••••••••••••• (Leave blank to keep existing)' : 'Enter Secret Access Key' }}"
@@ -662,11 +662,11 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
 
                     {{-- Custom Endpoint URL (MinIO / R2 / Wasabi / DO Spaces) --}}
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-medium text-foreground mb-1.5">
+                        <label for="fld-pages-admin-settings-storage-6" class="block text-xs font-medium text-foreground mb-1.5">
                             {{ __('Custom Storage Endpoint URL') }}
                             <span class="text-muted-foreground font-normal">({{ __('Required for MinIO, Cloudflare R2, Wasabi, and DigitalOcean Spaces') }})</span>
                         </label>
-                        <input
+                        <input id="fld-pages-admin-settings-storage-6" aria-label="S3 Endpoint" name="form.s3_endpoint"
                             type="url"
                             wire:model.defer="form.s3_endpoint"
                             placeholder="{{ $currentPreset['endpoint_placeholder'] ?? 'https://s3.amazonaws.com' }}"
@@ -680,11 +680,11 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
 
                     {{-- Custom Public / CDN Domain URL --}}
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-medium text-foreground mb-1.5">
+                        <label for="fld-pages-admin-settings-storage-7" class="block text-xs font-medium text-foreground mb-1.5">
                             {{ __('Custom Public / CDN Domain URL') }}
                             <span class="text-muted-foreground font-normal">({{ __('Optional CloudFront / Cloudflare custom domain') }})</span>
                         </label>
-                        <input
+                        <input id="fld-pages-admin-settings-storage-7" aria-label="S3 Url" name="form.s3_url"
                             type="url"
                             wire:model.defer="form.s3_url"
                             placeholder="{{ $currentPreset['url_placeholder'] ?? 'https://cdn.yourdomain.com' }}"
@@ -705,7 +705,7 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
                             </span>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" wire:model.defer="form.s3_use_path_style_endpoint" class="sr-only peer">
+                            <input name="form.s3_use_path_style_endpoint" type="checkbox" wire:model.defer="form.s3_use_path_style_endpoint" class="sr-only peer">
                             <div class="w-9 h-5 bg-muted peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
                         </label>
                     </div>
@@ -719,7 +719,7 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
                             </span>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" wire:model.defer="form.auto_backup_to_s3" class="sr-only peer">
+                            <input name="form.auto_backup_to_s3" type="checkbox" wire:model.defer="form.auto_backup_to_s3" class="sr-only peer">
                             <div class="w-9 h-5 bg-muted peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
                         </label>
                     </div>
@@ -738,11 +738,11 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
 
                 {{-- Max Upload Size --}}
                 <div>
-                    <label class="block text-xs font-medium text-foreground mb-1.5">
+                    <label for="fld-pages-admin-settings-storage-8" class="block text-xs font-medium text-foreground mb-1.5">
                         {{ __('Max File Size Limit (MB)') }}
                     </label>
                     <div class="relative">
-                        <input
+                        <input id="fld-pages-admin-settings-storage-8" aria-label="Max Upload Size Mb" name="form.max_upload_size_mb"
                             type="number"
                             min="1"
                             max="500"
@@ -758,10 +758,10 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
 
                 {{-- Default Upload Visibility --}}
                 <div>
-                    <label class="block text-xs font-medium text-foreground mb-1.5">
+                    <label for="fld-pages-admin-settings-storage-9" class="block text-xs font-medium text-foreground mb-1.5">
                         {{ __('Default File Visibility') }}
                     </label>
-                    <select
+                    <select id="fld-pages-admin-settings-storage-9" aria-label="S3 Visibility" name="form.s3_visibility"
                         wire:model.defer="form.s3_visibility"
                         class="w-full text-xs rounded-lg border-border bg-background px-3 py-2 text-foreground focus:ring-1 focus:ring-primary focus:border-primary shadow-xs"
                     >
@@ -772,10 +772,10 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
 
                 {{-- Allowed File Extensions --}}
                 <div>
-                    <label class="block text-xs font-medium text-foreground mb-1.5">
+                    <label for="fld-pages-admin-settings-storage-10" class="block text-xs font-medium text-foreground mb-1.5">
                         {{ __('Allowed File Extensions (Comma-separated)') }}
                     </label>
-                    <textarea
+                    <textarea id="fld-pages-admin-settings-storage-10" aria-label="Allowed File Types" name="form.allowed_file_types"
                         rows="3"
                         wire:model.defer="form.allowed_file_types"
                         class="w-full text-xs font-mono rounded-lg border-border bg-background px-3 py-2 text-foreground focus:ring-1 focus:ring-primary focus:border-primary shadow-xs leading-relaxed"
@@ -848,7 +848,7 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
 
                 {{-- Search Filter --}}
                 <div class="relative w-48">
-                    <input
+                    <input aria-label="Explorer Search" name="explorerSearch"
                         type="text"
                         wire:model.live.debounce.300ms="explorerSearch"
                         placeholder="{{ __('Search files...') }}"
@@ -871,13 +871,43 @@ new #[Layout('layouts.app')] #[Title('Storage & S3 Cloud Settings')] class exten
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 w-full sm:w-auto">
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
                 <input
+                    id="test-upload-file-input"
+                    aria-label="Test Upload File"
+                    name="testUploadFile"
                     type="file"
                     wire:model="testUploadFile"
-                    class="text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90 cursor-pointer"
+                    class="sr-only"
                 />
+
+                <label
+                    for="test-upload-file-input"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-background hover:bg-muted text-xs font-medium text-foreground cursor-pointer transition-colors shadow-xs"
+                >
+                    <x-icon name="paperclip" class="h-3.5 w-3.5 text-muted-foreground"/>
+                    <span>{{ $testUploadFile ? __('Change File') : __('Choose File') }}</span>
+                </label>
+
+                <span wire:loading wire:target="testUploadFile" class="inline-flex items-center gap-1.5 text-xs text-primary font-medium">
+                    <x-icon name="refresh-cw" class="h-3.5 w-3.5 animate-spin"/>
+                    {{ __('Preparing...') }}
+                </span>
+
                 @if($testUploadFile)
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border bg-background text-xs max-w-[220px]" title="{{ $testUploadFile->getClientOriginalName() }}">
+                        <x-icon name="file-text" class="h-3.5 w-3.5 text-primary shrink-0"/>
+                        <span class="truncate font-medium text-foreground">{{ $testUploadFile->getClientOriginalName() }}</span>
+                        <button
+                            type="button"
+                            wire:click="$set('testUploadFile', null)"
+                            class="text-muted-foreground hover:text-foreground shrink-0 ml-0.5"
+                            title="{{ __('Clear selected file') }}"
+                        >
+                            <x-icon name="x" class="h-3 w-3"/>
+                        </button>
+                    </div>
+
                     <x-ui.button
                         size="sm"
                         variant="primary"

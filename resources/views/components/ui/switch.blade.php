@@ -4,11 +4,16 @@
     'description' => null,
 ])
 
+@php
+    $wireModel = $attributes->wire('model')->value();
+    $resolvedName = $attributes->get('name') ?: ($wireModel ?: 'switch-field');
+@endphp
+
 <label class="flex items-start gap-3 cursor-pointer select-none" {{ $attributes->only(['data-test']) }}>
     <span class="relative inline-flex items-center">
         <input
             type="checkbox"
-            {{ $attributes->except(['data-test'])->merge(['class' => 'peer sr-only']) }}
+            {{ $attributes->except(['data-test'])->merge(['name' => $resolvedName, 'class' => 'peer sr-only']) }}
             @checked($checked)
         />
         <span

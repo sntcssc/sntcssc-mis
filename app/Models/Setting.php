@@ -284,6 +284,14 @@ class Setting extends Model
     }
 
     /**
+     * Determine whether the global Teams & Workspace Switching feature is enabled.
+     */
+    public static function teamsEnabled(): bool
+    {
+        return (bool) static::get('system.teams_enabled', true);
+    }
+
+    /**
      * Resolve the application name.
      */
     public static function appName(): string

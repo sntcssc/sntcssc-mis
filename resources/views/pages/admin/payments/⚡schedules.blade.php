@@ -308,14 +308,14 @@ new #[Layout('layouts.app')] #[Title('Fee Schedules & Billing Timelines')] class
                 placeholder="{{ __('Search schedules by title or reference #...') }}"
             />
 
-            <select wire:model.live="batchFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+            <select aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                 <option value="all">{{ __('All Batches') }}</option>
                 @foreach($batches as $b)
                     <option value="{{ $b->id }}">{{ $b->name }}</option>
                 @endforeach
             </select>
 
-            <select wire:model.live="courseFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+            <select aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                 <option value="all">{{ __('All Courses') }}</option>
                 @foreach($courses as $c)
                     <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
@@ -440,8 +440,8 @@ new #[Layout('layouts.app')] #[Title('Fee Schedules & Billing Timelines')] class
                 <div class="space-y-4 text-xs">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-medium text-foreground mb-1">{{ __('Academic Batch') }} *</label>
-                            <select wire:model.live="selectedBatchId" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                            <label for="fld-pages-admin-payments-schedules-1" class="block font-medium text-foreground mb-1">{{ __('Academic Batch') }} *</label>
+                            <select id="fld-pages-admin-payments-schedules-1" aria-label="Selected Batch Id" name="selectedBatchId" wire:model.live="selectedBatchId" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                                 @foreach($batches as $b)
                                     <option value="{{ $b->id }}">{{ $b->name }} ({{ $b->academic_year }})</option>
                                 @endforeach
@@ -449,8 +449,8 @@ new #[Layout('layouts.app')] #[Title('Fee Schedules & Billing Timelines')] class
                         </div>
 
                         <div>
-                            <label class="block font-medium text-foreground mb-1">{{ __('Target Course') }} *</label>
-                            <select wire:model.live="selectedCourseId" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                            <label for="fld-pages-admin-payments-schedules-2" class="block font-medium text-foreground mb-1">{{ __('Target Course') }} *</label>
+                            <select id="fld-pages-admin-payments-schedules-2" aria-label="Selected Course Id" name="selectedCourseId" wire:model.live="selectedCourseId" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                                 @foreach($courses as $c)
                                     <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
                                 @endforeach
@@ -460,8 +460,8 @@ new #[Layout('layouts.app')] #[Title('Fee Schedules & Billing Timelines')] class
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <label class="block font-medium text-foreground mb-1">{{ __('Fee Type') }} *</label>
-                            <select wire:model.live="selectedFeeTypeId" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                            <label for="fld-pages-admin-payments-schedules-3" class="block font-medium text-foreground mb-1">{{ __('Fee Type') }} *</label>
+                            <select id="fld-pages-admin-payments-schedules-3" aria-label="Selected Fee Type Id" name="selectedFeeTypeId" wire:model.live="selectedFeeTypeId" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                                 @foreach($feeTypes as $ft)
                                     <option value="{{ $ft->id }}">{{ $ft->name }}</option>
                                 @endforeach
@@ -469,8 +469,8 @@ new #[Layout('layouts.app')] #[Title('Fee Schedules & Billing Timelines')] class
                         </div>
 
                         <div>
-                            <label class="block font-medium text-foreground mb-1">{{ __('Billing Month') }}</label>
-                            <select wire:model.live="periodMonth" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                            <label for="fld-pages-admin-payments-schedules-4" class="block font-medium text-foreground mb-1">{{ __('Billing Month') }}</label>
+                            <select id="fld-pages-admin-payments-schedules-4" aria-label="Period Month" name="periodMonth" wire:model.live="periodMonth" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                                 <option value="">{{ __('None / One-Time') }}</option>
                                 @for($m = 1; $m <= 12; $m++)
                                     <option value="{{ $m }}">{{ \Carbon\Carbon::create(null, $m, 1)->format('F') }}</option>
@@ -580,7 +580,7 @@ new #[Layout('layouts.app')] #[Title('Fee Schedules & Billing Timelines')] class
                     <p class="text-muted-foreground">{{ __('Send automated reminders to all unpaid students under this schedule across selected channels:') }}</p>
 
                     <label class="flex items-center gap-2 p-2 rounded-lg border border-border hover:bg-muted/40 cursor-pointer">
-                        <input type="checkbox" wire:model="reminderChannels" value="database" class="rounded border-border text-primary focus:ring-primary"/>
+                        <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="database" class="rounded border-border text-primary focus:ring-primary"/>
                         <div>
                             <div class="font-medium text-foreground">{{ __('In-App Notification') }}</div>
                             <div class="text-[11px] text-muted-foreground">{{ __('Displays banner and notification bell alert on student portal') }}</div>
@@ -588,7 +588,7 @@ new #[Layout('layouts.app')] #[Title('Fee Schedules & Billing Timelines')] class
                     </label>
 
                     <label class="flex items-center gap-2 p-2 rounded-lg border border-border hover:bg-muted/40 cursor-pointer">
-                        <input type="checkbox" wire:model="reminderChannels" value="email" class="rounded border-border text-primary focus:ring-primary"/>
+                        <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="email" class="rounded border-border text-primary focus:ring-primary"/>
                         <div>
                             <div class="font-medium text-foreground">{{ __('Institutional Email Alert') }}</div>
                             <div class="text-[11px] text-muted-foreground">{{ __('Dispatches personalized email with invoice balance') }}</div>
@@ -596,7 +596,7 @@ new #[Layout('layouts.app')] #[Title('Fee Schedules & Billing Timelines')] class
                     </label>
 
                     <label class="flex items-center gap-2 p-2 rounded-lg border border-border hover:bg-muted/40 cursor-pointer">
-                        <input type="checkbox" wire:model="reminderChannels" value="sms" class="rounded border-border text-primary focus:ring-primary"/>
+                        <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="sms" class="rounded border-border text-primary focus:ring-primary"/>
                         <div>
                             <div class="font-medium text-foreground">{{ __('Mobile SMS Alert') }}</div>
                             <div class="text-[11px] text-muted-foreground">{{ __('Sends concise SMS notice to registered phone numbers') }}</div>
@@ -604,7 +604,7 @@ new #[Layout('layouts.app')] #[Title('Fee Schedules & Billing Timelines')] class
                     </label>
 
                     <label class="flex items-center gap-2 p-2 rounded-lg border border-border hover:bg-muted/40 cursor-pointer">
-                        <input type="checkbox" wire:model="reminderChannels" value="whatsapp" class="rounded border-border text-primary focus:ring-primary"/>
+                        <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="whatsapp" class="rounded border-border text-primary focus:ring-primary"/>
                         <div>
                             <div class="font-medium text-foreground">{{ __('WhatsApp Alert') }}</div>
                             <div class="text-[11px] text-muted-foreground">{{ __('Routes fee alert via WhatsApp template') }}</div>

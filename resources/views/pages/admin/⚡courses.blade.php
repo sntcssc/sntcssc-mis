@@ -488,7 +488,7 @@ new #[Layout('layouts.app')] #[Title('Course Management')] class extends Compone
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
             <div class="relative">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search courses by name, code...') }}"
@@ -501,20 +501,20 @@ new #[Layout('layouts.app')] #[Title('Course Management')] class extends Compone
                 @endif
             </div>
 
-            <select wire:model.live="categoryFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Category Filter" name="categoryFilter" wire:model.live="categoryFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Categories') }}</option>
                 @foreach($this->categories as $key => $label)
                     <option value="{{ $key }}">{{ $label }}</option>
                 @endforeach
             </select>
 
-            <select wire:model.live="sectionsFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Sections Filter" name="sectionsFilter" wire:model.live="sectionsFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Formats') }}</option>
                 <option value="yes">{{ __('With Sections (e.g. CC)') }}</option>
                 <option value="no">{{ __('Without Sections') }}</option>
             </select>
 
-            <select wire:model.live="admitOnceFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Admit Once Filter" name="admitOnceFilter" wire:model.live="admitOnceFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Policies') }}</option>
                 <option value="yes">{{ __('Admit Once Only') }}</option>
                 <option value="no">{{ __('Re-enrollment Permitted') }}</option>
@@ -722,8 +722,8 @@ new #[Layout('layouts.app')] #[Title('Course Management')] class extends Compone
                 />
 
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Category *') }}</label>
-                    <select wire:model="form.category" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                    <label for="fld-pages-admin-courses-1" class="text-xs font-semibold text-foreground">{{ __('Category *') }}</label>
+                    <select id="fld-pages-admin-courses-1" aria-label="Category" name="form.category" wire:model="form.category" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                         @foreach($this->categories as $k => $lbl)
                             <option value="{{ $k }}">{{ $lbl }}</option>
                         @endforeach
@@ -731,8 +731,8 @@ new #[Layout('layouts.app')] #[Title('Course Management')] class extends Compone
                 </div>
 
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Fee Schedule *') }}</label>
-                    <select wire:model.live="form.fee_type" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                    <label for="fld-pages-admin-courses-2" class="text-xs font-semibold text-foreground">{{ __('Fee Schedule *') }}</label>
+                    <select id="fld-pages-admin-courses-2" aria-label="Fee Type" name="form.fee_type" wire:model.live="form.fee_type" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                         @foreach($this->feeTypes as $ftKey => $ftLabel)
                             <option value="{{ $ftKey }}">{{ $ftLabel }}</option>
                         @endforeach
@@ -798,7 +798,7 @@ new #[Layout('layouts.app')] #[Title('Course Management')] class extends Compone
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label class="flex items-start gap-2.5 p-2 bg-card border border-border rounded-lg cursor-pointer">
-                        <input
+                        <input name="form.has_sections"
                             type="checkbox"
                             wire:model="form.has_sections"
                             class="mt-0.5 rounded border-input text-primary focus:ring-ring"
@@ -810,7 +810,7 @@ new #[Layout('layouts.app')] #[Title('Course Management')] class extends Compone
                     </label>
 
                     <label class="flex items-start gap-2.5 p-2 bg-card border border-border rounded-lg cursor-pointer">
-                        <input
+                        <input name="form.admit_once_only"
                             type="checkbox"
                             wire:model="form.admit_once_only"
                             class="mt-0.5 rounded border-input text-amber-600 focus:ring-amber-500"
@@ -831,8 +831,8 @@ new #[Layout('layouts.app')] #[Title('Course Management')] class extends Compone
                     />
 
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-foreground">{{ __('Status *') }}</label>
-                        <select wire:model="form.status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                        <label for="fld-pages-admin-courses-3" class="text-xs font-semibold text-foreground">{{ __('Status *') }}</label>
+                        <select id="fld-pages-admin-courses-3" aria-label="Status" name="form.status" wire:model="form.status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                             <option value="active">{{ __('Active') }}</option>
                             <option value="inactive">{{ __('Inactive') }}</option>
                             <option value="archived">{{ __('Archived') }}</option>
@@ -994,10 +994,10 @@ new #[Layout('layouts.app')] #[Title('Course Management')] class extends Compone
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1.5">
+                <label for="fld-pages-admin-courses-4" class="block text-xs font-semibold text-foreground mb-1.5">
                     {{ __('Select Spreadsheet File') }} <span class="text-destructive">*</span>
                 </label>
-                <input
+                <input id="fld-pages-admin-courses-4" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".xlsx,.xls,.csv"

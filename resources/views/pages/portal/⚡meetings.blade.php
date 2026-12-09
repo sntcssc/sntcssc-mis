@@ -689,22 +689,22 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
     <x-ui.modal name="instant-meeting-modal" max-width="max-w-md" title="{{ __('Start Instant Meeting') }}">
         <div class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Meeting Topic / Title') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Meeting Topic / Title') }}</span>
                 <x-ui.input wire:model="instantTopic" placeholder="{{ __('e.g. Quick Doubts & Mentorship Session') }}" />
                 @error('instantTopic') <span class="text-xs text-rose-500">{{ $message }}</span> @enderror
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Conference Mode') }}</label>
-                <select wire:model="instantMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
+                <label for="fld-pages-portal-meetings-1" class="block text-xs font-semibold text-foreground mb-1">{{ __('Conference Mode') }}</label>
+                <select id="fld-pages-portal-meetings-1" aria-label="Instant Mode" name="instantMode" wire:model="instantMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
                     <option value="video">{{ __('Audio & Video Conference') }}</option>
                     <option value="audio">{{ __('Audio-Only Conference') }}</option>
                 </select>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Access Mode') }}</label>
-                <select wire:model="instantAccessMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
+                <label for="fld-pages-portal-meetings-2" class="block text-xs font-semibold text-foreground mb-1">{{ __('Access Mode') }}</label>
+                <select id="fld-pages-portal-meetings-2" aria-label="Instant Access Mode" name="instantAccessMode" wire:model="instantAccessMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
                     <option value="open">{{ __('Open for Everyone (Direct Join)') }}</option>
                     <option value="invited_only">{{ __('Invited Users Only (Waiting Room for Guests)') }}</option>
                 </select>
@@ -728,7 +728,7 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
     <x-ui.modal name="schedule-meeting-modal" max-width="max-w-xl" title="{{ __('Schedule Online Meeting') }}">
         <div class="space-y-4 max-h-[75vh] overflow-y-auto pr-1">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Meeting Title / Topic') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Meeting Title / Topic') }}</span>
                 <x-ui.input wire:model="meetingTitle" placeholder="{{ __('e.g. UPSC Mains Mentorship & Doubts Clearing') }}" />
                 @error('meetingTitle') <span class="text-xs text-rose-500">{{ $message }}</span> @enderror
             </div>
@@ -736,13 +736,13 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
             <!-- Start Date/Time and End Date/Time -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Date & Time') }}</label>
+                    <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Date & Time') }}</span>
                     <x-ui.input type="datetime-local" wire:model="scheduledAt" />
                     @error('scheduledAt') <span class="text-xs text-rose-500">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('End Date & Time') }}</label>
+                    <span class="block text-xs font-semibold text-foreground mb-1">{{ __('End Date & Time') }}</span>
                     <x-ui.input type="datetime-local" wire:model="endsAt" />
                     @error('endsAt') <span class="text-xs text-rose-500">{{ $message }}</span> @enderror
                 </div>
@@ -750,13 +750,13 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Duration (Minutes)') }}</label>
+                    <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Duration (Minutes)') }}</span>
                     <x-ui.input type="number" wire:model="durationMinutes" min="15" max="1440" />
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Conference Mode') }}</label>
-                    <select wire:model="meetingMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
+                    <label for="fld-pages-portal-meetings-3" class="block text-xs font-semibold text-foreground mb-1">{{ __('Conference Mode') }}</label>
+                    <select id="fld-pages-portal-meetings-3" aria-label="Meeting Mode" name="meetingMode" wire:model="meetingMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
                         <option value="video">{{ __('Audio & Video Conference') }}</option>
                         <option value="audio">{{ __('Audio-Only Conference') }}</option>
                     </select>
@@ -766,11 +766,11 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
             <!-- Recurrence / Repeat Options -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl border border-border bg-secondary/20">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1 flex items-center gap-1">
+                    <label for="fld-pages-portal-meetings-4" class="block text-xs font-semibold text-foreground mb-1 flex items-center gap-1">
                         <x-icon name="repeat" class="h-3.5 w-3.5 text-primary" />
                         <span>{{ __('Recurrence / Repeat Type') }}</span>
                     </label>
-                    <select wire:model.live="repeatType" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
+                    <select id="fld-pages-portal-meetings-4" aria-label="Repeat Type" name="repeatType" wire:model.live="repeatType" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
                         <option value="none">{{ __('Does not repeat') }}</option>
                         <option value="all_day">{{ __('All Day') }}</option>
                         <option value="daily">{{ __('Daily') }}</option>
@@ -786,13 +786,13 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
 
                 @if ($repeatType !== 'none')
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Repeat Until (Optional)') }}</label>
+                        <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Repeat Until (Optional)') }}</span>
                         <x-ui.input type="date" wire:model="repeatUntil" />
                     </div>
                 @else
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Access Mode') }}</label>
-                        <select wire:model="accessMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
+                        <label for="fld-pages-portal-meetings-5" class="block text-xs font-semibold text-foreground mb-1">{{ __('Access Mode') }}</label>
+                        <select id="fld-pages-portal-meetings-5" aria-label="Access Mode" name="accessMode" wire:model="accessMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
                             <option value="open">{{ __('Open for Everyone') }}</option>
                             <option value="invited_only">{{ __('Invited Users Only (Waiting Room)') }}</option>
                         </select>
@@ -802,8 +802,8 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
 
             @if ($repeatType !== 'none')
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Access Mode') }}</label>
-                    <select wire:model="accessMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
+                    <label for="fld-pages-portal-meetings-6" class="block text-xs font-semibold text-foreground mb-1">{{ __('Access Mode') }}</label>
+                    <select id="fld-pages-portal-meetings-6" aria-label="Access Mode" name="accessMode" wire:model="accessMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
                         <option value="open">{{ __('Open for Everyone') }}</option>
                         <option value="invited_only">{{ __('Invited Users Only (Waiting Room)') }}</option>
                     </select>
@@ -812,14 +812,14 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
 
             <!-- Reminder Notification Settings -->
             <div class="p-3 rounded-xl border border-border bg-secondary/20 space-y-2">
-                <label class="block text-xs font-semibold text-foreground flex items-center gap-1">
+                <span class="block text-xs font-semibold text-foreground flex items-center gap-1">
                     <x-icon name="bell-ring" class="h-3.5 w-3.5 text-amber-500" />
                     <span>{{ __('Reminder Notification Alert') }}</span>
-                </label>
+                </span>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Send Reminder Before:') }}</label>
-                        <select wire:model="reminderOffsetMinutes" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
+                        <label for="fld-pages-portal-meetings-7" class="block text-[11px] text-muted-foreground mb-1">{{ __('Send Reminder Before:') }}</label>
+                        <select id="fld-pages-portal-meetings-7" aria-label="Reminder Offset Minutes" name="reminderOffsetMinutes" wire:model="reminderOffsetMinutes" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
                             <option value="10">{{ __('10 minutes before') }}</option>
                             <option value="15">{{ __('15 minutes before') }}</option>
                             <option value="30">{{ __('30 minutes before') }}</option>
@@ -831,26 +831,26 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
                     </div>
 
                     <div>
-                        <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Reminder Channels:') }}</label>
+                        <span class="block text-[11px] text-muted-foreground mb-1">{{ __('Reminder Channels:') }}</span>
                         <div class="flex items-center gap-3 flex-wrap text-xs pt-1">
                             <label class="flex items-center gap-1 cursor-pointer">
-                                <input type="checkbox" wire:model="reminderChannels" value="database" class="rounded text-primary" />
+                                <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="database" class="rounded text-primary" />
                                 <span>{{ __('In-App') }}</span>
                             </label>
                             <label class="flex items-center gap-1 cursor-pointer">
-                                <input type="checkbox" wire:model="reminderChannels" value="email" class="rounded text-primary" />
+                                <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="email" class="rounded text-primary" />
                                 <span>{{ __('Email') }}</span>
                             </label>
                             <label class="flex items-center gap-1 cursor-pointer">
-                                <input type="checkbox" wire:model="reminderChannels" value="whatsapp" class="rounded text-primary" />
+                                <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="whatsapp" class="rounded text-primary" />
                                 <span>{{ __('WhatsApp') }}</span>
                             </label>
                             <label class="flex items-center gap-1 cursor-pointer">
-                                <input type="checkbox" wire:model="reminderChannels" value="telegram" class="rounded text-primary" />
+                                <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="telegram" class="rounded text-primary" />
                                 <span>{{ __('Telegram') }}</span>
                             </label>
                             <label class="flex items-center gap-1 cursor-pointer">
-                                <input type="checkbox" wire:model="reminderChannels" value="sms" class="rounded text-primary" />
+                                <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="sms" class="rounded text-primary" />
                                 <span>{{ __('SMS') }}</span>
                             </label>
                         </div>
@@ -859,22 +859,22 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Passcode (Optional)') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Passcode (Optional)') }}</span>
                 <x-ui.input wire:model="passcode" placeholder="{{ __('e.g. 123456') }}" />
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Agenda / Description') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Agenda / Description') }}</span>
                 <x-ui.textarea wire:model="meetingDescription" rows="2" placeholder="{{ __('Meeting agenda, syllabus, or instructions…') }}" />
             </div>
 
             <!-- Co-Hosts Selection -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Select Co-Hosts (Can operate & manage meeting)') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Select Co-Hosts (Can operate & manage meeting)') }}</span>
                 <div class="max-h-24 overflow-y-auto space-y-1 rounded-lg border border-border p-2">
                     @foreach ($availableUsers as $u)
                         <label class="flex items-center gap-2 text-xs p-1 rounded hover:bg-secondary cursor-pointer select-none">
-                            <input type="checkbox" wire:model="selectedCoHosts" value="{{ $u->id }}" class="rounded border-border text-primary" />
+                            <input name="selectedCoHosts" type="checkbox" wire:model="selectedCoHosts" value="{{ $u->id }}" class="rounded border-border text-primary" />
                             <span>{{ $u->name }} ({{ $u->email }})</span>
                         </label>
                     @endforeach
@@ -883,11 +883,11 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
 
             <!-- Invitees Selection -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Select Registered Invitees') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Select Registered Invitees') }}</span>
                 <div class="max-h-28 overflow-y-auto space-y-1 rounded-lg border border-border p-2">
                     @foreach ($availableUsers as $u)
                         <label class="flex items-center gap-2 text-xs p-1 rounded hover:bg-secondary cursor-pointer select-none">
-                            <input type="checkbox" wire:model="selectedInvitees" value="{{ $u->id }}" class="rounded border-border text-primary" />
+                            <input name="selectedInvitees" type="checkbox" wire:model="selectedInvitees" value="{{ $u->id }}" class="rounded border-border text-primary" />
                             <span>{{ $u->name }} ({{ $u->email }})</span>
                         </label>
                     @endforeach
@@ -896,7 +896,7 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
 
             <!-- Bulk Custom Email Input -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Additional Invitee Emails (Comma / Newline separated)') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Additional Invitee Emails (Comma / Newline separated)') }}</span>
                 <x-ui.textarea wire:model="customEmailsInput" rows="2" placeholder="student1@gmail.com, guest@edu.org" />
             </div>
 
@@ -905,23 +905,23 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
                 <span class="text-xs font-semibold text-foreground block">{{ __('Dispatch Initial Invitations Via:') }}</span>
                 <div class="flex items-center gap-4 flex-wrap text-xs">
                     <label class="flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="dispatchChannels" value="database" class="rounded text-primary" />
+                        <input name="dispatchChannels" type="checkbox" wire:model="dispatchChannels" value="database" class="rounded text-primary" />
                         <span>{{ __('In-App Notice') }}</span>
                     </label>
                     <label class="flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="dispatchChannels" value="email" class="rounded text-primary" />
+                        <input name="dispatchChannels" type="checkbox" wire:model="dispatchChannels" value="email" class="rounded text-primary" />
                         <span>{{ __('Email') }}</span>
                     </label>
                     <label class="flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="dispatchChannels" value="whatsapp" class="rounded text-primary" />
+                        <input name="dispatchChannels" type="checkbox" wire:model="dispatchChannels" value="whatsapp" class="rounded text-primary" />
                         <span>{{ __('WhatsApp') }}</span>
                     </label>
                     <label class="flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="dispatchChannels" value="telegram" class="rounded text-primary" />
+                        <input name="dispatchChannels" type="checkbox" wire:model="dispatchChannels" value="telegram" class="rounded text-primary" />
                         <span>{{ __('Telegram') }}</span>
                     </label>
                     <label class="flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="dispatchChannels" value="sms" class="rounded text-primary" />
+                        <input name="dispatchChannels" type="checkbox" wire:model="dispatchChannels" value="sms" class="rounded text-primary" />
                         <span>{{ __('SMS') }}</span>
                     </label>
                 </div>
@@ -943,32 +943,32 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
     <x-ui.modal name="edit-meeting-modal" max-width="max-w-xl" title="{{ __('Edit Scheduled Meeting') }}">
         <div class="space-y-4 max-h-[75vh] overflow-y-auto pr-1">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Meeting Title / Topic') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Meeting Title / Topic') }}</span>
                 <x-ui.input wire:model="editTitle" />
                 @error('editTitle') <span class="text-xs text-rose-500">{{ $message }}</span> @enderror
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Date & Time') }}</label>
+                    <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Date & Time') }}</span>
                     <x-ui.input type="datetime-local" wire:model="editScheduledAt" />
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('End Date & Time') }}</label>
+                    <span class="block text-xs font-semibold text-foreground mb-1">{{ __('End Date & Time') }}</span>
                     <x-ui.input type="datetime-local" wire:model="editEndsAt" />
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Duration (Minutes)') }}</label>
+                    <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Duration (Minutes)') }}</span>
                     <x-ui.input type="number" wire:model="editDurationMinutes" min="15" max="1440" />
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Conference Mode') }}</label>
-                    <select wire:model="editMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
+                    <label for="fld-pages-portal-meetings-8" class="block text-xs font-semibold text-foreground mb-1">{{ __('Conference Mode') }}</label>
+                    <select id="fld-pages-portal-meetings-8" aria-label="Edit Mode" name="editMode" wire:model="editMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
                         <option value="video">{{ __('Audio & Video Conference') }}</option>
                         <option value="audio">{{ __('Audio-Only Conference') }}</option>
                     </select>
@@ -978,8 +978,8 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
             <!-- Recurrence -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl border border-border bg-secondary/20">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Recurrence') }}</label>
-                    <select wire:model="editRepeatType" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
+                    <label for="fld-pages-portal-meetings-9" class="block text-xs font-semibold text-foreground mb-1">{{ __('Recurrence') }}</label>
+                    <select id="fld-pages-portal-meetings-9" aria-label="Edit Repeat Type" name="editRepeatType" wire:model="editRepeatType" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
                         <option value="none">{{ __('Does not repeat') }}</option>
                         <option value="all_day">{{ __('All Day') }}</option>
                         <option value="daily">{{ __('Daily') }}</option>
@@ -994,8 +994,8 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Access Mode') }}</label>
-                    <select wire:model="editAccessMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
+                    <label for="fld-pages-portal-meetings-10" class="block text-xs font-semibold text-foreground mb-1">{{ __('Access Mode') }}</label>
+                    <select id="fld-pages-portal-meetings-10" aria-label="Edit Access Mode" name="editAccessMode" wire:model="editAccessMode" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
                         <option value="open">{{ __('Open for Everyone') }}</option>
                         <option value="invited_only">{{ __('Invited Users Only (Waiting Room)') }}</option>
                     </select>
@@ -1004,11 +1004,11 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
 
             <!-- Reminders -->
             <div class="p-3 rounded-xl border border-border bg-secondary/20 space-y-2">
-                <label class="block text-xs font-semibold text-foreground">{{ __('Reminder Notification Alert') }}</label>
+                <span class="block text-xs font-semibold text-foreground">{{ __('Reminder Notification Alert') }}</span>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Send Reminder Before:') }}</label>
-                        <select wire:model="editReminderOffsetMinutes" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
+                        <label for="fld-pages-portal-meetings-11" class="block text-[11px] text-muted-foreground mb-1">{{ __('Send Reminder Before:') }}</label>
+                        <select id="fld-pages-portal-meetings-11" aria-label="Edit Reminder Offset Minutes" name="editReminderOffsetMinutes" wire:model="editReminderOffsetMinutes" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
                             <option value="10">{{ __('10 minutes before') }}</option>
                             <option value="15">{{ __('15 minutes before') }}</option>
                             <option value="30">{{ __('30 minutes before') }}</option>
@@ -1020,26 +1020,26 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
                     </div>
 
                     <div>
-                        <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Reminder Channels:') }}</label>
+                        <span class="block text-[11px] text-muted-foreground mb-1">{{ __('Reminder Channels:') }}</span>
                         <div class="flex items-center gap-3 flex-wrap text-xs pt-1">
                             <label class="flex items-center gap-1 cursor-pointer">
-                                <input type="checkbox" wire:model="editReminderChannels" value="database" class="rounded text-primary" />
+                                <input name="editReminderChannels" type="checkbox" wire:model="editReminderChannels" value="database" class="rounded text-primary" />
                                 <span>{{ __('In-App') }}</span>
                             </label>
                             <label class="flex items-center gap-1 cursor-pointer">
-                                <input type="checkbox" wire:model="editReminderChannels" value="email" class="rounded text-primary" />
+                                <input name="editReminderChannels" type="checkbox" wire:model="editReminderChannels" value="email" class="rounded text-primary" />
                                 <span>{{ __('Email') }}</span>
                             </label>
                             <label class="flex items-center gap-1 cursor-pointer">
-                                <input type="checkbox" wire:model="editReminderChannels" value="whatsapp" class="rounded text-primary" />
+                                <input name="editReminderChannels" type="checkbox" wire:model="editReminderChannels" value="whatsapp" class="rounded text-primary" />
                                 <span>{{ __('WhatsApp') }}</span>
                             </label>
                             <label class="flex items-center gap-1 cursor-pointer">
-                                <input type="checkbox" wire:model="editReminderChannels" value="telegram" class="rounded text-primary" />
+                                <input name="editReminderChannels" type="checkbox" wire:model="editReminderChannels" value="telegram" class="rounded text-primary" />
                                 <span>{{ __('Telegram') }}</span>
                             </label>
                             <label class="flex items-center gap-1 cursor-pointer">
-                                <input type="checkbox" wire:model="editReminderChannels" value="sms" class="rounded text-primary" />
+                                <input name="editReminderChannels" type="checkbox" wire:model="editReminderChannels" value="sms" class="rounded text-primary" />
                                 <span>{{ __('SMS') }}</span>
                             </label>
                         </div>
@@ -1048,22 +1048,22 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Passcode (Optional)') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Passcode (Optional)') }}</span>
                 <x-ui.input wire:model="editPasscode" />
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Agenda / Description') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Agenda / Description') }}</span>
                 <x-ui.textarea wire:model="editDescription" rows="2" />
             </div>
 
             <!-- Co-Hosts Selection -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Modify Co-Hosts') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Modify Co-Hosts') }}</span>
                 <div class="max-h-24 overflow-y-auto space-y-1 rounded-lg border border-border p-2">
                     @foreach ($availableUsers as $u)
                         <label class="flex items-center gap-2 text-xs p-1 rounded hover:bg-secondary cursor-pointer select-none">
-                            <input type="checkbox" wire:model="editSelectedCoHosts" value="{{ $u->id }}" class="rounded border-border text-primary" />
+                            <input name="editSelectedCoHosts" type="checkbox" wire:model="editSelectedCoHosts" value="{{ $u->id }}" class="rounded border-border text-primary" />
                             <span>{{ $u->name }} ({{ $u->email }})</span>
                         </label>
                     @endforeach
@@ -1072,11 +1072,11 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
 
             <!-- Invitees Selection -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Modify Invitees') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Modify Invitees') }}</span>
                 <div class="max-h-28 overflow-y-auto space-y-1 rounded-lg border border-border p-2">
                     @foreach ($availableUsers as $u)
                         <label class="flex items-center gap-2 text-xs p-1 rounded hover:bg-secondary cursor-pointer select-none">
-                            <input type="checkbox" wire:model="editSelectedInvitees" value="{{ $u->id }}" class="rounded border-border text-primary" />
+                            <input name="editSelectedInvitees" type="checkbox" wire:model="editSelectedInvitees" value="{{ $u->id }}" class="rounded border-border text-primary" />
                             <span>{{ $u->name }} ({{ $u->email }})</span>
                         </label>
                     @endforeach
@@ -1085,7 +1085,7 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
 
             <!-- Additional Emails -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Send Update Notice to Additional Emails') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Send Update Notice to Additional Emails') }}</span>
                 <x-ui.textarea wire:model="editCustomEmailsInput" rows="2" placeholder="guest@edu.org" />
             </div>
 
@@ -1115,7 +1115,7 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Cancellation Reason (Optional)') }}</label>
+                    <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Cancellation Reason (Optional)') }}</span>
                     <x-ui.input wire:model="cancelReason" placeholder="{{ __('e.g. Rescheduled due to faculty absence') }}" />
                 </div>
 
@@ -1123,30 +1123,30 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
                     <span class="text-xs font-semibold text-foreground block">{{ __('Dispatch Cancellation Alerts Via:') }}</span>
                     <div class="flex items-center gap-3 flex-wrap text-xs">
                         <label class="flex items-center gap-1 cursor-pointer">
-                            <input type="checkbox" wire:model="cancelNotifyChannels" value="database" class="rounded text-primary" />
+                            <input name="cancelNotifyChannels" type="checkbox" wire:model="cancelNotifyChannels" value="database" class="rounded text-primary" />
                             <span>{{ __('In-App') }}</span>
                         </label>
                         <label class="flex items-center gap-1 cursor-pointer">
-                            <input type="checkbox" wire:model="cancelNotifyChannels" value="email" class="rounded text-primary" />
+                            <input name="cancelNotifyChannels" type="checkbox" wire:model="cancelNotifyChannels" value="email" class="rounded text-primary" />
                             <span>{{ __('Email') }}</span>
                         </label>
                         <label class="flex items-center gap-1 cursor-pointer">
-                            <input type="checkbox" wire:model="cancelNotifyChannels" value="whatsapp" class="rounded text-primary" />
+                            <input name="cancelNotifyChannels" type="checkbox" wire:model="cancelNotifyChannels" value="whatsapp" class="rounded text-primary" />
                             <span>{{ __('WhatsApp') }}</span>
                         </label>
                         <label class="flex items-center gap-1 cursor-pointer">
-                            <input type="checkbox" wire:model="cancelNotifyChannels" value="telegram" class="rounded text-primary" />
+                            <input name="cancelNotifyChannels" type="checkbox" wire:model="cancelNotifyChannels" value="telegram" class="rounded text-primary" />
                             <span>{{ __('Telegram') }}</span>
                         </label>
                         <label class="flex items-center gap-1 cursor-pointer">
-                            <input type="checkbox" wire:model="cancelNotifyChannels" value="sms" class="rounded text-primary" />
+                            <input name="cancelNotifyChannels" type="checkbox" wire:model="cancelNotifyChannels" value="sms" class="rounded text-primary" />
                             <span>{{ __('SMS') }}</span>
                         </label>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Also Notify External Emails (Optional)') }}</label>
+                    <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Also Notify External Emails (Optional)') }}</span>
                     <x-ui.input wire:model="cancelCustomEmailsInput" placeholder="external@guest.org, student@domain.com" />
                 </div>
 
@@ -1327,9 +1327,9 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
 
                 <!-- Copy Link & Full Invitation Bar -->
                 <div class="space-y-2 text-left">
-                    <label class="block text-xs font-semibold text-foreground">{{ __('Meeting Join Link') }}</label>
+                    <label for="fld-pages-portal-meetings-12" class="block text-xs font-semibold text-foreground">{{ __('Meeting Join Link') }}</label>
                     <div class="flex items-center gap-2">
-                        <input
+                        <input id="fld-pages-portal-meetings-12" aria-label="Input 36" name="input_36"
                             type="text"
                             readonly
                             value="{{ $joinUrl }}"
@@ -1358,7 +1358,7 @@ new #[Layout('layouts.app')] #[Title('Online Meetings')] class extends Component
 
                 <!-- Send Additional Bulk Emails Anytime -->
                 <div class="space-y-2 text-left pt-2 border-t border-border">
-                    <label class="block text-xs font-semibold text-foreground">{{ __('Send Invite via Email (Enter Email Addresses)') }}</label>
+                    <span class="block text-xs font-semibold text-foreground">{{ __('Send Invite via Email (Enter Email Addresses)') }}</span>
                     <div class="flex gap-2">
                         <x-ui.input wire:model="shareModalBulkEmails" placeholder="colleague@domain.com, student@domain.com" class="text-xs flex-1" />
                         <x-ui.button wire:click="sendAdditionalEmailInvites" variant="default" size="sm" icon="send">

@@ -957,28 +957,28 @@ new #[Layout('layouts.app')] #[Title('Optional Subject Management & Reports')] c
                         />
                     </div>
 
-                    <select wire:model.live="batchFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+                    <select aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                         <option value="">{{ __('All Batches') }}</option>
                         @foreach($this->batches as $batch)
                             <option value="{{ $batch->id }}">{{ $batch->name }}</option>
                         @endforeach
                     </select>
 
-                    <select wire:model.live="courseFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+                    <select aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                         <option value="">{{ __('All Courses') }}</option>
                         @foreach($this->courses as $course)
                             <option value="{{ $course->id }}">{{ $course->name }}</option>
                         @endforeach
                     </select>
 
-                    <select wire:model.live="sectionFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+                    <select aria-label="Section Filter" name="sectionFilter" wire:model.live="sectionFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                         <option value="">{{ __('All Sections') }}</option>
                         @foreach($this->sections as $sec)
                             <option value="{{ $sec->id }}">{{ $sec->name }}</option>
                         @endforeach
                     </select>
 
-                    <select wire:model.live="assignmentStatusFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+                    <select aria-label="Assignment Status Filter" name="assignmentStatusFilter" wire:model.live="assignmentStatusFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                         <option value="">{{ __('All Allocation Statuses') }}</option>
                         <option value="assigned">{{ __('Subject Assigned') }}</option>
                         <option value="unassigned">{{ __('Pending Selection') }}</option>
@@ -988,7 +988,7 @@ new #[Layout('layouts.app')] #[Title('Optional Subject Management & Reports')] c
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="text-xs font-semibold text-zinc-500">{{ __('Filter by Subject:') }}</span>
-                        <select wire:model.live="subjectFilter" class="h-8 rounded-md border border-input bg-card px-2.5 text-xs shadow-xs outline-none max-w-xs">
+                        <select aria-label="Subject Filter" name="subjectFilter" wire:model.live="subjectFilter" class="h-8 rounded-md border border-input bg-card px-2.5 text-xs shadow-xs outline-none max-w-xs">
                             <option value="">{{ __('All Optional Subjects') }}</option>
                             @foreach($this->allSubjectsList as $sub)
                                 <option value="{{ $sub->name }}">{{ $sub->name }}</option>
@@ -1300,8 +1300,8 @@ new #[Layout('layouts.app')] #[Title('Optional Subject Management & Reports')] c
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-zinc-600 dark:text-zinc-400">{{ __('Filter by Batch') }}</label>
-                        <select wire:model.live="reportBatchId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+                        <label for="fld-pages-admin-optional-subjects-in-1" class="text-xs font-semibold text-zinc-600 dark:text-zinc-400">{{ __('Filter by Batch') }}</label>
+                        <select id="fld-pages-admin-optional-subjects-in-1" aria-label="Report Batch Id" name="reportBatchId" wire:model.live="reportBatchId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                             <option value="">{{ __('All Batches (Global)') }}</option>
                             @foreach($this->batches as $batch)
                                 <option value="{{ $batch->id }}">{{ $batch->name }}</option>
@@ -1310,8 +1310,8 @@ new #[Layout('layouts.app')] #[Title('Optional Subject Management & Reports')] c
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-zinc-600 dark:text-zinc-400">{{ __('Filter by Course') }}</label>
-                        <select wire:model.live="reportCourseId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+                        <label for="fld-pages-admin-optional-subjects-in-2" class="text-xs font-semibold text-zinc-600 dark:text-zinc-400">{{ __('Filter by Course') }}</label>
+                        <select id="fld-pages-admin-optional-subjects-in-2" aria-label="Report Course Id" name="reportCourseId" wire:model.live="reportCourseId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                             <option value="">{{ __('All Courses (Global)') }}</option>
                             @foreach($this->courses as $course)
                                 <option value="{{ $course->id }}">{{ $course->name }}</option>
@@ -1320,8 +1320,8 @@ new #[Layout('layouts.app')] #[Title('Optional Subject Management & Reports')] c
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-zinc-600 dark:text-zinc-400">{{ __('Filter by Section') }}</label>
-                        <select wire:model.live="reportSectionId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+                        <label for="fld-pages-admin-optional-subjects-in-3" class="text-xs font-semibold text-zinc-600 dark:text-zinc-400">{{ __('Filter by Section') }}</label>
+                        <select id="fld-pages-admin-optional-subjects-in-3" aria-label="Report Section Id" name="reportSectionId" wire:model.live="reportSectionId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                             <option value="">{{ __('All Classroom Sections') }}</option>
                             @foreach($this->sections as $sec)
                                 <option value="{{ $sec->id }}">{{ $sec->name }}</option>
@@ -1510,8 +1510,8 @@ new #[Layout('layouts.app')] #[Title('Optional Subject Management & Reports')] c
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Select New Optional Subject') }}</label>
-                        <select wire:model="quickUpdateSubject" class="h-10 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                        <label for="fld-pages-admin-optional-subjects-in-4" class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Select New Optional Subject') }}</label>
+                        <select id="fld-pages-admin-optional-subjects-in-4" aria-label="Quick Update Subject" name="quickUpdateSubject" wire:model="quickUpdateSubject" class="h-10 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                             <option value="">{{ __('-- None / Remove Subject --') }}</option>
                             @foreach($this->activeSubjectsList as $sub)
                                 <option value="{{ $sub->name }}">{{ $sub->name }} ({{ $sub->category }})</option>
@@ -1577,8 +1577,8 @@ new #[Layout('layouts.app')] #[Title('Optional Subject Management & Reports')] c
                 </div>
 
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Optional Administrative Remarks / Advice') }}</label>
-                    <textarea
+                    <label for="fld-pages-admin-optional-subjects-in-5" class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Optional Administrative Remarks / Advice') }}</label>
+                    <textarea id="fld-pages-admin-optional-subjects-in-5" aria-label="e.g. Approved. Student may collect updated optional notes from library." name="actionRemarks"
                         wire:model="actionRemarks"
                         rows="3"
                         class="w-full rounded-md border border-input bg-card p-2.5 text-xs shadow-xs focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
@@ -1625,10 +1625,10 @@ new #[Layout('layouts.app')] #[Title('Optional Subject Management & Reports')] c
                 </div>
 
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                    <label for="fld-pages-admin-optional-subjects-in-6" class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                         {{ __('Reason for Rejection (Required — Visible to Student)') }}
                     </label>
-                    <textarea
+                    <textarea id="fld-pages-admin-optional-subjects-in-6" aria-label="Please provide explicit reason why this optional subject change cannot be accommodated..." name="actionRemarks"
                         wire:model="actionRemarks"
                         rows="4"
                         class="w-full rounded-md border border-input bg-card p-2.5 text-xs shadow-xs focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
@@ -1679,21 +1679,21 @@ new #[Layout('layouts.app')] #[Title('Optional Subject Management & Reports')] c
 
                 <div class="space-y-3">
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Subject Full Name') }}</label>
+                        <span class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Subject Full Name') }}</span>
                         <x-ui.input wire:model="subjectForm.name" placeholder="e.g. Political Science and International Relations" />
                         @error('subjectForm.name') <span class="text-xs text-rose-500">{{ $message }}</span> @enderror
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Subject Code') }}</label>
+                            <span class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Subject Code') }}</span>
                             <x-ui.input wire:model="subjectForm.code" placeholder="e.g. PSIR" />
                             @error('subjectForm.code') <span class="text-xs text-rose-500">{{ $message }}</span> @enderror
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Discipline Category') }}</label>
-                            <select wire:model="subjectForm.category" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+                            <label for="fld-pages-admin-optional-subjects-in-7" class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Discipline Category') }}</label>
+                            <select id="fld-pages-admin-optional-subjects-in-7" aria-label="Category" name="subjectForm.category" wire:model="subjectForm.category" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                                 @foreach(\App\Models\OptionalSubject::categories() as $cat)
                                     <option value="{{ $cat }}">{{ $cat }}</option>
                                 @endforeach
@@ -1703,8 +1703,8 @@ new #[Layout('layouts.app')] #[Title('Optional Subject Management & Reports')] c
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Description (Optional)') }}</label>
-                        <textarea
+                        <label for="fld-pages-admin-optional-subjects-in-8" class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Description (Optional)') }}</label>
+                        <textarea id="fld-pages-admin-optional-subjects-in-8" aria-label="Enter subject overview or prerequisites..." name="subjectForm.description"
                             wire:model="subjectForm.description"
                             rows="3"
                             class="w-full rounded-md border border-input bg-card p-2.5 text-xs shadow-xs focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
@@ -1714,7 +1714,7 @@ new #[Layout('layouts.app')] #[Title('Optional Subject Management & Reports')] c
                     </div>
 
                     <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/40 cursor-pointer">
-                        <input type="checkbox" wire:model.live="subjectForm.is_active" class="w-4 h-4 text-purple-600 rounded border-zinc-300 focus:ring-purple-500" />
+                        <input name="subjectForm.is_active" type="checkbox" wire:model.live="subjectForm.is_active" class="w-4 h-4 text-purple-600 rounded border-zinc-300 focus:ring-purple-500" />
                         <div>
                             <span class="font-semibold text-zinc-800 dark:text-zinc-200 text-xs block">{{ __('Active for Selection') }}</span>
                             <span class="text-[11px] text-zinc-500">{{ __('Active subjects appear in student change requests and allocation dropdowns.') }}</span>
@@ -1805,8 +1805,8 @@ new #[Layout('layouts.app')] #[Title('Optional Subject Management & Reports')] c
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Spreadsheet File (.xlsx, .csv)') }}</label>
-                        <input
+                        <label for="fld-pages-admin-optional-subjects-in-9" class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Spreadsheet File (.xlsx, .csv)') }}</label>
+                        <input id="fld-pages-admin-optional-subjects-in-9" aria-label="Import File" name="importFile"
                             type="file"
                             wire:model="importFile"
                             accept=".xlsx,.csv,.txt"

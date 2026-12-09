@@ -392,10 +392,10 @@ new #[Layout('layouts.app')] #[Title('My Mock Tests & Examinations')] class exte
             <!-- Test Selector -->
             <div class="p-4 bg-card rounded-lg border border-border shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <div class="flex-1 max-w-md">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">
+                    <label for="fld-pages-student-tests-1" class="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">
                         {{ __('Select Mock Examination to View Top :count Rankers', ['count' => $this->leaderboardLimit]) }}
                     </label>
-                    <select wire:model.live="selectedLeaderboardTestId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs font-semibold shadow-xs outline-none">
+                    <select id="fld-pages-student-tests-1" aria-label="Selected Leaderboard Test Id" name="selectedLeaderboardTestId" wire:model.live="selectedLeaderboardTestId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs font-semibold shadow-xs outline-none">
                         @foreach($this->allConductededTests as $t)
                             <option value="{{ $t->id }}">
                                 [{{ $t->code }}] {{ $t->title }} — {{ $t->test_date->format('d M Y') }}

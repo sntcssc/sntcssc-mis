@@ -318,8 +318,8 @@ new #[Layout('layouts.app')] #[Title('Staff Leave Management')] class extends Co
     <x-ui.modal name="staff-apply-leave-modal" :title="__('Submit Staff Leave Application')">
         <form wire:submit="apply" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Leave Category') }} *</label>
-                <select wire:model.live="categoryId" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
+                <label for="fld-pages-portal-my-leaves-1" class="block text-xs font-semibold text-foreground mb-1">{{ __('Leave Category') }} *</label>
+                <select id="fld-pages-portal-my-leaves-1" aria-label="Category Id" name="categoryId" wire:model.live="categoryId" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
                     @foreach($this->categories as $c)
                         <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }}) - {{ $c->annual_quota }} days/yr</option>
                     @endforeach
@@ -328,31 +328,31 @@ new #[Layout('layouts.app')] #[Title('Staff Leave Management')] class extends Co
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('From Date') }} *</label>
-                    <input type="date" wire:model.live="fromDate" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-portal-my-leaves-2" class="block text-xs font-semibold text-foreground mb-1">{{ __('From Date') }} *</label>
+                    <input id="fld-pages-portal-my-leaves-2" aria-label="From Date" name="fromDate" type="date" wire:model.live="fromDate" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                     @error('fromDate') <span class="text-xs text-rose-600 mt-1 block">{{ $message }}</span> @enderror
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('To Date') }} *</label>
-                    <input type="date" wire:model.live="toDate" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-portal-my-leaves-3" class="block text-xs font-semibold text-foreground mb-1">{{ __('To Date') }} *</label>
+                    <input id="fld-pages-portal-my-leaves-3" aria-label="To Date" name="toDate" type="date" wire:model.live="toDate" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                     @error('toDate') <span class="text-xs text-rose-600 mt-1 block">{{ $message }}</span> @enderror
                 </div>
             </div>
 
             <div class="p-3 rounded-lg border border-border bg-muted/20 space-y-2">
                 <label class="flex items-center gap-2 cursor-pointer text-xs font-medium text-foreground">
-                    <input type="checkbox" wire:model.live="isHalfDay" class="rounded border-border text-primary focus:ring-primary" />
+                    <input name="isHalfDay" type="checkbox" wire:model.live="isHalfDay" class="rounded border-border text-primary focus:ring-primary" />
                     <span>{{ __('Half-Day Leave (0.5 Day)') }}</span>
                 </label>
 
                 @if($isHalfDay)
                     <div class="grid grid-cols-2 gap-2 pt-2 border-t border-border/60">
                         <label class="flex items-center gap-1.5 text-xs text-foreground cursor-pointer">
-                            <input type="radio" value="first_half" wire:model="halfDayType" class="text-primary focus:ring-primary" />
+                            <input name="halfDayType" type="radio" value="first_half" wire:model="halfDayType" class="text-primary focus:ring-primary" />
                             <span>{{ __('First Half (Morning)') }}</span>
                         </label>
                         <label class="flex items-center gap-1.5 text-xs text-foreground cursor-pointer">
-                            <input type="radio" value="second_half" wire:model="halfDayType" class="text-primary focus:ring-primary" />
+                            <input name="halfDayType" type="radio" value="second_half" wire:model="halfDayType" class="text-primary focus:ring-primary" />
                             <span>{{ __('Second Half (Afternoon)') }}</span>
                         </label>
                     </div>
@@ -360,8 +360,8 @@ new #[Layout('layouts.app')] #[Title('Staff Leave Management')] class extends Co
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Purpose of Leave / Reason') }} *</label>
-                <textarea
+                <label for="fld-pages-portal-my-leaves-4" class="block text-xs font-semibold text-foreground mb-1">{{ __('Purpose of Leave / Reason') }} *</label>
+                <textarea id="fld-pages-portal-my-leaves-4" aria-label="Reason" name="reason"
                     wire:model="reason"
                     rows="3"
                     placeholder="{{ __('Detailed reason for taking leave...') }}"
@@ -372,12 +372,12 @@ new #[Layout('layouts.app')] #[Title('Staff Leave Management')] class extends Co
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Emergency Contact Number') }}</label>
-                    <input type="text" wire:model="emergencyContact" placeholder="+91..." class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg font-mono" />
+                    <label for="fld-pages-portal-my-leaves-5" class="block text-xs font-semibold text-foreground mb-1">{{ __('Emergency Contact Number') }}</label>
+                    <input id="fld-pages-portal-my-leaves-5" aria-label="+91..." name="emergencyContact" type="text" wire:model="emergencyContact" placeholder="+91..." class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg font-mono" />
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Supporting Document / Certificate') }}</label>
-                    <input type="file" wire:model="attachment" accept=".pdf,.jpg,.jpeg,.png" class="w-full text-xs file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-primary file:text-primary-foreground file:text-xs" />
+                    <label for="fld-pages-portal-my-leaves-6" class="block text-xs font-semibold text-foreground mb-1">{{ __('Supporting Document / Certificate') }}</label>
+                    <input id="fld-pages-portal-my-leaves-6" aria-label="Attachment" name="attachment" type="file" wire:model="attachment" accept=".pdf,.jpg,.jpeg,.png" class="w-full text-xs file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-primary file:text-primary-foreground file:text-xs" />
                 </div>
             </div>
 

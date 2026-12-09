@@ -260,7 +260,7 @@ new #[Layout('layouts.app')] #[Title('Notification Center & Inbox')] class exten
             <!-- Filter Controls -->
             <div class="flex flex-wrap items-center gap-2.5">
                 <!-- Category -->
-                <select wire:model.live="selectedCategory" class="rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium focus:border-primary focus:ring-1 focus:ring-primary">
+                <select aria-label="Selected Category" name="selectedCategory" wire:model.live="selectedCategory" class="rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="all">{{ __('All Categories') }}</option>
                     <option value="ticket">{{ __('Support Tickets') }}</option>
                     <option value="chat">{{ __('Live Chat') }}</option>
@@ -270,14 +270,14 @@ new #[Layout('layouts.app')] #[Title('Notification Center & Inbox')] class exten
                 </select>
 
                 <!-- Status -->
-                <select wire:model.live="selectedStatus" class="rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium focus:border-primary focus:ring-1 focus:ring-primary">
+                <select aria-label="Selected Status" name="selectedStatus" wire:model.live="selectedStatus" class="rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="all">{{ __('All Status') }}</option>
                     <option value="unread">{{ __('Unread Only') }}</option>
                     <option value="read">{{ __('Read Only') }}</option>
                 </select>
 
                 <!-- Per Page -->
-                <select wire:model.live="perPage" class="rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium focus:border-primary focus:ring-1 focus:ring-primary">
+                <select aria-label="Per Page" name="perPage" wire:model.live="perPage" class="rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="10">10 / {{ __('page') }}</option>
                     <option value="15">15 / {{ __('page') }}</option>
                     <option value="25">25 / {{ __('page') }}</option>
@@ -312,7 +312,7 @@ new #[Layout('layouts.app')] #[Title('Notification Center & Inbox')] class exten
             <!-- Header Checkbox row -->
             <div class="p-3.5 bg-secondary/30 flex items-center justify-between text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                 <div class="flex items-center gap-3">
-                    <input type="checkbox" wire:model.live="selectAll" class="rounded border-border text-primary focus:ring-primary h-4 w-4 cursor-pointer" />
+                    <input aria-label="Select All" name="selectAll" type="checkbox" wire:model.live="selectAll" class="rounded border-border text-primary focus:ring-primary h-4 w-4 cursor-pointer" />
                     <span>{{ __('Notification Item') }}</span>
                 </div>
                 <div class="hidden sm:flex items-center gap-12 pr-4">
@@ -333,7 +333,7 @@ new #[Layout('layouts.app')] #[Title('Notification Center & Inbox')] class exten
                 >
                     <!-- Left: Checkbox + Icon + Details -->
                     <div class="flex items-start gap-3 flex-1 min-w-0">
-                        <input
+                        <input aria-label="Selected Ids" name="selectedIds"
                             type="checkbox"
                             wire:model.live="selectedIds"
                             value="{{ $notif->id }}"

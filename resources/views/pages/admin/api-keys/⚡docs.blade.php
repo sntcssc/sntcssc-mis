@@ -1262,8 +1262,8 @@ new #[Layout('layouts.app')] #[Title('API Developer Documentation & Console - SN
 
             <!-- Active Key Dropdown -->
             <div class="flex items-center gap-2">
-                <label class="text-xs text-muted-foreground font-medium shrink-0">{{ __('Simulate as Key:') }}</label>
-                <select wire:model.live="selectedApiKeyId" class="px-3 py-1.5 text-xs rounded-lg border border-border bg-background text-foreground font-semibold">
+                <label for="fld-pages-admin-api-keys-docs-1" class="text-xs text-muted-foreground font-medium shrink-0">{{ __('Simulate as Key:') }}</label>
+                <select id="fld-pages-admin-api-keys-docs-1" aria-label="Selected Api Key Id" name="selectedApiKeyId" wire:model.live="selectedApiKeyId" class="px-3 py-1.5 text-xs rounded-lg border border-border bg-background text-foreground font-semibold">
                     <option value="">{{ __('Default / Auto-auth') }}</option>
                     @foreach($this->availableKeys as $k)
                         <option value="{{ $k->id }}">{{ $k->name }} ({{ $k->key_prefix }})</option>
@@ -1276,7 +1276,7 @@ new #[Layout('layouts.app')] #[Title('API Developer Documentation & Console - SN
             <!-- URL Bar -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <!-- Method -->
-                <select wire:model="sandboxMethod" class="w-28 px-3 py-2.5 text-xs font-bold rounded-xl border border-border bg-muted/40 text-foreground font-mono focus:outline-none">
+                <select aria-label="Sandbox Method" name="sandboxMethod" wire:model="sandboxMethod" class="w-28 px-3 py-2.5 text-xs font-bold rounded-xl border border-border bg-muted/40 text-foreground font-mono focus:outline-none">
                     <option value="GET">GET</option>
                     <option value="POST">POST</option>
                     <option value="PUT">PUT</option>
@@ -1285,7 +1285,7 @@ new #[Layout('layouts.app')] #[Title('API Developer Documentation & Console - SN
 
                 <!-- Endpoint -->
                 <div class="relative flex-1">
-                    <input type="text" wire:model="sandboxEndpoint"
+                    <input aria-label="/api/v1/ping" name="sandboxEndpoint" type="text" wire:model="sandboxEndpoint"
                            placeholder="/api/v1/ping"
                            class="w-full px-4 py-2.5 text-xs font-mono rounded-xl border border-border bg-background text-foreground font-semibold focus:outline-none focus:ring-2 focus:ring-primary/20">
                 </div>
@@ -2418,8 +2418,8 @@ new #[Layout('layouts.app')] #[Title('API Developer Documentation & Console - SN
 
             @if(in_array($sandboxMethod, ['POST', 'PUT', 'PATCH', 'DELETE']))
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Request Body (JSON)') }}</label>
-                    <textarea wire:model="sandboxPayload" rows="3"
+                    <label for="fld-pages-admin-api-keys-docs-2" class="block text-xs font-semibold text-foreground mb-1">{{ __('Request Body (JSON)') }}</label>
+                    <textarea id="fld-pages-admin-api-keys-docs-2" aria-label="Sandbox Payload" name="sandboxPayload" wire:model="sandboxPayload" rows="3"
                               class="w-full px-3 py-2 text-xs font-mono rounded-xl border border-border bg-background text-foreground focus:outline-none"></textarea>
                 </div>
             @endif

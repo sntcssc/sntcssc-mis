@@ -42,8 +42,8 @@
                     <form action="{{ route('unsubscribe.process', $token) }}" method="POST" class="space-y-4 pt-2">
                         @csrf
                         <div class="space-y-1.5">
-                            <label class="text-xs font-semibold text-foreground block">{{ __('Reason (Optional)') }}</label>
-                            <select name="reason" class="w-full py-2 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
+                            <label for="fld-pages-public-unsubscribe-1" class="text-xs font-semibold text-foreground block">{{ __('Reason (Optional)') }}</label>
+                            <select id="fld-pages-public-unsubscribe-1" aria-label="Reason" name="reason" class="w-full py-2 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
                                 <option value="">{{ __('Please select a reason...') }}</option>
                                 <option value="too_frequent">{{ __('Too many messages / emails') }}</option>
                                 <option value="no_longer_aspirant">{{ __('No longer pursuing Civil Services examination') }}</option>

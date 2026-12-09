@@ -2570,7 +2570,7 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                             <span class="text-muted-foreground">{{ $doc->created_at?->format('d M Y') }}</span>
                             @if($doc->file_path)
                                 <a
-                                    href="{{ Storage::url($doc->file_path) }}"
+                                    href="{{ \App\Services\FileUploadService::url($doc->file_path) }}"
                                     target="_blank"
                                     class="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
                                 >
@@ -3014,7 +3014,7 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                                         <div class="text-[11px] text-muted-foreground line-clamp-2 mt-0.5">{{ $item->reason_details }}</div>
                                         @if($item->supporting_document)
                                             <a
-                                                href="{{ \Illuminate\Support\Facades\Storage::url($item->supporting_document) }}"
+                                                href="{{ \App\Services\FileUploadService::url($item->supporting_document) }}"
                                                 target="_blank"
                                                 class="inline-flex items-center gap-1 text-[11px] text-primary hover:underline mt-1 font-medium"
                                             >
@@ -3113,36 +3113,36 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                 <div class="space-y-3">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('First Name') }} *</label>
-                            <input type="text" wire:model="accountRequest.first_name" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
+                            <label for="fld-pages-student-dashboard-1" class="text-xs font-medium text-foreground">{{ __('First Name') }} *</label>
+                            <input id="fld-pages-student-dashboard-1" aria-label="First Name" name="accountRequest.first_name" type="text" wire:model="accountRequest.first_name" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
                             @error('accountRequest.first_name') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Last Name') }}</label>
-                            <input type="text" wire:model="accountRequest.last_name" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-2" class="text-xs font-medium text-foreground">{{ __('Last Name') }}</label>
+                            <input id="fld-pages-student-dashboard-2" aria-label="Last Name" name="accountRequest.last_name" type="text" wire:model="accountRequest.last_name" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Phone Number') }} *</label>
-                            <input type="text" wire:model="accountRequest.phone" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
+                            <label for="fld-pages-student-dashboard-3" class="text-xs font-medium text-foreground">{{ __('Phone Number') }} *</label>
+                            <input id="fld-pages-student-dashboard-3" aria-label="Phone" name="accountRequest.phone" type="text" wire:model="accountRequest.phone" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
                             @error('accountRequest.phone') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('WhatsApp Number') }}</label>
-                            <input type="text" wire:model="accountRequest.whatsapp_no" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-4" class="text-xs font-medium text-foreground">{{ __('WhatsApp Number') }}</label>
+                            <input id="fld-pages-student-dashboard-4" aria-label="Whatsapp No" name="accountRequest.whatsapp_no" type="text" wire:model="accountRequest.whatsapp_no" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Date of Birth') }}</label>
-                            <input type="date" wire:model="accountRequest.dob" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-5" class="text-xs font-medium text-foreground">{{ __('Date of Birth') }}</label>
+                            <input id="fld-pages-student-dashboard-5" aria-label="Dob" name="accountRequest.dob" type="date" wire:model="accountRequest.dob" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Gender') }}</label>
-                            <select wire:model="accountRequest.gender" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                            <label for="fld-pages-student-dashboard-6" class="text-xs font-medium text-foreground">{{ __('Gender') }}</label>
+                            <select id="fld-pages-student-dashboard-6" aria-label="Gender" name="accountRequest.gender" wire:model="accountRequest.gender" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                 <option value="male">{{ __('Male') }}</option>
                                 <option value="female">{{ __('Female') }}</option>
                                 <option value="other">{{ __('Other') }}</option>
@@ -3152,12 +3152,12 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('10th Roll No') }}</label>
-                            <input type="text" wire:model="accountRequest.tenth_roll" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-7" class="text-xs font-medium text-foreground">{{ __('10th Roll No') }}</label>
+                            <input id="fld-pages-student-dashboard-7" aria-label="Tenth Roll" name="accountRequest.tenth_roll" type="text" wire:model="accountRequest.tenth_roll" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('ID Document Type') }}</label>
-                            <select wire:model="accountRequest.id_type" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                            <label for="fld-pages-student-dashboard-8" class="text-xs font-medium text-foreground">{{ __('ID Document Type') }}</label>
+                            <select id="fld-pages-student-dashboard-8" aria-label="Id Type" name="accountRequest.id_type" wire:model="accountRequest.id_type" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                 <option value="Aadhaar">{{ __('Aadhaar') }}</option>
                                 <option value="Passport">{{ __('Passport') }}</option>
                                 <option value="Voter ID">{{ __('Voter ID') }}</option>
@@ -3166,8 +3166,8 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                             </select>
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('ID Document Number') }}</label>
-                            <input type="text" wire:model="accountRequest.id_number" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-9" class="text-xs font-medium text-foreground">{{ __('ID Document Number') }}</label>
+                            <input id="fld-pages-student-dashboard-9" aria-label="Id Number" name="accountRequest.id_number" type="text" wire:model="accountRequest.id_number" class="w-full h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                     </div>
                 </div>
@@ -3178,21 +3178,21 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                 <div class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __("Father's Name") }} *</label>
-                            <input type="text" wire:model="profileRequest.father_name" placeholder="e.g. Debabrata Sen" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
+                            <label for="fld-pages-student-dashboard-10" class="text-xs font-medium text-foreground">{{ __("Father's Name") }} *</label>
+                            <input id="fld-pages-student-dashboard-10" aria-label="e.g. Debabrata Sen" name="profileRequest.father_name" type="text" wire:model="profileRequest.father_name" placeholder="e.g. Debabrata Sen" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
                             @error('profileRequest.father_name') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __("Mother's Name") }} *</label>
-                            <input type="text" wire:model="profileRequest.mother_name" placeholder="e.g. Mita Sen" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
+                            <label for="fld-pages-student-dashboard-11" class="text-xs font-medium text-foreground">{{ __("Mother's Name") }} *</label>
+                            <input id="fld-pages-student-dashboard-11" aria-label="e.g. Mita Sen" name="profileRequest.mother_name" type="text" wire:model="profileRequest.mother_name" placeholder="e.g. Mita Sen" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
                             @error('profileRequest.mother_name') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Social Category') }} *</label>
-                            <select wire:model.live="profileRequest.category" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required>
+                            <label for="fld-pages-student-dashboard-12" class="text-xs font-medium text-foreground">{{ __('Social Category') }} *</label>
+                            <select id="fld-pages-student-dashboard-12" aria-label="Category" name="profileRequest.category" wire:model.live="profileRequest.category" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required>
                                 <option value="">{{ __('-- Select Category --') }}</option>
                                 @foreach(\App\Helpers\CategoryData::getCategoryOptions() as $catCode => $catLabel)
                                     <option value="{{ $catCode }}">{{ $catLabel }}</option>
@@ -3204,8 +3204,8 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                         @php $subcastes = \App\Helpers\CategoryData::getSubcastes($profileRequest['category'] ?? ''); @endphp
                         @if(!empty($subcastes))
                             <div>
-                                <label class="text-xs font-medium text-foreground">{{ __('Subcaste / Community') }}</label>
-                                <select wire:model="profileRequest.subcaste" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                                <label for="fld-pages-student-dashboard-13" class="text-xs font-medium text-foreground">{{ __('Subcaste / Community') }}</label>
+                                <select id="fld-pages-student-dashboard-13" aria-label="Subcaste" name="profileRequest.subcaste" wire:model="profileRequest.subcaste" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                     <option value="">{{ __('-- Select Subcaste --') }}</option>
                                     @foreach($subcastes as $sc)
                                         <option value="{{ $sc }}">{{ $sc }}</option>
@@ -3214,14 +3214,14 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                             </div>
                         @else
                             <div>
-                                <label class="text-xs font-medium text-foreground">{{ __('Subcaste / Community') }}</label>
-                                <input type="text" wire:model="profileRequest.subcaste" placeholder="e.g. Rajbanshi, Santhal..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                <label for="fld-pages-student-dashboard-14" class="text-xs font-medium text-foreground">{{ __('Subcaste / Community') }}</label>
+                                <input id="fld-pages-student-dashboard-14" aria-label="e.g. Rajbanshi, Santhal..." name="profileRequest.subcaste" type="text" wire:model="profileRequest.subcaste" placeholder="e.g. Rajbanshi, Santhal..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                             </div>
                         @endif
 
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Distance to Institute (KM)') }} *</label>
-                            <input type="number" step="0.01" min="0" wire:model="profileRequest.distance" placeholder="e.g. 15.50" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
+                            <label for="fld-pages-student-dashboard-15" class="text-xs font-medium text-foreground">{{ __('Distance to Institute (KM)') }} *</label>
+                            <input id="fld-pages-student-dashboard-15" aria-label="e.g. 15.50" name="profileRequest.distance" type="number" step="0.01" min="0" wire:model="profileRequest.distance" placeholder="e.g. 15.50" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
                             @error('profileRequest.distance') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                         </div>
                     </div>
@@ -3229,8 +3229,8 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                     @if(in_array($profileRequest['category'] ?? '', ['OBC', 'OBCA', 'OBCB'], true))
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-muted/20 border border-border rounded-lg">
                             <div>
-                                <label class="text-xs font-medium text-foreground">{{ __('Creamy Layer Status (OBC only) *') }}</label>
-                                <select wire:model="profileRequest.creamy_layer" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                                <label for="fld-pages-student-dashboard-16" class="text-xs font-medium text-foreground">{{ __('Creamy Layer Status (OBC only) *') }}</label>
+                                <select id="fld-pages-student-dashboard-16" aria-label="Creamy Layer" name="profileRequest.creamy_layer" wire:model="profileRequest.creamy_layer" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                     <option value="">{{ __('-- Select Creamy / Non-Creamy --') }}</option>
                                     <option value="NCL">{{ __('Non-Creamy Layer (NCL)') }}</option>
                                     <option value="CL">{{ __('Creamy Layer (CL)') }}</option>
@@ -3241,49 +3241,49 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Caste Certificate Number') }}</label>
-                            <input type="text" wire:model="profileRequest.cert_no" placeholder="e.g. WB/SC/2021/1049" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-17" class="text-xs font-medium text-foreground">{{ __('Caste Certificate Number') }}</label>
+                            <input id="fld-pages-student-dashboard-17" aria-label="e.g. WB/SC/2021/1049" name="profileRequest.cert_no" type="text" wire:model="profileRequest.cert_no" placeholder="e.g. WB/SC/2021/1049" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Certificate Issue Date') }}</label>
-                            <input type="date" wire:model="profileRequest.issued_date" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-18" class="text-xs font-medium text-foreground">{{ __('Certificate Issue Date') }}</label>
+                            <input id="fld-pages-student-dashboard-18" aria-label="Issued Date" name="profileRequest.issued_date" type="date" wire:model="profileRequest.issued_date" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Issuing Authority') }}</label>
-                            <input type="text" wire:model="profileRequest.issued_by" placeholder="e.g. SDO Barrackpore" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-19" class="text-xs font-medium text-foreground">{{ __('Issuing Authority') }}</label>
+                            <input id="fld-pages-student-dashboard-19" aria-label="e.g. SDO Barrackpore" name="profileRequest.issued_by" type="text" wire:model="profileRequest.issued_by" placeholder="e.g. SDO Barrackpore" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Annual Family Income (₹)') }}</label>
-                            <input type="number" step="1000" wire:model="profileRequest.family_income" placeholder="e.g. 250000" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-20" class="text-xs font-medium text-foreground">{{ __('Annual Family Income (₹)') }}</label>
+                            <input id="fld-pages-student-dashboard-20" aria-label="e.g. 250000" name="profileRequest.family_income" type="number" step="1000" wire:model="profileRequest.family_income" placeholder="e.g. 250000" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Candidate Occupation') }}</label>
-                            <input type="text" wire:model="profileRequest.occupation" placeholder="e.g. Student / Employed" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-21" class="text-xs font-medium text-foreground">{{ __('Candidate Occupation') }}</label>
+                            <input id="fld-pages-student-dashboard-21" aria-label="e.g. Student / Employed" name="profileRequest.occupation" type="text" wire:model="profileRequest.occupation" placeholder="e.g. Student / Employed" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Currently Working Professional?') }}</label>
-                            <select wire:model="profileRequest.is_working_professional" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                            <label for="fld-pages-student-dashboard-22" class="text-xs font-medium text-foreground">{{ __('Currently Working Professional?') }}</label>
+                            <select id="fld-pages-student-dashboard-22" aria-label="Is Working Professional" name="profileRequest.is_working_professional" wire:model="profileRequest.is_working_professional" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                 <option :value="false">{{ __('No (Student / Aspirant)') }}</option>
                                 <option :value="true">{{ __('Yes (Working Professional)') }}</option>
                             </select>
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __("Father's Occupation") }}</label>
-                            <input type="text" wire:model="profileRequest.father_occupation" placeholder="e.g. Govt Service / Farmer" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-23" class="text-xs font-medium text-foreground">{{ __("Father's Occupation") }}</label>
+                            <input id="fld-pages-student-dashboard-23" aria-label="e.g. Govt Service / Farmer" name="profileRequest.father_occupation" type="text" wire:model="profileRequest.father_occupation" placeholder="e.g. Govt Service / Farmer" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __("Mother's Occupation") }}</label>
-                            <input type="text" wire:model="profileRequest.mother_occupation" placeholder="e.g. Homemaker / Teacher" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-24" class="text-xs font-medium text-foreground">{{ __("Mother's Occupation") }}</label>
+                            <input id="fld-pages-student-dashboard-24" aria-label="e.g. Homemaker / Teacher" name="profileRequest.mother_occupation" type="text" wire:model="profileRequest.mother_occupation" placeholder="e.g. Homemaker / Teacher" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Highest Qualification') }}</label>
-                            <select wire:model="profileRequest.highest_edu" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                            <label for="fld-pages-student-dashboard-25" class="text-xs font-medium text-foreground">{{ __('Highest Qualification') }}</label>
+                            <select id="fld-pages-student-dashboard-25" aria-label="Highest Edu" name="profileRequest.highest_edu" wire:model="profileRequest.highest_edu" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                 <option value="10th">10th / Secondary (Madhyamik)</option>
                                 <option value="12th">12th / Higher Secondary (HS)</option>
                                 <option value="Graduation">Graduation (Bachelor's)</option>
@@ -3294,8 +3294,8 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                             </select>
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('Medium / School Language') }}</label>
-                            <select wire:model="profileRequest.school_language" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                            <label for="fld-pages-student-dashboard-26" class="text-xs font-medium text-foreground">{{ __('Medium / School Language') }}</label>
+                            <select id="fld-pages-student-dashboard-26" aria-label="School Language" name="profileRequest.school_language" wire:model="profileRequest.school_language" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                 <option value="Bengali">Bengali</option>
                                 <option value="English">English</option>
                                 <option value="Hindi">Hindi</option>
@@ -3306,32 +3306,32 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <label class="text-xs font-medium text-foreground">{{ __('UPSC Community Representation') }}</label>
-                            <input type="text" wire:model="profileRequest.upsc_community" placeholder="e.g. General / SC" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-27" class="text-xs font-medium text-foreground">{{ __('UPSC Community Representation') }}</label>
+                            <input id="fld-pages-student-dashboard-27" aria-label="e.g. General / SC" name="profileRequest.upsc_community" type="text" wire:model="profileRequest.upsc_community" placeholder="e.g. General / SC" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                         <div class="sm:col-span-2">
-                            <label class="text-xs font-medium text-foreground">{{ __('Activities & Achievements') }}</label>
-                            <input type="text" wire:model="profileRequest.activities" placeholder="Sports, cultural events, awards..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-28" class="text-xs font-medium text-foreground">{{ __('Activities & Achievements') }}</label>
+                            <input id="fld-pages-student-dashboard-28" aria-label="Sports, cultural events, awards..." name="profileRequest.activities" type="text" wire:model="profileRequest.activities" placeholder="Sports, cultural events, awards..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                     </div>
 
                     <div>
-                        <label class="text-xs font-medium text-foreground">{{ __('Hobbies & Interests') }}</label>
-                        <input type="text" wire:model="profileRequest.hobbies" placeholder="Reading non-fiction, chess, debating..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                        <label for="fld-pages-student-dashboard-29" class="text-xs font-medium text-foreground">{{ __('Hobbies & Interests') }}</label>
+                        <input id="fld-pages-student-dashboard-29" aria-label="Reading non-fiction, chess, debating..." name="profileRequest.hobbies" type="text" wire:model="profileRequest.hobbies" placeholder="Reading non-fiction, chess, debating..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                     </div>
 
                     <!-- PwBD Candidate Toggle & Fields -->
                     <div class="p-3 rounded-lg border border-border bg-muted/20 space-y-3">
                         <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" wire:model.live="profileRequest.is_pwbd" class="rounded border-input text-primary shadow-xs" />
+                            <input name="profileRequest.is_pwbd" type="checkbox" wire:model.live="profileRequest.is_pwbd" class="rounded border-input text-primary shadow-xs" />
                             <span class="text-xs font-semibold text-foreground">{{ __('Is Person with Benchmark Disability (PwBD)?') }}</span>
                         </label>
 
                         @if($profileRequest['is_pwbd'])
                             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2 border-t border-border">
                                 <div>
-                                    <label class="text-xs font-medium text-foreground">{{ __('Disability Type') }} *</label>
-                                    <select wire:model="profileRequest.pwbd_type" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                                    <label for="fld-pages-student-dashboard-30" class="text-xs font-medium text-foreground">{{ __('Disability Type') }} *</label>
+                                    <select id="fld-pages-student-dashboard-30" aria-label="Pwbd Type" name="profileRequest.pwbd_type" wire:model="profileRequest.pwbd_type" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                         <option value="">-- {{ __('Select Type') }} --</option>
                                         <optgroup label="Physical Disabilities">
                                             <option value="VI">Visual Impairment (Blindness and Low Vision)</option>
@@ -3349,20 +3349,20 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="text-xs font-medium text-foreground">{{ __('Percentage (%)') }}</label>
-                                    <input type="number" min="0" max="100" wire:model="profileRequest.pwd_percentage" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                    <label for="fld-pages-student-dashboard-31" class="text-xs font-medium text-foreground">{{ __('Percentage (%)') }}</label>
+                                    <input id="fld-pages-student-dashboard-31" aria-label="Pwd Percentage" name="profileRequest.pwd_percentage" type="number" min="0" max="100" wire:model="profileRequest.pwd_percentage" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                                 </div>
                                 <div>
-                                    <label class="text-xs font-medium text-foreground">{{ __('Certificate Number') }}</label>
-                                    <input type="text" wire:model="profileRequest.pwbd_cert_no" placeholder="e.g. WB/PWD/2022/8821" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                    <label for="fld-pages-student-dashboard-32" class="text-xs font-medium text-foreground">{{ __('Certificate Number') }}</label>
+                                    <input id="fld-pages-student-dashboard-32" aria-label="e.g. WB/PWD/2022/8821" name="profileRequest.pwbd_cert_no" type="text" wire:model="profileRequest.pwbd_cert_no" placeholder="e.g. WB/PWD/2022/8821" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                                 </div>
                                 <div>
-                                    <label class="text-xs font-medium text-foreground">{{ __('Certificate Issue Date') }}</label>
-                                    <input type="date" wire:model="profileRequest.pwbd_issued_date" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                    <label for="fld-pages-student-dashboard-33" class="text-xs font-medium text-foreground">{{ __('Certificate Issue Date') }}</label>
+                                    <input id="fld-pages-student-dashboard-33" aria-label="Pwbd Issued Date" name="profileRequest.pwbd_issued_date" type="date" wire:model="profileRequest.pwbd_issued_date" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                                 </div>
                                 <div class="sm:col-span-2">
-                                    <label class="text-xs font-medium text-foreground">{{ __('Issued By / Medical Board Authority') }}</label>
-                                    <input type="text" wire:model="profileRequest.pwbd_issued_by" placeholder="e.g. District Medical Board, SSKM Hospital" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                    <label for="fld-pages-student-dashboard-34" class="text-xs font-medium text-foreground">{{ __('Issued By / Medical Board Authority') }}</label>
+                                    <input id="fld-pages-student-dashboard-34" aria-label="e.g. District Medical Board, SSKM Hospital" name="profileRequest.pwbd_issued_by" type="text" wire:model="profileRequest.pwbd_issued_by" placeholder="e.g. District Medical Board, SSKM Hospital" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                                 </div>
                             </div>
                         @endif
@@ -3380,8 +3380,8 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                         </h4>
                         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                             <div class="space-y-1">
-                                <label class="text-xs font-medium text-foreground">{{ __('State') }} *</label>
-                                <select wire:model.live="addressRequest.permanent_state" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required>
+                                <label for="fld-pages-student-dashboard-35" class="text-xs font-medium text-foreground">{{ __('State') }} *</label>
+                                <select id="fld-pages-student-dashboard-35" aria-label="Permanent State" name="addressRequest.permanent_state" wire:model.live="addressRequest.permanent_state" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required>
                                     <option value="">{{ __('-- Select State --') }}</option>
                                     @foreach(\App\Helpers\LocationData::getStateNames() as $st)
                                         <option value="{{ $st }}">{{ $st }}</option>
@@ -3391,8 +3391,8 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                             </div>
 
                             <div class="space-y-1">
-                                <label class="text-xs font-medium text-foreground">{{ __('District') }} *</label>
-                                <select wire:model="addressRequest.permanent_district" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required>
+                                <label for="fld-pages-student-dashboard-36" class="text-xs font-medium text-foreground">{{ __('District') }} *</label>
+                                <select id="fld-pages-student-dashboard-36" aria-label="Permanent District" name="addressRequest.permanent_district" wire:model="addressRequest.permanent_district" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required>
                                     <option value="">{{ __('-- Select District --') }}</option>
                                     @foreach(\App\Helpers\LocationData::getDistrictsByState($addressRequest['permanent_state'] ?? 'West Bengal') as $dist)
                                         <option value="{{ $dist }}">{{ $dist }}</option>
@@ -3402,42 +3402,42 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                             </div>
 
                             <div class="space-y-1">
-                                <label class="text-xs font-medium text-foreground">{{ __('PIN Code') }} *</label>
-                                <input type="text" wire:model="addressRequest.permanent_pin_code" placeholder="700064" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
+                                <label for="fld-pages-student-dashboard-37" class="text-xs font-medium text-foreground">{{ __('PIN Code') }} *</label>
+                                <input id="fld-pages-student-dashboard-37" aria-label="700064" name="addressRequest.permanent_pin_code" type="text" wire:model="addressRequest.permanent_pin_code" placeholder="700064" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
                                 @error('addressRequest.permanent_pin_code') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="space-y-1">
-                                <label class="text-xs font-medium text-foreground">{{ __('Subdistrict / Block / Tehsil') }}</label>
-                                <input type="text" wire:model="addressRequest.permanent_subdistrict" placeholder="e.g. Bidhannagar" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                <label for="fld-pages-student-dashboard-38" class="text-xs font-medium text-foreground">{{ __('Subdistrict / Block / Tehsil') }}</label>
+                                <input id="fld-pages-student-dashboard-38" aria-label="e.g. Bidhannagar" name="addressRequest.permanent_subdistrict" type="text" wire:model="addressRequest.permanent_subdistrict" placeholder="e.g. Bidhannagar" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                             </div>
 
                             <div class="space-y-1">
-                                <label class="text-xs font-medium text-foreground">{{ __('Post Office') }}</label>
-                                <input type="text" wire:model="addressRequest.permanent_post_office" placeholder="e.g. Sealdah P.O." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                <label for="fld-pages-student-dashboard-39" class="text-xs font-medium text-foreground">{{ __('Post Office') }}</label>
+                                <input id="fld-pages-student-dashboard-39" aria-label="e.g. Sealdah P.O." name="addressRequest.permanent_post_office" type="text" wire:model="addressRequest.permanent_post_office" placeholder="e.g. Sealdah P.O." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                             </div>
 
                             <div class="space-y-1">
-                                <label class="text-xs font-medium text-foreground">{{ __('Police Station') }}</label>
-                                <input type="text" wire:model="addressRequest.permanent_police_station" placeholder="e.g. Electronic Complex P.S." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                <label for="fld-pages-student-dashboard-40" class="text-xs font-medium text-foreground">{{ __('Police Station') }}</label>
+                                <input id="fld-pages-student-dashboard-40" aria-label="e.g. Electronic Complex P.S." name="addressRequest.permanent_police_station" type="text" wire:model="addressRequest.permanent_police_station" placeholder="e.g. Electronic Complex P.S." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                             </div>
 
                             <div class="sm:col-span-2 md:col-span-3 space-y-1">
-                                <label class="text-xs font-medium text-foreground">{{ __('Address Line 1') }} *</label>
-                                <input type="text" wire:model="addressRequest.permanent_address_line1" placeholder="House/Flat No, Building, Street, Road..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
+                                <label for="fld-pages-student-dashboard-41" class="text-xs font-medium text-foreground">{{ __('Address Line 1') }} *</label>
+                                <input id="fld-pages-student-dashboard-41" aria-label="House/Flat No, Building, Street, Road..." name="addressRequest.permanent_address_line1" type="text" wire:model="addressRequest.permanent_address_line1" placeholder="House/Flat No, Building, Street, Road..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
                                 @error('addressRequest.permanent_address_line1') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="sm:col-span-2 md:col-span-3 space-y-1">
-                                <label class="text-xs font-medium text-foreground">{{ __('Address Line 2 (Optional)') }}</label>
-                                <input type="text" wire:model="addressRequest.permanent_address_line2" placeholder="Landmark, Apartment/Floor details..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                <label for="fld-pages-student-dashboard-42" class="text-xs font-medium text-foreground">{{ __('Address Line 2 (Optional)') }}</label>
+                                <input id="fld-pages-student-dashboard-42" aria-label="Landmark, Apartment/Floor details..." name="addressRequest.permanent_address_line2" type="text" wire:model="addressRequest.permanent_address_line2" placeholder="Landmark, Apartment/Floor details..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                             </div>
                         </div>
                     </div>
 
                     <div class="pt-3 border-t border-border">
                         <label class="flex items-center gap-2 mb-3 cursor-pointer">
-                            <input type="checkbox" wire:model.live="addressRequest.same_as_permanent" class="rounded border-input text-primary shadow-xs" />
+                            <input name="addressRequest.same_as_permanent" type="checkbox" wire:model.live="addressRequest.same_as_permanent" class="rounded border-input text-primary shadow-xs" />
                             <span class="text-xs font-semibold text-foreground">{{ __('Correspondence address is the same as permanent') }}</span>
                         </label>
 
@@ -3448,8 +3448,8 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                             </h4>
                             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                                 <div class="space-y-1">
-                                    <label class="text-xs font-medium text-foreground">{{ __('State') }}</label>
-                                    <select wire:model.live="addressRequest.correspondence_state" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                                    <label for="fld-pages-student-dashboard-43" class="text-xs font-medium text-foreground">{{ __('State') }}</label>
+                                    <select id="fld-pages-student-dashboard-43" aria-label="Correspondence State" name="addressRequest.correspondence_state" wire:model.live="addressRequest.correspondence_state" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                         <option value="">{{ __('-- Select State --') }}</option>
                                         @foreach(\App\Helpers\LocationData::getStateNames() as $st)
                                             <option value="{{ $st }}">{{ $st }}</option>
@@ -3458,8 +3458,8 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                                 </div>
 
                                 <div class="space-y-1">
-                                    <label class="text-xs font-medium text-foreground">{{ __('District') }}</label>
-                                    <select wire:model="addressRequest.correspondence_district" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                                    <label for="fld-pages-student-dashboard-44" class="text-xs font-medium text-foreground">{{ __('District') }}</label>
+                                    <select id="fld-pages-student-dashboard-44" aria-label="Correspondence District" name="addressRequest.correspondence_district" wire:model="addressRequest.correspondence_district" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                         <option value="">{{ __('-- Select District --') }}</option>
                                         @foreach(\App\Helpers\LocationData::getDistrictsByState($addressRequest['correspondence_state'] ?? 'West Bengal') as $dist)
                                             <option value="{{ $dist }}">{{ $dist }}</option>
@@ -3468,33 +3468,33 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                                 </div>
 
                                 <div class="space-y-1">
-                                    <label class="text-xs font-medium text-foreground">{{ __('PIN Code') }}</label>
-                                    <input type="text" wire:model="addressRequest.correspondence_pin_code" placeholder="700064" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                    <label for="fld-pages-student-dashboard-45" class="text-xs font-medium text-foreground">{{ __('PIN Code') }}</label>
+                                    <input id="fld-pages-student-dashboard-45" aria-label="700064" name="addressRequest.correspondence_pin_code" type="text" wire:model="addressRequest.correspondence_pin_code" placeholder="700064" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                                 </div>
 
                                 <div class="space-y-1">
-                                    <label class="text-xs font-medium text-foreground">{{ __('Subdistrict / Block') }}</label>
-                                    <input type="text" wire:model="addressRequest.correspondence_subdistrict" placeholder="e.g. Bidhannagar" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                    <label for="fld-pages-student-dashboard-46" class="text-xs font-medium text-foreground">{{ __('Subdistrict / Block') }}</label>
+                                    <input id="fld-pages-student-dashboard-46" aria-label="e.g. Bidhannagar" name="addressRequest.correspondence_subdistrict" type="text" wire:model="addressRequest.correspondence_subdistrict" placeholder="e.g. Bidhannagar" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                                 </div>
 
                                 <div class="space-y-1">
-                                    <label class="text-xs font-medium text-foreground">{{ __('Post Office') }}</label>
-                                    <input type="text" wire:model="addressRequest.correspondence_post_office" placeholder="e.g. Salt Lake P.O." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                    <label for="fld-pages-student-dashboard-47" class="text-xs font-medium text-foreground">{{ __('Post Office') }}</label>
+                                    <input id="fld-pages-student-dashboard-47" aria-label="e.g. Salt Lake P.O." name="addressRequest.correspondence_post_office" type="text" wire:model="addressRequest.correspondence_post_office" placeholder="e.g. Salt Lake P.O." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                                 </div>
 
                                 <div class="space-y-1">
-                                    <label class="text-xs font-medium text-foreground">{{ __('Police Station') }}</label>
-                                    <input type="text" wire:model="addressRequest.correspondence_police_station" placeholder="e.g. Bidhannagar North P.S." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                    <label for="fld-pages-student-dashboard-48" class="text-xs font-medium text-foreground">{{ __('Police Station') }}</label>
+                                    <input id="fld-pages-student-dashboard-48" aria-label="e.g. Bidhannagar North P.S." name="addressRequest.correspondence_police_station" type="text" wire:model="addressRequest.correspondence_police_station" placeholder="e.g. Bidhannagar North P.S." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                                 </div>
 
                                 <div class="sm:col-span-2 md:col-span-3 space-y-1">
-                                    <label class="text-xs font-medium text-foreground">{{ __('Address Line 1') }}</label>
-                                    <input type="text" wire:model="addressRequest.correspondence_address_line1" placeholder="House/Flat No, Street, Road..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                    <label for="fld-pages-student-dashboard-49" class="text-xs font-medium text-foreground">{{ __('Address Line 1') }}</label>
+                                    <input id="fld-pages-student-dashboard-49" aria-label="House/Flat No, Street, Road..." name="addressRequest.correspondence_address_line1" type="text" wire:model="addressRequest.correspondence_address_line1" placeholder="House/Flat No, Street, Road..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                                 </div>
 
                                 <div class="sm:col-span-2 md:col-span-3 space-y-1">
-                                    <label class="text-xs font-medium text-foreground">{{ __('Address Line 2 (Optional)') }}</label>
-                                    <input type="text" wire:model="addressRequest.correspondence_address_line2" placeholder="Landmark, Apartment/Floor details..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                    <label for="fld-pages-student-dashboard-50" class="text-xs font-medium text-foreground">{{ __('Address Line 2 (Optional)') }}</label>
+                                    <input id="fld-pages-student-dashboard-50" aria-label="Landmark, Apartment/Floor details..." name="addressRequest.correspondence_address_line2" type="text" wire:model="addressRequest.correspondence_address_line2" placeholder="Landmark, Apartment/Floor details..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                                 </div>
                             </div>
                         @endif
@@ -3507,8 +3507,8 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                 <div class="space-y-3">
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Education Level') }} *</label>
-                            <select wire:model="educationRequest.level" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required>
+                            <label for="fld-pages-student-dashboard-51" class="text-xs font-medium text-foreground">{{ __('Education Level') }} *</label>
+                            <select id="fld-pages-student-dashboard-51" aria-label="Level" name="educationRequest.level" wire:model="educationRequest.level" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required>
                                 <option value="10th">10th / Secondary (Madhyamik)</option>
                                 <option value="12th">12th / Higher Secondary (HS)</option>
                                 <option value="Graduation">Graduation (Bachelor's)</option>
@@ -3521,30 +3521,30 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Board / University') }}</label>
-                            <input type="text" wire:model="educationRequest.board_university" placeholder="e.g. Calcutta University / CBSE" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-52" class="text-xs font-medium text-foreground">{{ __('Board / University') }}</label>
+                            <input id="fld-pages-student-dashboard-52" aria-label="e.g. Calcutta University / CBSE" name="educationRequest.board_university" type="text" wire:model="educationRequest.board_university" placeholder="e.g. Calcutta University / CBSE" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('School / College / Institute') }}</label>
-                            <input type="text" wire:model="educationRequest.institute" placeholder="e.g. Presidency College" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-53" class="text-xs font-medium text-foreground">{{ __('School / College / Institute') }}</label>
+                            <input id="fld-pages-student-dashboard-53" aria-label="e.g. Presidency College" name="educationRequest.institute" type="text" wire:model="educationRequest.institute" placeholder="e.g. Presidency College" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                         <div class="space-y-1 sm:col-span-2">
-                            <label class="text-xs font-medium text-foreground">{{ __('Stream / Major Subject') }}</label>
-                            <input type="text" wire:model="educationRequest.stream_subject" placeholder="e.g. History / Computer Science" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-54" class="text-xs font-medium text-foreground">{{ __('Stream / Major Subject') }}</label>
+                            <input id="fld-pages-student-dashboard-54" aria-label="e.g. History / Computer Science" name="educationRequest.stream_subject" type="text" wire:model="educationRequest.stream_subject" placeholder="e.g. History / Computer Science" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Passing Year') }}</label>
-                            <input type="number" min="1950" max="{{ date('Y') + 5 }}" wire:model="educationRequest.passing_year" placeholder="{{ date('Y') }}" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-55" class="text-xs font-medium text-foreground">{{ __('Passing Year') }}</label>
+                            <input id="fld-pages-student-dashboard-55" aria-label="Passing Year" name="educationRequest.passing_year" type="number" min="1950" max="{{ date('Y') + 5 }}" wire:model="educationRequest.passing_year" placeholder="{{ date('Y') }}" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Completion Status') }}</label>
-                            <select wire:model="educationRequest.completion_status" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                            <label for="fld-pages-student-dashboard-56" class="text-xs font-medium text-foreground">{{ __('Completion Status') }}</label>
+                            <select id="fld-pages-student-dashboard-56" aria-label="Completion Status" name="educationRequest.completion_status" wire:model="educationRequest.completion_status" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                 <option value="Completed">{{ __('Completed') }}</option>
                                 <option value="Pursuing">{{ __('Pursuing / Ongoing') }}</option>
                                 <option value="Appeared">{{ __('Final Year Appeared') }}</option>
@@ -3554,30 +3554,30 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Total Marks') }}</label>
-                            <input type="number" min="0" wire:model="educationRequest.total_marks" placeholder="e.g. 1000" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-57" class="text-xs font-medium text-foreground">{{ __('Total Marks') }}</label>
+                            <input id="fld-pages-student-dashboard-57" aria-label="e.g. 1000" name="educationRequest.total_marks" type="number" min="0" wire:model="educationRequest.total_marks" placeholder="e.g. 1000" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Marks Obtained') }}</label>
-                            <input type="number" min="0" wire:model="educationRequest.marks_obtained" placeholder="e.g. 785" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-58" class="text-xs font-medium text-foreground">{{ __('Marks Obtained') }}</label>
+                            <input id="fld-pages-student-dashboard-58" aria-label="e.g. 785" name="educationRequest.marks_obtained" type="number" min="0" wire:model="educationRequest.marks_obtained" placeholder="e.g. 785" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Percentage (%)') }}</label>
-                            <input type="number" step="0.01" min="0" max="100" wire:model="educationRequest.percentage" placeholder="e.g. 78.50" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-59" class="text-xs font-medium text-foreground">{{ __('Percentage (%)') }}</label>
+                            <input id="fld-pages-student-dashboard-59" aria-label="e.g. 78.50" name="educationRequest.percentage" type="number" step="0.01" min="0" max="100" wire:model="educationRequest.percentage" placeholder="e.g. 78.50" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('CGPA (out of 10)') }}</label>
-                            <input type="number" step="0.01" min="0" max="10" wire:model="educationRequest.cgpa" placeholder="e.g. 8.40" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-60" class="text-xs font-medium text-foreground">{{ __('CGPA (out of 10)') }}</label>
+                            <input id="fld-pages-student-dashboard-60" aria-label="e.g. 8.40" name="educationRequest.cgpa" type="number" step="0.01" min="0" max="10" wire:model="educationRequest.cgpa" placeholder="e.g. 8.40" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Division / Grade') }}</label>
-                            <select wire:model="educationRequest.division" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                            <label for="fld-pages-student-dashboard-61" class="text-xs font-medium text-foreground">{{ __('Division / Grade') }}</label>
+                            <select id="fld-pages-student-dashboard-61" aria-label="Division" name="educationRequest.division" wire:model="educationRequest.division" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                 <option value="">{{ __('-- Select Division / Grade --') }}</option>
                                 <option value="1st Division / Class">{{ __('1st Division / Class') }}</option>
                                 <option value="2nd Division / Class">{{ __('2nd Division / Class') }}</option>
@@ -3593,7 +3593,7 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
 
                         <div class="flex items-center pt-5">
                             <label class="flex items-center gap-2 cursor-pointer text-xs">
-                                <input type="checkbox" wire:model="educationRequest.is_highest" class="rounded border-input text-primary shadow-xs" />
+                                <input name="educationRequest.is_highest" type="checkbox" wire:model="educationRequest.is_highest" class="rounded border-input text-primary shadow-xs" />
                                 <span class="font-medium text-foreground">{{ __("Mark as candidate's highest academic qualification") }}</span>
                             </label>
                         </div>
@@ -3617,21 +3617,21 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Employer / Organization Name') }} *</label>
-                            <input type="text" wire:model="employmentRequest.employer_name" placeholder="e.g. State Bank of India / TCS" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
+                            <label for="fld-pages-student-dashboard-62" class="text-xs font-medium text-foreground">{{ __('Employer / Organization Name') }} *</label>
+                            <input id="fld-pages-student-dashboard-62" aria-label="e.g. State Bank of India / TCS" name="employmentRequest.employer_name" type="text" wire:model="employmentRequest.employer_name" placeholder="e.g. State Bank of India / TCS" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
                             @error('employmentRequest.employer_name') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                         </div>
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Designation / Role') }} {{ $isWorkingModal ? '*' : '' }}</label>
-                            <input type="text" wire:model="employmentRequest.designation" placeholder="e.g. Assistant Manager" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" {{ $isWorkingModal ? 'required' : '' }} />
+                            <label for="fld-pages-student-dashboard-63" class="text-xs font-medium text-foreground">{{ __('Designation / Role') }} {{ $isWorkingModal ? '*' : '' }}</label>
+                            <input id="fld-pages-student-dashboard-63" aria-label="e.g. Assistant Manager" name="employmentRequest.designation" type="text" wire:model="employmentRequest.designation" placeholder="e.g. Assistant Manager" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" {{ $isWorkingModal ? 'required' : '' }} />
                             @error('employmentRequest.designation') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Nature of Employment') }} {{ $isWorkingModal ? '*' : '' }}</label>
-                            <select wire:model="employmentRequest.nature_of_employment" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" {{ $isWorkingModal ? 'required' : '' }}>
+                            <label for="fld-pages-student-dashboard-64" class="text-xs font-medium text-foreground">{{ __('Nature of Employment') }} {{ $isWorkingModal ? '*' : '' }}</label>
+                            <select id="fld-pages-student-dashboard-64" aria-label="Nature Of Employment" name="employmentRequest.nature_of_employment" wire:model="employmentRequest.nature_of_employment" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" {{ $isWorkingModal ? 'required' : '' }}>
                                 <option value="Full-time">Full-time Regular</option>
                                 <option value="Part-time">Part-time</option>
                                 <option value="Contract">Contract / Fixed-Term</option>
@@ -3643,32 +3643,32 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                             @error('employmentRequest.nature_of_employment') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                         </div>
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Work Location') }}</label>
-                            <input type="text" wire:model="employmentRequest.location" placeholder="e.g. Kolkata / New Delhi" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-65" class="text-xs font-medium text-foreground">{{ __('Work Location') }}</label>
+                            <input id="fld-pages-student-dashboard-65" aria-label="e.g. Kolkata / New Delhi" name="employmentRequest.location" type="text" wire:model="employmentRequest.location" placeholder="e.g. Kolkata / New Delhi" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('From Date') }} {{ $isWorkingModal ? '*' : '' }}</label>
-                            <input type="date" wire:model="employmentRequest.from_date" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" {{ $isWorkingModal ? 'required' : '' }} />
+                            <label for="fld-pages-student-dashboard-66" class="text-xs font-medium text-foreground">{{ __('From Date') }} {{ $isWorkingModal ? '*' : '' }}</label>
+                            <input id="fld-pages-student-dashboard-66" aria-label="From Date" name="employmentRequest.from_date" type="date" wire:model="employmentRequest.from_date" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" {{ $isWorkingModal ? 'required' : '' }} />
                             @error('employmentRequest.from_date') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                         </div>
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('To Date (Leave blank if currently working)') }}</label>
-                            <input type="date" wire:model="employmentRequest.to_date" :disabled="(bool) $employmentRequest['is_current']" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-67" class="text-xs font-medium text-foreground">{{ __('To Date (Leave blank if currently working)') }}</label>
+                            <input id="fld-pages-student-dashboard-67" aria-label="To Date" name="employmentRequest.to_date" type="date" wire:model="employmentRequest.to_date" :disabled="(bool) $employmentRequest['is_current']" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                     </div>
 
                     <div class="space-y-2 pt-1">
                         <label class="flex items-center gap-2 cursor-pointer text-xs">
-                            <input type="checkbox" wire:model="employmentRequest.is_current" class="rounded border-input text-primary shadow-xs" />
+                            <input name="employmentRequest.is_current" type="checkbox" wire:model="employmentRequest.is_current" class="rounded border-input text-primary shadow-xs" />
                             <span class="font-medium text-foreground">{{ __('Candidate is currently working in this role/organization') }}</span>
                         </label>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Job Responsibilities / Description') }}</label>
-                            <textarea wire:model="employmentRequest.description" rows="2" placeholder="Brief overview of duties and responsibilities..." class="w-full rounded-md border border-input bg-card p-2 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring"></textarea>
+                            <label for="fld-pages-student-dashboard-68" class="text-xs font-medium text-foreground">{{ __('Job Responsibilities / Description') }}</label>
+                            <textarea id="fld-pages-student-dashboard-68" aria-label="Brief overview of duties and responsibilities..." name="employmentRequest.description" wire:model="employmentRequest.description" rows="2" placeholder="Brief overview of duties and responsibilities..." class="w-full rounded-md border border-input bg-card p-2 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring"></textarea>
                         </div>
                     </div>
                 </div>
@@ -3679,8 +3679,8 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                 <div class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                         <div class="space-y-1 sm:col-span-2">
-                            <label class="text-xs font-medium text-foreground">{{ __('Optional Subject Selected') }}</label>
-                            <select wire:model="upscRequest.optional_subject" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                            <label for="fld-pages-student-dashboard-69" class="text-xs font-medium text-foreground">{{ __('Optional Subject Selected') }}</label>
+                            <select id="fld-pages-student-dashboard-69" aria-label="Optional Subject" name="upscRequest.optional_subject" wire:model="upscRequest.optional_subject" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                 <option value="">{{ __('-- Select UPSC Optional Subject --') }}</option>
                                 @foreach(\App\Helpers\UpscData::getOptionalSubjects() as $subj)
                                     <option value="{{ $subj }}">{{ $subj }}</option>
@@ -3689,61 +3689,61 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Target Exam Year') }}</label>
-                            <input type="number" min="2000" max="{{ date('Y') + 10 }}" wire:model="upscRequest.year_of_appearing" placeholder="e.g. {{ date('Y') }}" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-70" class="text-xs font-medium text-foreground">{{ __('Target Exam Year') }}</label>
+                            <input id="fld-pages-student-dashboard-70" aria-label="Year Of Appearing" name="upscRequest.year_of_appearing" type="number" min="2000" max="{{ date('Y') + 10 }}" wire:model="upscRequest.year_of_appearing" placeholder="e.g. {{ date('Y') }}" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Attempts Given') }}</label>
-                            <input type="number" min="0" max="20" wire:model="upscRequest.attempts_already_given" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-71" class="text-xs font-medium text-foreground">{{ __('Attempts Given') }}</label>
+                            <input id="fld-pages-student-dashboard-71" aria-label="Attempts Already Given" name="upscRequest.attempts_already_given" type="number" min="0" max="20" wire:model="upscRequest.attempts_already_given" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Attempts Remaining') }}</label>
-                            <input type="number" min="0" max="20" wire:model="upscRequest.attempts_left" placeholder="e.g. 6" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-72" class="text-xs font-medium text-foreground">{{ __('Attempts Remaining') }}</label>
+                            <input id="fld-pages-student-dashboard-72" aria-label="e.g. 6" name="upscRequest.attempts_left" type="number" min="0" max="20" wire:model="upscRequest.attempts_left" placeholder="e.g. 6" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                         </div>
                     </div>
 
                     <!-- Optional sub-attempt record -->
                     <div class="p-3 bg-muted/20 border border-border rounded-xl space-y-3">
                         <label class="flex items-center gap-2 cursor-pointer text-xs">
-                            <input type="checkbox" wire:model.live="upscRequest.add_attempt_record" class="rounded border-input text-primary shadow-xs" />
+                            <input name="upscRequest.add_attempt_record" type="checkbox" wire:model.live="upscRequest.add_attempt_record" class="rounded border-input text-primary shadow-xs" />
                             <span class="font-semibold text-foreground">{{ __('Submit / Link an individual UPSC CSE Attempt Record') }}</span>
                         </label>
 
                         @if(!empty($upscRequest['add_attempt_record']))
                             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 pt-2 border-t border-border">
                                 <div class="space-y-1">
-                                    <label class="text-xs font-medium text-foreground">{{ __('Exam Year *') }}</label>
-                                    <input type="number" min="1990" max="{{ date('Y') + 1 }}" wire:model="upscRequest.exam_year" placeholder="{{ date('Y') }}" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                    <label for="fld-pages-student-dashboard-73" class="text-xs font-medium text-foreground">{{ __('Exam Year *') }}</label>
+                                    <input id="fld-pages-student-dashboard-73" aria-label="Exam Year" name="upscRequest.exam_year" type="number" min="1990" max="{{ date('Y') + 1 }}" wire:model="upscRequest.exam_year" placeholder="{{ date('Y') }}" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                                 </div>
 
                                 <div class="space-y-1">
-                                    <label class="text-xs font-medium text-foreground">{{ __('Roll Number') }}</label>
-                                    <input type="text" wire:model="upscRequest.roll_number" placeholder="e.g. 0812345" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                                    <label for="fld-pages-student-dashboard-74" class="text-xs font-medium text-foreground">{{ __('Roll Number') }}</label>
+                                    <input id="fld-pages-student-dashboard-74" aria-label="e.g. 0812345" name="upscRequest.roll_number" type="text" wire:model="upscRequest.roll_number" placeholder="e.g. 0812345" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                                 </div>
 
                                 <div class="space-y-1">
-                                    <label class="text-xs font-medium text-foreground">{{ __('Prelims Cleared?') }}</label>
-                                    <select wire:model="upscRequest.prelims_cleared" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                                    <label for="fld-pages-student-dashboard-75" class="text-xs font-medium text-foreground">{{ __('Prelims Cleared?') }}</label>
+                                    <select id="fld-pages-student-dashboard-75" aria-label="Prelims Cleared" name="upscRequest.prelims_cleared" wire:model="upscRequest.prelims_cleared" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                         <option value="0">{{ __('No') }}</option>
                                         <option value="1">{{ __('Yes') }}</option>
                                     </select>
                                 </div>
 
                                 <div class="space-y-1">
-                                    <label class="text-xs font-medium text-foreground">{{ __('Mains Cleared?') }}</label>
-                                    <select wire:model="upscRequest.mains_cleared" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                                    <label for="fld-pages-student-dashboard-76" class="text-xs font-medium text-foreground">{{ __('Mains Cleared?') }}</label>
+                                    <select id="fld-pages-student-dashboard-76" aria-label="Mains Cleared" name="upscRequest.mains_cleared" wire:model="upscRequest.mains_cleared" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                         <option value="0">{{ __('No') }}</option>
                                         <option value="1">{{ __('Yes') }}</option>
                                     </select>
                                 </div>
 
                                 <div class="space-y-1">
-                                    <label class="text-xs font-medium text-foreground">{{ __('Interview Cleared?') }}</label>
-                                    <select wire:model="upscRequest.interview_cleared" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                                    <label for="fld-pages-student-dashboard-77" class="text-xs font-medium text-foreground">{{ __('Interview Cleared?') }}</label>
+                                    <select id="fld-pages-student-dashboard-77" aria-label="Interview Cleared" name="upscRequest.interview_cleared" wire:model="upscRequest.interview_cleared" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                                         <option value="0">{{ __('No') }}</option>
                                         <option value="1">{{ __('Yes') }}</option>
                                     </select>
@@ -3758,8 +3758,8 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
             @if($requestModalSection === 'documents')
                 <div class="space-y-3">
                     <div class="space-y-1">
-                        <label class="text-xs font-medium text-foreground">{{ __('Document Type *') }}</label>
-                        <select wire:model.live="documentRequest.document_type" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required>
+                        <label for="fld-pages-student-dashboard-78" class="text-xs font-medium text-foreground">{{ __('Document Type *') }}</label>
+                        <select id="fld-pages-student-dashboard-78" aria-label="Document Type" name="documentRequest.document_type" wire:model.live="documentRequest.document_type" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required>
                             <option value="Photo">{{ __('Candidate Photo') }}</option>
                             <option value="Signature">{{ __('Candidate Signature') }}</option>
                             <option value="10th Admit Card">{{ __('10th Admit Card / Age Proof') }}</option>
@@ -3776,29 +3776,29 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
 
                     @if($documentRequest['document_type'] === 'Custom')
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Custom Document Type Name *') }}</label>
-                            <input type="text" wire:model="documentRequest.custom_document_type" placeholder="e.g. Migration Certificate, Residential Proof..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
+                            <label for="fld-pages-student-dashboard-79" class="text-xs font-medium text-foreground">{{ __('Custom Document Type Name *') }}</label>
+                            <input id="fld-pages-student-dashboard-79" aria-label="e.g. Migration Certificate, Residential Proof..." name="documentRequest.custom_document_type" type="text" wire:model="documentRequest.custom_document_type" placeholder="e.g. Migration Certificate, Residential Proof..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" required />
                             @error('documentRequest.custom_document_type') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                         </div>
                     @endif
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Option A: Upload File (PDF, JPG, PNG up to 10MB)') }}</label>
-                            <input type="file" wire:model="documentRequest.document_file" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90" />
+                            <label for="fld-pages-student-dashboard-80" class="text-xs font-medium text-foreground">{{ __('Option A: Upload File (PDF, JPG, PNG up to 10MB)') }}</label>
+                            <input id="fld-pages-student-dashboard-80" aria-label="Document File" name="documentRequest.document_file" type="file" wire:model="documentRequest.document_file" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90" />
                             @error('documentRequest.document_file') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-medium text-foreground">{{ __('Option B: External / OTR Document URL') }}</label>
-                            <input type="url" wire:model="documentRequest.file_url" placeholder="https://drive.google.com/... or OTR link" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                            <label for="fld-pages-student-dashboard-81" class="text-xs font-medium text-foreground">{{ __('Option B: External / OTR Document URL') }}</label>
+                            <input id="fld-pages-student-dashboard-81" aria-label="https://drive.google.com/... or OTR link" name="documentRequest.file_url" type="url" wire:model="documentRequest.file_url" placeholder="https://drive.google.com/... or OTR link" class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                             @error('documentRequest.file_url') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                         </div>
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-xs font-medium text-foreground">{{ __('Description / Note (Optional)') }}</label>
-                        <input type="text" wire:model="documentRequest.description" placeholder="Brief note about this document..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+                        <label for="fld-pages-student-dashboard-82" class="text-xs font-medium text-foreground">{{ __('Description / Note (Optional)') }}</label>
+                        <input id="fld-pages-student-dashboard-82" aria-label="Brief note about this document..." name="documentRequest.description" type="text" wire:model="documentRequest.description" placeholder="Brief note about this document..." class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring" />
                     </div>
                 </div>
             @endif
@@ -3806,11 +3806,11 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
             <!-- MANDATORY JUSTIFICATION & SUPPORTING PROOF -->
             <div class="pt-3 border-t border-border space-y-3">
                 <div>
-                    <label class="text-xs font-semibold text-foreground flex items-center justify-between">
+                    <label for="fld-pages-student-dashboard-83" class="text-xs font-semibold text-foreground flex items-center justify-between">
                         <span>{{ __('Reason / Justification for Change') }} *</span>
                         <span class="text-[10px] text-muted-foreground">{{ __('Required for Admin Approval') }}</span>
                     </label>
-                    <textarea
+                    <textarea id="fld-pages-student-dashboard-83" aria-label="Request Reason" name="requestReason"
                         wire:model="requestReason"
                         rows="3"
                         placeholder="{{ __('Please explain why this update is needed (e.g. typo correction, updated address, changed contact number, new educational certificate)...') }}"
@@ -3822,10 +3822,10 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
 
                 @if($requestModalSection !== 'documents')
                     <div>
-                        <label class="text-xs font-medium text-foreground block">
+                        <label for="fld-pages-student-dashboard-84" class="text-xs font-medium text-foreground block">
                             {{ __('Supporting Document Proof (Optional, Recommended)') }}
                         </label>
-                        <input type="file" wire:model="requestProofFile" class="w-full text-xs file:mr-4 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-secondary file:text-secondary-foreground hover:file:bg-secondary/80" />
+                        <input id="fld-pages-student-dashboard-84" aria-label="Request Proof File" name="requestProofFile" type="file" wire:model="requestProofFile" class="w-full text-xs file:mr-4 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-secondary file:text-secondary-foreground hover:file:bg-secondary/80" />
                         <span class="text-[10px] text-muted-foreground block mt-0.5">{{ __('Attach Govt ID, Mark Sheet, or Certificate backing your request.') }}</span>
                         @error('requestProofFile') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                     </div>
@@ -3887,7 +3887,7 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                             <x-icon name="paperclip" class="w-4 h-4 text-primary" />
                             <span class="font-medium text-foreground">{{ __('Supporting Proof Attached') }}</span>
                         </div>
-                        <a href="{{ Storage::url($viewingRequest->document_proof) }}" target="_blank" class="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+                        <a href="{{ \App\Services\FileUploadService::url($viewingRequest->document_proof) }}" target="_blank" class="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
                             <x-icon name="external-link" class="w-3.5 h-3.5" />
                             {{ __('View File') }}
                         </a>
@@ -4024,9 +4024,9 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
 
                 <!-- Request Nature Selection: Interactive Choice Cards -->
                 <div class="space-y-1.5">
-                    <label class="text-xs font-semibold text-foreground block">
+                    <span class="text-xs font-semibold text-foreground block">
                         {{ __('Choose Request Nature *') }}
-                    </label>
+                    </span>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <button
                             type="button"
@@ -4063,8 +4063,8 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
 
                 <!-- Primary Reason Category -->
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-foreground block">{{ __('Primary Reason Category *') }}</label>
-                    <select
+                    <label for="fld-pages-student-dashboard-85" class="text-xs font-semibold text-foreground block">{{ __('Primary Reason Category *') }}</label>
+                    <select id="fld-pages-student-dashboard-85" aria-label="Reason Category" name="withdrawalForm.reason_category"
                         wire:model="withdrawalForm.reason_category"
                         class="h-9 w-full rounded-md border border-input bg-card text-foreground px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                         required
@@ -4102,13 +4102,13 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
                 <!-- Supporting Document Upload with Progress Indicator -->
                 <div class="space-y-1.5 p-3 rounded-lg border border-border/80 bg-muted/20">
                     <div class="flex items-center justify-between">
-                        <label class="text-xs font-semibold text-foreground">
+                        <label for="fld-pages-student-dashboard-86" class="text-xs font-semibold text-foreground">
                             {{ __('Supporting Document (Optional)') }}
                         </label>
                         <span class="text-[10px] text-muted-foreground">{{ __('PDF, JPG, PNG up to 10MB') }}</span>
                     </div>
 
-                    <input
+                    <input id="fld-pages-student-dashboard-86" aria-label="Withdrawal Document" name="withdrawalDocument"
                         type="file"
                         wire:model="withdrawalDocument"
                         accept=".pdf,.png,.jpg,.jpeg"
@@ -4201,10 +4201,10 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
 
                     <!-- New Desired Subject Selection -->
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300 block">
+                        <label for="fld-pages-student-dashboard-87" class="text-xs font-semibold text-zinc-700 dark:text-zinc-300 block">
                             {{ __('Requested New Optional Subject *') }}
                         </label>
-                        <select
+                        <select id="fld-pages-student-dashboard-87" aria-label="Requested Optional Subject" name="requestedOptionalSubject"
                             wire:model="requestedOptionalSubject"
                             class="h-10 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                         >
@@ -4220,10 +4220,10 @@ new #[Layout('layouts.app')] #[Title('Student Dashboard')] class extends Compone
 
                     <!-- Narrative Reason for Change -->
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300 block">
+                        <label for="fld-pages-student-dashboard-88" class="text-xs font-semibold text-zinc-700 dark:text-zinc-300 block">
                             {{ __('Reason for Change / Statement of Justification *') }}
                         </label>
-                        <textarea
+                        <textarea id="fld-pages-student-dashboard-88" aria-label="Optional Change Reason" name="optionalChangeReason"
                             wire:model="optionalChangeReason"
                             rows="4"
                             class="w-full rounded-md border border-input bg-card p-3 text-xs shadow-xs focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"

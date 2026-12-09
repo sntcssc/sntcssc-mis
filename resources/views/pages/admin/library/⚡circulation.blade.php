@@ -974,13 +974,13 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
 
                 <!-- 1. Barcode Scanner Input -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1.5">
+                    <label for="fld-pages-admin-library-circulation-1" class="block text-xs font-semibold text-foreground mb-1.5">
                         {{ __('1. Scan / Enter Book Accession Number or Barcode') }} *
                     </label>
                     <div class="flex gap-2">
                         <div class="relative flex-1">
                             <x-icon name="barcode" class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                            <input
+                            <input id="fld-pages-admin-library-circulation-1" aria-label="Scan Accession Barcode" name="scanAccessionBarcode"
                                 type="text"
                                 wire:model="scanAccessionBarcode"
                                 wire:keydown.enter.prevent="lookupCopyBarcode"
@@ -1012,12 +1012,12 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
 
                 <!-- 2. Borrower Member Lookup -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1.5">
+                    <label for="fld-pages-admin-library-circulation-2" class="block text-xs font-semibold text-foreground mb-1.5">
                         {{ __('2. Select Borrower Member (Student or Staff)') }} *
                     </label>
                     <div class="relative">
                         <x-icon name="user" class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                        <input
+                        <input id="fld-pages-admin-library-circulation-2" aria-label="Member Search Query" name="memberSearchQuery"
                             type="text"
                             wire:model.live.debounce.250ms="memberSearchQuery"
                             placeholder="{{ __('Type member name, Student ID, or Member No...') }}"
@@ -1063,12 +1063,12 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
                 <!-- 3. Loan Duration & Notes -->
                 <div class="grid grid-cols-2 gap-3 pt-2 border-t border-border/60">
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Duration (Days)') }} *</label>
-                        <input type="number" min="1" max="90" wire:model="loanDurationDays" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg font-bold" />
+                        <label for="fld-pages-admin-library-circulation-3" class="block text-xs font-semibold text-foreground mb-1">{{ __('Duration (Days)') }} *</label>
+                        <input id="fld-pages-admin-library-circulation-3" aria-label="Loan Duration Days" name="loanDurationDays" type="number" min="1" max="90" wire:model="loanDurationDays" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg font-bold" />
                         <span class="text-[11px] text-muted-foreground mt-0.5 block">{{ __('Standard: 15 Days') }}</span>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Calculated Due Date') }}</label>
+                        <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Calculated Due Date') }}</span>
                         <div class="px-3 py-2 text-sm bg-muted rounded-lg font-mono text-muted-foreground">
                             {{ now()->addDays($loanDurationDays)->format('d M Y') }}
                         </div>
@@ -1076,8 +1076,8 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Checkout Remarks / Notes') }}</label>
-                    <input type="text" wire:model="issueNotes" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg" placeholder="{{ __('Optional checkout note...') }}" />
+                    <label for="fld-pages-admin-library-circulation-4" class="block text-xs font-semibold text-foreground mb-1">{{ __('Checkout Remarks / Notes') }}</label>
+                    <input id="fld-pages-admin-library-circulation-4" aria-label="Issue Notes" name="issueNotes" type="text" wire:model="issueNotes" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg" placeholder="{{ __('Optional checkout note...') }}" />
                 </div>
             </div>
 
@@ -1142,10 +1142,10 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
 
                         @if($bypassDepositCheck)
                             <div class="pt-1.5">
-                                <label class="block text-[11px] font-semibold text-amber-900 dark:text-amber-200 mb-1">
+                                <label for="fld-pages-admin-library-circulation-5" class="block text-[11px] font-semibold text-amber-900 dark:text-amber-200 mb-1">
                                     {{ __('Mandatory Justification Reason') }} *
                                 </label>
-                                <input
+                                <input id="fld-pages-admin-library-circulation-5" aria-label="Bypass Justification" name="bypassJustification"
                                     type="text"
                                     wire:model="bypassJustification"
                                     placeholder="{{ __('e.g. Temporary staff research loan approved by Librarian') }}"
@@ -1246,13 +1246,13 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
                         <!-- Left Panel (7 Cols): Barcode Scanner & Multi-Item Tray -->
                         <div class="lg:col-span-7 space-y-4">
                             <div>
-                                <label class="block text-xs font-semibold text-foreground mb-1.5">
+                                <label for="fld-pages-admin-library-circulation-6" class="block text-xs font-semibold text-foreground mb-1.5">
                                     {{ __('1. Scan / Enter Book or Journal Accession Barcode') }} *
                                 </label>
                                 <div class="flex gap-2">
                                     <div class="relative flex-1">
                                         <x-icon name="barcode" class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                                        <input
+                                        <input id="fld-pages-admin-library-circulation-6" aria-label="Inhouse Scan Barcode" name="inhouseScanBarcode"
                                             type="text"
                                             wire:model="inhouseScanBarcode"
                                             wire:keydown.enter.prevent="lookupInhouseCopyBarcode"
@@ -1319,12 +1319,12 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
                         <div class="lg:col-span-5 space-y-4 border-t lg:border-t-0 lg:border-l lg:pl-6 border-border">
                             <!-- Borrower / Student Search -->
                             <div>
-                                <label class="block text-xs font-semibold text-foreground mb-1.5">
+                                <label for="fld-pages-admin-library-circulation-7" class="block text-xs font-semibold text-foreground mb-1.5">
                                     {{ __('2. Student / Member Lookup') }}
                                 </label>
                                 <div class="relative">
                                     <x-icon name="search" class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                                    <input
+                                    <input id="fld-pages-admin-library-circulation-7" aria-label="Inhouse Member Search Query" name="inhouseMemberSearchQuery"
                                         type="text"
                                         wire:model.live.debounce.250ms="inhouseMemberSearchQuery"
                                         placeholder="{{ __('Search by student name, ID, or phone...') }}"
@@ -1365,18 +1365,18 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
 
                             <!-- Walk-in / Direct Reader Details -->
                             <div class="space-y-2.5">
-                                <label class="block text-xs font-semibold text-foreground">
+                                <label for="fld-pages-admin-library-circulation-8" class="block text-xs font-semibold text-foreground">
                                     {{ __('Reader Name & Seat Details') }} *
                                 </label>
                                 <div class="grid grid-cols-2 gap-2">
-                                    <input
+                                    <input id="fld-pages-admin-library-circulation-8" aria-label="Inhouse Reader Name" name="inhouseReaderName"
                                         type="text"
                                         wire:model="inhouseReaderName"
                                         placeholder="{{ __('Reader Name *') }}"
                                         class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg"
                                         required
                                     />
-                                    <input
+                                    <input aria-label="Inhouse Seat No" name="inhouseSeatNo"
                                         type="text"
                                         wire:model="inhouseSeatNo"
                                         placeholder="{{ __('Seat / Table # (e.g. Table 4)') }}"
@@ -1384,13 +1384,13 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
                                     />
                                 </div>
                                 <div class="grid grid-cols-2 gap-2">
-                                    <input
+                                    <input aria-label="Inhouse Reader Id" name="inhouseReaderId"
                                         type="text"
                                         wire:model="inhouseReaderId"
                                         placeholder="{{ __('Student ID / Roll / Visitor ID') }}"
                                         class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg font-mono"
                                     />
-                                    <input
+                                    <input aria-label="Inhouse Reader Phone" name="inhouseReaderPhone"
                                         type="text"
                                         wire:model="inhouseReaderPhone"
                                         placeholder="{{ __('Contact Phone') }}"
@@ -1402,16 +1402,16 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
                             <!-- Closing / Due Time -->
                             <div class="grid grid-cols-2 gap-2 text-xs">
                                 <div>
-                                    <label class="block font-semibold text-foreground mb-1">{{ __('Return By Time') }}</label>
-                                    <input
+                                    <label for="fld-pages-admin-library-circulation-9" class="block font-semibold text-foreground mb-1">{{ __('Return By Time') }}</label>
+                                    <input id="fld-pages-admin-library-circulation-9" aria-label="Inhouse Due Time" name="inhouseDueTime"
                                         type="time"
                                         wire:model="inhouseDueTime"
                                         class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg font-mono"
                                     />
                                 </div>
                                 <div>
-                                    <label class="block font-semibold text-foreground mb-1">{{ __('Session Notes') }}</label>
-                                    <input
+                                    <label for="fld-pages-admin-library-circulation-10" class="block font-semibold text-foreground mb-1">{{ __('Session Notes') }}</label>
+                                    <input id="fld-pages-admin-library-circulation-10" aria-label="Inhouse Issue Notes" name="inhouseIssueNotes"
                                         type="text"
                                         wire:model="inhouseIssueNotes"
                                         placeholder="{{ __('Optional notes...') }}"
@@ -1590,7 +1590,7 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
             <div class="p-4 bg-card border border-border rounded-xl shadow-xs">
                 <div class="relative">
                     <x-icon name="search" class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
+                    <input aria-label="Search" name="search"
                         type="text"
                         wire:model.live.debounce.300ms="search"
                         placeholder="{{ __('Search by student name, email, student ID, deposit number, certificate number...') }}"
@@ -1888,7 +1888,7 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
             <div class="p-4 bg-card border border-border rounded-xl shadow-xs flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
                 <div class="relative flex-1">
                     <x-icon name="search" class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
+                    <input aria-label="Search" name="search"
                         type="text"
                         wire:model.live.debounce.300ms="search"
                         placeholder="{{ __('Search issue no, book title, accession no, member name, student ID...') }}"
@@ -1897,7 +1897,7 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
                 </div>
 
                 @if($activeTab === 'active_loans')
-                    <select wire:model.live="statusFilter" class="px-3 py-2 text-sm bg-background border border-border rounded-lg sm:w-44">
+                    <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="px-3 py-2 text-sm bg-background border border-border rounded-lg sm:w-44">
                         <option value="">{{ __('All Loan Statuses') }}</option>
                         <option value="issued">{{ __('Active Loans') }}</option>
                         <option value="overdue">{{ __('Overdue Only') }}</option>
@@ -2081,19 +2081,19 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
 
                     <div class="pt-2 border-t border-rose-200 dark:border-rose-800">
                         <label class="flex items-center gap-2 text-xs font-semibold text-rose-900 dark:text-rose-200 cursor-pointer">
-                            <input type="checkbox" wire:model.live="waiveFineImmediately" class="rounded text-rose-600" />
+                            <input name="waiveFineImmediately" type="checkbox" wire:model.live="waiveFineImmediately" class="rounded text-rose-600" />
                             {{ __('Waive fine immediately (authorized staff waiver)') }}
                         </label>
                         @if($waiveFineImmediately)
-                            <input type="text" wire:model="fineWaiverReason" placeholder="{{ __('Reason for waiver (e.g. medical excuse, holiday grace)...') }}" class="mt-2 w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg" required />
+                            <input aria-label="Fine Waiver Reason" name="fineWaiverReason" type="text" wire:model="fineWaiverReason" placeholder="{{ __('Reason for waiver (e.g. medical excuse, holiday grace)...') }}" class="mt-2 w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg" required />
                         @endif
                     </div>
                 </div>
             @endif
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Return Physical Condition') }} *</label>
-                <select wire:model="returnCondition" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                <label for="fld-pages-admin-library-circulation-11" class="block text-xs font-semibold text-foreground mb-1">{{ __('Return Physical Condition') }} *</label>
+                <select id="fld-pages-admin-library-circulation-11" aria-label="Return Condition" name="returnCondition" wire:model="returnCondition" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
                     <option value="good">{{ __('Good') }}</option>
                     <option value="fair">{{ __('Fair / Normal Wear') }}</option>
                     <option value="damaged">{{ __('Damaged (Spine / Pages torn)') }}</option>
@@ -2102,8 +2102,8 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Return Remarks') }}</label>
-                <textarea wire:model="returnNotes" rows="2" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" placeholder="{{ __('Optional return condition notes...') }}"></textarea>
+                <label for="fld-pages-admin-library-circulation-12" class="block text-xs font-semibold text-foreground mb-1">{{ __('Return Remarks') }}</label>
+                <textarea id="fld-pages-admin-library-circulation-12" aria-label="Return Notes" name="returnNotes" wire:model="returnNotes" rows="2" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" placeholder="{{ __('Optional return condition notes...') }}"></textarea>
             </div>
 
             <div class="pt-4 border-t border-border flex justify-end gap-2">
@@ -2129,30 +2129,30 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-2">{{ __('Select Dispatch Channels:') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-2">{{ __('Select Dispatch Channels:') }}</span>
                 <div class="space-y-2">
                     <label class="flex items-center gap-2 text-xs text-foreground cursor-pointer">
-                        <input type="checkbox" value="database" wire:model="reminderChannels" class="rounded text-teal-600" />
+                        <input name="reminderChannels" type="checkbox" value="database" wire:model="reminderChannels" class="rounded text-teal-600" />
                         <x-icon name="bell" class="w-3.5 h-3.5 text-teal-600" />
                         {{ __('In-App Notification (Student Dashboard)') }}
                     </label>
                     <label class="flex items-center gap-2 text-xs text-foreground cursor-pointer">
-                        <input type="checkbox" value="email" wire:model="reminderChannels" class="rounded text-teal-600" />
+                        <input name="reminderChannels" type="checkbox" value="email" wire:model="reminderChannels" class="rounded text-teal-600" />
                         <x-icon name="mail" class="w-3.5 h-3.5 text-blue-600" />
                         {{ __('Email Notice (:email)', ['email' => $remindingIssue->libraryMember->email ?: 'N/A']) }}
                     </label>
                     <label class="flex items-center gap-2 text-xs text-foreground cursor-pointer">
-                        <input type="checkbox" value="sms" wire:model="reminderChannels" class="rounded text-teal-600" />
+                        <input name="reminderChannels" type="checkbox" value="sms" wire:model="reminderChannels" class="rounded text-teal-600" />
                         <x-icon name="smartphone" class="w-3.5 h-3.5 text-amber-600" />
                         {{ __('SMS Gateway Notice (:phone)', ['phone' => $remindingIssue->libraryMember->phone ?: 'N/A']) }}
                     </label>
                     <label class="flex items-center gap-2 text-xs text-foreground cursor-pointer">
-                        <input type="checkbox" value="whatsapp" wire:model="reminderChannels" class="rounded text-teal-600" />
+                        <input name="reminderChannels" type="checkbox" value="whatsapp" wire:model="reminderChannels" class="rounded text-teal-600" />
                         <x-icon name="message-square" class="w-3.5 h-3.5 text-emerald-600" />
                         {{ __('WhatsApp Message') }}
                     </label>
                     <label class="flex items-center gap-2 text-xs text-foreground cursor-pointer">
-                        <input type="checkbox" value="telegram" wire:model="reminderChannels" class="rounded text-teal-600" />
+                        <input name="reminderChannels" type="checkbox" value="telegram" wire:model="reminderChannels" class="rounded text-teal-600" />
                         <x-icon name="send" class="w-3.5 h-3.5 text-sky-600" />
                         {{ __('Telegram Bot Alert') }}
                     </label>
@@ -2212,10 +2212,10 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1.5">
+                <label for="fld-pages-admin-library-circulation-13" class="block text-xs font-semibold text-foreground mb-1.5">
                     {{ __('Librarian Clearance Endorsement / Remarks') }} *
                 </label>
-                <textarea
+                <textarea id="fld-pages-admin-library-circulation-13" aria-label="Clearance Remarks" name="clearanceRemarks"
                     wire:model="clearanceRemarks"
                     rows="3"
                     class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg focus:ring-2 focus:ring-teal-500"
@@ -2247,10 +2247,10 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">
+                <label for="fld-pages-admin-library-circulation-14" class="block text-xs font-semibold text-foreground mb-1">
                     {{ __('Reason for Declining Clearance') }} *
                 </label>
-                <textarea
+                <textarea id="fld-pages-admin-library-circulation-14" aria-label="Clearance Reject Reason" name="clearanceRejectReason"
                     wire:model="clearanceRejectReason"
                     rows="3"
                     class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg"
@@ -2287,10 +2287,10 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">
+                <label for="fld-pages-admin-library-circulation-15" class="block text-xs font-semibold text-foreground mb-1">
                     {{ __('Reason for Declining Renewal') }} *
                 </label>
-                <textarea
+                <textarea id="fld-pages-admin-library-circulation-15" aria-label="Renewal Rejection Reason" name="renewalRejectionReason"
                     wire:model="renewalRejectionReason"
                     rows="3"
                     class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg focus:ring-2 focus:ring-rose-500"
@@ -2345,10 +2345,10 @@ new #[Layout('layouts.app')] #[Title('Library Circulation Desk')] class extends 
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">
+                <label for="fld-pages-admin-library-circulation-16" class="block text-xs font-semibold text-foreground mb-1">
                     {{ __('Approval Endorsement / Notes (Optional)') }}
                 </label>
-                <input
+                <input id="fld-pages-admin-library-circulation-16" aria-label="Renewal Approval Notes" name="renewalApprovalNotes"
                     type="text"
                     wire:model="renewalApprovalNotes"
                     placeholder="{{ __('e.g., Approved for examination preparation...') }}"

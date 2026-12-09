@@ -865,17 +865,17 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
                     <!-- Microphone Selector -->
                     <div class="space-y-1">
                         <div class="flex items-center justify-between">
-                            <label class="font-medium text-zinc-300 flex items-center gap-1.5">
+                            <span class="font-medium text-zinc-300 flex items-center gap-1.5">
                                 <x-icon name="mic" class="h-3.5 w-3.5 text-zinc-400" />
                                 <span>{{ __('Microphone') }}</span>
-                            </label>
+                            </span>
                             <div x-show="!micMuted" class="flex items-center gap-0.5 h-3">
                                 <span class="w-0.5 rounded-full bg-emerald-400 transition-all duration-75" :style="`height: ${Math.max(3, localAudioLevel * 0.15)}px`"></span>
                                 <span class="w-0.5 rounded-full bg-emerald-400 transition-all duration-75" :style="`height: ${Math.max(3, localAudioLevel * 0.3)}px`"></span>
                                 <span class="w-0.5 rounded-full bg-emerald-400 transition-all duration-75" :style="`height: ${Math.max(3, localAudioLevel * 0.18)}px`"></span>
                             </div>
                         </div>
-                        <select
+                        <select aria-label="Selected Audio Input" name="selectedAudioInput"
                             x-model="selectedAudioInput"
                             @change="switchMicrophoneDevice($event.target.value)"
                             class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-primary cursor-pointer"
@@ -888,11 +888,11 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
 
                     <!-- Camera Selector -->
                     <div class="space-y-1">
-                        <label class="font-medium text-zinc-300 flex items-center gap-1.5">
+                        <label for="fld-pages-portal-meeting-room-1" class="font-medium text-zinc-300 flex items-center gap-1.5">
                             <x-icon name="video" class="h-3.5 w-3.5 text-zinc-400" />
                             <span>{{ __('Camera') }}</span>
                         </label>
-                        <select
+                        <select id="fld-pages-portal-meeting-room-1" aria-label="Selected Video Input" name="selectedVideoInput"
                             x-model="selectedVideoInput"
                             @change="switchCameraDevice($event.target.value)"
                             class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-primary cursor-pointer"
@@ -906,10 +906,10 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
                     <!-- Speaker Output & Test -->
                     <div class="space-y-1">
                         <div class="flex items-center justify-between">
-                            <label class="font-medium text-zinc-300 flex items-center gap-1.5">
+                            <span class="font-medium text-zinc-300 flex items-center gap-1.5">
                                 <x-icon name="volume-2" class="h-3.5 w-3.5 text-zinc-400" />
                                 <span>{{ __('Speaker Output') }}</span>
-                            </label>
+                            </span>
                             <button
                                 type="button"
                                 @click="testSpeakerSound()"
@@ -921,7 +921,7 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
                                 <span x-text="isTestingSpeaker ? '{{ __('Playing chime…') }}' : '{{ __('Test Speaker') }}'"></span>
                             </button>
                         </div>
-                        <select
+                        <select aria-label="Selected Audio Output" name="selectedAudioOutput"
                             x-model="selectedAudioOutput"
                             @change="switchAudioOutputDevice($event.target.value)"
                             class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-primary cursor-pointer"
@@ -1799,8 +1799,8 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
 
                     <!-- Audience Scope Selector -->
                     <div class="px-3 py-2 border-b border-zinc-800 bg-zinc-950/60 text-xs">
-                        <label class="block text-[10px] font-semibold text-zinc-400 mb-1">{{ __('Send To:') }}</label>
-                        <select
+                        <label for="fld-pages-portal-meeting-room-2" class="block text-[10px] font-semibold text-zinc-400 mb-1">{{ __('Send To:') }}</label>
+                        <select id="fld-pages-portal-meeting-room-2" aria-label="In Room Chat Recipient" name="inRoomChatRecipient"
                             wire:model="inRoomChatRecipient"
                             class="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1 text-xs text-zinc-200 outline-none"
                         >
@@ -1860,7 +1860,7 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
 
                                 @if ($editingInRoomIndex === $cIndex)
                                     <div class="p-2 rounded-xl bg-zinc-900 border border-primary space-y-1.5 text-left">
-                                        <input
+                                        <input aria-label="Editing In Room Text" name="editingInRoomText"
                                             type="text"
                                             wire:model="editingInRoomText"
                                             wire:keydown.enter="saveEditInRoomMessage"
@@ -1901,7 +1901,7 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
                     <!-- Chat Composer -->
                     @if ($meeting->isChatAllowed() || $isHostOrCoHost)
                         <div class="p-2.5 bg-zinc-950 border-t border-zinc-800 flex items-center gap-1.5">
-                            <input
+                            <input aria-label="In Room Message" name="inRoomMessage"
                                 type="text"
                                 wire:model="inRoomMessage"
                                 wire:keydown.enter="sendRoomMessage"
@@ -2022,7 +2022,7 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
                     <!-- Invite Link & Slug Customization -->
                     <div class="space-y-1.5 pt-2 border-t border-zinc-800">
                         <div class="flex items-center justify-between">
-                            <label class="block font-semibold text-zinc-300">{{ __('Invite Link') }}</label>
+                            <span class="block font-semibold text-zinc-300">{{ __('Invite Link') }}</span>
                             @if ($isHostOrCoHost)
                                 <button
                                     type="button"
@@ -2036,7 +2036,7 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
                             @endif
                         </div>
                         <div class="flex items-center gap-1.5">
-                            <input
+                            <input aria-label="Input 7" name="input_7"
                                 type="text"
                                 readonly
                                 value="{{ $meeting->join_url }}"
@@ -2056,7 +2056,7 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
                     <!-- Active Participants List & Management -->
                     <div class="space-y-2 pt-2 border-t border-zinc-800">
                         <div class="flex items-center justify-between">
-                            <label class="block font-semibold text-zinc-300">{{ __('In-Meeting Participants') }} ({{ $activeParticipants->count() }})</label>
+                            <span class="block font-semibold text-zinc-300">{{ __('In-Meeting Participants') }} ({{ $activeParticipants->count() }})</span>
                         </div>
 
                         <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">
@@ -2381,12 +2381,12 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
             </div>
 
             <div class="space-y-1.5">
-                <label class="text-xs font-semibold text-foreground">{{ __('Custom Slug / Invite Code') }}</label>
+                <label for="fld-pages-portal-meeting-room-3" class="text-xs font-semibold text-foreground">{{ __('Custom Slug / Invite Code') }}</label>
                 <div class="flex items-center">
                     <span class="px-3 py-2 bg-secondary text-muted-foreground text-xs rounded-l-xl border border-r-0 border-border font-mono">
                         {{ url('/meetings/join') }}/
                     </span>
-                    <input
+                    <input id="fld-pages-portal-meeting-room-3" aria-label="my-team-sync" name="editMeetingSlug"
                         type="text"
                         wire:model="editMeetingSlug"
                         placeholder="my-team-sync"
@@ -2460,17 +2460,17 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
                 <!-- Microphone Selector -->
                 <div class="space-y-1">
                     <div class="flex items-center justify-between">
-                        <label class="font-semibold text-zinc-300 flex items-center gap-1.5">
+                        <span class="font-semibold text-zinc-300 flex items-center gap-1.5">
                             <x-icon name="mic" class="h-3.5 w-3.5 text-zinc-400" />
                             <span>{{ __('Microphone Input') }}</span>
-                        </label>
+                        </span>
                         <div x-show="!micMuted" class="flex items-center gap-0.5 h-3">
                             <span class="w-0.5 rounded-full bg-emerald-400 transition-all duration-75" :style="`height: ${Math.max(3, localAudioLevel * 0.15)}px`"></span>
                             <span class="w-0.5 rounded-full bg-emerald-400 transition-all duration-75" :style="`height: ${Math.max(3, localAudioLevel * 0.3)}px`"></span>
                             <span class="w-0.5 rounded-full bg-emerald-400 transition-all duration-75" :style="`height: ${Math.max(3, localAudioLevel * 0.18)}px`"></span>
                         </div>
                     </div>
-                    <select
+                    <select aria-label="Selected Audio Input" name="selectedAudioInput"
                         x-model="selectedAudioInput"
                         @change="switchMicrophoneDevice($event.target.value)"
                         class="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-primary cursor-pointer"
@@ -2483,11 +2483,11 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
 
                 <!-- Camera Selector -->
                 <div class="space-y-1">
-                    <label class="font-semibold text-zinc-300 flex items-center gap-1.5">
+                    <label for="fld-pages-portal-meeting-room-4" class="font-semibold text-zinc-300 flex items-center gap-1.5">
                         <x-icon name="video" class="h-3.5 w-3.5 text-zinc-400" />
                         <span>{{ __('Camera Input') }}</span>
                     </label>
-                    <select
+                    <select id="fld-pages-portal-meeting-room-4" aria-label="Selected Video Input" name="selectedVideoInput"
                         x-model="selectedVideoInput"
                         @change="switchCameraDevice($event.target.value)"
                         class="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-primary cursor-pointer"
@@ -2501,10 +2501,10 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
                 <!-- Speaker Selector -->
                 <div class="space-y-1">
                     <div class="flex items-center justify-between">
-                        <label class="font-semibold text-zinc-300 flex items-center gap-1.5">
+                        <span class="font-semibold text-zinc-300 flex items-center gap-1.5">
                             <x-icon name="volume-2" class="h-3.5 w-3.5 text-zinc-400" />
                             <span>{{ __('Speaker Output') }}</span>
-                        </label>
+                        </span>
                         <button
                             type="button"
                             @click="testSpeakerSound()"
@@ -2516,7 +2516,7 @@ new #[Layout('layouts.app')] #[Title('Meeting Room')] class extends Component {
                             <span x-text="isTestingSpeaker ? '{{ __('Playing chime…') }}' : '{{ __('Test Speaker') }}'"></span>
                         </button>
                     </div>
-                    <select
+                    <select aria-label="Selected Audio Output" name="selectedAudioOutput"
                         x-model="selectedAudioOutput"
                         @change="switchAudioOutputDevice($event.target.value)"
                         class="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-primary cursor-pointer"

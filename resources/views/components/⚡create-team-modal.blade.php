@@ -1,11 +1,13 @@
 <?php
 
 use App\Actions\Teams\CreateTeam;
+use App\Models\Setting;
 use App\Models\Team;
 use App\Rules\TeamName;
 use App\Support\Toast;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Livewire\Component;
 
 new class extends Component {
@@ -13,6 +15,7 @@ new class extends Component {
 
     public function createTeam(CreateTeam $createTeam): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
         abort_unless(Auth::user()?->isAdmin(), 403, __('Team functionality is strictly restricted to administrators.'));
         Gate::authorize('create', Team::class);
 
@@ -20,20 +23,25 @@ new class extends Component {
             'teamName' => ['required', 'string', 'max:255', new TeamName],
         ]);
 
-        $team = $createTeam->handle(Auth::user(), $validated['teamName']);
+        try {
+            $team = $createTeam->handle(Auth::user(), $validated['teamName']);
 
-        $this->dispatch('modal-close', name: 'create-team');
+            $this->dispatch('modal-close', name: 'create-team');
 
-        $this->reset('teamName');
+            $this->reset('teamName');
 
-        Toast::dispatch($this, 'success', __('Team created.'));
+            Toast::dispatch($this, 'success', __('Team created.'));
 
-        $this->redirectRoute('teams.edit', ['team' => $team->slug], navigate: true);
+            $this->redirectRoute('teams.edit', ['team' => $team->slug], navigate: true);
+        } catch (\Throwable $e) {
+            Log::error('Failed to create team via modal: '.$e->getMessage(), ['exception' => $e]);
+            Toast::dispatch($this, 'error', __('Failed to create team. Please try again.'));
+        }
     }
 }; ?>
 
 <div>
-    @if (auth()->user()?->isAdmin())
+    @if (auth()->user()?->isAdmin() && \App\Models\Setting::teamsEnabled())
         <x-ui.modal name="create-team" max-width="max-w-md" :title="__('Create a new team')" :description="__('Give your team a name to get started.')">
             <form wire:submit="createTeam" class="space-y-5">
                 <x-ui.input

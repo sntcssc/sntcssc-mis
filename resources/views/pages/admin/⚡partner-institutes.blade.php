@@ -527,7 +527,7 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
             <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto flex-1">
                 <div class="relative w-full sm:w-72">
                     <x-icon name="search" class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
+                    <input aria-label="Search" name="search"
                         wire:model.live.debounce.300ms="search"
                         type="text"
                         placeholder="{{ __('Search by name, code, official, email...') }}"
@@ -535,7 +535,7 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
                     />
                 </div>
 
-                <select
+                <select aria-label="Status Filter" name="statusFilter"
                     wire:model.live="statusFilter"
                     class="px-2.5 py-1.5 text-xs rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -559,8 +559,8 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
-                <label class="text-xs text-muted-foreground">{{ __('Per page:') }}</label>
-                <select
+                <label for="fld-pages-admin-partner-institutes-1" class="text-xs text-muted-foreground">{{ __('Per page:') }}</label>
+                <select id="fld-pages-admin-partner-institutes-1" aria-label="Per Page" name="perPage"
                     wire:model.live="perPage"
                     class="px-2 py-1 text-xs rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -795,10 +795,10 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Institute Name -->
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-partner-institutes-2" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Institute Name') }} <span class="text-destructive">*</span>
                     </label>
-                    <input
+                    <input id="fld-pages-admin-partner-institutes-2" aria-label="Name" name="form.name"
                         type="text"
                         wire:model="form.name"
                         placeholder="{{ __('e.g. Apex IAS Academy / Chanakya Mentorship Forum') }}"
@@ -809,10 +809,10 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
 
                 <!-- Institute Code -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-partner-institutes-3" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Institute Code') }} <span class="text-muted-foreground font-normal">({{ __('Auto if empty') }})</span>
                     </label>
-                    <input
+                    <input id="fld-pages-admin-partner-institutes-3" aria-label="Code" name="form.code"
                         type="text"
                         wire:model="form.code"
                         placeholder="{{ __('e.g. INST-APEX-2026') }}"
@@ -823,10 +823,10 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
 
                 <!-- Website URL -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-partner-institutes-4" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Website URL') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-partner-institutes-4" aria-label="https://example.com" name="form.website_url"
                         type="url"
                         wire:model="form.website_url"
                         placeholder="https://example.com"
@@ -837,10 +837,10 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
 
                 <!-- Institute Email -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-partner-institutes-5" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Institute Official Email') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-partner-institutes-5" aria-label="info@institute.org" name="form.email"
                         type="email"
                         wire:model="form.email"
                         placeholder="info@institute.org"
@@ -851,17 +851,17 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
 
                 <!-- Institute Mobile / Phone -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-partner-institutes-6" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Mobile / Phone Contact') }}
                     </label>
                     <div class="grid grid-cols-2 gap-2">
-                        <input
+                        <input id="fld-pages-admin-partner-institutes-6" aria-label="Mobile" name="form.mobile"
                             type="text"
                             wire:model="form.mobile"
                             placeholder="{{ __('Mobile') }}"
                             class="w-full rounded-md border border-input bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                         />
-                        <input
+                        <input aria-label="Phone" name="form.phone"
                             type="text"
                             wire:model="form.phone"
                             placeholder="{{ __('Landline / Phone') }}"
@@ -872,10 +872,10 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
 
                 <!-- Physical Address -->
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-partner-institutes-7" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Physical Campus / Headquarters Address') }}
                     </label>
-                    <textarea
+                    <textarea id="fld-pages-admin-partner-institutes-7" aria-label="Address" name="form.address"
                         wire:model="form.address"
                         rows="2"
                         placeholder="{{ __('Plot 12, Academic Square, Knowledge City, Kolkata, WB - 700091') }}"
@@ -886,10 +886,10 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
 
                 <!-- MoU Start & End Dates -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-partner-institutes-8" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('MoU / Partnership Start Date') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-partner-institutes-8" aria-label="Start Date" name="form.start_date"
                         type="date"
                         wire:model="form.start_date"
                         class="w-full rounded-md border border-input bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
@@ -898,10 +898,10 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-partner-institutes-9" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('MoU / Partnership End Date') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-partner-institutes-9" aria-label="End Date" name="form.end_date"
                         type="date"
                         wire:model="form.end_date"
                         class="w-full rounded-md border border-input bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
@@ -911,24 +911,24 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
 
                 <!-- Status -->
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <span class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Partnership Status') }} <span class="text-destructive">*</span>
-                    </label>
+                    </span>
                     <div class="flex flex-wrap gap-4 pt-1">
                         <label class="flex items-center gap-2 cursor-pointer text-xs">
-                            <input wire:model="form.status" type="radio" value="active" class="text-primary focus:ring-primary" />
+                            <input name="form.status" wire:model="form.status" type="radio" value="active" class="text-primary focus:ring-primary" />
                             <span>{{ __('Active (Valid MoU)') }}</span>
                         </label>
                         <label class="flex items-center gap-2 cursor-pointer text-xs">
-                            <input wire:model="form.status" type="radio" value="mou_expired" class="text-amber-600 focus:ring-amber-500" />
+                            <input name="form.status" wire:model="form.status" type="radio" value="mou_expired" class="text-amber-600 focus:ring-amber-500" />
                             <span>{{ __('MoU Expired / Under Renewal') }}</span>
                         </label>
                         <label class="flex items-center gap-2 cursor-pointer text-xs">
-                            <input wire:model="form.status" type="radio" value="pending" class="text-blue-600 focus:ring-blue-500" />
+                            <input name="form.status" wire:model="form.status" type="radio" value="pending" class="text-blue-600 focus:ring-blue-500" />
                             <span>{{ __('Pending Approval') }}</span>
                         </label>
                         <label class="flex items-center gap-2 cursor-pointer text-xs">
-                            <input wire:model="form.status" type="radio" value="inactive" class="text-muted-foreground focus:ring-muted-foreground" />
+                            <input name="form.status" wire:model="form.status" type="radio" value="inactive" class="text-muted-foreground focus:ring-muted-foreground" />
                             <span>{{ __('Inactive / Terminated') }}</span>
                         </label>
                     </div>
@@ -944,8 +944,8 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Official Name') }}</label>
-                            <input
+                            <label for="fld-pages-admin-partner-institutes-10" class="block text-xs font-semibold text-foreground mb-1">{{ __('Official Name') }}</label>
+                            <input id="fld-pages-admin-partner-institutes-10" aria-label="Official Name" name="form.official_name"
                                 type="text"
                                 wire:model="form.official_name"
                                 placeholder="{{ __('Prof. S. K. Sen') }}"
@@ -954,8 +954,8 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Official Designation') }}</label>
-                            <input
+                            <label for="fld-pages-admin-partner-institutes-11" class="block text-xs font-semibold text-foreground mb-1">{{ __('Official Designation') }}</label>
+                            <input id="fld-pages-admin-partner-institutes-11" aria-label="Official Designation" name="form.official_designation"
                                 type="text"
                                 wire:model="form.official_designation"
                                 placeholder="{{ __('Director / Academic Coordinator') }}"
@@ -964,8 +964,8 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Official Contact Number') }}</label>
-                            <input
+                            <label for="fld-pages-admin-partner-institutes-12" class="block text-xs font-semibold text-foreground mb-1">{{ __('Official Contact Number') }}</label>
+                            <input id="fld-pages-admin-partner-institutes-12" aria-label="+91 98765 43210" name="form.official_contact"
                                 type="text"
                                 wire:model="form.official_contact"
                                 placeholder="+91 98765 43210"
@@ -974,8 +974,8 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Official Direct Email') }}</label>
-                            <input
+                            <label for="fld-pages-admin-partner-institutes-13" class="block text-xs font-semibold text-foreground mb-1">{{ __('Official Direct Email') }}</label>
+                            <input id="fld-pages-admin-partner-institutes-13" aria-label="director@institute.org" name="form.official_email"
                                 type="email"
                                 wire:model="form.official_email"
                                 placeholder="director@institute.org"
@@ -1004,7 +1004,7 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
                         @endif
 
                         <div class="space-y-1.5 flex-1">
-                            <input
+                            <input aria-label="Image File" name="imageFile"
                                 type="file"
                                 wire:model="imageFile"
                                 accept="image/*"
@@ -1031,10 +1031,10 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
 
                 <!-- Description / Remarks -->
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-partner-institutes-14" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Description / Scope of Collaboration') }}
                     </label>
-                    <textarea
+                    <textarea id="fld-pages-admin-partner-institutes-14" aria-label="Description" name="form.description"
                         wire:model="form.description"
                         rows="3"
                         placeholder="{{ __('Details on course areas covered, joint mentorship programs, civil services mock interview guidance, etc.') }}"
@@ -1058,16 +1058,16 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
                     <!-- Batches -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label class="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                            <span class="text-xs font-semibold text-foreground flex items-center gap-1.5">
                                 <x-icon name="layers" class="w-3.5 h-3.5 text-primary" />
                                 <span>{{ __('Associated Batches (Optional)') }}</span>
-                            </label>
+                            </span>
                             <span class="text-[10px] text-muted-foreground">{{ __('Select one or multiple batches') }}</span>
                         </div>
                         <div class="max-h-32 overflow-y-auto space-y-1 p-2 rounded-lg bg-background border border-border">
                             @forelse ($this->batchesList as $b)
                                 <label class="flex items-center gap-2 text-xs text-foreground cursor-pointer hover:bg-muted/40 p-1 rounded">
-                                    <input type="checkbox" wire:model.live="assigned_batches" value="{{ $b->id }}" class="rounded text-primary focus:ring-primary" />
+                                    <input name="assigned_batches" type="checkbox" wire:model.live="assigned_batches" value="{{ $b->id }}" class="rounded text-primary focus:ring-primary" />
                                     <span class="font-medium">{{ $b->name }}</span>
                                     <span class="text-[10px] font-mono text-muted-foreground">({{ $b->code }})</span>
                                 </label>
@@ -1080,16 +1080,16 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
                     <!-- Courses -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label class="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                            <span class="text-xs font-semibold text-foreground flex items-center gap-1.5">
                                 <x-icon name="book-open" class="w-3.5 h-3.5 text-blue-600" />
                                 <span>{{ __('Associated Courses (Optional)') }}</span>
-                            </label>
+                            </span>
                             <span class="text-[10px] text-muted-foreground">{{ __('Select courses conducted in association with this institute') }}</span>
                         </div>
                         <div class="max-h-32 overflow-y-auto space-y-1 p-2 rounded-lg bg-background border border-border">
                             @forelse ($this->coursesList as $c)
                                 <label class="flex items-center gap-2 text-xs text-foreground cursor-pointer hover:bg-muted/40 p-1 rounded">
-                                    <input type="checkbox" wire:model.live="assigned_courses" value="{{ $c->id }}" class="rounded text-primary focus:ring-primary" />
+                                    <input name="assigned_courses" type="checkbox" wire:model.live="assigned_courses" value="{{ $c->id }}" class="rounded text-primary focus:ring-primary" />
                                     <span class="font-medium">{{ $c->name }}</span>
                                     <span class="text-[10px] font-mono text-muted-foreground">({{ $c->code }})</span>
                                 </label>
@@ -1102,16 +1102,16 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
                     <!-- Sections -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label class="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                            <span class="text-xs font-semibold text-foreground flex items-center gap-1.5">
                                 <x-icon name="grid" class="w-3.5 h-3.5 text-purple-600" />
                                 <span>{{ __('Associated Sections (Optional)') }}</span>
-                            </label>
+                            </span>
                             <span class="text-[10px] text-muted-foreground">{{ __('Filtered by selected batches & courses') }}</span>
                         </div>
                         <div class="max-h-32 overflow-y-auto space-y-1 p-2 rounded-lg bg-background border border-border">
                             @forelse ($this->availableSectionsList as $sec)
                                 <label class="flex items-center gap-2 text-xs text-foreground cursor-pointer hover:bg-muted/40 p-1 rounded">
-                                    <input type="checkbox" wire:model="assigned_sections" value="{{ $sec->id }}" class="rounded text-primary focus:ring-primary" />
+                                    <input name="assigned_sections" type="checkbox" wire:model="assigned_sections" value="{{ $sec->id }}" class="rounded text-primary focus:ring-primary" />
                                     <span class="font-medium">{{ $sec->name }}</span>
                                     <span class="text-[10px] text-muted-foreground">({{ $sec->batch?->name ?? 'N/A' }} &bull; {{ $sec->course?->name ?? 'N/A' }})</span>
                                 </label>
@@ -1422,10 +1422,10 @@ new #[Layout('layouts.app')] #[Title('Partner Institutes for Coaching')] class e
             </div>
 
             <div>
-                <label class="block font-semibold text-foreground mb-1">
+                <label for="fld-pages-admin-partner-institutes-15" class="block font-semibold text-foreground mb-1">
                     {{ __('Select Spreadsheet File') }} <span class="text-destructive">*</span>
                 </label>
-                <input
+                <input id="fld-pages-admin-partner-institutes-15" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".xlsx,.xls,.csv"

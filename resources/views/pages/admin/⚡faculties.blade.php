@@ -643,7 +643,7 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div class="relative">
                 <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="search"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search by name, code, dept, subject...') }}"
@@ -652,7 +652,7 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
             </div>
 
             <div>
-                <select
+                <select aria-label="Department Filter" name="departmentFilter"
                     wire:model.live="departmentFilter"
                     class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -664,7 +664,7 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
             </div>
 
             <div>
-                <select
+                <select aria-label="Status Filter" name="statusFilter"
                     wire:model.live="statusFilter"
                     class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -856,8 +856,8 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
         <form wire:submit.prevent="save" class="space-y-4">
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Full Name') }} <span class="text-destructive">*</span></label>
-                    <input
+                    <label for="fld-pages-admin-faculties-1" class="block text-xs font-semibold text-foreground mb-1">{{ __('Full Name') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-faculties-1" aria-label="Name" name="form.name"
                         type="text"
                         wire:model="form.name"
                         required
@@ -868,8 +868,8 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Designation') }}</label>
-                    <input
+                    <label for="fld-pages-admin-faculties-2" class="block text-xs font-semibold text-foreground mb-1">{{ __('Designation') }}</label>
+                    <input id="fld-pages-admin-faculties-2" aria-label="Designation" name="form.designation"
                         type="text"
                         wire:model="form.designation"
                         placeholder="{{ __('Senior Professor / Guest Lecturer') }}"
@@ -879,10 +879,10 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-faculties-3" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Department') }} <span class="text-destructive">*</span>
                     </label>
-                    <select
+                    <select id="fld-pages-admin-faculties-3" aria-label="Department Select" name="department_select"
                         wire:model.live="department_select"
                         class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                     >
@@ -895,10 +895,10 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
 
                 @if ($department_select === 'Custom')
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">
+                        <label for="fld-pages-admin-faculties-4" class="block text-xs font-semibold text-foreground mb-1">
                             {{ __('Custom Department Name') }} <span class="text-destructive">*</span>
                         </label>
-                        <input
+                        <input id="fld-pages-admin-faculties-4" aria-label="Custom Department" name="custom_department"
                             type="text"
                             wire:model="custom_department"
                             placeholder="{{ __('e.g. Political Philosophy, Anthropology') }}"
@@ -912,9 +912,9 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
                 <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 p-3 rounded-lg border border-border bg-muted/20">
                     <!-- Photo Upload -->
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">
+                        <span class="block text-xs font-semibold text-foreground mb-1">
                             {{ __('Faculty Photo (Optional)') }}
-                        </label>
+                        </span>
                         <div class="flex items-center gap-3">
                             @if ($photo)
                                 <img src="{{ $photo->temporaryUrl() }}" class="w-12 h-12 rounded-full object-cover border border-border">
@@ -926,7 +926,7 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
                                 </div>
                             @endif
                             <div class="flex-1">
-                                <input
+                                <input aria-label="Photo" name="photo"
                                     type="file"
                                     wire:model="photo"
                                     accept="image/*"
@@ -952,10 +952,10 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
 
                     <!-- CV / Resume Upload -->
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">
+                        <label for="fld-pages-admin-faculties-5" class="block text-xs font-semibold text-foreground mb-1">
                             {{ __('CV / Resume (Optional)') }}
                         </label>
-                        <input
+                        <input id="fld-pages-admin-faculties-5" aria-label="Cv" name="cv"
                             type="file"
                             wire:model="cv"
                             accept=".pdf,.doc,.docx"
@@ -992,10 +992,10 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
 
                 <!-- Reference Partner Coaching Institute -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-faculties-6" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Reference Partner Institute (Optional)') }}
                     </label>
-                    <select
+                    <select id="fld-pages-admin-faculties-6" aria-label="Partner Institute Id" name="form.partner_institute_id"
                         wire:model="form.partner_institute_id"
                         class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                     >
@@ -1010,10 +1010,10 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
 
                 <!-- Faculty Type (Regular, Guest, Visiting, etc.) -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-faculties-7" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Faculty Type / Status') }} <span class="text-destructive">*</span>
                     </label>
-                    <select
+                    <select id="fld-pages-admin-faculties-7" aria-label="Faculty Type" name="form.faculty_type"
                         wire:model="form.faculty_type"
                         class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                     >
@@ -1027,8 +1027,8 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Official Email') }}</label>
-                    <input
+                    <label for="fld-pages-admin-faculties-8" class="block text-xs font-semibold text-foreground mb-1">{{ __('Official Email') }}</label>
+                    <input id="fld-pages-admin-faculties-8" aria-label="Email" name="form.email"
                         type="email"
                         wire:model="form.email"
                         placeholder="{{ __('faculty@institution.org') }}"
@@ -1038,8 +1038,8 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Contact Phone') }}</label>
-                    <input
+                    <label for="fld-pages-admin-faculties-9" class="block text-xs font-semibold text-foreground mb-1">{{ __('Contact Phone') }}</label>
+                    <input id="fld-pages-admin-faculties-9" aria-label="Phone" name="form.phone"
                         type="tel"
                         wire:model="form.phone"
                         placeholder="{{ __('+91 98765 43210') }}"
@@ -1049,8 +1049,8 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Specialization') }}</label>
-                    <input
+                    <label for="fld-pages-admin-faculties-10" class="block text-xs font-semibold text-foreground mb-1">{{ __('Specialization') }}</label>
+                    <input id="fld-pages-admin-faculties-10" aria-label="Specialization" name="form.specialization"
                         type="text"
                         wire:model="form.specialization"
                         placeholder="{{ __('Modern Indian History, International Relations') }}"
@@ -1059,8 +1059,8 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Qualification') }}</label>
-                    <input
+                    <label for="fld-pages-admin-faculties-11" class="block text-xs font-semibold text-foreground mb-1">{{ __('Qualification') }}</label>
+                    <input id="fld-pages-admin-faculties-11" aria-label="Qualification" name="form.qualification"
                         type="text"
                         wire:model="form.qualification"
                         placeholder="{{ __('Ph.D., M.A. in History, UGC-NET') }}"
@@ -1069,10 +1069,10 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-faculties-12" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Competent Subjects (comma separated)') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-faculties-12" aria-label="Subjects Raw" name="form.subjects_raw"
                         type="text"
                         wire:model="form.subjects_raw"
                         placeholder="{{ __('Indian History, Art & Culture, Modern India, World History') }}"
@@ -1082,8 +1082,8 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Status') }}</label>
-                    <select
+                    <label for="fld-pages-admin-faculties-13" class="block text-xs font-semibold text-foreground mb-1">{{ __('Status') }}</label>
+                    <select id="fld-pages-admin-faculties-13" aria-label="Status" name="form.status"
                         wire:model="form.status"
                         class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                     >
@@ -1094,8 +1094,8 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Short Biography / Background') }}</label>
-                    <textarea
+                    <label for="fld-pages-admin-faculties-14" class="block text-xs font-semibold text-foreground mb-1">{{ __('Short Biography / Background') }}</label>
+                    <textarea id="fld-pages-admin-faculties-14" aria-label="Bio" name="form.bio"
                         wire:model="form.bio"
                         rows="3"
                         placeholder="{{ __('Former civil servant / academic researcher with 12+ years of mentoring experience...') }}"
@@ -1273,10 +1273,10 @@ new #[Layout('layouts.app')] #[Title('Faculty Master Directory')] class extends 
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1.5">
+                <label for="fld-pages-admin-faculties-15" class="block text-xs font-semibold text-foreground mb-1.5">
                     {{ __('Select Spreadsheet File') }} <span class="text-destructive">*</span>
                 </label>
-                <input
+                <input id="fld-pages-admin-faculties-15" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".xlsx,.xls,.csv"

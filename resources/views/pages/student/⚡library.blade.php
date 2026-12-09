@@ -477,7 +477,7 @@ new #[Layout('layouts.app')] #[Title('Library & Book Catalog')] class extends Co
         <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col sm:flex-row items-center gap-3">
             <div class="relative flex-1 w-full">
                 <x-icon name="magnifying-glass" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search by title, author, ISBN, or topic...') }}"
@@ -486,7 +486,7 @@ new #[Layout('layouts.app')] #[Title('Library & Book Catalog')] class extends Co
             </div>
 
             <div class="flex items-center gap-2 w-full sm:w-auto">
-                <select
+                <select aria-label="Selected Category Id" name="selectedCategoryId"
                     wire:model.live="selectedCategoryId"
                     class="w-full sm:w-48 px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-purple-500"
                 >
@@ -497,7 +497,7 @@ new #[Layout('layouts.app')] #[Title('Library & Book Catalog')] class extends Co
                 </select>
 
                 <label class="flex items-center gap-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300 shrink-0 cursor-pointer">
-                    <input
+                    <input name="inStockOnly"
                         type="checkbox"
                         wire:model.live="inStockOnly"
                         class="w-4 h-4 text-purple-600 rounded border-zinc-300 dark:border-zinc-700 focus:ring-purple-500"
@@ -528,7 +528,7 @@ new #[Layout('layouts.app')] #[Title('Library & Book Catalog')] class extends Co
 
                         <!-- Checkbox Overlay for Batch Reservation -->
                         <div class="absolute top-2 left-2">
-                            <input
+                            <input aria-label="Input 4" name="input_4"
                                 type="checkbox"
                                 wire:click="toggleBookSelection({{ $book->id }})"
                                 {{ $isSelected ? 'checked' : '' }}
@@ -819,10 +819,10 @@ new #[Layout('layouts.app')] #[Title('Library & Book Catalog')] class extends Co
                     @endif
 
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-student-library-1" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Reservation Notes (Optional)') }}
                         </label>
-                        <input
+                        <input id="fld-pages-student-library-1" aria-label="Reservation Notes" name="reservationNotes"
                             type="text"
                             wire:model="reservationNotes"
                             placeholder="{{ __('e.g., preparing for optional paper...') }}"
@@ -871,10 +871,10 @@ new #[Layout('layouts.app')] #[Title('Library & Book Catalog')] class extends Co
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label for="fld-pages-student-library-2" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                         {{ __('Optional Notes') }}
                     </label>
-                    <textarea
+                    <textarea id="fld-pages-student-library-2" aria-label="Reservation Notes" name="reservationNotes"
                         wire:model="reservationNotes"
                         rows="2"
                         placeholder="{{ __('Any specific remarks for librarian...') }}"
@@ -965,10 +965,10 @@ new #[Layout('layouts.app')] #[Title('Library & Book Catalog')] class extends Co
 
                     <!-- Reason / Remarks Input -->
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-student-library-3" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Reason for Renewal (Optional)') }}
                         </label>
-                        <textarea
+                        <textarea id="fld-pages-student-library-3" aria-label="Renewal Reason" name="renewalReason"
                             wire:model="renewalReason"
                             rows="2"
                             placeholder="{{ __('e.g., preparing for exams, continuing research revision...') }}"

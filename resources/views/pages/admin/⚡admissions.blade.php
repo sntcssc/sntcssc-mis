@@ -826,7 +826,7 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 w-full lg:w-auto">
                         {{-- Course Select --}}
                         <div>
-                            <select
+                            <select aria-label="Target Course Id" name="targetCourseId"
                                 wire:model.live="targetCourseId"
                                 class="h-9 w-full rounded-lg border border-input bg-card px-2.5 text-xs font-medium text-foreground shadow-xs outline-none focus:border-primary"
                             >
@@ -839,7 +839,7 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
 
                         {{-- Batch Select --}}
                         <div>
-                            <select
+                            <select aria-label="Target Batch Id" name="targetBatchId"
                                 wire:model.live="targetBatchId"
                                 class="h-9 w-full rounded-lg border border-input bg-card px-2.5 text-xs font-medium text-foreground shadow-xs outline-none focus:border-primary"
                             >
@@ -852,7 +852,7 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
 
                         {{-- Section Select (Optional) --}}
                         <div>
-                            <select
+                            <select aria-label="Target Section Id" name="targetSectionId"
                                 wire:model.live="targetSectionId"
                                 class="h-9 w-full rounded-lg border border-input bg-card px-2.5 text-xs font-medium text-foreground shadow-xs outline-none focus:border-primary"
                             >
@@ -865,7 +865,7 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
 
                         {{-- Fee Status --}}
                         <div>
-                            <select
+                            <select aria-label="Target Fee Status" name="targetFeeStatus"
                                 wire:model.live="targetFeeStatus"
                                 class="h-9 w-full rounded-lg border border-input bg-card px-2.5 text-xs font-medium text-foreground shadow-xs outline-none focus:border-primary"
                             >
@@ -885,7 +885,7 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
                     {{-- Search Input --}}
                     <div class="md:col-span-2 relative">
                         <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
-                        <input
+                        <input aria-label="Search" name="search"
                             type="text"
                             wire:model.live.debounce.300ms="search"
                             placeholder="{{ __('Search candidate, email, mobile, URN, roll, app no...') }}"
@@ -904,7 +904,7 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
 
                     {{-- Exam Filter --}}
                     <div>
-                        <select
+                        <select aria-label="Selected Exam Id" name="selectedExamId"
                             wire:model.live="selectedExamId"
                             class="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-xs font-medium text-foreground shadow-xs outline-none focus:border-primary"
                         >
@@ -917,7 +917,7 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
 
                     {{-- MIS Status Filter --}}
                     <div>
-                        <select
+                        <select aria-label="Mis Status Filter" name="misStatusFilter"
                             wire:model.live="misStatusFilter"
                             class="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-xs font-medium text-foreground shadow-xs outline-none focus:border-primary"
                         >
@@ -929,7 +929,7 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
 
                     {{-- Selection List Filter --}}
                     <div>
-                        <select
+                        <select aria-label="Selection List Filter" name="selectionListFilter"
                             wire:model.live="selectionListFilter"
                             class="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-xs font-medium text-foreground shadow-xs outline-none focus:border-primary"
                         >
@@ -944,7 +944,7 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border/60 text-xs">
                     <div class="flex items-center gap-3">
                         <label class="flex items-center gap-2 cursor-pointer font-medium text-foreground">
-                            <input
+                            <input name="input_9"
                                 type="checkbox"
                                 wire:click="toggleSelectAllOnPage"
                                 {{ $selectAllOnPage ? 'checked' : '' }}
@@ -1109,7 +1109,7 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
                                     <tr class="hover:bg-muted/30 transition-colors {{ $isSelected ? 'bg-primary/5' : '' }}">
                                         {{-- Checkbox --}}
                                         <td class="py-3.5 px-4 text-center">
-                                            <input
+                                            <input aria-label="Selected Candidate Keys" name="selectedCandidateKeys"
                                                 type="checkbox"
                                                 value="{{ $index }}"
                                                 wire:model.live="selectedCandidateKeys"
@@ -1370,8 +1370,8 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
 
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1.5">{{ __('Admission OTR Portal Base URL') }}</label>
-                        <input
+                        <label for="fld-pages-admin-admissions-1" class="block text-xs font-semibold text-foreground mb-1.5">{{ __('Admission OTR Portal Base URL') }}</label>
+                        <input id="fld-pages-admin-admissions-1" aria-label="http://127.0.0.1:8000" name="configForm.base_url"
                             type="url"
                             wire:model.defer="configForm.base_url"
                             placeholder="http://127.0.0.1:8000"
@@ -1380,8 +1380,8 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1.5">{{ __('Admission OTR API Key (Bearer Token)') }}</label>
-                        <input
+                        <label for="fld-pages-admin-admissions-2" class="block text-xs font-semibold text-foreground mb-1.5">{{ __('Admission OTR API Key (Bearer Token)') }}</label>
+                        <input id="fld-pages-admin-admissions-2" aria-label="adm_live_..." name="configForm.api_key"
                             type="password"
                             wire:model.defer="configForm.api_key"
                             placeholder="adm_live_..."
@@ -1391,8 +1391,8 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1.5">{{ __('Request Timeout (Seconds)') }}</label>
-                            <input
+                            <label for="fld-pages-admin-admissions-3" class="block text-xs font-semibold text-foreground mb-1.5">{{ __('Request Timeout (Seconds)') }}</label>
+                            <input id="fld-pages-admin-admissions-3" aria-label="Timeout" name="configForm.timeout"
                                 type="number"
                                 wire:model.defer="configForm.timeout"
                                 min="5"
@@ -1804,8 +1804,8 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
                 {{-- Target Parameters Form --}}
                 <div class="space-y-3 text-xs">
                     <div>
-                        <label class="block font-semibold text-foreground mb-1">{{ __('Target Academic Course') }} <span class="text-destructive">*</span></label>
-                        <select
+                        <label for="fld-pages-admin-admissions-4" class="block font-semibold text-foreground mb-1">{{ __('Target Academic Course') }} <span class="text-destructive">*</span></label>
+                        <select id="fld-pages-admin-admissions-4" aria-label="Target Course Id" name="targetCourseId"
                             wire:model.defer="targetCourseId"
                             class="h-9 w-full rounded-lg border border-input bg-card px-2.5 text-xs text-foreground shadow-xs outline-none focus:border-primary"
                         >
@@ -1817,8 +1817,8 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
                     </div>
 
                     <div>
-                        <label class="block font-semibold text-foreground mb-1">{{ __('Target Academic Batch') }} <span class="text-destructive">*</span></label>
-                        <select
+                        <label for="fld-pages-admin-admissions-5" class="block font-semibold text-foreground mb-1">{{ __('Target Academic Batch') }} <span class="text-destructive">*</span></label>
+                        <select id="fld-pages-admin-admissions-5" aria-label="Target Batch Id" name="targetBatchId"
                             wire:model.defer="targetBatchId"
                             class="h-9 w-full rounded-lg border border-input bg-card px-2.5 text-xs text-foreground shadow-xs outline-none focus:border-primary"
                         >
@@ -1831,8 +1831,8 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-semibold text-foreground mb-1">{{ __('Fee Status') }}</label>
-                            <select
+                            <label for="fld-pages-admin-admissions-6" class="block font-semibold text-foreground mb-1">{{ __('Fee Status') }}</label>
+                            <select id="fld-pages-admin-admissions-6" aria-label="Target Fee Status" name="targetFeeStatus"
                                 wire:model.defer="targetFeeStatus"
                                 class="h-9 w-full rounded-lg border border-input bg-card px-2.5 text-xs text-foreground shadow-xs outline-none focus:border-primary"
                             >
@@ -1844,8 +1844,8 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
                         </div>
 
                         <div>
-                            <label class="block font-semibold text-foreground mb-1">{{ __('Section') }}</label>
-                            <select
+                            <label for="fld-pages-admin-admissions-7" class="block font-semibold text-foreground mb-1">{{ __('Section') }}</label>
+                            <select id="fld-pages-admin-admissions-7" aria-label="Target Section Id" name="targetSectionId"
                                 wire:model.defer="targetSectionId"
                                 class="h-9 w-full rounded-lg border border-input bg-card px-2.5 text-xs text-foreground shadow-xs outline-none focus:border-primary"
                             >
@@ -1859,7 +1859,7 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
 
                     <div class="pt-2 space-y-2 border-t border-border">
                         <label class="flex items-center gap-2 cursor-pointer">
-                            <input
+                            <input name="downloadDocuments"
                                 type="checkbox"
                                 wire:model.defer="downloadDocuments"
                                 class="rounded border-input text-primary focus:ring-primary/20 h-4 w-4"
@@ -1868,7 +1868,7 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
                         </label>
 
                         <label class="flex items-center gap-2 cursor-pointer">
-                            <input
+                            <input name="updateExistingProfiles"
                                 type="checkbox"
                                 wire:model.defer="updateExistingProfiles"
                                 class="rounded border-input text-primary focus:ring-primary/20 h-4 w-4"
@@ -1935,8 +1935,8 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
 
                 <div class="space-y-3 text-xs">
                     <div>
-                        <label class="block font-semibold text-foreground mb-1">{{ __('Target Course') }} <span class="text-destructive">*</span></label>
-                        <select
+                        <label for="fld-pages-admin-admissions-8" class="block font-semibold text-foreground mb-1">{{ __('Target Course') }} <span class="text-destructive">*</span></label>
+                        <select id="fld-pages-admin-admissions-8" aria-label="Target Course Id" name="targetCourseId"
                             wire:model.defer="targetCourseId"
                             class="h-9 w-full rounded-lg border border-input bg-card px-2.5 text-xs text-foreground shadow-xs outline-none focus:border-primary"
                         >
@@ -1947,8 +1947,8 @@ new #[Layout('layouts.app')] #[Title('Admissions & OTR Import Hub')] class exten
                     </div>
 
                     <div>
-                        <label class="block font-semibold text-foreground mb-1">{{ __('Target Batch') }} <span class="text-destructive">*</span></label>
-                        <select
+                        <label for="fld-pages-admin-admissions-9" class="block font-semibold text-foreground mb-1">{{ __('Target Batch') }} <span class="text-destructive">*</span></label>
+                        <select id="fld-pages-admin-admissions-9" aria-label="Target Batch Id" name="targetBatchId"
                             wire:model.defer="targetBatchId"
                             class="h-9 w-full rounded-lg border border-input bg-card px-2.5 text-xs text-foreground shadow-xs outline-none focus:border-primary"
                         >

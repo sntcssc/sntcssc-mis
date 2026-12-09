@@ -151,6 +151,22 @@ class Batch extends Model
         return $query->where('academic_year', $year);
     }
 
+    public function scopeLatestFirst(Builder $query): Builder
+    {
+        return $query->orderByDesc('academic_year')
+            ->orderByDesc('start_date')
+            ->orderByDesc('id');
+    }
+
+    public static function latestBatch(?int $courseId = null): ?self
+    {
+        return static::query()
+            ->where('status', '!=', 'archived')
+            ->when($courseId, fn (Builder $q) => $q->whereHas('courses', fn (Builder $cq) => $cq->where('courses.id', $courseId)))
+            ->latestFirst()
+            ->first();
+    }
+
     public function getEnrolledCountAttribute(): int
     {
         return $this->enrollments()->where('status', 'active')->count();

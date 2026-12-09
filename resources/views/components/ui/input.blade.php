@@ -14,6 +14,11 @@
         'lg' => 'h-11 px-4 text-base',
     ];
 
+    $wireModel = $attributes->wire('model')->value();
+    $resolvedName = $attributes->get('name') ?: ($wireModel ?: null);
+    $resolvedId = $attributes->get('id') ?: ($resolvedName ? 'input-'.preg_replace('/[^a-zA-Z0-9_-]/', '-', $resolvedName) : null);
+    $resolvedAriaLabel = $attributes->get('aria-label') ?: ($label ? null : ($attributes->get('placeholder') ?: ($resolvedName ? ucwords(str_replace(['_', '-', '.'], ' ', $resolvedName)) : __('Input field'))));
+
     $inputClasses = trim(($sizes[$size] ?? $sizes['default'])
         .' flex w-full min-w-0 rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none'
         .' placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground'
@@ -26,7 +31,7 @@
 
 <div {{ $attributes->only(['class', 'data-test']) }}>
     @if ($label)
-        <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <label @if($resolvedId) for="{{ $resolvedId }}" @endif class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             {{ $label }}@if ($attributes->get('required')) <span class="text-destructive">*</span>@endif
         </label>
     @endif
@@ -35,7 +40,7 @@
         @if ($icon)
             <x-icon :name="$icon" class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"/>
         @endif
-        <input {{ $attributes->except(['icon', 'class', 'data-test'])->merge(['class' => $inputClasses]) }}/>
+        <input {{ $attributes->except(['icon', 'class', 'data-test'])->merge(array_filter(['id' => $resolvedId, 'name' => $resolvedName, 'aria-label' => $resolvedAriaLabel, 'class' => $inputClasses])) }}/>
     </div>
 
     @if ($error)

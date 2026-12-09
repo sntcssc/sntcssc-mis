@@ -126,10 +126,10 @@ new #[Layout('layouts.app')] #[Title('Library Policy & System Settings')] class 
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label for="fld-pages-admin-settings-library-1" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                         {{ __('Default Book Loan Duration (Days) *') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-settings-library-1" aria-label="Default Loan Days" name="form.default_loan_days"
                         type="number"
                         wire:model="form.default_loan_days"
                         min="1"
@@ -143,10 +143,10 @@ new #[Layout('layouts.app')] #[Title('Library Policy & System Settings')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label for="fld-pages-admin-settings-library-2" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                         {{ __('Maximum Books Allowed per Borrower *') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-settings-library-2" aria-label="Max Books Allowed" name="form.max_books_allowed"
                         type="number"
                         wire:model="form.max_books_allowed"
                         min="1"
@@ -160,10 +160,10 @@ new #[Layout('layouts.app')] #[Title('Library Policy & System Settings')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label for="fld-pages-admin-settings-library-3" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                         {{ __('Maximum Renewals Allowed *') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-settings-library-3" aria-label="Max Renewals" name="form.max_renewals"
                         type="number"
                         wire:model="form.max_renewals"
                         min="0"
@@ -177,10 +177,10 @@ new #[Layout('layouts.app')] #[Title('Library Policy & System Settings')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label for="fld-pages-admin-settings-library-4" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                         {{ __('Extension Period per Renewal (Days) *') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-settings-library-4" aria-label="Renewal Duration Days" name="form.renewal_duration_days"
                         type="number"
                         wire:model="form.renewal_duration_days"
                         min="1"
@@ -242,10 +242,10 @@ new #[Layout('layouts.app')] #[Title('Library Policy & System Settings')] class 
                 @if($form['fines_enabled'])
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                            <label for="fld-pages-admin-settings-library-5" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                 {{ __('Fine Rate per Day Overdue (₹) *') }}
                             </label>
-                            <input
+                            <input id="fld-pages-admin-settings-library-5" aria-label="Fine Per Day" name="form.fine_per_day"
                                 type="number"
                                 step="0.50"
                                 wire:model="form.fine_per_day"
@@ -315,10 +315,10 @@ new #[Layout('layouts.app')] #[Title('Library Policy & System Settings')] class 
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label for="fld-pages-admin-settings-library-6" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                         {{ __('Reservation Hold Expiry (Days) *') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-settings-library-6" aria-label="Reservation Expiry Days" name="form.reservation_expiry_days"
                         type="number"
                         wire:model="form.reservation_expiry_days"
                         min="1"
@@ -331,10 +331,10 @@ new #[Layout('layouts.app')] #[Title('Library Policy & System Settings')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label for="fld-pages-admin-settings-library-7" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                         {{ __('Send Due Date Notice (Days in Advance) *') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-settings-library-7" aria-label="Reminder Days Before" name="form.reminder_days_before"
                         type="number"
                         wire:model="form.reminder_days_before"
                         min="0"
@@ -348,9 +348,9 @@ new #[Layout('layouts.app')] #[Title('Library Policy & System Settings')] class 
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
+                <span class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
                     {{ __('Active Communication Channels for Return Reminders') }}
-                </label>
+                </span>
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
                     @foreach([
                         'database' => 'In-App Notification',
@@ -360,7 +360,7 @@ new #[Layout('layouts.app')] #[Title('Library Policy & System Settings')] class 
                         'telegram' => 'Telegram Bot',
                     ] as $channel => $label)
                         <label class="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/40 flex items-center gap-2 cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
-                            <input
+                            <input name="form.reminder_channels"
                                 type="checkbox"
                                 value="{{ $channel }}"
                                 wire:model="form.reminder_channels"
@@ -387,7 +387,7 @@ new #[Layout('layouts.app')] #[Title('Library Policy & System Settings')] class 
                 </div>
 
                 <label class="relative inline-flex items-center cursor-pointer">
-                    <input type="checkbox" wire:model="form.inhouse_reading_enabled" class="sr-only peer">
+                    <input name="form.inhouse_reading_enabled" type="checkbox" wire:model="form.inhouse_reading_enabled" class="sr-only peer">
                     <div class="w-11 h-6 bg-zinc-200 peer-focus:outline-hidden rounded-full peer dark:bg-zinc-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-zinc-600 peer-checked:bg-teal-600"></div>
                 </label>
             </div>
@@ -404,10 +404,10 @@ new #[Layout('layouts.app')] #[Title('Library Policy & System Settings')] class 
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label for="fld-pages-admin-settings-library-8" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                         {{ __('Official Reading Hours Start Time *') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-settings-library-8" aria-label="Inhouse Reading Start Time" name="form.inhouse_reading_start_time"
                         type="time"
                         wire:model="form.inhouse_reading_start_time"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-teal-500 font-mono"
@@ -418,10 +418,10 @@ new #[Layout('layouts.app')] #[Title('Library Policy & System Settings')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label for="fld-pages-admin-settings-library-9" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                         {{ __('Official Reading Hours End Time (Closing) *') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-settings-library-9" aria-label="Inhouse Reading End Time" name="form.inhouse_reading_end_time"
                         type="time"
                         wire:model="form.inhouse_reading_end_time"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-teal-500 font-mono"
@@ -432,10 +432,10 @@ new #[Layout('layouts.app')] #[Title('Library Policy & System Settings')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label for="fld-pages-admin-settings-library-10" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                         {{ __('Max Books/Journals Per Session *') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-settings-library-10" aria-label="Inhouse Reading Max Items" name="form.inhouse_reading_max_items"
                         type="number"
                         wire:model="form.inhouse_reading_max_items"
                         min="1"

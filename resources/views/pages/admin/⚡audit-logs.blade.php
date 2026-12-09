@@ -243,7 +243,7 @@ new #[Layout('layouts.app')] #[Title('Audit Logs & Compliance')] class extends C
             {{-- Search input --}}
             <div class="relative xl:col-span-4 min-w-0">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search description, IP, event, user…') }}"
@@ -253,7 +253,7 @@ new #[Layout('layouts.app')] #[Title('Audit Logs & Compliance')] class extends C
 
             {{-- Event Type Dropdown --}}
             <div class="xl:col-span-3 min-w-0">
-                <select
+                <select aria-label="Event Filter" name="eventFilter"
                     wire:model.live="eventFilter"
                     class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 truncate"
                 >
@@ -277,7 +277,7 @@ new #[Layout('layouts.app')] #[Title('Audit Logs & Compliance')] class extends C
 
             {{-- User Dropdown --}}
             <div class="xl:col-span-2 min-w-0">
-                <select
+                <select aria-label="User Filter" name="userFilter"
                     wire:model.live="userFilter"
                     class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 truncate"
                 >
@@ -290,14 +290,14 @@ new #[Layout('layouts.app')] #[Title('Audit Logs & Compliance')] class extends C
 
             {{-- Date Range --}}
             <div class="xl:col-span-3 flex items-center gap-1.5 min-w-0">
-                <input
+                <input aria-label="Date From" name="dateFrom"
                     type="date"
                     wire:model.live="dateFrom"
                     class="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-2 text-xs shadow-xs outline-none focus-visible:border-ring"
                     title="{{ __('From date') }}"
                 />
                 <span class="text-xs text-muted-foreground shrink-0">-</span>
-                <input
+                <input aria-label="Date To" name="dateTo"
                     type="date"
                     wire:model.live="dateTo"
                     class="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-2 text-xs shadow-xs outline-none focus-visible:border-ring"

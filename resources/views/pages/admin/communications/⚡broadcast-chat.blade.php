@@ -275,7 +275,7 @@ new #[Layout('layouts.app')] #[Title('Live Chat Broadcast Hub')] class extends C
                         />
                     </div>
                     <div>
-                        <select wire:model.live="roleFilter" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs focus:border-primary focus:ring-1 focus:ring-primary">
+                        <select aria-label="Role Filter" name="roleFilter" wire:model.live="roleFilter" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs focus:border-primary focus:ring-1 focus:ring-primary">
                             <option value="all">{{ __('All Roles') }}</option>
                             @foreach ($roles as $role)
                                 <option value="{{ $role->name }}">{{ $role->name }}</option>
@@ -283,7 +283,7 @@ new #[Layout('layouts.app')] #[Title('Live Chat Broadcast Hub')] class extends C
                         </select>
                     </div>
                     <div>
-                        <select wire:model.live="statusFilter" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs focus:border-primary focus:ring-1 focus:ring-primary">
+                        <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs focus:border-primary focus:ring-1 focus:ring-primary">
                             <option value="all">{{ __('All Statuses') }}</option>
                             <option value="active">{{ __('Active Users') }}</option>
                             <option value="inactive">{{ __('Inactive Users') }}</option>
@@ -300,7 +300,7 @@ new #[Layout('layouts.app')] #[Title('Live Chat Broadcast Hub')] class extends C
                         <label
                             class="flex items-center gap-3 p-2.5 rounded-lg border transition-all cursor-pointer select-none {{ $isSelected ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'border-border bg-background hover:bg-secondary/30' }}"
                         >
-                            <input
+                            <input name="selectedUserIds"
                                 type="checkbox"
                                 wire:model.live="selectedUserIds"
                                 value="{{ (string) $user->id }}"
@@ -346,9 +346,9 @@ new #[Layout('layouts.app')] #[Title('Live Chat Broadcast Hub')] class extends C
 
                 <!-- Personalization Chips -->
                 <div class="space-y-1.5">
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                         {{ __('Click to Insert Dynamic Placeholder:') }}
-                    </label>
+                    </span>
                     <div class="flex flex-wrap gap-1.5">
                         <button type="button" wire:click="insertPlaceholder('{name}')" class="px-2 py-1 rounded bg-secondary hover:bg-primary/10 hover:text-primary text-[11px] font-mono transition-colors cursor-pointer">
                             {name}
@@ -370,10 +370,10 @@ new #[Layout('layouts.app')] #[Title('Live Chat Broadcast Hub')] class extends C
 
                 <!-- Message Body -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-communications-broad-1" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Broadcast Body') }}
                     </label>
-                    <textarea
+                    <textarea id="fld-pages-admin-communications-broad-1" aria-label="Message Body" name="messageBody"
                         wire:model.live.debounce.150ms="messageBody"
                         rows="7"
                         placeholder="{{ __('Hello {first_name}, this is an important announcement regarding...') }}"

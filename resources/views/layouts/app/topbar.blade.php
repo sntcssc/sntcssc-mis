@@ -111,8 +111,8 @@
             </kbd>
         </button>
 
-        {{-- Team switcher (replaces the template's store selector - accessible only to administrators) --}}
-        @if ($user?->isAdmin())
+        {{-- Team switcher (replaces the template's store selector - accessible only to administrators when teams are enabled) --}}
+        @if ($user?->isAdmin() && \App\Models\Setting::teamsEnabled())
             <livewire:team-switcher/>
         @endif
 

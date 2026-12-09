@@ -151,10 +151,10 @@
         <div x-show="! verified">
             <form class="space-y-5" x-on:submit.prevent="verifyOtp()">
                 <div class="space-y-1.5">
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground text-center block">
+                    <label for="fld-pages-auth-verify-otp-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground text-center block">
                         {{ __('Enter 6-Digit OTP') }}
                     </label>
-                    <input
+                    <input id="fld-pages-auth-verify-otp-1" aria-label="• • • • • •" name="otpCode"
                         type="text"
                         x-model="otpCode"
                         maxlength="8"

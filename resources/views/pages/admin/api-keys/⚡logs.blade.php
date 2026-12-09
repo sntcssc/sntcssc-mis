@@ -289,7 +289,7 @@ new #[Layout('layouts.app')] #[Title('API Request Telemetry & Logs - SNTCSSC MIS
         <!-- Search -->
         <div class="relative flex-1">
             <x-icon name="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <input type="text" wire:model.live.debounce.300ms="search"
+            <input aria-label="Search" name="search" type="text" wire:model.live.debounce.300ms="search"
                    placeholder="{{ __('Filter by endpoint (e.g. /api/v1/ping), client IP, or error summary...') }}"
                    class="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
             @if($search)
@@ -302,7 +302,7 @@ new #[Layout('layouts.app')] #[Title('API Request Telemetry & Logs - SNTCSSC MIS
         <!-- Filters -->
         <div class="flex flex-wrap items-center gap-2">
             <!-- Key Filter -->
-            <select wire:model.live="keyFilter" class="px-2.5 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <select aria-label="Key Filter" name="keyFilter" wire:model.live="keyFilter" class="px-2.5 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                 <option value="">{{ __('All API Keys') }}</option>
                 @foreach($this->apiKeysList as $k)
                     <option value="{{ $k->id }}">{{ $k->name }} ({{ $k->key_prefix }})</option>
@@ -310,7 +310,7 @@ new #[Layout('layouts.app')] #[Title('API Request Telemetry & Logs - SNTCSSC MIS
             </select>
 
             <!-- Status Filter -->
-            <select wire:model.live="statusFilter" class="px-2.5 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="px-2.5 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                 <option value="">{{ __('All Status Codes') }}</option>
                 <option value="2xx">{{ __('2xx Success') }}</option>
                 <option value="4xx">{{ __('4xx Client Errors') }}</option>
@@ -321,7 +321,7 @@ new #[Layout('layouts.app')] #[Title('API Request Telemetry & Logs - SNTCSSC MIS
             </select>
 
             <!-- Method Filter -->
-            <select wire:model.live="methodFilter" class="px-2.5 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <select aria-label="Method Filter" name="methodFilter" wire:model.live="methodFilter" class="px-2.5 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                 <option value="">{{ __('All Methods') }}</option>
                 <option value="GET">GET</option>
                 <option value="POST">POST</option>
@@ -330,7 +330,7 @@ new #[Layout('layouts.app')] #[Title('API Request Telemetry & Logs - SNTCSSC MIS
             </select>
 
             <!-- Per Page -->
-            <select wire:model.live="perPage" class="px-2 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <select aria-label="Per Page" name="perPage" wire:model.live="perPage" class="px-2 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                 <option value="25">25 / page</option>
                 <option value="50">50 / page</option>
                 <option value="100">100 / page</option>
@@ -562,8 +562,8 @@ new #[Layout('layouts.app')] #[Title('API Request Telemetry & Logs - SNTCSSC MIS
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Retention Period') }}</label>
-                    <select wire:model="pruneDays" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground">
+                    <label for="fld-pages-admin-api-keys-logs-1" class="block text-xs font-semibold text-foreground mb-1">{{ __('Retention Period') }}</label>
+                    <select id="fld-pages-admin-api-keys-logs-1" aria-label="Prune Days" name="pruneDays" wire:model="pruneDays" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground">
                         <option value="7">{{ __('Delete logs older than 7 days') }}</option>
                         <option value="30">{{ __('Delete logs older than 30 days (Recommended)') }}</option>
                         <option value="90">{{ __('Delete logs older than 90 days') }}</option>

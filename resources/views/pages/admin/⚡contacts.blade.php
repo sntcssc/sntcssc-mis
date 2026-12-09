@@ -762,7 +762,7 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div class="relative w-full sm:w-80">
                         <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"/>
-                        <input
+                        <input aria-label="Search" name="search"
                             type="text"
                             wire:model.live.debounce.300ms="search"
                             placeholder="{{ __('Search ref#, name, email, query…') }}"
@@ -771,7 +771,7 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
-                        <select
+                        <select aria-label="Department Filter" name="departmentFilter"
                             wire:model.live="departmentFilter"
                             class="h-9 rounded-md border border-input bg-card px-3 text-xs sm:text-sm shadow-xs outline-none focus-visible:border-ring"
                         >
@@ -781,7 +781,7 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
                             @endforeach
                         </select>
 
-                        <select
+                        <select aria-label="Status Filter" name="statusFilter"
                             wire:model.live="statusFilter"
                             class="h-9 rounded-md border border-input bg-card px-3 text-xs sm:text-sm shadow-xs outline-none focus-visible:border-ring"
                         >
@@ -793,7 +793,7 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
                             <option value="closed">{{ __('Closed') }}</option>
                         </select>
 
-                        <select
+                        <select aria-label="Priority Filter" name="priorityFilter"
                             wire:model.live="priorityFilter"
                             class="h-9 rounded-md border border-input bg-card px-3 text-xs sm:text-sm shadow-xs outline-none focus-visible:border-ring"
                         >
@@ -1170,10 +1170,10 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
                     {{-- Status & Priority Changer --}}
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                            <label for="fld-pages-admin-contacts-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                 {{ __('Update Status') }}
                             </label>
-                            <select
+                            <select id="fld-pages-admin-contacts-1" aria-label="Update Status" name="updateStatus"
                                 wire:model="updateStatus"
                                 class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring"
                             >
@@ -1186,10 +1186,10 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
                         </div>
 
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                            <label for="fld-pages-admin-contacts-2" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                 {{ __('Update Priority') }}
                             </label>
-                            <select
+                            <select id="fld-pages-admin-contacts-2" aria-label="Update Priority" name="updatePriority"
                                 wire:model="updatePriority"
                                 class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring"
                             >
@@ -1203,10 +1203,10 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
 
                     {{-- Admin Notes / Response Tracking --}}
                     <div>
-                        <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                        <label for="fld-pages-admin-contacts-3" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                             {{ __('Internal Admin Notes / Response History') }}
                         </label>
-                        <textarea
+                        <textarea id="fld-pages-admin-contacts-3" aria-label="Admin Response Notes" name="adminResponseNotes"
                             wire:model="adminResponseNotes"
                             rows="3"
                             placeholder="{{ __('Add notes about call/email responses, resolution details, or staff assignments…') }}"
@@ -1263,44 +1263,44 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
                 <div class="p-6 space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                            <label for="fld-pages-admin-contacts-4" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                 {{ __('Name') }} <span class="text-destructive">*</span>
                             </label>
-                            <input type="text" wire:model="submissionForm.name" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs" required/>
+                            <input id="fld-pages-admin-contacts-4" aria-label="Name" name="submissionForm.name" type="text" wire:model="submissionForm.name" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs" required/>
                             @error('submissionForm.name') <p class="mt-1 text-xs text-destructive">{{ $message }}</p> @enderror
                         </div>
 
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                            <label for="fld-pages-admin-contacts-5" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                 {{ __('Email') }} <span class="text-destructive">*</span>
                             </label>
-                            <input type="email" wire:model="submissionForm.email" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs" required/>
+                            <input id="fld-pages-admin-contacts-5" aria-label="Email" name="submissionForm.email" type="email" wire:model="submissionForm.email" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs" required/>
                             @error('submissionForm.email') <p class="mt-1 text-xs text-destructive">{{ $message }}</p> @enderror
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                            <label for="fld-pages-admin-contacts-6" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                 {{ __('Mobile') }} <span class="text-destructive">*</span>
                             </label>
-                            <input type="text" wire:model="submissionForm.mobile" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs" required/>
+                            <input id="fld-pages-admin-contacts-6" aria-label="Mobile" name="submissionForm.mobile" type="text" wire:model="submissionForm.mobile" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs" required/>
                         </div>
 
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                            <label for="fld-pages-admin-contacts-7" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                 {{ __('WhatsApp') }}
                             </label>
-                            <input type="text" wire:model="submissionForm.whatsapp" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs"/>
+                            <input id="fld-pages-admin-contacts-7" aria-label="Whatsapp" name="submissionForm.whatsapp" type="text" wire:model="submissionForm.whatsapp" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs"/>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                            <label for="fld-pages-admin-contacts-8" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                 {{ __('Department') }}
                             </label>
-                            <select wire:model="submissionForm.department_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs">
+                            <select id="fld-pages-admin-contacts-8" aria-label="Department Id" name="submissionForm.department_id" wire:model="submissionForm.department_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs">
                                 <option value="">{{ __('Select Department') }}</option>
                                 @foreach ($this->departments as $dept)
                                     <option value="{{ $dept->id }}">{{ $dept->name }}</option>
@@ -1309,10 +1309,10 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
                         </div>
 
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                            <label for="fld-pages-admin-contacts-9" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                 {{ __('Subject Category') }}
                             </label>
-                            <select wire:model="submissionForm.subject_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs">
+                            <select id="fld-pages-admin-contacts-9" aria-label="Subject Id" name="submissionForm.subject_id" wire:model="submissionForm.subject_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs">
                                 <option value="">{{ __('Select Subject') }}</option>
                                 @foreach ($this->subjects as $subj)
                                     <option value="{{ $subj->id }}">{{ $subj->name }}</option>
@@ -1322,25 +1322,25 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
                     </div>
 
                     <div>
-                        <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                        <label for="fld-pages-admin-contacts-10" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                             {{ __('Custom Subject') }}
                         </label>
-                        <input type="text" wire:model="submissionForm.custom_subject" placeholder="{{ __('Optional subject description') }}" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs"/>
+                        <input id="fld-pages-admin-contacts-10" aria-label="Custom Subject" name="submissionForm.custom_subject" type="text" wire:model="submissionForm.custom_subject" placeholder="{{ __('Optional subject description') }}" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs"/>
                     </div>
 
                     <div>
-                        <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                        <label for="fld-pages-admin-contacts-11" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                             {{ __('Message') }} <span class="text-destructive">*</span>
                         </label>
-                        <textarea wire:model="submissionForm.message" rows="3" class="w-full rounded-md border border-input bg-transparent px-3 py-2 text-xs shadow-xs" required></textarea>
+                        <textarea id="fld-pages-admin-contacts-11" aria-label="Message" name="submissionForm.message" wire:model="submissionForm.message" rows="3" class="w-full rounded-md border border-input bg-transparent px-3 py-2 text-xs shadow-xs" required></textarea>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                            <label for="fld-pages-admin-contacts-12" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                 {{ __('Status') }}
                             </label>
-                            <select wire:model="submissionForm.status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs">
+                            <select id="fld-pages-admin-contacts-12" aria-label="Status" name="submissionForm.status" wire:model="submissionForm.status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs">
                                 <option value="new">{{ __('New') }}</option>
                                 <option value="in_progress">{{ __('In Progress') }}</option>
                                 <option value="replied">{{ __('Replied') }}</option>
@@ -1350,10 +1350,10 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
                         </div>
 
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                            <label for="fld-pages-admin-contacts-13" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                 {{ __('Priority') }}
                             </label>
-                            <select wire:model="submissionForm.priority" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs">
+                            <select id="fld-pages-admin-contacts-13" aria-label="Priority" name="submissionForm.priority" wire:model="submissionForm.priority" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs">
                                 <option value="low">{{ __('Low') }}</option>
                                 <option value="medium">{{ __('Medium') }}</option>
                                 <option value="high">{{ __('High') }}</option>
@@ -1386,30 +1386,30 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
 
                 <div class="p-6 space-y-4 text-xs">
                     <div>
-                        <label class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Department Name') }} *</label>
-                        <input type="text" wire:model="departmentForm.name" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs" required/>
+                        <label for="fld-pages-admin-contacts-14" class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Department Name') }} *</label>
+                        <input id="fld-pages-admin-contacts-14" aria-label="Name" name="departmentForm.name" type="text" wire:model="departmentForm.name" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs" required/>
                         @error('departmentForm.name') <p class="mt-1 text-destructive">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Code') }} *</label>
-                            <input type="text" wire:model="departmentForm.code" class="h-9 w-full rounded-md border border-input bg-transparent px-3 font-mono text-xs shadow-xs" required/>
+                            <label for="fld-pages-admin-contacts-15" class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Code') }} *</label>
+                            <input id="fld-pages-admin-contacts-15" aria-label="Code" name="departmentForm.code" type="text" wire:model="departmentForm.code" class="h-9 w-full rounded-md border border-input bg-transparent px-3 font-mono text-xs shadow-xs" required/>
                         </div>
                         <div>
-                            <label class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Sort Order') }}</label>
-                            <input type="number" wire:model="departmentForm.sort_order" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs"/>
+                            <label for="fld-pages-admin-contacts-16" class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Sort Order') }}</label>
+                            <input id="fld-pages-admin-contacts-16" aria-label="Sort Order" name="departmentForm.sort_order" type="number" wire:model="departmentForm.sort_order" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs"/>
                         </div>
                     </div>
 
                     <div>
-                        <label class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Routing Email') }}</label>
-                        <input type="email" wire:model="departmentForm.email" placeholder="{{ __('dept@sntcssc.in') }}" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs"/>
+                        <label for="fld-pages-admin-contacts-17" class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Routing Email') }}</label>
+                        <input id="fld-pages-admin-contacts-17" aria-label="Email" name="departmentForm.email" type="email" wire:model="departmentForm.email" placeholder="{{ __('dept@sntcssc.in') }}" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs"/>
                     </div>
 
                     <div>
-                        <label class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Description') }}</label>
-                        <textarea wire:model="departmentForm.description" rows="2" class="w-full rounded-md border border-input bg-transparent px-3 py-1.5 text-xs shadow-xs"></textarea>
+                        <label for="fld-pages-admin-contacts-18" class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Description') }}</label>
+                        <textarea id="fld-pages-admin-contacts-18" aria-label="Description" name="departmentForm.description" wire:model="departmentForm.description" rows="2" class="w-full rounded-md border border-input bg-transparent px-3 py-1.5 text-xs shadow-xs"></textarea>
                     </div>
 
                     <div class="flex items-center gap-2 pt-2">
@@ -1441,14 +1441,14 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
 
                 <div class="p-6 space-y-4 text-xs">
                     <div>
-                        <label class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Subject / Topic Name') }} *</label>
-                        <input type="text" wire:model="subjectForm.name" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs" required/>
+                        <label for="fld-pages-admin-contacts-19" class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Subject / Topic Name') }} *</label>
+                        <input id="fld-pages-admin-contacts-19" aria-label="Name" name="subjectForm.name" type="text" wire:model="subjectForm.name" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs" required/>
                         @error('subjectForm.name') <p class="mt-1 text-destructive">{{ $message }}</p> @enderror
                     </div>
 
                     <div>
-                        <label class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Parent Department') }}</label>
-                        <select wire:model="subjectForm.department_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs">
+                        <label for="fld-pages-admin-contacts-20" class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Parent Department') }}</label>
+                        <select id="fld-pages-admin-contacts-20" aria-label="Department Id" name="subjectForm.department_id" wire:model="subjectForm.department_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs">
                             <option value="">{{ __('Unassigned / General') }}</option>
                             @foreach ($this->departments as $dept)
                                 <option value="{{ $dept->id }}">{{ $dept->name }}</option>
@@ -1458,12 +1458,12 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Code') }}</label>
-                            <input type="text" wire:model="subjectForm.code" class="h-9 w-full rounded-md border border-input bg-transparent px-3 font-mono text-xs shadow-xs"/>
+                            <label for="fld-pages-admin-contacts-21" class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Code') }}</label>
+                            <input id="fld-pages-admin-contacts-21" aria-label="Code" name="subjectForm.code" type="text" wire:model="subjectForm.code" class="h-9 w-full rounded-md border border-input bg-transparent px-3 font-mono text-xs shadow-xs"/>
                         </div>
                         <div>
-                            <label class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Sort Order') }}</label>
-                            <input type="number" wire:model="subjectForm.sort_order" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs"/>
+                            <label for="fld-pages-admin-contacts-22" class="font-semibold uppercase tracking-wider text-muted-foreground block mb-1">{{ __('Sort Order') }}</label>
+                            <input id="fld-pages-admin-contacts-22" aria-label="Sort Order" name="subjectForm.sort_order" type="number" wire:model="subjectForm.sort_order" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs"/>
                         </div>
                     </div>
 
@@ -1498,7 +1498,7 @@ new #[Layout('layouts.app')] #[Title('Contact Submissions & Inquiries')] class e
                     </p>
 
                     <div class="rounded-xl border-2 border-dashed border-border p-6 text-center">
-                        <input type="file" wire:model="importFile" class="text-xs" accept=".csv,.xlsx,.xls"/>
+                        <input aria-label="Import File" name="importFile" type="file" wire:model="importFile" class="text-xs" accept=".csv,.xlsx,.xls"/>
                     </div>
                     @error('importFile') <p class="text-xs text-destructive">{{ $message }}</p> @enderror
                 </div>

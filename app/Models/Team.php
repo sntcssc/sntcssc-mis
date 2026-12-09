@@ -27,7 +27,7 @@ use Illuminate\Support\Carbon;
  * @property-read Collection<int, Membership> $memberships
  * @property-read Collection<int, User> $members
  */
-#[Fillable(['name', 'slug', 'is_personal'])]
+#[Fillable(['name', 'slug', 'is_personal', 'created_by', 'updated_by', 'deleted_by'])]
 class Team extends Model
 {
     /** @use HasFactory<TeamFactory> */
@@ -44,11 +44,24 @@ class Team extends Model
             if (empty($team->slug)) {
                 $team->slug = static::generateUniqueTeamSlug($team->name);
             }
+            if (empty($team->created_by) && auth()->check()) {
+                $team->created_by = auth()->id();
+            }
         });
 
         static::updating(function (Team $team) {
             if ($team->isDirty('name') && ! $team->isDirty('slug')) {
                 $team->slug = static::generateUniqueTeamSlug($team->name, $team->id);
+            }
+            if (auth()->check()) {
+                $team->updated_by = auth()->id();
+            }
+        });
+
+        static::deleting(function (Team $team) {
+            if (! $team->isForceDeleting() && auth()->check() && empty($team->deleted_by)) {
+                $team->deleted_by = auth()->id();
+                $team->saveQuietly();
             }
         });
     }

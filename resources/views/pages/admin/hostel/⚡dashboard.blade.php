@@ -502,8 +502,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Command Center')] class extends Com
     <x-ui.modal name="quick-extend-modal" max-width="max-w-md" :title="__('Extend Room Accommodation Timeline')">
         <form wire:submit="processExtension" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('New Extended End Date') }} *</label>
-                <input
+                <label for="fld-pages-admin-hostel-dashboard-1" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('New Extended End Date') }} *</label>
+                <input id="fld-pages-admin-hostel-dashboard-1" aria-label="New End Date" name="newEndDate"
                     type="date"
                     wire:model="newEndDate"
                     class="w-full h-10 px-3 text-sm rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -513,8 +513,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Command Center')] class extends Com
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Extension Remarks / Reason') }}</label>
-                <textarea
+                <label for="fld-pages-admin-hostel-dashboard-2" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Extension Remarks / Reason') }}</label>
+                <textarea id="fld-pages-admin-hostel-dashboard-2" aria-label="Extension Notes" name="extensionNotes"
                     wire:model="extensionNotes"
                     rows="3"
                     placeholder="{{ __('Reason for extension, approval authority, or academic justification...') }}"
@@ -554,8 +554,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Command Center')] class extends Com
             </p>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Actual Vacated Date') }} *</label>
-                <input
+                <label for="fld-pages-admin-hostel-dashboard-3" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Actual Vacated Date') }} *</label>
+                <input id="fld-pages-admin-hostel-dashboard-3" aria-label="Vacate Date" name="vacateDate"
                     type="date"
                     wire:model="vacateDate"
                     class="w-full h-10 px-3 text-sm rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -565,8 +565,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Command Center')] class extends Com
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Vacating Clearance Remarks / Notes') }}</label>
-                <textarea
+                <label for="fld-pages-admin-hostel-dashboard-4" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Vacating Clearance Remarks / Notes') }}</label>
+                <textarea id="fld-pages-admin-hostel-dashboard-4" aria-label="Vacate Remarks" name="vacateRemarks"
                     wire:model="vacateRemarks"
                     rows="3"
                     placeholder="{{ __('Key returned, room inspection status, dues cleared, etc.') }}"

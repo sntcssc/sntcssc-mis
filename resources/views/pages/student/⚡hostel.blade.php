@@ -448,11 +448,11 @@ new #[Layout('layouts.app')] #[Title('My Hostel Accommodation')] class extends C
 
                         <!-- Upload Softcopy Form -->
                         <form wire:submit="uploadSoftCopy" class="space-y-2 pt-1 border-t border-border/60">
-                            <label class="block text-[11px] font-semibold text-foreground">
+                            <label for="fld-pages-student-hostel-1" class="block text-[11px] font-semibold text-foreground">
                                 {{ $alloc->soft_copy_path ? __('Re-upload / Replace Form Softcopy') : __('Upload Signed Softcopy (PDF / Scanned Image)') }}
                             </label>
                             <div class="flex items-center gap-2">
-                                <input
+                                <input id="fld-pages-student-hostel-1" aria-label="Soft Copy File" name="softCopyFile"
                                     type="file"
                                     wire:model="softCopyFile"
                                     accept=".pdf,.jpg,.jpeg,.png"
@@ -633,8 +633,8 @@ new #[Layout('layouts.app')] #[Title('My Hostel Accommodation')] class extends C
             </p>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Extension Duration Mode') }} *</label>
-                <select
+                <label for="fld-pages-student-hostel-2" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Extension Duration Mode') }} *</label>
+                <select id="fld-pages-student-hostel-2" aria-label="Extension Type" name="extensionType"
                     wire:model.live="extensionType"
                     class="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >
@@ -646,10 +646,10 @@ new #[Layout('layouts.app')] #[Title('My Hostel Accommodation')] class extends C
 
             @if (in_array($extensionType, ['months', 'days'], true))
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">
+                    <label for="fld-pages-student-hostel-3" class="block text-xs font-semibold text-foreground uppercase mb-1">
                         {{ __('Additional') }} {{ ucfirst($extensionType) }} *
                     </label>
-                    <input
+                    <input id="fld-pages-student-hostel-3" aria-label="Extension Value" name="extensionValue"
                         type="number"
                         wire:model="extensionValue"
                         min="1"
@@ -658,8 +658,8 @@ new #[Layout('layouts.app')] #[Title('My Hostel Accommodation')] class extends C
                 </div>
             @elseif ($extensionType === 'custom')
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Requested New End Date') }} *</label>
-                    <input
+                    <label for="fld-pages-student-hostel-4" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Requested New End Date') }} *</label>
+                    <input id="fld-pages-student-hostel-4" aria-label="Extension Custom Date" name="extensionCustomDate"
                         type="date"
                         wire:model="extensionCustomDate"
                         class="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -669,8 +669,8 @@ new #[Layout('layouts.app')] #[Title('My Hostel Accommodation')] class extends C
             @endif
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Reason for Extension Request') }} *</label>
-                <textarea
+                <label for="fld-pages-student-hostel-5" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Reason for Extension Request') }} *</label>
+                <textarea id="fld-pages-student-hostel-5" aria-label="Extension Reason" name="extensionReason"
                     wire:model="extensionReason"
                     rows="4"
                     placeholder="{{ __('State academic schedule, upcoming civil services examination dates, or specific justification for extending your hostel stay...') }}"

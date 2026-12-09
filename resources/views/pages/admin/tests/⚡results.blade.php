@@ -371,7 +371,7 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 bg-card rounded-lg border border-border">
         <div class="relative flex-1 max-w-md">
             <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"/>
-            <input
+            <input aria-label="Search" name="search"
                 type="text"
                 wire:model.live.debounce.300ms="search"
                 placeholder="{{ __('Search by student name, roll number, email...') }}"
@@ -381,7 +381,7 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
 
         <div class="flex items-center gap-2">
             <!-- Attendance Filter -->
-            <select wire:model.live="attendanceFilter" class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover">
+            <select aria-label="Attendance Filter" name="attendanceFilter" wire:model.live="attendanceFilter" class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover">
                 <option value="">{{ __('All Attendance') }}</option>
                 <option value="present">{{ __('Present Only') }}</option>
                 <option value="absent">{{ __('Absent Only') }}</option>
@@ -389,7 +389,7 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
             </select>
 
             <!-- Standing Filter -->
-            <select wire:model.live="standingFilter" class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover">
+            <select aria-label="Standing Filter" name="standingFilter" wire:model.live="standingFilter" class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover">
                 <option value="">{{ __('All Standings') }}</option>
                 <option value="top_ten">{{ __('Top 10 Rankers') }}</option>
                 <option value="passed">{{ __('Passed / Benchmark Met') }}</option>
@@ -616,10 +616,10 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
                 <!-- Roster Identity Corrections: Roll Number & Section -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">
+                        <label for="fld-pages-admin-tests-results-1" class="block text-xs font-semibold text-foreground mb-1">
                             {{ __('Candidate Roll Number') }} <span class="text-destructive">*</span>
                         </label>
-                        <input
+                        <input id="fld-pages-admin-tests-results-1" aria-label="e.g. ROLL-001 or SNTC-2026-0042" name="editForm.roll_number"
                             type="text"
                             wire:model="editForm.roll_number"
                             placeholder="e.g. ROLL-001 or SNTC-2026-0042"
@@ -630,10 +630,10 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">
+                        <label for="fld-pages-admin-tests-results-2" class="block text-xs font-semibold text-foreground mb-1">
                             {{ __('Assigned Classroom Section') }}
                         </label>
-                        <select
+                        <select id="fld-pages-admin-tests-results-2" aria-label="Section Id" name="editForm.section_id"
                             wire:model="editForm.section_id"
                             class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs font-semibold shadow-xs focus:outline-none focus:ring-2 focus:ring-primary/20"
                         >
@@ -649,10 +649,10 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
 
                 <!-- Attendance Status: 4 Interactive Pill Buttons -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1.5 flex items-center justify-between">
+                    <span class="block text-xs font-semibold text-foreground mb-1.5 flex items-center justify-between">
                         <span>{{ __('Attendance Status') }} <span class="text-destructive">*</span></span>
                         <span class="text-[10px] text-muted-foreground font-mono uppercase">{{ $editForm['attendance_status'] }}</span>
-                    </label>
+                    </span>
 
                     <input type="hidden" wire:model="editForm.attendance_status" />
 
@@ -713,10 +713,10 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
 
                             <div class="grid grid-cols-3 gap-3">
                                 <div>
-                                    <label class="block text-xs font-semibold text-emerald-500 mb-1">
+                                    <label for="fld-pages-admin-tests-results-3" class="block text-xs font-semibold text-emerald-500 mb-1">
                                         {{ __('Correct (✓)') }} (+{{ $test->marks_per_question }})
                                     </label>
-                                    <input
+                                    <input id="fld-pages-admin-tests-results-3" aria-label="Right Answers" name="editForm.right_answers"
                                         type="number"
                                         wire:model.live="editForm.right_answers"
                                         min="0"
@@ -727,10 +727,10 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
                                 </div>
 
                                 <div>
-                                    <label class="block text-xs font-semibold text-destructive mb-1">
+                                    <label for="fld-pages-admin-tests-results-4" class="block text-xs font-semibold text-destructive mb-1">
                                         {{ __('Incorrect (✗)') }} (-{{ round($test->marks_per_question * $test->negative_marking_ratio, 2) }})
                                     </label>
-                                    <input
+                                    <input id="fld-pages-admin-tests-results-4" aria-label="Wrong Answers" name="editForm.wrong_answers"
                                         type="number"
                                         wire:model.live="editForm.wrong_answers"
                                         min="0"
@@ -741,10 +741,10 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
                                 </div>
 
                                 <div>
-                                    <label class="block text-xs font-semibold text-muted-foreground mb-1">
+                                    <label for="fld-pages-admin-tests-results-5" class="block text-xs font-semibold text-muted-foreground mb-1">
                                         {{ __('Blank / Left') }} (0.0)
                                     </label>
-                                    <input
+                                    <input id="fld-pages-admin-tests-results-5" aria-label="Blank Answers" name="editForm.blank_answers"
                                         type="number"
                                         wire:model="editForm.blank_answers"
                                         min="0"
@@ -772,7 +772,7 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
 
                             <!-- Manual Score Override for MCQ -->
                             <div class="pt-2 border-t border-border/60">
-                                <label class="block text-xs font-semibold text-foreground mb-1 flex items-center justify-between">
+                                <label for="fld-pages-admin-tests-results-6" class="block text-xs font-semibold text-foreground mb-1 flex items-center justify-between">
                                     <span>{{ __('Manual Score Override (Optional)') }}</span>
                                     @if(!empty($editForm['manual_override_marks']))
                                         <button
@@ -787,7 +787,7 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
                                         <span class="text-[10px] text-muted-foreground">{{ __('Overrides formula computation') }}</span>
                                     @endif
                                 </label>
-                                <input
+                                <input id="fld-pages-admin-tests-results-6" aria-label="Manual Override Marks" name="editForm.manual_override_marks"
                                     type="number"
                                     step="0.01"
                                     wire:model="editForm.manual_override_marks"
@@ -802,11 +802,11 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
                     @else
                         <!-- Descriptive Marks Input -->
                         <div class="p-3.5 bg-secondary/30 rounded-xl border border-border/70 space-y-2">
-                            <label class="block text-xs font-semibold text-foreground mb-1 flex items-center justify-between">
+                            <label for="fld-pages-admin-tests-results-7" class="block text-xs font-semibold text-foreground mb-1 flex items-center justify-between">
                                 <span>{{ __('Descriptive / Essay Marks Obtained') }} <span class="text-destructive">*</span></span>
                                 <span class="text-[11px] text-muted-foreground font-mono">Max Marks: {{ $test->total_marks }}</span>
                             </label>
-                            <input
+                            <input id="fld-pages-admin-tests-results-7" aria-label="Marks Obtained" name="editForm.marks_obtained"
                                 type="number"
                                 step="0.25"
                                 wire:model="editForm.marks_obtained"
@@ -833,10 +833,10 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
                         </button>
                         <div x-show="showAdvanced" x-collapse class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                             <div>
-                                <label class="block text-[11px] font-semibold text-foreground mb-1">
+                                <label for="fld-pages-admin-tests-results-8" class="block text-[11px] font-semibold text-foreground mb-1">
                                     {{ __('Candidate Total Questions') }}
                                 </label>
-                                <input
+                                <input id="fld-pages-admin-tests-results-8" aria-label="Total Questions" name="editForm.total_questions"
                                     type="number"
                                     min="1"
                                     wire:model="editForm.total_questions"
@@ -845,10 +845,10 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
                                 @error('editForm.total_questions') <span class="text-destructive text-[10px] block mt-0.5">{{ $message }}</span> @enderror
                             </div>
                             <div>
-                                <label class="block text-[11px] font-semibold text-foreground mb-1">
+                                <label for="fld-pages-admin-tests-results-9" class="block text-[11px] font-semibold text-foreground mb-1">
                                     {{ __('Candidate Total Maximum Marks') }}
                                 </label>
-                                <input
+                                <input id="fld-pages-admin-tests-results-9" aria-label="Total Marks" name="editForm.total_marks"
                                     type="number"
                                     step="0.01"
                                     min="0.01"
@@ -896,8 +896,8 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
                 <!-- Evaluation Metadata: Evaluated By & Date -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Evaluated By (Faculty / Staff)') }}</label>
-                        <select
+                        <label for="fld-pages-admin-tests-results-10" class="block text-xs font-semibold text-foreground mb-1">{{ __('Evaluated By (Faculty / Staff)') }}</label>
+                        <select id="fld-pages-admin-tests-results-10" aria-label="Evaluated By" name="editForm.evaluated_by"
                             wire:model="editForm.evaluated_by"
                             class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs focus:ring-2 focus:ring-primary/20"
                         >
@@ -910,8 +910,8 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Evaluation Date & Time') }}</label>
-                        <input
+                        <label for="fld-pages-admin-tests-results-11" class="block text-xs font-semibold text-foreground mb-1">{{ __('Evaluation Date & Time') }}</label>
+                        <input id="fld-pages-admin-tests-results-11" aria-label="Evaluated At" name="editForm.evaluated_at"
                             type="datetime-local"
                             wire:model="editForm.evaluated_at"
                             class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs font-mono shadow-xs focus:ring-2 focus:ring-primary/20"
@@ -923,8 +923,8 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
                 <!-- Observations & Student Feedback -->
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Faculty Remarks / Observations (Internal)') }}</label>
-                        <textarea
+                        <label for="fld-pages-admin-tests-results-12" class="block text-xs font-semibold text-foreground mb-1">{{ __('Faculty Remarks / Observations (Internal)') }}</label>
+                        <textarea id="fld-pages-admin-tests-results-12" aria-label="e.g. Strong conceptual clarity in Polity; revise Macroeconomics fiscal indicators." name="editForm.remarks"
                             wire:model="editForm.remarks"
                             rows="2"
                             placeholder="e.g. Strong conceptual clarity in Polity; revise Macroeconomics fiscal indicators."
@@ -933,11 +933,11 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1 flex items-center justify-between">
+                        <label for="fld-pages-admin-tests-results-13" class="block text-xs font-semibold text-foreground mb-1 flex items-center justify-between">
                             <span>{{ __('Improvement Guidance for Student') }}</span>
                             <span class="text-[10px] text-muted-foreground">{{ __('Printed on candidate marksheet PDF') }}</span>
                         </label>
-                        <textarea
+                        <textarea id="fld-pages-admin-tests-results-13" aria-label="Actionable recommendations visible to candidate on portal & marksheet..." name="editForm.feedback"
                             wire:model="editForm.feedback"
                             rows="2"
                             placeholder="Actionable recommendations visible to candidate on portal & marksheet..."
@@ -1113,11 +1113,11 @@ new #[Layout('layouts.app')] #[Title('Test Results & Merit Ranking')] class exte
 
             <!-- Step 4: File Upload & Action -->
             <div class="space-y-2">
-                <label class="block text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
+                <label for="fld-pages-admin-tests-results-14" class="block text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
                     <span class="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-primary text-[11px] font-black">3</span>
                     {{ __('Select Completed File (.csv, .xlsx, .xls)') }} <span class="text-destructive">*</span>
                 </label>
-                <input
+                <input id="fld-pages-admin-tests-results-14" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".csv,.xlsx,.xls,.txt"

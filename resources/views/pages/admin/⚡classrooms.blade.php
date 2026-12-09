@@ -460,12 +460,12 @@ new #[Layout('layouts.app')] #[Title('Classrooms Master Management - SNTCSSC MIS
             <!-- Search -->
             <div class="relative">
                 <x-icon name="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input wire:model.live.debounce.300ms="search" type="text" placeholder="{{ __('Search code, name, building...') }}" class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500" />
+                <input aria-label="Search" name="search" wire:model.live.debounce.300ms="search" type="text" placeholder="{{ __('Search code, name, building...') }}" class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500" />
             </div>
 
             <!-- Status filter -->
             <div>
-                <select wire:model.live="statusFilter" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500">
+                <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500">
                     <option value="">{{ __('All Statuses') }}</option>
                     <option value="active">{{ __('Active') }}</option>
                     <option value="inactive">{{ __('Inactive') }}</option>
@@ -475,7 +475,7 @@ new #[Layout('layouts.app')] #[Title('Classrooms Master Management - SNTCSSC MIS
 
             <!-- Building filter -->
             <div>
-                <select wire:model.live="buildingFilter" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500">
+                <select aria-label="Building Filter" name="buildingFilter" wire:model.live="buildingFilter" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500">
                     <option value="">{{ __('All Buildings') }}</option>
                     @foreach ($buildingsList as $bld)
                         <option value="{{ $bld }}">{{ $bld }}</option>
@@ -485,7 +485,7 @@ new #[Layout('layouts.app')] #[Title('Classrooms Master Management - SNTCSSC MIS
 
             <!-- Room Type filter -->
             <div>
-                <select wire:model.live="typeFilter" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500">
+                <select aria-label="Type Filter" name="typeFilter" wire:model.live="typeFilter" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500">
                     <option value="">{{ __('All Room Types') }}</option>
                     @foreach (self::ROOM_TYPES as $key => $label)
                         <option value="{{ $key }}">{{ $label }}</option>
@@ -669,55 +669,55 @@ new #[Layout('layouts.app')] #[Title('Classrooms Master Management - SNTCSSC MIS
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Room Code -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="fld-pages-admin-classrooms-1" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         {{ __('Room Code') }} <span class="text-slate-400 font-normal">({{ __('Auto if empty') }})</span>
                     </label>
-                    <input wire:model="room_code" type="text" placeholder="e.g. CR-101" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500" />
+                    <input id="fld-pages-admin-classrooms-1" aria-label="e.g. CR-101" name="room_code" wire:model="room_code" type="text" placeholder="e.g. CR-101" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500" />
                     @error('room_code') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                 </div>
 
                 <!-- Classroom Name -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="fld-pages-admin-classrooms-2" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         {{ __('Classroom Name') }} <span class="text-rose-500">*</span>
                     </label>
-                    <input wire:model="name" type="text" placeholder="e.g. Hall A - Smart Lecture Hall" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500" />
+                    <input id="fld-pages-admin-classrooms-2" aria-label="e.g. Hall A - Smart Lecture Hall" name="name" wire:model="name" type="text" placeholder="e.g. Hall A - Smart Lecture Hall" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500" />
                     @error('name') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                 </div>
 
                 <!-- Building Name -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="fld-pages-admin-classrooms-3" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         {{ __('Building Name') }} <span class="text-rose-500">*</span>
                     </label>
-                    <input wire:model="building" type="text" placeholder="e.g. Main Academic Block" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500" />
+                    <input id="fld-pages-admin-classrooms-3" aria-label="e.g. Main Academic Block" name="building" wire:model="building" type="text" placeholder="e.g. Main Academic Block" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500" />
                     @error('building') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                 </div>
 
                 <!-- Floor -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="fld-pages-admin-classrooms-4" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         {{ __('Floor') }} <span class="text-rose-500">*</span>
                     </label>
-                    <input wire:model="floor" type="text" placeholder="e.g. Ground Floor / 2nd Floor" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500" />
+                    <input id="fld-pages-admin-classrooms-4" aria-label="e.g. Ground Floor / 2nd Floor" name="floor" wire:model="floor" type="text" placeholder="e.g. Ground Floor / 2nd Floor" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500" />
                     @error('floor') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                 </div>
 
                 <!-- Capacity -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="fld-pages-admin-classrooms-5" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         {{ __('Seating Capacity (Students)') }}
                     </label>
-                    <input wire:model="capacity" type="number" min="1" placeholder="e.g. 80" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500" />
+                    <input id="fld-pages-admin-classrooms-5" aria-label="e.g. 80" name="capacity" wire:model="capacity" type="number" min="1" placeholder="e.g. 80" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500" />
                     @error('capacity') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
                 </div>
 
                 <!-- Room Type -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="fld-pages-admin-classrooms-6" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         {{ __('Room Type') }} <span class="text-rose-500">*</span>
                     </label>
-                    <select wire:model="room_type" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500">
+                    <select id="fld-pages-admin-classrooms-6" aria-label="Room Type" name="room_type" wire:model="room_type" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500">
                         @foreach (self::ROOM_TYPES as $k => $lbl)
                             <option value="{{ $k }}">{{ $lbl }}</option>
                         @endforeach
@@ -727,20 +727,20 @@ new #[Layout('layouts.app')] #[Title('Classrooms Master Management - SNTCSSC MIS
 
                 <!-- Status -->
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         {{ __('Status') }} <span class="text-rose-500">*</span>
-                    </label>
+                    </span>
                     <div class="flex gap-4">
                         <label class="flex items-center gap-2 cursor-pointer text-xs">
-                            <input wire:model="status" type="radio" value="active" class="text-primary-600 focus:ring-primary-500" />
+                            <input name="status" wire:model="status" type="radio" value="active" class="text-primary-600 focus:ring-primary-500" />
                             <span>{{ __('Active (Available for Routine)') }}</span>
                         </label>
                         <label class="flex items-center gap-2 cursor-pointer text-xs">
-                            <input wire:model="status" type="radio" value="maintenance" class="text-amber-600 focus:ring-amber-500" />
+                            <input name="status" wire:model="status" type="radio" value="maintenance" class="text-amber-600 focus:ring-amber-500" />
                             <span>{{ __('Under Maintenance') }}</span>
                         </label>
                         <label class="flex items-center gap-2 cursor-pointer text-xs">
-                            <input wire:model="status" type="radio" value="inactive" class="text-slate-600 focus:ring-slate-500" />
+                            <input name="status" wire:model="status" type="radio" value="inactive" class="text-slate-600 focus:ring-slate-500" />
                             <span>{{ __('Inactive') }}</span>
                         </label>
                     </div>
@@ -750,13 +750,13 @@ new #[Layout('layouts.app')] #[Title('Classrooms Master Management - SNTCSSC MIS
 
             <!-- Facilities -->
             <div>
-                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
                     {{ __('Room Facilities & Equipment') }}
-                </label>
+                </span>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/30">
                     @foreach (self::FACILITY_OPTIONS as $facKey => $facLabel)
                         <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
-                            <input type="checkbox" wire:model="facilities" value="{{ $facKey }}" class="rounded text-primary-600 focus:ring-primary-500" />
+                            <input name="facilities" type="checkbox" wire:model="facilities" value="{{ $facKey }}" class="rounded text-primary-600 focus:ring-primary-500" />
                             <span>{{ $facLabel }}</span>
                         </label>
                     @endforeach
@@ -767,15 +767,15 @@ new #[Layout('layouts.app')] #[Title('Classrooms Master Management - SNTCSSC MIS
             <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/30 space-y-3">
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">
                             {{ __('Assigned Courses (Optional)') }}
-                        </label>
+                        </span>
                         <span class="text-[10px] text-slate-400">{{ __('Leave empty if classroom is available for all courses') }}</span>
                     </div>
                     <div class="max-h-28 overflow-y-auto space-y-1.5 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
                         @foreach ($coursesList as $c)
                             <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
-                                <input type="checkbox" wire:model="assigned_courses" value="{{ $c->id }}" class="rounded text-primary-600 focus:ring-primary-500" />
+                                <input name="assigned_courses" type="checkbox" wire:model="assigned_courses" value="{{ $c->id }}" class="rounded text-primary-600 focus:ring-primary-500" />
                                 <span>{{ $c->name }}</span>
                             </label>
                         @endforeach
@@ -784,15 +784,15 @@ new #[Layout('layouts.app')] #[Title('Classrooms Master Management - SNTCSSC MIS
 
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">
                             {{ __('Assigned Sections (Optional)') }}
-                        </label>
+                        </span>
                         <span class="text-[10px] text-slate-400">{{ __('Leave empty if available for all sections') }}</span>
                     </div>
                     <div class="max-h-24 overflow-y-auto space-y-1.5 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
                         @foreach ($sectionsList as $sec)
                             <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
-                                <input type="checkbox" wire:model="assigned_sections" value="{{ $sec->id }}" class="rounded text-primary-600 focus:ring-primary-500" />
+                                <input name="assigned_sections" type="checkbox" wire:model="assigned_sections" value="{{ $sec->id }}" class="rounded text-primary-600 focus:ring-primary-500" />
                                 <span>{{ $sec->name }}</span>
                             </label>
                         @endforeach
@@ -802,10 +802,10 @@ new #[Layout('layouts.app')] #[Title('Classrooms Master Management - SNTCSSC MIS
 
             <!-- Remarks -->
             <div>
-                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label for="fld-pages-admin-classrooms-7" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     {{ __('Remarks & Additional Notes') }}
                 </label>
-                <textarea wire:model="remarks" rows="2" placeholder="e.g. Equipped with high-power audio and backup generator line." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500"></textarea>
+                <textarea id="fld-pages-admin-classrooms-7" aria-label="e.g. Equipped with high-power audio and backup generator line." name="remarks" wire:model="remarks" rows="2" placeholder="e.g. Equipped with high-power audio and backup generator line." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500"></textarea>
                 @error('remarks') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
             </div>
 
@@ -943,10 +943,10 @@ new #[Layout('layouts.app')] #[Title('Classrooms Master Management - SNTCSSC MIS
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label for="fld-pages-admin-classrooms-8" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     {{ __('Select Spreadsheet File') }} <span class="text-rose-500">*</span>
                 </label>
-                <input type="file" wire:model="importFile" accept=".xlsx,.xls,.csv" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary-50 file:text-primary-700 dark:file:bg-primary-950/50 dark:file:text-primary-300 hover:file:bg-primary-100" />
+                <input id="fld-pages-admin-classrooms-8" aria-label="Import File" name="importFile" type="file" wire:model="importFile" accept=".xlsx,.xls,.csv" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary-50 file:text-primary-700 dark:file:bg-primary-950/50 dark:file:text-primary-300 hover:file:bg-primary-100" />
                 @error('importFile') <span class="text-rose-500 text-[11px]">{{ $message }}</span> @enderror
             </div>
 

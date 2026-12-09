@@ -2,7 +2,7 @@
     <div class="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-border px-4 py-3">
         <div class="flex items-center gap-2 text-xs text-muted-foreground">
             <span>{{ __('Rows per page') }}</span>
-            <select
+            <select aria-label="Per Page" name="perPage"
                 wire:model.live="perPage"
                 class="h-8 rounded-md border border-input bg-transparent px-2 text-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground"
             >

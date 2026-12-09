@@ -586,7 +586,7 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div class="relative lg:col-span-1">
                 <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="search"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search plan or title...') }}"
@@ -595,7 +595,7 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
             </div>
 
             <div>
-                <select
+                <select aria-label="Batch Filter" name="batchFilter"
                     wire:model.live="batchFilter"
                     class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -607,7 +607,7 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
             </div>
 
             <div>
-                <select
+                <select aria-label="Course Filter" name="courseFilter"
                     wire:model.live="courseFilter"
                     class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -619,7 +619,7 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
             </div>
 
             <div>
-                <select
+                <select aria-label="Plan Type Filter" name="planTypeFilter"
                     wire:model.live="planTypeFilter"
                     class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -632,7 +632,7 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
             </div>
 
             <div class="flex items-center gap-2">
-                <select
+                <select aria-label="Status Filter" name="statusFilter"
                     wire:model.live="statusFilter"
                     class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -794,8 +794,8 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
         <form wire:submit.prevent="save" class="space-y-4">
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Plan Title') }} <span class="text-destructive">*</span></label>
-                    <input
+                    <label for="fld-pages-admin-course-plans-1" class="block text-xs font-semibold text-foreground mb-1">{{ __('Plan Title') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-course-plans-1" aria-label="Title" name="form.title"
                         type="text"
                         wire:model="form.title"
                         required
@@ -806,8 +806,8 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Batch') }} <span class="text-destructive">*</span></label>
-                    <select
+                    <label for="fld-pages-admin-course-plans-2" class="block text-xs font-semibold text-foreground mb-1">{{ __('Batch') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-course-plans-2" aria-label="Batch Id" name="form.batch_id"
                         wire:model.live="form.batch_id"
                         required
                         class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
@@ -821,8 +821,8 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Course') }} <span class="text-destructive">*</span></label>
-                    <select
+                    <label for="fld-pages-admin-course-plans-3" class="block text-xs font-semibold text-foreground mb-1">{{ __('Course') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-course-plans-3" aria-label="Course Id" name="form.course_id"
                         wire:model="form.course_id"
                         required
                         class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
@@ -836,8 +836,8 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Section (Optional)') }}</label>
-                    <select
+                    <label for="fld-pages-admin-course-plans-4" class="block text-xs font-semibold text-foreground mb-1">{{ __('Section (Optional)') }}</label>
+                    <select id="fld-pages-admin-course-plans-4" aria-label="Section Id" name="form.section_id"
                         wire:model="form.section_id"
                         class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                     >
@@ -849,8 +849,8 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Plan Type') }} <span class="text-destructive">*</span></label>
-                    <select
+                    <label for="fld-pages-admin-course-plans-5" class="block text-xs font-semibold text-foreground mb-1">{{ __('Plan Type') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-course-plans-5" aria-label="Plan Type" name="form.plan_type"
                         wire:model="form.plan_type"
                         class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                     >
@@ -862,8 +862,8 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Date') }} <span class="text-destructive">*</span></label>
-                    <input
+                    <label for="fld-pages-admin-course-plans-6" class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Date') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-course-plans-6" aria-label="Start Date" name="form.start_date"
                         type="date"
                         wire:model="form.start_date"
                         required
@@ -872,8 +872,8 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('End Date') }} <span class="text-destructive">*</span></label>
-                    <input
+                    <label for="fld-pages-admin-course-plans-7" class="block text-xs font-semibold text-foreground mb-1">{{ __('End Date') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-course-plans-7" aria-label="End Date" name="form.end_date"
                         type="date"
                         wire:model="form.end_date"
                         required
@@ -882,8 +882,8 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Total Lectures Planned') }} <span class="text-destructive">*</span></label>
-                    <input
+                    <label for="fld-pages-admin-course-plans-8" class="block text-xs font-semibold text-foreground mb-1">{{ __('Total Lectures Planned') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-course-plans-8" aria-label="Total Lectures Planned" name="form.total_lectures_planned"
                         type="number"
                         wire:model="form.total_lectures_planned"
                         min="1"
@@ -893,9 +893,9 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Status & Version') }}</label>
+                    <label for="fld-pages-admin-course-plans-9" class="block text-xs font-semibold text-foreground mb-1">{{ __('Status & Version') }}</label>
                     <div class="flex gap-2">
-                        <select
+                        <select id="fld-pages-admin-course-plans-9" aria-label="Status" name="form.status"
                             wire:model="form.status"
                             class="w-2/3 rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                         >
@@ -904,7 +904,7 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
                             <option value="under_revision">{{ __('Under Revision') }}</option>
                             <option value="archived">{{ __('Archived') }}</option>
                         </select>
-                        <input
+                        <input aria-label="1.0" name="form.version"
                             type="text"
                             wire:model="form.version"
                             placeholder="1.0"
@@ -914,8 +914,8 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Topics & Units Covered') }}</label>
-                    <textarea
+                    <label for="fld-pages-admin-course-plans-10" class="block text-xs font-semibold text-foreground mb-1">{{ __('Topics & Units Covered') }}</label>
+                    <textarea id="fld-pages-admin-course-plans-10" aria-label="Topics Covered" name="form.topics_covered"
                         wire:model="form.topics_covered"
                         rows="2"
                         placeholder="{{ __('Unit 1: Ancient & Medieval India; Unit 2: Modern Indian History & National Movement; Unit 3: Post-Independence...') }}"
@@ -924,8 +924,8 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Detailed Syllabus & Pedagogical Notes') }}</label>
-                    <textarea
+                    <label for="fld-pages-admin-course-plans-11" class="block text-xs font-semibold text-foreground mb-1">{{ __('Detailed Syllabus & Pedagogical Notes') }}</label>
+                    <textarea id="fld-pages-admin-course-plans-11" aria-label="Description" name="form.description"
                         wire:model="form.description"
                         rows="3"
                         placeholder="{{ __('Comprehensive month-wise distribution, suggested readings, reference materials, answer writing schedule...') }}"
@@ -934,8 +934,8 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Attach Official Syllabus Document (PDF/Doc, max 20MB)') }}</label>
-                    <input
+                    <label for="fld-pages-admin-course-plans-12" class="block text-xs font-semibold text-foreground mb-1">{{ __('Attach Official Syllabus Document (PDF/Doc, max 20MB)') }}</label>
+                    <input id="fld-pages-admin-course-plans-12" aria-label="Document File" name="documentFile"
                         type="file"
                         wire:model="documentFile"
                         accept=".pdf,.docx,.doc"
@@ -1087,10 +1087,10 @@ new #[Layout('layouts.app')] #[Title('Comprehensive Course Plans & Syllabus Maps
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1.5">
+                <label for="fld-pages-admin-course-plans-13" class="block text-xs font-semibold text-foreground mb-1.5">
                     {{ __('Select Spreadsheet File') }} <span class="text-destructive">*</span>
                 </label>
-                <input
+                <input id="fld-pages-admin-course-plans-13" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".xlsx,.xls,.csv"

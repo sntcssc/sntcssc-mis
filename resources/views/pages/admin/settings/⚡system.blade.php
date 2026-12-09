@@ -27,6 +27,7 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
         'allow_user_impersonation' => true,
         'allow_incomplete_student_dashboard' => true,
         'allow_account_deletion' => false,
+        'teams_enabled' => true,
         'app_name' => 'SNT CSSC MIS',
         'app_version' => '1.0.0',
         'developed_by' => 'SNT CSSC IT Team',
@@ -265,6 +266,7 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
         ];
         $this->previewSelectedCourse = 'CC';
         $this->previewSelectedSection = '';
+        $this->dispatch('close-modal', name: 'confirm-reset-student-id');
         Toast::dispatch($this, 'info', __('Student ID configuration reset to default schema. Remember to save changes.'));
     }
 
@@ -376,6 +378,7 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
             'form.allow_user_impersonation' => ['boolean'],
             'form.allow_incomplete_student_dashboard' => ['boolean'],
             'form.allow_account_deletion' => ['boolean'],
+            'form.teams_enabled' => ['boolean'],
             'form.app_name' => ['required', 'string', 'max:255'],
             'form.app_version' => ['required', 'string', 'max:50'],
             'form.developed_by' => ['nullable', 'string', 'max:255'],
@@ -395,14 +398,16 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
         ]);
 
         try {
-            DB::transaction(function () {
+            $oldTeamsEnabled = (bool) Setting::get('system.teams_enabled', true);
+
+            DB::transaction(function () use ($oldTeamsEnabled) {
                 $userId = auth()->id();
 
                 foreach ($this->form as $key => $value) {
                     $fullKey = "system.{$key}";
 
                     $type = match ($key) {
-                        'maintenance_mode', 'debug_mode', 'allow_user_impersonation', 'allow_incomplete_student_dashboard', 'allow_account_deletion' => Setting::TYPE_BOOLEAN,
+                        'maintenance_mode', 'debug_mode', 'allow_user_impersonation', 'allow_incomplete_student_dashboard', 'allow_account_deletion', 'teams_enabled' => Setting::TYPE_BOOLEAN,
                         'max_upload_size', 'session_lifetime', 'test_leaderboard_limit' => Setting::TYPE_NUMBER,
                         'cache_driver' => Setting::TYPE_SELECT,
                         'maintenance_message' => Setting::TYPE_TEXT,
@@ -454,6 +459,18 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
                         userId: $userId
                     );
                 }
+
+                if ($oldTeamsEnabled !== (bool) $this->form['teams_enabled']) {
+                    AuditLogService::log(
+                        event: 'teams_feature_toggled',
+                        description: $this->form['teams_enabled']
+                            ? 'Global Teams & Workspace Switching ENABLED in System Settings.'
+                            : 'Global Teams & Workspace Switching DISABLED in System Settings. All team creation and team UI options are now hidden and blocked.',
+                        oldValues: ['teams_enabled' => $oldTeamsEnabled],
+                        newValues: ['teams_enabled' => (bool) $this->form['teams_enabled']],
+                        userId: $userId
+                    );
+                }
             });
 
             Toast::dispatch($this, 'success', __('System settings and student ID configuration saved.'));
@@ -489,7 +506,19 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
     public function linkStorage(): void
     {
         try {
-            Artisan::call('storage:link');
+            $link = public_path('storage');
+            $target = storage_path('app/public');
+
+            if (PHP_OS_FAMILY === 'Windows' && @lstat($link) !== false && realpath($link) !== realpath($target)) {
+                @rmdir($link);
+            }
+
+            $exitCode = Artisan::call('storage:link', ['--force' => true]);
+
+            if ($exitCode !== 0 || realpath($link) !== realpath($target)) {
+                throw new \RuntimeException(trim(Artisan::output()) ?: 'Failed to link public storage.');
+            }
+
             Toast::dispatch($this, 'success', __('Public storage symlink verified.'));
         } catch (\Throwable $e) {
             Log::error('Storage link failed: '.$e->getMessage(), ['exception' => $e]);
@@ -572,6 +601,32 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
                     />
                 </div>
 
+                <div class="p-4 rounded-lg border border-border bg-secondary/10 space-y-3 sm:col-span-2">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                        <div class="flex-1">
+                            <x-ui.switch
+                                wire:model="form.teams_enabled"
+                                :label="__('Enable Teams & Workspace Switching')"
+                                :description="__('When disabled, all team options (switcher, sidebar links, settings tab, create-team modal, and global search entries) are hidden across all pages and no user — including administrators — can create or manage teams.')"
+                                :checked="(bool) $form['teams_enabled']"
+                            />
+                        </div>
+                        <div class="shrink-0">
+                            @if ($form['teams_enabled'])
+                                <x-ui.badge color="success" class="inline-flex items-center gap-1 text-[11px]">
+                                    <x-icon name="users" class="h-3 w-3"/>
+                                    {{ __('Teams Enabled') }}
+                                </x-ui.badge>
+                            @else
+                                <x-ui.badge color="danger" class="inline-flex items-center gap-1 text-[11px]">
+                                    <x-icon name="shield-alert" class="h-3 w-3"/>
+                                    {{ __('Teams Disabled') }}
+                                </x-ui.badge>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+
                 <div class="p-4 rounded-lg border border-border bg-secondary/10 space-y-2">
                     <x-ui.switch
                         wire:model="registrationEnabled"
@@ -618,9 +673,9 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
                     />
 
                     <div>
-                        <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Bypass URL Link') }}</label>
+                        <label for="fld-pages-admin-settings-system-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Bypass URL Link') }}</label>
                         <div class="flex items-center gap-2 mt-1">
-                            <input
+                            <input id="fld-pages-admin-settings-system-1" aria-label="Input 1" name="input_1"
                                 type="text"
                                 readonly
                                 value="{{ url('/') }}?secret={{ $form['maintenance_secret'] }}"
@@ -661,8 +716,8 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
                         type="button"
                         variant="outline"
                         size="sm"
-                        wire:click="resetStudentIdConfigToDefaults"
-                        wire:confirm="{{ __('Reset student ID configuration to default settings?') }}"
+                        x-data
+                        x-on:click="$store.modals.open('confirm-reset-student-id')"
                         title="{{ __('Reset to default rules') }}"
                     >
                         <x-icon name="rotate-ccw" class="h-3.5 w-3.5 mr-1 text-muted-foreground"/>
@@ -738,8 +793,8 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
                 {{-- Interactive Test Controls --}}
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                     <div>
-                        <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Test Year') }}</label>
-                        <input
+                        <label for="fld-pages-admin-settings-system-2" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Test Year') }}</label>
+                        <input id="fld-pages-admin-settings-system-2" aria-label="Preview Year" name="previewYear"
                             type="text"
                             wire:model.live.debounce.250ms="previewYear"
                             maxlength="4"
@@ -749,8 +804,8 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
                     </div>
 
                     <div>
-                        <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Test Course') }}</label>
-                        <select
+                        <label for="fld-pages-admin-settings-system-3" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Test Course') }}</label>
+                        <select id="fld-pages-admin-settings-system-3" aria-label="Preview Selected Course" name="previewSelectedCourse"
                             wire:model.live="previewSelectedCourse"
                             class="mt-1 h-8 w-full rounded-md border border-input bg-background px-2.5 text-xs shadow-xs focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring"
                         >
@@ -767,8 +822,8 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
                     </div>
 
                     <div>
-                        <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Test Section (Overrides Course)') }}</label>
-                        <select
+                        <label for="fld-pages-admin-settings-system-4" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Test Section (Overrides Course)') }}</label>
+                        <select id="fld-pages-admin-settings-system-4" aria-label="Preview Selected Section" name="previewSelectedSection"
                             wire:model.live="previewSelectedSection"
                             class="mt-1 h-8 w-full rounded-md border border-input bg-background px-2.5 text-xs shadow-xs focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring"
                         >
@@ -789,10 +844,10 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
             {{-- Core Rules: Sequence Length & Default Fallback Identifier --}}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="p-4 rounded-lg border border-border bg-secondary/10 space-y-2">
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <label for="fld-pages-admin-settings-system-5" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                         {{ __('Sequence Padding Length') }} <span class="text-destructive">*</span>
                     </label>
-                    <select
+                    <select id="fld-pages-admin-settings-system-5" aria-label="Sequence Length" name="studentIdConfig.sequence_length"
                         wire:model.live="studentIdConfig.sequence_length"
                         class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring"
                     >
@@ -806,10 +861,10 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
                 </div>
 
                 <div class="p-4 rounded-lg border border-border bg-secondary/10 space-y-2">
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <label for="fld-pages-admin-settings-system-6" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                         {{ __('Default Fallback Identifier') }} <span class="text-destructive">*</span>
                     </label>
-                    <input
+                    <input id="fld-pages-admin-settings-system-6" aria-label="0" name="studentIdConfig.default_fallback_identifier"
                         type="text"
                         wire:model.live="studentIdConfig.default_fallback_identifier"
                         maxlength="2"
@@ -858,7 +913,7 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
                                 </div>
 
                                 <div class="flex items-center gap-1.5">
-                                    <input
+                                    <input aria-label="Code" name="studentIdConfig.course_identifiers.____code___"
                                         type="text"
                                         wire:model.live="studentIdConfig.course_identifiers.{{ $code }}"
                                         maxlength="2"
@@ -881,13 +936,13 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
 
                     {{-- Add New Course Mapping --}}
                     <div class="pt-2 border-t border-border flex items-center gap-2">
-                        <input
+                        <input aria-label="New Course Code" name="newCourseCode"
                             type="text"
                             wire:model="newCourseCode"
                             placeholder="{{ __('Code (e.g. UPSC)') }}"
                             class="h-8 flex-1 rounded-md border border-input bg-background px-2.5 font-mono text-xs uppercase shadow-xs focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring"
                         />
-                        <input
+                        <input aria-label="New Course Identifier" name="newCourseIdentifier"
                             type="text"
                             wire:model="newCourseIdentifier"
                             maxlength="2"
@@ -940,7 +995,7 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
                                 </div>
 
                                 <div class="flex items-center gap-1.5">
-                                    <input
+                                    <input aria-label="S Name" name="studentIdConfig.section_identifiers.____sName___"
                                         type="text"
                                         wire:model.live="studentIdConfig.section_identifiers.{{ $sName }}"
                                         maxlength="2"
@@ -963,13 +1018,13 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
 
                     {{-- Add New Section Mapping --}}
                     <div class="pt-2 border-t border-border flex items-center gap-2">
-                        <input
+                        <input aria-label="New Section Name" name="newSectionName"
                             type="text"
                             wire:model="newSectionName"
                             placeholder="{{ __('Section (e.g. Section C)') }}"
                             class="h-8 flex-1 rounded-md border border-input bg-background px-2.5 text-xs shadow-xs focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring"
                         />
-                        <input
+                        <input aria-label="New Section Identifier" name="newSectionIdentifier"
                             type="text"
                             wire:model="newSectionIdentifier"
                             maxlength="2"
@@ -1164,5 +1219,29 @@ new #[Layout('layouts.app')] #[Title('System & Maintenance Settings')] class ext
             </x-ui.button>
         </div>
     </form>
+
+    <x-ui.modal
+        name="confirm-reset-student-id"
+        max-width="max-w-md"
+        :title="__('Reset Student ID Configuration')"
+        :description="__('Are you sure you want to reset the Student ID generation rules and identifier mappings to their default values?')"
+    >
+        <div class="space-y-4">
+            <div class="rounded-lg border border-amber-500/20 bg-amber-500/10 p-3 text-xs text-amber-700 dark:text-amber-300 flex items-start gap-2.5">
+                <x-icon name="alert-triangle" class="h-4 w-4 shrink-0 mt-0.5"/>
+                <span>{{ __('This will restore the default sequence length and course/section identifier mappings in the form. Click Save Changes afterward to persist.') }}</span>
+            </div>
+
+            <div class="flex justify-end gap-2">
+                <x-ui.button type="button" variant="outline" x-data x-on:click="$store.modals.close('confirm-reset-student-id')">
+                    {{ __('Cancel') }}
+                </x-ui.button>
+                <x-ui.button type="button" variant="destructive" wire:click="resetStudentIdConfigToDefaults">
+                    <x-icon name="rotate-ccw" class="h-3.5 w-3.5 mr-1.5"/>
+                    {{ __('Reset Defaults') }}
+                </x-ui.button>
+            </div>
+        </div>
+    </x-ui.modal>
 </div>
 

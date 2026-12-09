@@ -41,9 +41,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim((string) env('APP_URL', 'http://localhost'), '/').'/storage',
-            // need the URL to contain /public/storage as in project used Storage::disk($disk)->url($path), configure the public disk in config/filesystems.php
-            // 'url' => rtrim((string) env('APP_URL', 'http://localhost'), '/').'/public/storage',
+            'url' => rtrim((string) (env('ASSET_URL') ?: env('APP_URL', 'http://localhost')), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

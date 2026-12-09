@@ -22,12 +22,17 @@
             ? $value
             : \Illuminate\Support\Facades\Storage::disk('public')->url($value);
     }
+
+    $wireModel = $attributes->wire('model')->value();
+    $resolvedName = $attributes->get('name') ?: ($wireModel ?: 'file-upload');
+    $resolvedId = $attributes->get('id') ?: ('file-'.preg_replace('/[^a-zA-Z0-9_-]/', '-', $resolvedName));
+    $resolvedAriaLabel = $attributes->get('aria-label') ?: ($label ? null : __('Upload file'));
 @endphp
 
 <div {{ $attributes->only(['class', 'data-test'])->merge(['class' => 'space-y-2']) }}>
     @if ($label)
         <div class="flex items-center justify-between">
-            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <label for="{{ $resolvedId }}" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 {{ $label }}@if ($attributes->get('required')) <span class="text-destructive">*</span>@endif
             </label>
             <span class="text-[10px] text-muted-foreground">Max {{ $maxSize }}</span>
@@ -50,7 +55,7 @@
         <input
             type="file"
             accept="{{ $accept }}"
-            {{ $attributes->except(['class', 'data-test', 'label', 'type', 'accept', 'maxSize', 'value', 'file', 'error', 'hint', 'folder', 'allowRemove', 'removeAction']) }}
+            {{ $attributes->except(['class', 'data-test', 'label', 'type', 'accept', 'maxSize', 'value', 'file', 'error', 'hint', 'folder', 'allowRemove', 'removeAction'])->merge(array_filter(['id' => $resolvedId, 'name' => $resolvedName, 'aria-label' => $resolvedAriaLabel])) }}
             class="absolute inset-0 z-10 h-full w-full opacity-0 cursor-pointer"
         />
 

@@ -85,8 +85,8 @@
     <template x-if="supported && showForm">
         <div class="space-y-4 rounded-lg border border-border bg-secondary/30 p-4">
             <div class="space-y-2">
-                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Passkey name') }}</label>
-                <input
+                <label for="fld-components-passkey-registration-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Passkey name') }}</label>
+                <input id="fld-components-passkey-registration-1" aria-label="Name" name="name"
                     type="text"
                     x-model="name"
                     placeholder="{{ __('e.g., MacBook Pro, iPhone') }}"

@@ -1347,7 +1347,7 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
             <!-- Search Input -->
             <div class="md:col-span-2 relative">
                 <x-icon name="search" class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.350ms="search"
                     placeholder="{{ __('Search by name, email, phone, service, rank, city, exam...') }}"
@@ -1357,7 +1357,7 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
             <!-- Service Type Filter -->
             <div>
-                <select
+                <select aria-label="Service Type Filter" name="serviceTypeFilter"
                     wire:model.live="serviceTypeFilter"
                     class="w-full py-1.5 px-2.5 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                 >
@@ -1370,7 +1370,7 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
             <!-- Course Filter -->
             <div>
-                <select
+                <select aria-label="Course Filter" name="courseFilter"
                     wire:model.live="courseFilter"
                     class="w-full py-1.5 px-2.5 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                 >
@@ -1383,7 +1383,7 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
             <!-- Batch Filter -->
             <div>
-                <select
+                <select aria-label="Batch Filter" name="batchFilter"
                     wire:model.live="batchFilter"
                     class="w-full py-1.5 px-2.5 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                 >
@@ -1396,7 +1396,7 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
             <!-- Status Filter -->
             <div>
-                <select
+                <select aria-label="Status Filter" name="statusFilter"
                     wire:model.live="statusFilter"
                     class="w-full py-1.5 px-2.5 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                 >
@@ -2004,65 +2004,65 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                                 @endif
                             </div>
                             <div class="flex-1 space-y-1 text-center sm:text-left">
-                                <label class="text-xs font-semibold text-foreground block">{{ __('Alumnus Official Photo') }}</label>
+                                <label for="fld-pages-admin-alumni-index-1" class="text-xs font-semibold text-foreground block">{{ __('Alumnus Official Photo') }}</label>
                                 <p class="text-xs text-muted-foreground">{{ __('Upload a professional portrait photo (JPG, PNG, WebP up to 5MB).') }}</p>
-                                <input type="file" wire:model="photoFile" accept="image/*" class="text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-violet-600 file:text-white hover:file:bg-violet-700 cursor-pointer mt-1" />
+                                <input id="fld-pages-admin-alumni-index-1" aria-label="Photo File" name="photoFile" type="file" wire:model="photoFile" accept="image/*" class="text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-violet-600 file:text-white hover:file:bg-violet-700 cursor-pointer mt-1" />
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('First Name') }} <span class="text-rose-500">*</span></label>
-                                <input type="text" wire:model="form.first_name" placeholder="e.g. Subrata" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                <label for="fld-pages-admin-alumni-index-2" class="text-xs font-semibold text-foreground block mb-1">{{ __('First Name') }} <span class="text-rose-500">*</span></label>
+                                <input id="fld-pages-admin-alumni-index-2" aria-label="e.g. Subrata" name="form.first_name" type="text" wire:model="form.first_name" placeholder="e.g. Subrata" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                             </div>
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Last Name') }} <span class="text-rose-500">*</span></label>
-                                <input type="text" wire:model="form.last_name" placeholder="e.g. Majumdar" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Email Address') }}</label>
-                                <input type="email" wire:model="form.email" placeholder="officer@nic.in" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
-                            </div>
-                            <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Primary Phone') }}</label>
-                                <input type="text" wire:model="form.phone" placeholder="+91 98765 43210" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
-                            </div>
-                            <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Alternate Phone') }}</label>
-                                <input type="text" wire:model="form.alternate_phone" placeholder="Office / Landline" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                <label for="fld-pages-admin-alumni-index-3" class="text-xs font-semibold text-foreground block mb-1">{{ __('Last Name') }} <span class="text-rose-500">*</span></label>
+                                <input id="fld-pages-admin-alumni-index-3" aria-label="e.g. Majumdar" name="form.last_name" type="text" wire:model="form.last_name" placeholder="e.g. Majumdar" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Gender') }}</label>
-                                <select wire:model="form.gender" class="w-full py-1.5 px-2.5 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500">
+                                <label for="fld-pages-admin-alumni-index-4" class="text-xs font-semibold text-foreground block mb-1">{{ __('Email Address') }}</label>
+                                <input id="fld-pages-admin-alumni-index-4" aria-label="officer@nic.in" name="form.email" type="email" wire:model="form.email" placeholder="officer@nic.in" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                            </div>
+                            <div>
+                                <label for="fld-pages-admin-alumni-index-5" class="text-xs font-semibold text-foreground block mb-1">{{ __('Primary Phone') }}</label>
+                                <input id="fld-pages-admin-alumni-index-5" aria-label="+91 98765 43210" name="form.phone" type="text" wire:model="form.phone" placeholder="+91 98765 43210" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                            </div>
+                            <div>
+                                <label for="fld-pages-admin-alumni-index-6" class="text-xs font-semibold text-foreground block mb-1">{{ __('Alternate Phone') }}</label>
+                                <input id="fld-pages-admin-alumni-index-6" aria-label="Office / Landline" name="form.alternate_phone" type="text" wire:model="form.alternate_phone" placeholder="Office / Landline" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="fld-pages-admin-alumni-index-7" class="text-xs font-semibold text-foreground block mb-1">{{ __('Gender') }}</label>
+                                <select id="fld-pages-admin-alumni-index-7" aria-label="Gender" name="form.gender" wire:model="form.gender" class="w-full py-1.5 px-2.5 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500">
                                     <option value="male">{{ __('Male') }}</option>
                                     <option value="female">{{ __('Female') }}</option>
                                     <option value="other">{{ __('Other') }}</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Date of Birth') }}</label>
-                                <input type="date" wire:model="form.dob" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                <label for="fld-pages-admin-alumni-index-8" class="text-xs font-semibold text-foreground block mb-1">{{ __('Date of Birth') }}</label>
+                                <input id="fld-pages-admin-alumni-index-8" aria-label="Dob" name="form.dob" type="date" wire:model="form.dob" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                             </div>
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Graduation / Passing Year') }}</label>
-                                <input type="number" wire:model="form.passing_year" placeholder="2022" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                <label for="fld-pages-admin-alumni-index-9" class="text-xs font-semibold text-foreground block mb-1">{{ __('Graduation / Passing Year') }}</label>
+                                <input id="fld-pages-admin-alumni-index-9" aria-label="2022" name="form.passing_year" type="number" wire:model="form.passing_year" placeholder="2022" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Current Address') }}</label>
-                                <textarea wire:model="form.current_address" rows="2" placeholder="Present official / residential address" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"></textarea>
+                                <label for="fld-pages-admin-alumni-index-10" class="text-xs font-semibold text-foreground block mb-1">{{ __('Current Address') }}</label>
+                                <textarea id="fld-pages-admin-alumni-index-10" aria-label="Present official / residential address" name="form.current_address" wire:model="form.current_address" rows="2" placeholder="Present official / residential address" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"></textarea>
                             </div>
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Permanent Address') }}</label>
-                                <textarea wire:model="form.permanent_address" rows="2" placeholder="Hometown / Native address in West Bengal" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"></textarea>
+                                <label for="fld-pages-admin-alumni-index-11" class="text-xs font-semibold text-foreground block mb-1">{{ __('Permanent Address') }}</label>
+                                <textarea id="fld-pages-admin-alumni-index-11" aria-label="Hometown / Native address in West Bengal" name="form.permanent_address" wire:model="form.permanent_address" rows="2" placeholder="Hometown / Native address in West Bengal" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"></textarea>
                             </div>
                         </div>
                     </div>
@@ -2072,14 +2072,14 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
                                 <div class="flex items-center justify-between mb-1">
-                                    <label class="text-xs font-semibold text-foreground">{{ __('Service Category') }} <span class="text-rose-500">*</span></label>
+                                    <label for="fld-pages-admin-alumni-index-12" class="text-xs font-semibold text-foreground">{{ __('Service Category') }} <span class="text-rose-500">*</span></label>
                                     @can('alumni.edit')
                                         <button type="button" wire:click="openCreateCategoryModal" class="text-[11px] font-semibold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">
                                             + {{ __('Add Category') }}
                                         </button>
                                     @endcan
                                 </div>
-                                <select wire:model="form.service_type" class="w-full py-1.5 px-2.5 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500">
+                                <select id="fld-pages-admin-alumni-index-12" aria-label="Service Type" name="form.service_type" wire:model="form.service_type" class="w-full py-1.5 px-2.5 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500">
                                     @foreach($this->availableServiceTypes as $val => $label)
                                         <option value="{{ $val }}">{{ $val }}</option>
                                     @endforeach
@@ -2087,39 +2087,39 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                             </div>
 
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Service / Cadre Name') }} <span class="text-rose-500">*</span></label>
-                                <input type="text" wire:model="form.service_name" placeholder="e.g. IAS, IPS, WBCS (Exe), IFS" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                <label for="fld-pages-admin-alumni-index-13" class="text-xs font-semibold text-foreground block mb-1">{{ __('Service / Cadre Name') }} <span class="text-rose-500">*</span></label>
+                                <input id="fld-pages-admin-alumni-index-13" aria-label="e.g. IAS, IPS, WBCS (Exe), IFS" name="form.service_name" type="text" wire:model="form.service_name" placeholder="e.g. IAS, IPS, WBCS (Exe), IFS" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                             </div>
 
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Allotted Cadre') }}</label>
-                                <input type="text" wire:model="form.cadre" placeholder="e.g. West Bengal, AGMUT" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                <label for="fld-pages-admin-alumni-index-14" class="text-xs font-semibold text-foreground block mb-1">{{ __('Allotted Cadre') }}</label>
+                                <input id="fld-pages-admin-alumni-index-14" aria-label="e.g. West Bengal, AGMUT" name="form.cadre" type="text" wire:model="form.cadre" placeholder="e.g. West Bengal, AGMUT" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Current Designation') }} <span class="text-rose-500">*</span></label>
-                                <input type="text" wire:model="form.designation" placeholder="e.g. Sub-Divisional Magistrate (SDM)" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                <label for="fld-pages-admin-alumni-index-15" class="text-xs font-semibold text-foreground block mb-1">{{ __('Current Designation') }} <span class="text-rose-500">*</span></label>
+                                <input id="fld-pages-admin-alumni-index-15" aria-label="e.g. Sub-Divisional Magistrate (SDM)" name="form.designation" type="text" wire:model="form.designation" placeholder="e.g. Sub-Divisional Magistrate (SDM)" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                             </div>
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Primary All India Rank (AIR)') }}</label>
-                                <input type="number" wire:model="form.all_india_rank" placeholder="e.g. 14" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                <label for="fld-pages-admin-alumni-index-16" class="text-xs font-semibold text-foreground block mb-1">{{ __('Primary All India Rank (AIR)') }}</label>
+                                <input id="fld-pages-admin-alumni-index-16" aria-label="e.g. 14" name="form.all_india_rank" type="number" wire:model="form.all_india_rank" placeholder="e.g. 14" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                             </div>
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('State Rank / Merit') }}</label>
-                                <input type="number" wire:model="form.state_rank" placeholder="e.g. 3" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                <label for="fld-pages-admin-alumni-index-17" class="text-xs font-semibold text-foreground block mb-1">{{ __('State Rank / Merit') }}</label>
+                                <input id="fld-pages-admin-alumni-index-17" aria-label="e.g. 3" name="form.state_rank" type="number" wire:model="form.state_rank" placeholder="e.g. 3" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Primary Examination Year') }}</label>
-                                <input type="number" wire:model="form.exam_year" placeholder="e.g. 2022" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                <label for="fld-pages-admin-alumni-index-18" class="text-xs font-semibold text-foreground block mb-1">{{ __('Primary Examination Year') }}</label>
+                                <input id="fld-pages-admin-alumni-index-18" aria-label="e.g. 2022" name="form.exam_year" type="number" wire:model="form.exam_year" placeholder="e.g. 2022" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                             </div>
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Primary Exam Roll / Hall Ticket No') }}</label>
-                                <input type="text" wire:model="form.roll_number" placeholder="Optional roll number" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                <label for="fld-pages-admin-alumni-index-19" class="text-xs font-semibold text-foreground block mb-1">{{ __('Primary Exam Roll / Hall Ticket No') }}</label>
+                                <input id="fld-pages-admin-alumni-index-19" aria-label="Optional roll number" name="form.roll_number" type="text" wire:model="form.roll_number" placeholder="Optional roll number" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                             </div>
                         </div>
 
@@ -2130,33 +2130,33 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div>
-                                    <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Posting City / Subdivision') }}</label>
-                                    <input type="text" wire:model="form.posting_city" placeholder="e.g. Siliguri, Asansol, Kolkata" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                    <label for="fld-pages-admin-alumni-index-20" class="text-xs font-semibold text-foreground block mb-1">{{ __('Posting City / Subdivision') }}</label>
+                                    <input id="fld-pages-admin-alumni-index-20" aria-label="e.g. Siliguri, Asansol, Kolkata" name="form.posting_city" type="text" wire:model="form.posting_city" placeholder="e.g. Siliguri, Asansol, Kolkata" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                                 </div>
                                 <div>
-                                    <label class="text-xs font-semibold text-foreground block mb-1">{{ __('District') }}</label>
-                                    <input type="text" wire:model="form.posting_district" placeholder="e.g. Darjeeling, Paschim Bardhaman" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                    <label for="fld-pages-admin-alumni-index-21" class="text-xs font-semibold text-foreground block mb-1">{{ __('District') }}</label>
+                                    <input id="fld-pages-admin-alumni-index-21" aria-label="e.g. Darjeeling, Paschim Bardhaman" name="form.posting_district" type="text" wire:model="form.posting_district" placeholder="e.g. Darjeeling, Paschim Bardhaman" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                                 </div>
                                 <div>
-                                    <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Posting State') }}</label>
-                                    <input type="text" wire:model="form.posting_state" placeholder="e.g. West Bengal" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                    <label for="fld-pages-admin-alumni-index-22" class="text-xs font-semibold text-foreground block mb-1">{{ __('Posting State') }}</label>
+                                    <input id="fld-pages-admin-alumni-index-22" aria-label="e.g. West Bengal" name="form.posting_state" type="text" wire:model="form.posting_state" placeholder="e.g. West Bengal" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
                                 <div>
-                                    <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Department / Ministry') }}</label>
-                                    <input type="text" wire:model="form.department_ministry" placeholder="e.g. Dept of Personnel & Administrative Reforms" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                    <label for="fld-pages-admin-alumni-index-23" class="text-xs font-semibold text-foreground block mb-1">{{ __('Department / Ministry') }}</label>
+                                    <input id="fld-pages-admin-alumni-index-23" aria-label="e.g. Dept of Personnel & Administrative Reforms" name="form.department_ministry" type="text" wire:model="form.department_ministry" placeholder="e.g. Dept of Personnel & Administrative Reforms" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                                 </div>
                                 <div>
-                                    <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Current Posting Date') }}</label>
-                                    <input type="date" wire:model="form.posting_date" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                                    <label for="fld-pages-admin-alumni-index-24" class="text-xs font-semibold text-foreground block mb-1">{{ __('Current Posting Date') }}</label>
+                                    <input id="fld-pages-admin-alumni-index-24" aria-label="Posting Date" name="form.posting_date" type="date" wire:model="form.posting_date" class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                                 </div>
                             </div>
 
                             <div class="mt-3">
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Official Office Address') }}</label>
-                                <textarea wire:model="form.office_address" rows="2" placeholder="Office of the Sub-Divisional Magistrate, Administrative Building..." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"></textarea>
+                                <label for="fld-pages-admin-alumni-index-25" class="text-xs font-semibold text-foreground block mb-1">{{ __('Official Office Address') }}</label>
+                                <textarea id="fld-pages-admin-alumni-index-25" aria-label="Office of the Sub-Divisional Magistrate, Administrative Building..." name="form.office_address" wire:model="form.office_address" rows="2" placeholder="Office of the Sub-Divisional Magistrate, Administrative Building..." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"></textarea>
                             </div>
                         </div>
                     </div>
@@ -2219,10 +2219,10 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                         <div>
-                                            <label class="text-xs font-medium text-foreground block mb-1">
+                                            <label for="fld-pages-admin-alumni-index-26-{{ $loop->index }}" class="text-xs font-medium text-foreground block mb-1">
                                                 {{ __('Examination Name') }} <span class="text-rose-500">*</span>
                                             </label>
-                                            <input
+                                            <input id="fld-pages-admin-alumni-index-26-{{ $loop->index }}" aria-label="e.g. UPSC CSE, WBCS (Exe), WBPS" name="examinations.____idx___.examination_name"
                                                 type="text"
                                                 wire:model="examinations.{{ $idx }}.examination_name"
                                                 placeholder="e.g. UPSC CSE, WBCS (Exe), WBPS"
@@ -2231,10 +2231,10 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                                         </div>
 
                                         <div>
-                                            <label class="text-xs font-medium text-foreground block mb-1">
+                                            <label for="fld-pages-admin-alumni-index-27-{{ $loop->index }}" class="text-xs font-medium text-foreground block mb-1">
                                                 {{ __('Year of Selection') }} <span class="text-rose-500">*</span>
                                             </label>
-                                            <input
+                                            <input id="fld-pages-admin-alumni-index-27-{{ $loop->index }}" aria-label="e.g. 2023" name="examinations.____idx___.exam_year"
                                                 type="number"
                                                 wire:model="examinations.{{ $idx }}.exam_year"
                                                 placeholder="e.g. 2023"
@@ -2243,10 +2243,10 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                                         </div>
 
                                         <div>
-                                            <label class="text-xs font-medium text-foreground block mb-1">
+                                            <label for="fld-pages-admin-alumni-index-28-{{ $loop->index }}" class="text-xs font-medium text-foreground block mb-1">
                                                 {{ __('Service Allotted') }}
                                             </label>
-                                            <input
+                                            <input id="fld-pages-admin-alumni-index-28-{{ $loop->index }}" aria-label="e.g. IAS, IPS, WBCS (Exe), IRS" name="examinations.____idx___.service_allotted"
                                                 type="text"
                                                 wire:model="examinations.{{ $idx }}.service_allotted"
                                                 placeholder="e.g. IAS, IPS, WBCS (Exe), IRS"
@@ -2257,31 +2257,31 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
                                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('All India Rank (AIR)') }}</label>
-                                            <input type="number" wire:model="examinations.{{ $idx }}.all_india_rank" placeholder="e.g. 14" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-29-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('All India Rank (AIR)') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-29-{{ $loop->index }}" aria-label="e.g. 14" name="examinations.____idx___.all_india_rank" type="number" wire:model="examinations.{{ $idx }}.all_india_rank" placeholder="e.g. 14" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('State Rank / Merit') }}</label>
-                                            <input type="number" wire:model="examinations.{{ $idx }}.state_rank" placeholder="e.g. 5" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-30-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('State Rank / Merit') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-30-{{ $loop->index }}" aria-label="e.g. 5" name="examinations.____idx___.state_rank" type="number" wire:model="examinations.{{ $idx }}.state_rank" placeholder="e.g. 5" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Roll / Reg Number') }}</label>
-                                            <input type="text" wire:model="examinations.{{ $idx }}.roll_number" placeholder="Roll #" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-31-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Roll / Reg Number') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-31-{{ $loop->index }}" aria-label="Roll #" name="examinations.____idx___.roll_number" type="text" wire:model="examinations.{{ $idx }}.roll_number" placeholder="Roll #" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Optional Subject') }}</label>
-                                            <input type="text" wire:model="examinations.{{ $idx }}.optional_subject" placeholder="e.g. Sociology, History" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-32-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Optional Subject') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-32-{{ $loop->index }}" aria-label="e.g. Sociology, History" name="examinations.____idx___.optional_subject" type="text" wire:model="examinations.{{ $idx }}.optional_subject" placeholder="e.g. Sociology, History" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                     </div>
 
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Score / Written & Interview Marks') }}</label>
-                                            <input type="text" wire:model="examinations.{{ $idx }}.score_or_marks" placeholder="e.g. 1024/2025" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-33-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Score / Written & Interview Marks') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-33-{{ $loop->index }}" aria-label="e.g. 1024/2025" name="examinations.____idx___.score_or_marks" type="text" wire:model="examinations.{{ $idx }}.score_or_marks" placeholder="e.g. 1024/2025" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Remarks / Notes') }}</label>
-                                            <input type="text" wire:model="examinations.{{ $idx }}.remarks" placeholder="First attempt, Group A selection..." class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-34-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Remarks / Notes') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-34-{{ $loop->index }}" aria-label="First attempt, Group A selection..." name="examinations.____idx___.remarks" type="text" wire:model="examinations.{{ $idx }}.remarks" placeholder="First attempt, Group A selection..." class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                     </div>
                                 </div>
@@ -2347,10 +2347,10 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div>
-                                            <label class="text-xs font-medium text-foreground block mb-1">
+                                            <label for="fld-pages-admin-alumni-index-35-{{ $loop->index }}" class="text-xs font-medium text-foreground block mb-1">
                                                 {{ __('Designation') }} <span class="text-rose-500">*</span>
                                             </label>
-                                            <input
+                                            <input id="fld-pages-admin-alumni-index-35-{{ $loop->index }}" aria-label="e.g. Sub-Divisional Magistrate (SDM), ADM, ACP" name="postings.____pIdx___.designation"
                                                 type="text"
                                                 wire:model="postings.{{ $pIdx }}.designation"
                                                 placeholder="e.g. Sub-Divisional Magistrate (SDM), ADM, ACP"
@@ -2359,10 +2359,10 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                                         </div>
 
                                         <div>
-                                            <label class="text-xs font-medium text-foreground block mb-1">
+                                            <label for="fld-pages-admin-alumni-index-36-{{ $loop->index }}" class="text-xs font-medium text-foreground block mb-1">
                                                 {{ __('Department / Ministry') }}
                                             </label>
-                                            <input
+                                            <input id="fld-pages-admin-alumni-index-36-{{ $loop->index }}" aria-label="e.g. Dept of Home & Hill Affairs, Finance Dept" name="postings.____pIdx___.department_ministry"
                                                 type="text"
                                                 wire:model="postings.{{ $pIdx }}.department_ministry"
                                                 placeholder="e.g. Dept of Home & Hill Affairs, Finance Dept"
@@ -2373,27 +2373,27 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Posting City / Place') }}</label>
-                                            <input type="text" wire:model="postings.{{ $pIdx }}.posting_city" placeholder="e.g. Siliguri" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-37-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Posting City / Place') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-37-{{ $loop->index }}" aria-label="e.g. Siliguri" name="postings.____pIdx___.posting_city" type="text" wire:model="postings.{{ $pIdx }}.posting_city" placeholder="e.g. Siliguri" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('District') }}</label>
-                                            <input type="text" wire:model="postings.{{ $pIdx }}.posting_district" placeholder="e.g. Darjeeling" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-38-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('District') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-38-{{ $loop->index }}" aria-label="e.g. Darjeeling" name="postings.____pIdx___.posting_district" type="text" wire:model="postings.{{ $pIdx }}.posting_district" placeholder="e.g. Darjeeling" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('State') }}</label>
-                                            <input type="text" wire:model="postings.{{ $pIdx }}.posting_state" placeholder="e.g. West Bengal" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-39-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('State') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-39-{{ $loop->index }}" aria-label="e.g. West Bengal" name="postings.____pIdx___.posting_state" type="text" wire:model="postings.{{ $pIdx }}.posting_state" placeholder="e.g. West Bengal" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                     </div>
 
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('From Date (Posting Date)') }}</label>
-                                            <input type="date" wire:model="postings.{{ $pIdx }}.from_date" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-40-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('From Date (Posting Date)') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-40-{{ $loop->index }}" aria-label="From Date" name="postings.____pIdx___.from_date" type="date" wire:model="postings.{{ $pIdx }}.from_date" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('To Date') }}</label>
-                                            <input
+                                            <label for="fld-pages-admin-alumni-index-41-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('To Date') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-41-{{ $loop->index }}" aria-label="To Date" name="postings.____pIdx___.to_date"
                                                 type="date"
                                                 wire:model="postings.{{ $pIdx }}.to_date"
                                                 {{ !empty($pRow['is_current']) ? 'disabled' : '' }}
@@ -2402,8 +2402,8 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                                             />
                                         </div>
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Govt Order / Notification No') }}</label>
-                                            <input type="text" wire:model="postings.{{ $pIdx }}.order_number" placeholder="e.g. 1024-PAR(WBCS)" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-42-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Govt Order / Notification No') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-42-{{ $loop->index }}" aria-label="e.g. 1024-PAR(WBCS)" name="postings.____pIdx___.order_number" type="text" wire:model="postings.{{ $pIdx }}.order_number" placeholder="e.g. 1024-PAR(WBCS)" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                     </div>
                                 </div>
@@ -2457,10 +2457,10 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <!-- Course Selection & Manual Title -->
                                         <div>
-                                            <label class="text-xs font-medium text-foreground block mb-1">
+                                            <label for="fld-pages-admin-alumni-index-43-{{ $loop->index }}" class="text-xs font-medium text-foreground block mb-1">
                                                 {{ __('Select System Course') }}
                                             </label>
-                                            <select
+                                            <select id="fld-pages-admin-alumni-index-43-{{ $loop->index }}" aria-label="Course Id" name="courseBatches.____index___.course_id"
                                                 wire:model.live="courseBatches.{{ $index }}.course_id"
                                                 wire:change="onCourseSelected({{ $index }})"
                                                 class="w-full py-1.5 px-2.5 text-xs bg-background border border-border rounded-lg focus:outline-none focus:ring-1 focus:ring-violet-500"
@@ -2473,10 +2473,10 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                                         </div>
 
                                         <div>
-                                            <label class="text-xs font-medium text-foreground block mb-1">
+                                            <label for="fld-pages-admin-alumni-index-44-{{ $loop->index }}" class="text-xs font-medium text-foreground block mb-1">
                                                 {{ __('Course Name / Title') }} <span class="text-rose-500">*</span>
                                             </label>
-                                            <input
+                                            <input id="fld-pages-admin-alumni-index-44-{{ $loop->index }}" aria-label="e.g. UPSC Prelims Cum Mains Comprehensive" name="courseBatches.____index___.course_name"
                                                 type="text"
                                                 wire:model="courseBatches.{{ $index }}.course_name"
                                                 placeholder="e.g. UPSC Prelims Cum Mains Comprehensive"
@@ -2488,10 +2488,10 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <!-- Batch Selection & Manual Title -->
                                         <div>
-                                            <label class="text-xs font-medium text-foreground block mb-1">
+                                            <label for="fld-pages-admin-alumni-index-45-{{ $loop->index }}" class="text-xs font-medium text-foreground block mb-1">
                                                 {{ __('Select System Batch') }}
                                             </label>
-                                            <select
+                                            <select id="fld-pages-admin-alumni-index-45-{{ $loop->index }}" aria-label="Batch Id" name="courseBatches.____index___.batch_id"
                                                 wire:model.live="courseBatches.{{ $index }}.batch_id"
                                                 wire:change="onBatchSelected({{ $index }})"
                                                 class="w-full py-1.5 px-2.5 text-xs bg-background border border-border rounded-lg focus:outline-none focus:ring-1 focus:ring-violet-500"
@@ -2504,10 +2504,10 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                                         </div>
 
                                         <div>
-                                            <label class="text-xs font-medium text-foreground block mb-1">
+                                            <label for="fld-pages-admin-alumni-index-46-{{ $loop->index }}" class="text-xs font-medium text-foreground block mb-1">
                                                 {{ __('Batch Name / Year') }} <span class="text-rose-500">*</span>
                                             </label>
-                                            <input
+                                            <input id="fld-pages-admin-alumni-index-46-{{ $loop->index }}" aria-label="e.g. Weekend Batch 2021-22" name="courseBatches.____index___.batch_name"
                                                 type="text"
                                                 wire:model="courseBatches.{{ $index }}.batch_name"
                                                 placeholder="e.g. Weekend Batch 2021-22"
@@ -2518,20 +2518,20 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
                                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Enrollment No') }}</label>
-                                            <input type="text" wire:model="courseBatches.{{ $index }}.enrollment_no" placeholder="ENR-..." class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-47-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Enrollment No') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-47-{{ $loop->index }}" aria-label="ENR-..." name="courseBatches.____index___.enrollment_no" type="text" wire:model="courseBatches.{{ $index }}.enrollment_no" placeholder="ENR-..." class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Roll No') }}</label>
-                                            <input type="text" wire:model="courseBatches.{{ $index }}.roll_no" placeholder="Roll #" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-48-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Roll No') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-48-{{ $loop->index }}" aria-label="Roll #" name="courseBatches.____index___.roll_no" type="text" wire:model="courseBatches.{{ $index }}.roll_no" placeholder="Roll #" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Completion Year') }}</label>
-                                            <input type="number" wire:model="courseBatches.{{ $index }}.completion_year" placeholder="2022" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                            <label for="fld-pages-admin-alumni-index-49-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Completion Year') }}</label>
+                                            <input id="fld-pages-admin-alumni-index-49-{{ $loop->index }}" aria-label="2022" name="courseBatches.____index___.completion_year" type="number" wire:model="courseBatches.{{ $index }}.completion_year" placeholder="2022" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                                         </div>
                                         <div>
-                                            <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Status') }}</label>
-                                            <select wire:model="courseBatches.{{ $index }}.status" class="w-full py-1 px-2 text-xs bg-background border border-border rounded-lg">
+                                            <label for="fld-pages-admin-alumni-index-50-{{ $loop->index }}" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Status') }}</label>
+                                            <select id="fld-pages-admin-alumni-index-50-{{ $loop->index }}" aria-label="Status" name="courseBatches.____index___.status" wire:model="courseBatches.{{ $index }}.status" class="w-full py-1 px-2 text-xs bg-background border border-border rounded-lg">
                                                 <option value="completed">{{ __('Completed') }}</option>
                                                 <option value="attended">{{ __('Attended') }}</option>
                                                 <option value="ongoing">{{ __('Ongoing') }}</option>
@@ -2546,46 +2546,46 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                     <!-- TAB 6: BIO, STORY & SOCIAL LINKS -->
                     <div class="{{ $formTab === 'bio' ? 'space-y-4' : 'hidden' }}">
                         <div>
-                            <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Short Bio / Tagline') }}</label>
-                            <input type="text" wire:model="form.short_bio" placeholder="e.g. IAS Officer, 2021 Batch. Passionate about rural health governance." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
+                            <label for="fld-pages-admin-alumni-index-51" class="text-xs font-semibold text-foreground block mb-1">{{ __('Short Bio / Tagline') }}</label>
+                            <input id="fld-pages-admin-alumni-index-51" aria-label="e.g. IAS Officer, 2021 Batch. Passionate about rural health governance." name="form.short_bio" type="text" wire:model="form.short_bio" placeholder="e.g. IAS Officer, 2021 Batch. Passionate about rural health governance." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500" />
                         </div>
 
                         <div>
-                            <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Success Story & Preparation Journey') }}</label>
-                            <textarea wire:model="form.success_story" rows="4" placeholder="Detail the officer's preparation strategy, journey at SNTCSSC, interview guidance, and tips for future aspirants..." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"></textarea>
+                            <label for="fld-pages-admin-alumni-index-52" class="text-xs font-semibold text-foreground block mb-1">{{ __('Success Story & Preparation Journey') }}</label>
+                            <textarea id="fld-pages-admin-alumni-index-52" aria-label="Detail the officer's preparation strategy, journey at SNTCSSC, interview guidance, and tips for future aspirants..." name="form.success_story" wire:model="form.success_story" rows="4" placeholder="Detail the officer's preparation strategy, journey at SNTCSSC, interview guidance, and tips for future aspirants..." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"></textarea>
                         </div>
 
                         <div>
-                            <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Institutional Testimonial / Quote') }}</label>
-                            <textarea wire:model="form.testimonial" rows="2" placeholder="What the alumnus says about SNTCSSC mentorship and study environment..." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"></textarea>
+                            <label for="fld-pages-admin-alumni-index-53" class="text-xs font-semibold text-foreground block mb-1">{{ __('Institutional Testimonial / Quote') }}</label>
+                            <textarea id="fld-pages-admin-alumni-index-53" aria-label="What the alumnus says about SNTCSSC mentorship and study environment..." name="form.testimonial" wire:model="form.testimonial" rows="2" placeholder="What the alumnus says about SNTCSSC mentorship and study environment..." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"></textarea>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-border">
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('LinkedIn Profile URL') }}</label>
-                                <input type="url" wire:model="form.linkedin_url" placeholder="https://linkedin.com/in/..." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg" />
+                                <label for="fld-pages-admin-alumni-index-54" class="text-xs font-semibold text-foreground block mb-1">{{ __('LinkedIn Profile URL') }}</label>
+                                <input id="fld-pages-admin-alumni-index-54" aria-label="https://linkedin.com/in/..." name="form.linkedin_url" type="url" wire:model="form.linkedin_url" placeholder="https://linkedin.com/in/..." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg" />
                             </div>
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Twitter / X URL') }}</label>
-                                <input type="url" wire:model="form.twitter_url" placeholder="https://x.com/..." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg" />
+                                <label for="fld-pages-admin-alumni-index-55" class="text-xs font-semibold text-foreground block mb-1">{{ __('Twitter / X URL') }}</label>
+                                <input id="fld-pages-admin-alumni-index-55" aria-label="https://x.com/..." name="form.twitter_url" type="url" wire:model="form.twitter_url" placeholder="https://x.com/..." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg" />
                             </div>
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Personal / Official Website') }}</label>
-                                <input type="url" wire:model="form.website_url" placeholder="https://..." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg" />
+                                <label for="fld-pages-admin-alumni-index-56" class="text-xs font-semibold text-foreground block mb-1">{{ __('Personal / Official Website') }}</label>
+                                <input id="fld-pages-admin-alumni-index-56" aria-label="https://..." name="form.website_url" type="url" wire:model="form.website_url" placeholder="https://..." class="w-full py-1.5 px-3 text-sm bg-background border border-border rounded-lg" />
                             </div>
                         </div>
 
                         <!-- Visibility Switches -->
                         <div class="p-4 rounded-xl bg-muted/20 border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <label class="inline-flex items-center gap-2 cursor-pointer">
-                                <input type="checkbox" wire:model="form.is_featured" class="w-4 h-4 rounded text-violet-600 focus:ring-violet-500" />
+                                <input name="form.is_featured" type="checkbox" wire:model="form.is_featured" class="w-4 h-4 rounded text-violet-600 focus:ring-violet-500" />
                                 <span class="text-xs font-medium text-foreground">
                                     {{ __('Highlight as Featured Achiever on public showcase') }}
                                 </span>
                             </label>
 
                             <label class="inline-flex items-center gap-2 cursor-pointer">
-                                <input type="checkbox" wire:model="form.is_verified" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                                <input name="form.is_verified" type="checkbox" wire:model="form.is_verified" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
                                 <span class="text-xs font-medium text-foreground">
                                     {{ __('Mark as Verified Service Officer') }}
                                 </span>
@@ -2593,7 +2593,7 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
                             <div class="flex items-center gap-2">
                                 <span class="text-xs font-medium text-muted-foreground">{{ __('Profile Status:') }}</span>
-                                <select wire:model="form.status" class="py-1 px-2.5 text-xs bg-background border border-border rounded-md">
+                                <select aria-label="Status" name="form.status" wire:model="form.status" class="py-1 px-2.5 text-xs bg-background border border-border rounded-md">
                                     <option value="active">{{ __('Active') }}</option>
                                     <option value="inactive">{{ __('Inactive') }}</option>
                                     <option value="retired">{{ __('Retired') }}</option>
@@ -2680,49 +2680,49 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="text-xs font-medium text-foreground block mb-1">{{ __('Designation') }} <span class="text-rose-500">*</span></label>
-                                <input type="text" wire:model="quickPosting.designation" placeholder="e.g. Additional District Magistrate (ADM)" class="w-full py-1.5 px-3 text-xs bg-background border border-border rounded-lg" />
+                                <label for="fld-pages-admin-alumni-index-57" class="text-xs font-medium text-foreground block mb-1">{{ __('Designation') }} <span class="text-rose-500">*</span></label>
+                                <input id="fld-pages-admin-alumni-index-57" aria-label="e.g. Additional District Magistrate (ADM)" name="quickPosting.designation" type="text" wire:model="quickPosting.designation" placeholder="e.g. Additional District Magistrate (ADM)" class="w-full py-1.5 px-3 text-xs bg-background border border-border rounded-lg" />
                                 @error('quickPosting.designation') <span class="text-rose-500 text-[10px]">{{ $message }}</span> @enderror
                             </div>
                             <div>
-                                <label class="text-xs font-medium text-foreground block mb-1">{{ __('Department / Ministry') }}</label>
-                                <input type="text" wire:model="quickPosting.department_ministry" placeholder="e.g. Home & Hill Affairs" class="w-full py-1.5 px-3 text-xs bg-background border border-border rounded-lg" />
+                                <label for="fld-pages-admin-alumni-index-58" class="text-xs font-medium text-foreground block mb-1">{{ __('Department / Ministry') }}</label>
+                                <input id="fld-pages-admin-alumni-index-58" aria-label="e.g. Home & Hill Affairs" name="quickPosting.department_ministry" type="text" wire:model="quickPosting.department_ministry" placeholder="e.g. Home & Hill Affairs" class="w-full py-1.5 px-3 text-xs bg-background border border-border rounded-lg" />
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
-                                <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Posting City') }}</label>
-                                <input type="text" wire:model="quickPosting.posting_city" placeholder="e.g. Asansol" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                <label for="fld-pages-admin-alumni-index-59" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Posting City') }}</label>
+                                <input id="fld-pages-admin-alumni-index-59" aria-label="e.g. Asansol" name="quickPosting.posting_city" type="text" wire:model="quickPosting.posting_city" placeholder="e.g. Asansol" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                             </div>
                             <div>
-                                <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('District') }}</label>
-                                <input type="text" wire:model="quickPosting.posting_district" placeholder="e.g. Paschim Bardhaman" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                <label for="fld-pages-admin-alumni-index-60" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('District') }}</label>
+                                <input id="fld-pages-admin-alumni-index-60" aria-label="e.g. Paschim Bardhaman" name="quickPosting.posting_district" type="text" wire:model="quickPosting.posting_district" placeholder="e.g. Paschim Bardhaman" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                             </div>
                             <div>
-                                <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('State') }}</label>
-                                <input type="text" wire:model="quickPosting.posting_state" placeholder="West Bengal" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                <label for="fld-pages-admin-alumni-index-61" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('State') }}</label>
+                                <input id="fld-pages-admin-alumni-index-61" aria-label="West Bengal" name="quickPosting.posting_state" type="text" wire:model="quickPosting.posting_state" placeholder="West Bengal" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
-                                <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('From Date') }}</label>
-                                <input type="date" wire:model="quickPosting.from_date" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                <label for="fld-pages-admin-alumni-index-62" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('From Date') }}</label>
+                                <input id="fld-pages-admin-alumni-index-62" aria-label="From Date" name="quickPosting.from_date" type="date" wire:model="quickPosting.from_date" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                             </div>
                             <div>
-                                <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('To Date') }}</label>
-                                <input type="date" wire:model="quickPosting.to_date" placeholder="{{ __('Leave blank if current') }}" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                <label for="fld-pages-admin-alumni-index-63" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('To Date') }}</label>
+                                <input id="fld-pages-admin-alumni-index-63" aria-label="To Date" name="quickPosting.to_date" type="date" wire:model="quickPosting.to_date" placeholder="{{ __('Leave blank if current') }}" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                             </div>
                             <div>
-                                <label class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Govt Order No') }}</label>
-                                <input type="text" wire:model="quickPosting.order_number" placeholder="Order #" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
+                                <label for="fld-pages-admin-alumni-index-64" class="text-xs font-medium text-muted-foreground block mb-1">{{ __('Govt Order No') }}</label>
+                                <input id="fld-pages-admin-alumni-index-64" aria-label="Order #" name="quickPosting.order_number" type="text" wire:model="quickPosting.order_number" placeholder="Order #" class="w-full py-1 px-2.5 text-xs bg-background border border-border rounded-lg" />
                             </div>
                         </div>
 
                         <div class="flex items-center justify-between pt-2">
                             <label class="inline-flex items-center gap-2 cursor-pointer">
-                                <input type="checkbox" wire:model="quickPosting.is_current" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                                <input name="quickPosting.is_current" type="checkbox" wire:model="quickPosting.is_current" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
                                 <span class="text-xs font-medium text-foreground">{{ __('This is their Current Active Posting') }}</span>
                             </label>
 
@@ -2817,7 +2817,7 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                 <div class="p-5 space-y-4">
                     <div class="relative">
                         <x-icon name="search" class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                        <input
+                        <input aria-label="Student Search Query" name="studentSearchQuery"
                             type="text"
                             wire:model.live.debounce.300ms="studentSearchQuery"
                             placeholder="{{ __('Type student name, email, roll no, or enrollment number...') }}"
@@ -3145,8 +3145,8 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                     </div>
 
                     <div>
-                        <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Select Spreadsheet File (.csv, .xlsx)') }}</label>
-                        <input
+                        <label for="fld-pages-admin-alumni-index-65" class="text-xs font-semibold text-foreground block mb-1">{{ __('Select Spreadsheet File (.csv, .xlsx)') }}</label>
+                        <input id="fld-pages-admin-alumni-index-65" aria-label="Import File" name="importFile"
                             type="file"
                             wire:model="importFile"
                             accept=".csv,.xlsx,.xls,.txt"
@@ -3276,7 +3276,7 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                     <div class="p-3 sm:p-4 border-b border-border bg-muted/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 shrink-0">
                         <div class="relative flex-1">
                             <x-icon name="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
-                            <input type="search"
+                            <input aria-label="Category Search" name="categorySearch" type="search"
                                    wire:model.live.debounce.300ms="categorySearch"
                                    placeholder="{{ __('Search categories by name, code, or short name...') }}"
                                    class="w-full pl-8 pr-3 py-1.5 text-xs bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-colors" />
@@ -3433,40 +3433,40 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                     <div class="p-4 sm:p-6 overflow-y-auto space-y-3.5 sm:space-y-4 flex-1 text-xs scrollbar-thin">
                         <!-- Category Name -->
                         <div>
-                            <label class="block font-semibold text-foreground mb-1">{{ __('Service Category Name') }} <span class="text-destructive">*</span></label>
-                            <input type="text" wire:model="categoryForm.name" placeholder="{{ __('e.g., West Bengal Audit & Accounts Service, Railway Management') }}"
+                            <label for="fld-pages-admin-alumni-index-66" class="block font-semibold text-foreground mb-1">{{ __('Service Category Name') }} <span class="text-destructive">*</span></label>
+                            <input id="fld-pages-admin-alumni-index-66" aria-label="Name" name="categoryForm.name" type="text" wire:model="categoryForm.name" placeholder="{{ __('e.g., West Bengal Audit & Accounts Service, Railway Management') }}"
                                    class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-violet-500 focus:outline-none transition-shadow" />
                             @error('categoryForm.name') <span class="text-destructive text-[11px] mt-0.5 block">{{ $message }}</span> @enderror
                         </div>
 
                         <!-- Code / Slug -->
                         <div>
-                            <label class="block font-semibold text-foreground mb-1">{{ __('Code / Key Identifier') }} <span class="text-muted-foreground font-normal">({{ __('Auto-generated from name if left blank') }})</span></label>
-                            <input type="text" wire:model="categoryForm.code" placeholder="{{ __('e.g., WBAAS, IRMS, Forest Service') }}"
+                            <label for="fld-pages-admin-alumni-index-67" class="block font-semibold text-foreground mb-1">{{ __('Code / Key Identifier') }} <span class="text-muted-foreground font-normal">({{ __('Auto-generated from name if left blank') }})</span></label>
+                            <input id="fld-pages-admin-alumni-index-67" aria-label="Code" name="categoryForm.code" type="text" wire:model="categoryForm.code" placeholder="{{ __('e.g., WBAAS, IRMS, Forest Service') }}"
                                    class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-violet-500 focus:outline-none font-mono transition-shadow" />
                             @error('categoryForm.code') <span class="text-destructive text-[11px] mt-0.5 block">{{ $message }}</span> @enderror
                         </div>
 
                         <!-- Short Name -->
                         <div>
-                            <label class="block font-semibold text-foreground mb-1">{{ __('Short Name / Abbreviation') }}</label>
-                            <input type="text" wire:model="categoryForm.short_name" placeholder="{{ __('e.g., WBA&AS, IRMS, WBFS') }}"
+                            <label for="fld-pages-admin-alumni-index-68" class="block font-semibold text-foreground mb-1">{{ __('Short Name / Abbreviation') }}</label>
+                            <input id="fld-pages-admin-alumni-index-68" aria-label="Short Name" name="categoryForm.short_name" type="text" wire:model="categoryForm.short_name" placeholder="{{ __('e.g., WBA&AS, IRMS, WBFS') }}"
                                    class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-violet-500 focus:outline-none transition-shadow" />
                             @error('categoryForm.short_name') <span class="text-destructive text-[11px] mt-0.5 block">{{ $message }}</span> @enderror
                         </div>
 
                         <!-- Description -->
                         <div>
-                            <label class="block font-semibold text-foreground mb-1">{{ __('Description') }}</label>
-                            <textarea wire:model="categoryForm.description" rows="2" placeholder="{{ __('Optional summary of what this examination or civil service track represents...') }}"
+                            <label for="fld-pages-admin-alumni-index-69" class="block font-semibold text-foreground mb-1">{{ __('Description') }}</label>
+                            <textarea id="fld-pages-admin-alumni-index-69" aria-label="Description" name="categoryForm.description" wire:model="categoryForm.description" rows="2" placeholder="{{ __('Optional summary of what this examination or civil service track represents...') }}"
                                       class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-violet-500 focus:outline-none transition-shadow"></textarea>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <!-- Icon -->
                             <div>
-                                <label class="block font-semibold text-foreground mb-1">{{ __('Icon') }}</label>
-                                <select wire:model="categoryForm.icon"
+                                <label for="fld-pages-admin-alumni-index-70" class="block font-semibold text-foreground mb-1">{{ __('Icon') }}</label>
+                                <select id="fld-pages-admin-alumni-index-70" aria-label="Icon" name="categoryForm.icon" wire:model="categoryForm.icon"
                                         class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-violet-500 focus:outline-none transition-shadow">
                                     <option value="award">{{ __('Award (Default)') }}</option>
                                     <option value="shield">{{ __('Shield / Police') }}</option>
@@ -3485,8 +3485,8 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
                             <!-- Badge Color -->
                             <div>
-                                <label class="block font-semibold text-foreground mb-1">{{ __('Badge Color') }}</label>
-                                <select wire:model="categoryForm.badge_color"
+                                <label for="fld-pages-admin-alumni-index-71" class="block font-semibold text-foreground mb-1">{{ __('Badge Color') }}</label>
+                                <select id="fld-pages-admin-alumni-index-71" aria-label="Badge Color" name="categoryForm.badge_color" wire:model="categoryForm.badge_color"
                                         class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-violet-500 focus:outline-none transition-shadow">
                                     <option value="violet">{{ __('Violet') }}</option>
                                     <option value="blue">{{ __('Blue') }}</option>
@@ -3502,8 +3502,8 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
 
                             <!-- Display Order -->
                             <div>
-                                <label class="block font-semibold text-foreground mb-1">{{ __('Sort Order') }}</label>
-                                <input type="number" wire:model="categoryForm.display_order" min="1" max="999"
+                                <label for="fld-pages-admin-alumni-index-72" class="block font-semibold text-foreground mb-1">{{ __('Sort Order') }}</label>
+                                <input id="fld-pages-admin-alumni-index-72" aria-label="Display Order" name="categoryForm.display_order" type="number" wire:model="categoryForm.display_order" min="1" max="999"
                                        class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-violet-500 focus:outline-none transition-shadow" />
                             </div>
                         </div>
@@ -3511,7 +3511,7 @@ new #[Layout('layouts.app')] #[Title('Alumni Management')] class extends Compone
                         <!-- Active Status Toggle Card -->
                         <div class="p-3 rounded-xl border border-border bg-muted/20 space-y-2">
                             <label class="flex items-start gap-2.5 cursor-pointer">
-                                <input type="checkbox" wire:model.live="categoryForm.is_active" class="mt-0.5 rounded border-border text-violet-600 focus:ring-violet-500 h-4 w-4 shrink-0" />
+                                <input name="categoryForm.is_active" type="checkbox" wire:model.live="categoryForm.is_active" class="mt-0.5 rounded border-border text-violet-600 focus:ring-violet-500 h-4 w-4 shrink-0" />
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center justify-between gap-2">
                                         <span class="font-semibold text-foreground">{{ __('Active Status') }}</span>

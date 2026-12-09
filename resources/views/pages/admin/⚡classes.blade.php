@@ -1457,7 +1457,7 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
             <div class="relative sm:col-span-2">
                 <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="search"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search subject, topic, room, teacher...') }}"
@@ -1466,7 +1466,7 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
             </div>
 
             <div>
-                <select
+                <select aria-label="Batch Filter" name="batchFilter"
                     wire:model.live="batchFilter"
                     class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -1478,7 +1478,7 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
             </div>
 
             <div>
-                <select
+                <select aria-label="Course Filter" name="courseFilter"
                     wire:model.live="courseFilter"
                     class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -1490,7 +1490,7 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
             </div>
 
             <div>
-                <select
+                <select aria-label="Section Filter" name="sectionFilter"
                     wire:model.live="sectionFilter"
                     class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -1502,7 +1502,7 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
             </div>
 
             <div>
-                <select
+                <select aria-label="Date Filter" name="dateFilter"
                     wire:model.live="dateFilter"
                     class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -1518,8 +1518,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4 pt-1 border-t border-border/50 text-xs">
             <div>
-                <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Class Category') }}</label>
-                <select wire:model.live="typeFilter" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring">
+                <label for="fld-pages-admin-classes-1" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Class Category') }}</label>
+                <select id="fld-pages-admin-classes-1" aria-label="Type Filter" name="typeFilter" wire:model.live="typeFilter" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring">
                     <option value="">{{ __('All Types (Regular & Optional)') }}</option>
                     <option value="regular">{{ __('Regular Classes') }}</option>
                     <option value="optional">{{ __('Optional Classes') }}</option>
@@ -1530,8 +1530,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
             </div>
 
             <div>
-                <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Conduct Mode') }}</label>
-                <select wire:model.live="modeFilter" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring">
+                <label for="fld-pages-admin-classes-2" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Conduct Mode') }}</label>
+                <select id="fld-pages-admin-classes-2" aria-label="Mode Filter" name="modeFilter" wire:model.live="modeFilter" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring">
                     <option value="">{{ __('All Modes') }}</option>
                     <option value="offline">{{ __('Offline (Classroom)') }}</option>
                     <option value="online">{{ __('Online (Zoom/Meet/Teams)') }}</option>
@@ -1540,8 +1540,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
             </div>
 
             <div>
-                <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Faculty Member') }}</label>
-                <select wire:model.live="facultyFilter" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring">
+                <label for="fld-pages-admin-classes-3" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Faculty Member') }}</label>
+                <select id="fld-pages-admin-classes-3" aria-label="Faculty Filter" name="facultyFilter" wire:model.live="facultyFilter" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring">
                     <option value="">{{ __('All Teachers') }}</option>
                     @foreach ($this->allFaculties as $f)
                         <option value="{{ $f->id }}">{{ $f->name }}</option>
@@ -1550,9 +1550,9 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
             </div>
 
             <div>
-                <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Status') }}</label>
+                <label for="fld-pages-admin-classes-4" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Status') }}</label>
                 <div class="flex items-center gap-2">
-                    <select wire:model.live="statusFilter" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring">
+                    <select id="fld-pages-admin-classes-4" aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring">
                         <option value="">{{ __('All Statuses') }}</option>
                         <option value="scheduled">{{ __('Scheduled') }}</option>
                         <option value="in_progress">{{ __('In Progress') }}</option>
@@ -1902,8 +1902,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     <div>
-                        <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Filter by Faculty') }}</label>
-                        <select wire:model.live="trackerFacultyId" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
+                        <label for="fld-pages-admin-classes-5" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Filter by Faculty') }}</label>
+                        <select id="fld-pages-admin-classes-5" aria-label="Tracker Faculty Id" name="trackerFacultyId" wire:model.live="trackerFacultyId" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
                             <option value="">{{ __('All Faculties') }}</option>
                             @foreach ($this->allFaculties as $f)
                                 <option value="{{ $f->id }}">{{ $f->name }} ({{ $f->department }})</option>
@@ -1912,8 +1912,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Filter by Batch') }}</label>
-                        <select wire:model.live="trackerBatchId" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
+                        <label for="fld-pages-admin-classes-6" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Filter by Batch') }}</label>
+                        <select id="fld-pages-admin-classes-6" aria-label="Tracker Batch Id" name="trackerBatchId" wire:model.live="trackerBatchId" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
                             <option value="">{{ __('All Batches') }}</option>
                             @foreach ($this->batches as $b)
                                 <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -1922,13 +1922,13 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('From Date') }}</label>
-                        <input type="date" wire:model.live="trackerDateFrom" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none" />
+                        <label for="fld-pages-admin-classes-7" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('From Date') }}</label>
+                        <input id="fld-pages-admin-classes-7" aria-label="Tracker Date From" name="trackerDateFrom" type="date" wire:model.live="trackerDateFrom" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none" />
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('To Date') }}</label>
-                        <input type="date" wire:model.live="trackerDateTo" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none" />
+                        <label for="fld-pages-admin-classes-8" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('To Date') }}</label>
+                        <input id="fld-pages-admin-classes-8" aria-label="Tracker Date To" name="trackerDateTo" type="date" wire:model.live="trackerDateTo" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none" />
                     </div>
                 </div>
             </div>
@@ -2065,8 +2065,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 <!-- Filter Controls for Current Report -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                     <div>
-                        <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Filter Batch') }}</label>
-                        <select wire:model.live="reportBatchId" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
+                        <label for="fld-pages-admin-classes-9" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Filter Batch') }}</label>
+                        <select id="fld-pages-admin-classes-9" aria-label="Report Batch Id" name="reportBatchId" wire:model.live="reportBatchId" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
                             <option value="">{{ __('All Batches') }}</option>
                             @foreach ($this->batches as $b)
                                 <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -2075,8 +2075,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Filter Course') }}</label>
-                        <select wire:model.live="reportCourseId" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
+                        <label for="fld-pages-admin-classes-10" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Filter Course') }}</label>
+                        <select id="fld-pages-admin-classes-10" aria-label="Report Course Id" name="reportCourseId" wire:model.live="reportCourseId" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
                             <option value="">{{ __('All Courses') }}</option>
                             @foreach ($this->courses as $c)
                                 <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -2086,8 +2086,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
                     @if ($selectedReportType === 'faculty_workload')
                         <div>
-                            <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Filter Faculty') }}</label>
-                            <select wire:model.live="reportFacultyId" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
+                            <label for="fld-pages-admin-classes-11" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Filter Faculty') }}</label>
+                            <select id="fld-pages-admin-classes-11" aria-label="Report Faculty Id" name="reportFacultyId" wire:model.live="reportFacultyId" class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
                                 <option value="">{{ __('All Faculties') }}</option>
                                 @foreach ($this->allFaculties as $f)
                                     <option value="{{ $f->id }}">{{ $f->name }}</option>
@@ -2219,8 +2219,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
         <form wire:submit.prevent="saveSingle" class="space-y-4">
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Batch') }} <span class="text-destructive">*</span></label>
-                    <select wire:model.live="form.batch_id" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    <label for="fld-pages-admin-classes-12" class="block text-xs font-semibold text-foreground mb-1">{{ __('Batch') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-classes-12" aria-label="Batch Id" name="form.batch_id" wire:model.live="form.batch_id" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                         <option value="">{{ __('Select Batch') }}</option>
                         @foreach ($this->batches as $batch)
                             <option value="{{ $batch->id }}">{{ $batch->name }}</option>
@@ -2230,8 +2230,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Course') }} <span class="text-destructive">*</span></label>
-                    <select wire:model="form.course_id" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    <label for="fld-pages-admin-classes-13" class="block text-xs font-semibold text-foreground mb-1">{{ __('Course') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-classes-13" aria-label="Course Id" name="form.course_id" wire:model="form.course_id" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                         <option value="">{{ __('Select Course') }}</option>
                         @foreach ($this->formCourses as $c)
                             <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
@@ -2241,8 +2241,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Section (Optional)') }}</label>
-                    <select wire:model="form.section_id" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    <label for="fld-pages-admin-classes-14" class="block text-xs font-semibold text-foreground mb-1">{{ __('Section (Optional)') }}</label>
+                    <select id="fld-pages-admin-classes-14" aria-label="Section Id" name="form.section_id" wire:model="form.section_id" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                         <option value="">{{ __('All Sections / Batch-wide') }}</option>
                         @foreach ($this->formSections as $sec)
                             <option value="{{ $sec->id }}">{{ $sec->name }}</option>
@@ -2251,8 +2251,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Class Category') }} <span class="text-destructive">*</span></label>
-                    <select wire:model="form.class_type" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    <label for="fld-pages-admin-classes-15" class="block text-xs font-semibold text-foreground mb-1">{{ __('Class Category') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-classes-15" aria-label="Class Type" name="form.class_type" wire:model="form.class_type" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                         <option value="regular">{{ __('Regular Classes') }}</option>
                         <option value="optional">{{ __('Optional Classes') }}</option>
                         <option value="extra">{{ __('Extra Classes') }}</option>
@@ -2262,8 +2262,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Class Date') }} <span class="text-destructive">*</span></label>
-                    <input
+                    <label for="fld-pages-admin-classes-16" class="block text-xs font-semibold text-foreground mb-1">{{ __('Class Date') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-classes-16" aria-label="Class Date" name="form.class_date"
                         type="date"
                         wire:model.live="form.class_date"
                         required
@@ -2273,8 +2273,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Day of Week') }} ({{ __('Auto-computed') }})</label>
-                    <input
+                    <label for="fld-pages-admin-classes-17" class="block text-xs font-semibold text-foreground mb-1">{{ __('Day of Week') }} ({{ __('Auto-computed') }})</label>
+                    <input id="fld-pages-admin-classes-17" aria-label="Day Of Week" name="form.day_of_week"
                         type="text"
                         wire:model="form.day_of_week"
                         readonly
@@ -2283,8 +2283,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Time') }} <span class="text-destructive">*</span></label>
-                    <input
+                    <label for="fld-pages-admin-classes-18" class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Time') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-classes-18" aria-label="Start Time" name="form.start_time"
                         type="time"
                         wire:model="form.start_time"
                         required
@@ -2293,8 +2293,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('End Time') }} <span class="text-destructive">*</span></label>
-                    <input
+                    <label for="fld-pages-admin-classes-19" class="block text-xs font-semibold text-foreground mb-1">{{ __('End Time') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-classes-19" aria-label="End Time" name="form.end_time"
                         type="time"
                         wire:model="form.end_time"
                         required
@@ -2303,8 +2303,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Lecture No. (Optional)') }}</label>
-                    <input
+                    <label for="fld-pages-admin-classes-20" class="block text-xs font-semibold text-foreground mb-1">{{ __('Lecture No. (Optional)') }}</label>
+                    <input id="fld-pages-admin-classes-20" aria-label="Lecture Number" name="form.lecture_number"
                         type="text"
                         wire:model="form.lecture_number"
                         placeholder="{{ __('Lecture 14') }}"
@@ -2313,8 +2313,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Subject (Optional)') }}</label>
-                    <input
+                    <label for="fld-pages-admin-classes-21" class="block text-xs font-semibold text-foreground mb-1">{{ __('Subject (Optional)') }}</label>
+                    <input id="fld-pages-admin-classes-21" aria-label="Subject" name="form.subject"
                         type="text"
                         wire:model="form.subject"
                         placeholder="{{ __('Indian Polity & Governance') }}"
@@ -2323,8 +2323,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Course Plan Link') }}</label>
-                    <select wire:model="form.course_plan_id" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    <label for="fld-pages-admin-classes-22" class="block text-xs font-semibold text-foreground mb-1">{{ __('Course Plan Link') }}</label>
+                    <select id="fld-pages-admin-classes-22" aria-label="Course Plan Id" name="form.course_plan_id" wire:model="form.course_plan_id" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                         <option value="">{{ __('None / Independent') }}</option>
                         @foreach ($this->coursePlans as $cp)
                             <option value="{{ $cp->id }}">{{ $cp->title }} ({{ $cp->plan_code }})</option>
@@ -2333,8 +2333,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div class="sm:col-span-3">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Topics / Syllabus Content') }}</label>
-                    <input
+                    <label for="fld-pages-admin-classes-23" class="block text-xs font-semibold text-foreground mb-1">{{ __('Topics / Syllabus Content') }}</label>
+                    <input id="fld-pages-admin-classes-23" aria-label="Topics" name="form.topics"
                         type="text"
                         wire:model="form.topics"
                         placeholder="{{ __('Preamble, Fundamental Rights, Article 14 to 32 with landmark judgments') }}"
@@ -2344,9 +2344,9 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
                 <div class="sm:col-span-3">
                     <div class="flex items-center justify-between mb-1">
-                        <label class="block text-xs font-semibold text-foreground">
+                        <span class="block text-xs font-semibold text-foreground">
                             {{ __('Assigned Teacher(s) / Faculty') }}
-                        </label>
+                        </span>
                         <button
                             type="button"
                             wire:click="openQuickFacultyModal"
@@ -2360,7 +2360,7 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 p-2 rounded-md border border-input bg-background max-h-36 overflow-y-auto">
                         @foreach ($this->allFaculties as $faculty)
                             <label class="flex items-center gap-2 p-1.5 rounded hover:bg-secondary cursor-pointer text-xs">
-                                <input
+                                <input name="form.selected_faculty_ids"
                                     type="checkbox"
                                     wire:model="form.selected_faculty_ids"
                                     value="{{ (string) $faculty->id }}"
@@ -2377,8 +2377,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
                 <!-- Delivery Mode Section -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Delivery Mode') }} <span class="text-destructive">*</span></label>
-                    <select wire:model.live="form.delivery_mode" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    <label for="fld-pages-admin-classes-24" class="block text-xs font-semibold text-foreground mb-1">{{ __('Delivery Mode') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-classes-24" aria-label="Delivery Mode" name="form.delivery_mode" wire:model.live="form.delivery_mode" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                         <option value="offline">{{ __('Offline (Classroom)') }}</option>
                         <option value="online">{{ __('Online (Live Video)') }}</option>
                         <option value="hybrid">{{ __('Hybrid') }}</option>
@@ -2388,10 +2388,10 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 @if ($form['delivery_mode'] === 'offline' || $form['delivery_mode'] === 'hybrid')
                     <div class="sm:col-span-2 space-y-2">
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">
+                            <label for="fld-pages-admin-classes-25" class="block text-xs font-semibold text-foreground mb-1">
                                 {{ __('Select Classroom (Master)') }}
                             </label>
-                            <select
+                            <select id="fld-pages-admin-classes-25" aria-label="Classroom Id" name="form.classroom_id"
                                 wire:model.live="form.classroom_id"
                                 class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                             >
@@ -2406,8 +2406,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Classroom / Hall Display Name') }}</label>
-                            <input
+                            <label for="fld-pages-admin-classes-26" class="block text-xs font-semibold text-foreground mb-1">{{ __('Classroom / Hall Display Name') }}</label>
+                            <input id="fld-pages-admin-classes-26" aria-label="Classroom" name="form.classroom"
                                 type="text"
                                 wire:model="form.classroom"
                                 placeholder="{{ __('Hall A - Ground Floor, Main Academic Block') }}"
@@ -2419,8 +2419,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
                 @if ($form['delivery_mode'] === 'online' || $form['delivery_mode'] === 'hybrid')
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Platform') }}</label>
-                        <select wire:model.live="form.platform" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                        <label for="fld-pages-admin-classes-27" class="block text-xs font-semibold text-foreground mb-1">{{ __('Platform') }}</label>
+                        <select id="fld-pages-admin-classes-27" aria-label="Platform" name="form.platform" wire:model.live="form.platform" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                             <option value="Zoom">Zoom</option>
                             <option value="Google Meet">Google Meet</option>
                             <option value="Microsoft Teams">Microsoft Teams</option>
@@ -2431,8 +2431,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
                     @if ($form['platform'] === 'Others')
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Custom Platform Name') }}</label>
-                            <input
+                            <label for="fld-pages-admin-classes-28" class="block text-xs font-semibold text-foreground mb-1">{{ __('Custom Platform Name') }}</label>
+                            <input id="fld-pages-admin-classes-28" aria-label="Platform Other" name="form.platform_other"
                                 type="text"
                                 wire:model="form.platform_other"
                                 placeholder="{{ __('e.g. YouTube Live, Custom LMS') }}"
@@ -2442,8 +2442,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                     @endif
 
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Online Meeting Link / URL') }}</label>
-                        <input
+                        <label for="fld-pages-admin-classes-29" class="block text-xs font-semibold text-foreground mb-1">{{ __('Online Meeting Link / URL') }}</label>
+                        <input id="fld-pages-admin-classes-29" aria-label="https://us02web.zoom.us/j/123456789" name="form.meeting_link"
                             type="url"
                             wire:model="form.meeting_link"
                             placeholder="https://us02web.zoom.us/j/123456789"
@@ -2452,8 +2452,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Meeting ID') }}</label>
-                        <input
+                        <label for="fld-pages-admin-classes-30" class="block text-xs font-semibold text-foreground mb-1">{{ __('Meeting ID') }}</label>
+                        <input id="fld-pages-admin-classes-30" aria-label="123 456 7890" name="form.meeting_id"
                             type="text"
                             wire:model="form.meeting_id"
                             placeholder="123 456 7890"
@@ -2462,8 +2462,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Meeting Passcode / Password') }}</label>
-                        <input
+                        <label for="fld-pages-admin-classes-31" class="block text-xs font-semibold text-foreground mb-1">{{ __('Meeting Passcode / Password') }}</label>
+                        <input id="fld-pages-admin-classes-31" aria-label="pass1234" name="form.meeting_password"
                             type="text"
                             wire:model="form.meeting_password"
                             placeholder="pass1234"
@@ -2473,8 +2473,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 @endif
 
                 <div class="sm:col-span-3">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Instructions / Notes for Students') }}</label>
-                    <textarea
+                    <label for="fld-pages-admin-classes-32" class="block text-xs font-semibold text-foreground mb-1">{{ __('Instructions / Notes for Students') }}</label>
+                    <textarea id="fld-pages-admin-classes-32" aria-label="Description" name="form.description"
                         wire:model="form.description"
                         rows="2"
                         placeholder="{{ __('Bring Laxmikanth Polity textbook and previous year prelims question compilations.') }}"
@@ -2505,8 +2505,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Batch') }} <span class="text-destructive">*</span></label>
-                    <select wire:model.live="recurrenceForm.batch_id" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    <label for="fld-pages-admin-classes-33" class="block text-xs font-semibold text-foreground mb-1">{{ __('Batch') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-classes-33" aria-label="Batch Id" name="recurrenceForm.batch_id" wire:model.live="recurrenceForm.batch_id" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                         <option value="">{{ __('Select Batch') }}</option>
                         @foreach ($this->batches as $batch)
                             <option value="{{ $batch->id }}">{{ $batch->name }}</option>
@@ -2515,8 +2515,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Course') }} <span class="text-destructive">*</span></label>
-                    <select wire:model="recurrenceForm.course_id" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    <label for="fld-pages-admin-classes-34" class="block text-xs font-semibold text-foreground mb-1">{{ __('Course') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-classes-34" aria-label="Course Id" name="recurrenceForm.course_id" wire:model="recurrenceForm.course_id" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                         <option value="">{{ __('Select Course') }}</option>
                         @foreach ($this->recurrenceFormCourses as $c)
                             <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
@@ -2525,8 +2525,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Section (Optional)') }}</label>
-                    <select wire:model="recurrenceForm.section_id" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    <label for="fld-pages-admin-classes-35" class="block text-xs font-semibold text-foreground mb-1">{{ __('Section (Optional)') }}</label>
+                    <select id="fld-pages-admin-classes-35" aria-label="Section Id" name="recurrenceForm.section_id" wire:model="recurrenceForm.section_id" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                         <option value="">{{ __('All Sections') }}</option>
                         @foreach ($this->recurrenceFormSections as $sec)
                             <option value="{{ $sec->id }}">{{ $sec->name }}</option>
@@ -2535,26 +2535,26 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('From Start Date') }} <span class="text-destructive">*</span></label>
-                    <input type="date" wire:model="recurrenceForm.start_date" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-36" class="block text-xs font-semibold text-foreground mb-1">{{ __('From Start Date') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-classes-36" aria-label="Start Date" name="recurrenceForm.start_date" type="date" wire:model="recurrenceForm.start_date" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('To End Date') }} <span class="text-destructive">*</span></label>
-                    <input type="date" wire:model="recurrenceForm.end_date" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-37" class="block text-xs font-semibold text-foreground mb-1">{{ __('To End Date') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-classes-37" aria-label="End Date" name="recurrenceForm.end_date" type="date" wire:model="recurrenceForm.end_date" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Starting Lecture No.') }}</label>
-                    <input type="number" min="1" wire:model="recurrenceForm.start_lecture_no" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-38" class="block text-xs font-semibold text-foreground mb-1">{{ __('Starting Lecture No.') }}</label>
+                    <input id="fld-pages-admin-classes-38" aria-label="Start Lecture No" name="recurrenceForm.start_lecture_no" type="number" min="1" wire:model="recurrenceForm.start_lecture_no" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                 </div>
 
                 <div class="sm:col-span-3">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Recurrence Days of Week') }} <span class="text-destructive">*</span></label>
+                    <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Recurrence Days of Week') }} <span class="text-destructive">*</span></span>
                     <div class="flex flex-wrap gap-2">
                         @foreach (['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as $day)
                             <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border text-xs cursor-pointer hover:bg-secondary">
-                                <input type="checkbox" wire:model="recurrenceForm.days_of_week" value="{{ $day }}" class="rounded border-input text-primary focus:ring-primary"/>
+                                <input name="recurrenceForm.days_of_week" type="checkbox" wire:model="recurrenceForm.days_of_week" value="{{ $day }}" class="rounded border-input text-primary focus:ring-primary"/>
                                 <span class="font-medium text-foreground">{{ $day }}</span>
                             </label>
                         @endforeach
@@ -2562,18 +2562,18 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Time') }} <span class="text-destructive">*</span></label>
-                    <input type="time" wire:model="recurrenceForm.start_time" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-39" class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Time') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-classes-39" aria-label="Start Time" name="recurrenceForm.start_time" type="time" wire:model="recurrenceForm.start_time" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('End Time') }} <span class="text-destructive">*</span></label>
-                    <input type="time" wire:model="recurrenceForm.end_time" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-40" class="block text-xs font-semibold text-foreground mb-1">{{ __('End Time') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-classes-40" aria-label="End Time" name="recurrenceForm.end_time" type="time" wire:model="recurrenceForm.end_time" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Class Category') }}</label>
-                    <select wire:model="recurrenceForm.class_type" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    <label for="fld-pages-admin-classes-41" class="block text-xs font-semibold text-foreground mb-1">{{ __('Class Category') }}</label>
+                    <select id="fld-pages-admin-classes-41" aria-label="Class Type" name="recurrenceForm.class_type" wire:model="recurrenceForm.class_type" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                         <option value="regular">{{ __('Regular Classes') }}</option>
                         <option value="optional">{{ __('Optional Classes') }}</option>
                         <option value="extra">{{ __('Extra Classes') }}</option>
@@ -2582,13 +2582,13 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Subject Title') }}</label>
-                    <input type="text" wire:model="recurrenceForm.subject" placeholder="{{ __('General Studies: Indian Economy') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-42" class="block text-xs font-semibold text-foreground mb-1">{{ __('Subject Title') }}</label>
+                    <input id="fld-pages-admin-classes-42" aria-label="Subject" name="recurrenceForm.subject" type="text" wire:model="recurrenceForm.subject" placeholder="{{ __('General Studies: Indian Economy') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Mode') }}</label>
-                    <select wire:model.live="recurrenceForm.delivery_mode" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    <label for="fld-pages-admin-classes-43" class="block text-xs font-semibold text-foreground mb-1">{{ __('Mode') }}</label>
+                    <select id="fld-pages-admin-classes-43" aria-label="Delivery Mode" name="recurrenceForm.delivery_mode" wire:model.live="recurrenceForm.delivery_mode" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                         <option value="offline">{{ __('Offline (Classroom)') }}</option>
                         <option value="online">{{ __('Online (Video Meeting)') }}</option>
                         <option value="hybrid">{{ __('Hybrid') }}</option>
@@ -2598,10 +2598,10 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 @if ($recurrenceForm['delivery_mode'] === 'offline' || $recurrenceForm['delivery_mode'] === 'hybrid')
                     <div class="sm:col-span-3 space-y-2">
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">
+                            <label for="fld-pages-admin-classes-44" class="block text-xs font-semibold text-foreground mb-1">
                                 {{ __('Select Classroom (Master)') }}
                             </label>
-                            <select
+                            <select id="fld-pages-admin-classes-44" aria-label="Classroom Id" name="recurrenceForm.classroom_id"
                                 wire:model.live="recurrenceForm.classroom_id"
                                 class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                             >
@@ -2614,15 +2614,15 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Classroom / Hall Display Name') }}</label>
-                            <input type="text" wire:model="recurrenceForm.classroom" placeholder="{{ __('Auditorium Hall 2') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                            <label for="fld-pages-admin-classes-45" class="block text-xs font-semibold text-foreground mb-1">{{ __('Classroom / Hall Display Name') }}</label>
+                            <input id="fld-pages-admin-classes-45" aria-label="Classroom" name="recurrenceForm.classroom" type="text" wire:model="recurrenceForm.classroom" placeholder="{{ __('Auditorium Hall 2') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                         </div>
                     </div>
                 @endif
                 @if ($recurrenceForm['delivery_mode'] === 'online' || $recurrenceForm['delivery_mode'] === 'hybrid')
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Platform') }}</label>
-                        <select wire:model="recurrenceForm.platform" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                        <label for="fld-pages-admin-classes-46" class="block text-xs font-semibold text-foreground mb-1">{{ __('Platform') }}</label>
+                        <select id="fld-pages-admin-classes-46" aria-label="Platform" name="recurrenceForm.platform" wire:model="recurrenceForm.platform" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                             <option value="Zoom">Zoom</option>
                             <option value="Google Meet">Google Meet</option>
                             <option value="Microsoft Teams">Microsoft Teams</option>
@@ -2632,17 +2632,17 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                     </div>
 
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Meeting Link') }}</label>
-                        <input type="url" wire:model="recurrenceForm.meeting_link" placeholder="https://zoom.us/j/..." class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                        <label for="fld-pages-admin-classes-47" class="block text-xs font-semibold text-foreground mb-1">{{ __('Meeting Link') }}</label>
+                        <input id="fld-pages-admin-classes-47" aria-label="https://zoom.us/j/..." name="recurrenceForm.meeting_link" type="url" wire:model="recurrenceForm.meeting_link" placeholder="https://zoom.us/j/..." class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                     </div>
                 @endif
 
                 <div class="sm:col-span-3">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Assigned Teacher(s)') }}</label>
+                    <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Assigned Teacher(s)') }}</span>
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 p-2 rounded-md border border-input bg-background max-h-32 overflow-y-auto">
                         @foreach ($this->allFaculties as $faculty)
                             <label class="flex items-center gap-2 p-1 rounded hover:bg-secondary cursor-pointer text-xs">
-                                <input type="checkbox" wire:model="recurrenceForm.selected_faculty_ids" value="{{ (string) $faculty->id }}" class="rounded border-input text-primary focus:ring-primary"/>
+                                <input name="recurrenceForm.selected_faculty_ids" type="checkbox" wire:model="recurrenceForm.selected_faculty_ids" value="{{ (string) $faculty->id }}" class="rounded border-input text-primary focus:ring-primary"/>
                                 <span class="font-medium text-foreground">{{ $faculty->name }}</span>
                             </label>
                         @endforeach
@@ -2667,22 +2667,22 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
         <form wire:submit.prevent="saveQuickFaculty" class="space-y-4">
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Teacher Full Name') }} <span class="text-destructive">*</span></label>
-                    <input type="text" wire:model="quickFacultyForm.name" required placeholder="{{ __('Dr. B. R. Sharma') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-48" class="block text-xs font-semibold text-foreground mb-1">{{ __('Teacher Full Name') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-classes-48" aria-label="Name" name="quickFacultyForm.name" type="text" wire:model="quickFacultyForm.name" required placeholder="{{ __('Dr. B. R. Sharma') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                     @error('quickFacultyForm.name') <span class="text-xs text-destructive mt-0.5 block">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Designation') }}</label>
-                    <input type="text" wire:model="quickFacultyForm.designation" placeholder="{{ __('Senior Professor / Guest Lecturer') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-49" class="block text-xs font-semibold text-foreground mb-1">{{ __('Designation') }}</label>
+                    <input id="fld-pages-admin-classes-49" aria-label="Designation" name="quickFacultyForm.designation" type="text" wire:model="quickFacultyForm.designation" placeholder="{{ __('Senior Professor / Guest Lecturer') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                     @error('quickFacultyForm.designation') <span class="text-xs text-destructive mt-0.5 block">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-classes-50" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Department') }} <span class="text-destructive">*</span>
                     </label>
-                    <select wire:model.live="quickFacultyDepartmentSelect" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    <select id="fld-pages-admin-classes-50" aria-label="Quick Faculty Department Select" name="quickFacultyDepartmentSelect" wire:model.live="quickFacultyDepartmentSelect" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
                         @foreach (self::PREDEFINED_DEPARTMENTS as $deptOption)
                             <option value="{{ $deptOption }}">{{ $deptOption }}</option>
                         @endforeach
@@ -2691,10 +2691,10 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
                 @if ($quickFacultyDepartmentSelect === 'Custom')
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold text-foreground mb-1">
+                        <label for="fld-pages-admin-classes-51" class="block text-xs font-semibold text-foreground mb-1">
                             {{ __('Custom Department Name') }} <span class="text-destructive">*</span>
                         </label>
-                        <input type="text" wire:model="quickFacultyCustomDepartment" placeholder="{{ __('e.g. Political Philosophy, Anthropology') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                        <input id="fld-pages-admin-classes-51" aria-label="Quick Faculty Custom Department" name="quickFacultyCustomDepartment" type="text" wire:model="quickFacultyCustomDepartment" placeholder="{{ __('e.g. Political Philosophy, Anthropology') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                         @error('quickFacultyCustomDepartment') <span class="text-xs text-destructive mt-0.5 block">{{ $message }}</span> @enderror
                     </div>
                 @endif
@@ -2703,9 +2703,9 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 p-3 rounded-lg border border-border bg-muted/20">
                     <!-- Photo Upload -->
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">
+                        <span class="block text-xs font-semibold text-foreground mb-1">
                             {{ __('Faculty Photo (Optional)') }}
-                        </label>
+                        </span>
                         <div class="flex items-center gap-3">
                             @if ($quickFacultyPhoto && ! $removeQuickFacultyPhoto)
                                 <img src="{{ $quickFacultyPhoto->temporaryUrl() }}" class="w-12 h-12 rounded-full object-cover border border-border">
@@ -2715,7 +2715,7 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                                 </div>
                             @endif
                             <div class="flex-1">
-                                <input
+                                <input aria-label="Quick Faculty Photo" name="quickFacultyPhoto"
                                     type="file"
                                     wire:model="quickFacultyPhoto"
                                     accept="image/*"
@@ -2741,10 +2741,10 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
                     <!-- CV / Resume Upload -->
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">
+                        <label for="fld-pages-admin-classes-52" class="block text-xs font-semibold text-foreground mb-1">
                             {{ __('CV / Resume (Optional)') }}
                         </label>
-                        <input
+                        <input id="fld-pages-admin-classes-52" aria-label="Quick Faculty Cv" name="quickFacultyCv"
                             type="file"
                             wire:model="quickFacultyCv"
                             accept=".pdf,.doc,.docx"
@@ -2769,10 +2769,10 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
                 <!-- Reference Partner Coaching Institute -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-classes-53" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Reference Partner Institute (Optional)') }}
                     </label>
-                    <select
+                    <select id="fld-pages-admin-classes-53" aria-label="Partner Institute Id" name="quickFacultyForm.partner_institute_id"
                         wire:model="quickFacultyForm.partner_institute_id"
                         class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                     >
@@ -2786,10 +2786,10 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
                 <!-- Faculty Type (Regular, Guest, Visiting, etc.) -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-classes-54" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Faculty Type / Status') }} <span class="text-destructive">*</span>
                     </label>
-                    <select
+                    <select id="fld-pages-admin-classes-54" aria-label="Faculty Type" name="quickFacultyForm.faculty_type"
                         wire:model="quickFacultyForm.faculty_type"
                         class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                     >
@@ -2803,36 +2803,36 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Official Email') }}</label>
-                    <input type="email" wire:model="quickFacultyForm.email" placeholder="{{ __('faculty@institution.org') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-55" class="block text-xs font-semibold text-foreground mb-1">{{ __('Official Email') }}</label>
+                    <input id="fld-pages-admin-classes-55" aria-label="Email" name="quickFacultyForm.email" type="email" wire:model="quickFacultyForm.email" placeholder="{{ __('faculty@institution.org') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                     @error('quickFacultyForm.email') <span class="text-xs text-destructive mt-0.5 block">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Contact Phone') }}</label>
-                    <input type="tel" wire:model="quickFacultyForm.phone" placeholder="{{ __('+91 98765 43210') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-56" class="block text-xs font-semibold text-foreground mb-1">{{ __('Contact Phone') }}</label>
+                    <input id="fld-pages-admin-classes-56" aria-label="Phone" name="quickFacultyForm.phone" type="tel" wire:model="quickFacultyForm.phone" placeholder="{{ __('+91 98765 43210') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                     @error('quickFacultyForm.phone') <span class="text-xs text-destructive mt-0.5 block">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Specialization') }}</label>
-                    <input type="text" wire:model="quickFacultyForm.specialization" placeholder="{{ __('Modern Indian History, International Relations') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-57" class="block text-xs font-semibold text-foreground mb-1">{{ __('Specialization') }}</label>
+                    <input id="fld-pages-admin-classes-57" aria-label="Specialization" name="quickFacultyForm.specialization" type="text" wire:model="quickFacultyForm.specialization" placeholder="{{ __('Modern Indian History, International Relations') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Qualification') }}</label>
-                    <input type="text" wire:model="quickFacultyForm.qualification" placeholder="{{ __('Ph.D., M.A. in History, UGC-NET') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-58" class="block text-xs font-semibold text-foreground mb-1">{{ __('Qualification') }}</label>
+                    <input id="fld-pages-admin-classes-58" aria-label="Qualification" name="quickFacultyForm.qualification" type="text" wire:model="quickFacultyForm.qualification" placeholder="{{ __('Ph.D., M.A. in History, UGC-NET') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Competent Subjects (comma separated)') }}</label>
-                    <input type="text" wire:model="quickFacultyForm.subjects_raw" placeholder="{{ __('History, Geography, CSAT') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-59" class="block text-xs font-semibold text-foreground mb-1">{{ __('Competent Subjects (comma separated)') }}</label>
+                    <input id="fld-pages-admin-classes-59" aria-label="Subjects Raw" name="quickFacultyForm.subjects_raw" type="text" wire:model="quickFacultyForm.subjects_raw" placeholder="{{ __('History, Geography, CSAT') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                     <p class="text-[11px] text-muted-foreground mt-1">{{ __('Any subject can be taught by one or multiple faculties.') }}</p>
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Short Biography / Background') }}</label>
-                    <textarea wire:model="quickFacultyForm.bio" rows="2" placeholder="{{ __('Academic researcher with mentoring experience...') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"></textarea>
+                    <label for="fld-pages-admin-classes-60" class="block text-xs font-semibold text-foreground mb-1">{{ __('Short Biography / Background') }}</label>
+                    <textarea id="fld-pages-admin-classes-60" aria-label="Bio" name="quickFacultyForm.bio" wire:model="quickFacultyForm.bio" rows="2" placeholder="{{ __('Academic researcher with mentoring experience...') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"></textarea>
                 </div>
             </div>
 
@@ -2859,8 +2859,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
             @endif
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Recording Cloud URL / Link') }}</label>
-                <input
+                <label for="fld-pages-admin-classes-61" class="block text-xs font-semibold text-foreground mb-1">{{ __('Recording Cloud URL / Link') }}</label>
+                <input id="fld-pages-admin-classes-61" aria-label="https://us02web.zoom.us/rec/share/..." name="recordingForm.recording_url"
                     type="url"
                     wire:model="recordingForm.recording_url"
                     placeholder="https://us02web.zoom.us/rec/share/..."
@@ -2872,8 +2872,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Recording Passcode / Access Key') }}</label>
-                    <input
+                    <label for="fld-pages-admin-classes-62" class="block text-xs font-semibold text-foreground mb-1">{{ __('Recording Passcode / Access Key') }}</label>
+                    <input id="fld-pages-admin-classes-62" aria-label="Recording Password" name="recordingForm.recording_password"
                         type="text"
                         wire:model="recordingForm.recording_password"
                         placeholder="{{ __('Optional Password') }}"
@@ -2882,8 +2882,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Recording Status') }}</label>
-                    <select
+                    <label for="fld-pages-admin-classes-63" class="block text-xs font-semibold text-foreground mb-1">{{ __('Recording Status') }}</label>
+                    <select id="fld-pages-admin-classes-63" aria-label="Recording Status" name="recordingForm.recording_status"
                         wire:model="recordingForm.recording_status"
                         class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                     >
@@ -2895,8 +2895,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Or Upload Recording File (mp4, webm, mkv)') }}</label>
-                <input
+                <label for="fld-pages-admin-classes-64" class="block text-xs font-semibold text-foreground mb-1">{{ __('Or Upload Recording File (mp4, webm, mkv)') }}</label>
+                <input id="fld-pages-admin-classes-64" aria-label="Recording Upload File" name="recordingUploadFile"
                     type="file"
                     wire:model="recordingUploadFile"
                     accept=".mp4,.webm,.mp3,.mkv"
@@ -2906,8 +2906,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Timestamps / Lecture Index / Study Notes') }}</label>
-                <textarea
+                <label for="fld-pages-admin-classes-65" class="block text-xs font-semibold text-foreground mb-1">{{ __('Timestamps / Lecture Index / Study Notes') }}</label>
+                <textarea id="fld-pages-admin-classes-65" aria-label="Recording Notes" name="recordingForm.recording_notes"
                     wire:model="recordingForm.recording_notes"
                     rows="2"
                     placeholder="{{ __('00:00 - Introduction; 25:30 - Fundamental Rights; 55:00 - Q&A Session') }}"
@@ -2931,25 +2931,25 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
     <x-ui.modal name="class-reschedule-modal" maxWidth="max-w-md" :title="__('Reschedule Class')" :description="__('Change the date and timing for this scheduled class.')">
         <form wire:submit.prevent="saveReschedule" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('New Class Date') }} <span class="text-destructive">*</span></label>
-                <input type="date" wire:model="rescheduleForm.new_date" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                <label for="fld-pages-admin-classes-66" class="block text-xs font-semibold text-foreground mb-1">{{ __('New Class Date') }} <span class="text-destructive">*</span></label>
+                <input id="fld-pages-admin-classes-66" aria-label="New Date" name="rescheduleForm.new_date" type="date" wire:model="rescheduleForm.new_date" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Time') }} <span class="text-destructive">*</span></label>
-                    <input type="time" wire:model="rescheduleForm.start_time" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-67" class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Time') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-classes-67" aria-label="Start Time" name="rescheduleForm.start_time" type="time" wire:model="rescheduleForm.start_time" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('End Time') }} <span class="text-destructive">*</span></label>
-                    <input type="time" wire:model="rescheduleForm.end_time" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
+                    <label for="fld-pages-admin-classes-68" class="block text-xs font-semibold text-foreground mb-1">{{ __('End Time') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-classes-68" aria-label="End Time" name="rescheduleForm.end_time" type="time" wire:model="rescheduleForm.end_time" required class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"/>
                 </div>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Reason for Rescheduling') }}</label>
-                <textarea wire:model="rescheduleForm.reason" rows="2" placeholder="{{ __('Faculty emergency / Holiday adjustment...') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"></textarea>
+                <label for="fld-pages-admin-classes-69" class="block text-xs font-semibold text-foreground mb-1">{{ __('Reason for Rescheduling') }}</label>
+                <textarea id="fld-pages-admin-classes-69" aria-label="Reason" name="rescheduleForm.reason" wire:model="rescheduleForm.reason" rows="2" placeholder="{{ __('Faculty emergency / Holiday adjustment...') }}" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"></textarea>
             </div>
 
             <div class="flex items-center justify-end gap-2 pt-3 border-t border-border">
@@ -2974,8 +2974,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
             @endif
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Reason for Cancellation') }} <span class="text-destructive">*</span></label>
-                <textarea
+                <label for="fld-pages-admin-classes-70" class="block text-xs font-semibold text-foreground mb-1">{{ __('Reason for Cancellation') }} <span class="text-destructive">*</span></label>
+                <textarea id="fld-pages-admin-classes-70" aria-label="Cancel Reason" name="cancelReason"
                     wire:model="cancelReason"
                     rows="3"
                     required
@@ -3165,8 +3165,8 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Select File (CSV or Excel)') }}</label>
-                <input
+                <label for="fld-pages-admin-classes-71" class="block text-xs font-semibold text-foreground mb-1">{{ __('Select File (CSV or Excel)') }}</label>
+                <input id="fld-pages-admin-classes-71" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".csv,.xlsx,.xls,.txt"
@@ -3232,13 +3232,13 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
                 <!-- Channels Selection -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1.5">
+                    <span class="block text-xs font-semibold text-foreground mb-1.5">
                         {{ __('Select Channels to Send Alert') }} <span class="text-destructive">*</span>
-                    </label>
+                    </span>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         @foreach (\App\Services\ClassReminderService::CHANNELS as $chKey => $chLabel)
                             <label class="flex items-center gap-2 p-2 rounded-lg border border-border bg-card text-xs cursor-pointer hover:bg-secondary transition">
-                                <input type="checkbox" wire:model="selectedReminderChannels" value="{{ $chKey }}" class="rounded text-primary focus:ring-primary" />
+                                <input name="selectedReminderChannels" type="checkbox" wire:model="selectedReminderChannels" value="{{ $chKey }}" class="rounded text-primary focus:ring-primary" />
                                 <span class="font-medium text-foreground">{{ $chLabel }}</span>
                             </label>
                         @endforeach
@@ -3248,12 +3248,12 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                 <!-- Message Template Preview / Edit -->
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label class="block text-xs font-semibold text-foreground">
+                        <label for="fld-pages-admin-classes-72" class="block text-xs font-semibold text-foreground">
                             {{ __('Notification Message Preview / Custom Override') }}
                         </label>
                         <span class="text-[10px] text-muted-foreground">{{ __('Personalized per student') }}</span>
                     </div>
-                    <textarea
+                    <textarea id="fld-pages-admin-classes-72" aria-label="Custom Reminder Message" name="customReminderMessage"
                         wire:model="customReminderMessage"
                         rows="5"
                         class="w-full rounded-md border border-input bg-background p-2.5 text-xs text-foreground font-mono focus:ring-2 focus:ring-ring focus:outline-none"
@@ -3287,18 +3287,18 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
                     <span class="text-[11px] text-muted-foreground">{{ __('Automatically scan and alert enrolled students before classes start.') }}</span>
                 </div>
                 <label class="relative inline-flex items-center cursor-pointer select-none">
-                    <input type="checkbox" wire:model="reminderEnabled" class="sr-only peer" />
+                    <input name="reminderEnabled" type="checkbox" wire:model="reminderEnabled" class="sr-only peer" />
                     <div class="w-11 h-6 bg-zinc-300 peer-focus:outline-hidden rounded-full peer dark:bg-zinc-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-zinc-600 peer-checked:bg-primary"></div>
                 </label>
             </div>
 
             <!-- Lead Time -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">
+                <label for="fld-pages-admin-classes-73" class="block text-xs font-semibold text-foreground mb-1">
                     {{ __('Reminder Lead Time (Minutes Before Class Begins)') }} <span class="text-destructive">*</span>
                 </label>
                 <div class="flex items-center gap-2">
-                    <input
+                    <input id="fld-pages-admin-classes-73" aria-label="Reminder Lead Time" name="reminderLeadTime"
                         type="number"
                         min="5"
                         max="1440"
@@ -3312,13 +3312,13 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
             <!-- Channels -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1.5">
+                <span class="block text-xs font-semibold text-foreground mb-1.5">
                     {{ __('Default Notification Channels') }}
-                </label>
+                </span>
                 <div class="grid grid-cols-2 gap-2">
                     @foreach (\App\Services\ClassReminderService::CHANNELS as $cKey => $cName)
                         <label class="flex items-center gap-2 p-2 rounded-lg border border-border bg-card text-xs cursor-pointer hover:bg-secondary">
-                            <input type="checkbox" wire:model="reminderChannels" value="{{ $cKey }}" class="rounded text-primary focus:ring-primary" />
+                            <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="{{ $cKey }}" class="rounded text-primary focus:ring-primary" />
                             <span>{{ $cName }}</span>
                         </label>
                     @endforeach
@@ -3327,10 +3327,10 @@ new #[Layout('layouts.app')] #[Title('Class Routine & Lecture Scheduling')] clas
 
             <!-- Message Template -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">
+                <label for="fld-pages-admin-classes-74" class="block text-xs font-semibold text-foreground mb-1">
                     {{ __('Default Reminder Message Template') }}
                 </label>
-                <textarea
+                <textarea id="fld-pages-admin-classes-74" aria-label="Reminder Template" name="reminderTemplate"
                     wire:model="reminderTemplate"
                     rows="4"
                     class="w-full rounded-md border border-input bg-background p-2.5 text-xs text-foreground font-mono focus:ring-2 focus:ring-ring focus:outline-none"

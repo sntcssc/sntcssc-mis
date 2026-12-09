@@ -478,7 +478,7 @@ new #[Layout('layouts.app')] #[Title('Library Security Deposit & Refunds')] clas
                 placeholder="{{ __('Search deposit #, student name, ID or UTR...') }}"
             />
 
-            <select wire:model.live="statusFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+            <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                 <option value="all">{{ __('All Deposit Records') }}</option>
                 <option value="active">{{ __('Active (Held in Reserve)') }}</option>
                 <option value="refund_requested">{{ __('Refund Requested (Action Required)') }}</option>
@@ -541,7 +541,7 @@ new #[Layout('layouts.app')] #[Title('Library Security Deposit & Refunds')] clas
                 <thead class="bg-muted/50 border-b border-border text-muted-foreground uppercase tracking-wider font-semibold text-[11px]">
                     <tr>
                         <th class="px-3 py-3 w-10">
-                            <input type="checkbox" wire:model.live="selectAll" class="rounded border-border text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"/>
+                            <input aria-label="Select All" name="selectAll" type="checkbox" wire:model.live="selectAll" class="rounded border-border text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"/>
                         </th>
                         <th class="px-4 py-3">{{ __('Deposit #') }}</th>
                         <th class="px-4 py-3">{{ __('Student') }}</th>
@@ -557,7 +557,7 @@ new #[Layout('layouts.app')] #[Title('Library Security Deposit & Refunds')] clas
                     @forelse($deposits as $dep)
                         <tr class="hover:bg-muted/30 transition-colors {{ in_array($dep->id, $selectedDepositIds) ? 'bg-primary/5' : '' }}">
                             <td class="px-3 py-3">
-                                <input type="checkbox" wire:click="toggleSelectDeposit({{ $dep->id }})" @checked(in_array($dep->id, $selectedDepositIds)) class="rounded border-border text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"/>
+                                <input aria-label="Input 3" name="input_3" type="checkbox" wire:click="toggleSelectDeposit({{ $dep->id }})" @checked(in_array($dep->id, $selectedDepositIds)) class="rounded border-border text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"/>
                             </td>
                             <td class="px-4 py-3 font-semibold whitespace-nowrap">
                                 <span class="font-mono text-primary">{{ $dep->deposit_no }}</span>
@@ -631,7 +631,7 @@ new #[Layout('layouts.app')] #[Title('Library Security Deposit & Refunds')] clas
                                 @if($dep->refund_transaction_ref)
                                     <span class="text-emerald-600 font-semibold">{{ $dep->refund_transaction_ref }}</span>
                                     @if($dep->refund_receipt_path)
-                                        <a href="{{ Storage::url($dep->refund_receipt_path) }}" target="_blank" class="ml-1 text-primary hover:underline">
+                                        <a href="{{ \App\Services\FileUploadService::url($dep->refund_receipt_path) }}" target="_blank" class="ml-1 text-primary hover:underline">
                                             <x-icon name="external-link" class="h-3 w-3 inline"/>
                                         </a>
                                     @endif
@@ -690,8 +690,8 @@ new #[Layout('layouts.app')] #[Title('Library Security Deposit & Refunds')] clas
 
                 <div class="space-y-4 text-xs">
                     <div>
-                        <label class="block font-medium text-foreground mb-1">{{ __('Select Enrolled Student') }} *</label>
-                        <select wire:model.live="selectedStudentId" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                        <label for="fld-pages-admin-payments-library-1" class="block font-medium text-foreground mb-1">{{ __('Select Enrolled Student') }} *</label>
+                        <select id="fld-pages-admin-payments-library-1" aria-label="Selected Student Id" name="selectedStudentId" wire:model.live="selectedStudentId" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                             <option value="">{{ __('-- Select Student --') }}</option>
                             @foreach($students as $st)
                                 <option value="{{ $st->id }}">{{ $st->name }} ({{ $st->student_id ?: $st->email }})</option>
@@ -712,8 +712,8 @@ new #[Layout('layouts.app')] #[Title('Library Security Deposit & Refunds')] clas
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-medium text-foreground mb-1">{{ __('Deposit Tier (INR)') }} *</label>
-                            <select wire:model="collectAmount" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                            <label for="fld-pages-admin-payments-library-2" class="block font-medium text-foreground mb-1">{{ __('Deposit Tier (INR)') }} *</label>
+                            <select id="fld-pages-admin-payments-library-2" aria-label="Collect Amount" name="collectAmount" wire:model="collectAmount" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                                 <option value="500">₹500.00</option>
                                 <option value="1000">₹1,000.00 (Standard)</option>
                                 <option value="1500">₹1,500.00</option>
@@ -993,8 +993,8 @@ new #[Layout('layouts.app')] #[Title('Library Security Deposit & Refunds')] clas
                     />
 
                     <div>
-                        <label class="block font-medium text-foreground mb-1">{{ __('Payment Advice / Debit Proof Slip') }}</label>
-                        <input type="file" wire:model="disbursementProof" class="block w-full text-xs text-muted-foreground file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:opacity-90"/>
+                        <label for="fld-pages-admin-payments-library-3" class="block font-medium text-foreground mb-1">{{ __('Payment Advice / Debit Proof Slip') }}</label>
+                        <input id="fld-pages-admin-payments-library-3" aria-label="Disbursement Proof" name="disbursementProof" type="file" wire:model="disbursementProof" class="block w-full text-xs text-muted-foreground file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:opacity-90"/>
                     </div>
 
                     <x-ui.textarea

@@ -50,11 +50,17 @@ new #[Layout('layouts.app')] #[Title('Smart Attendance Import')] class extends C
         }
 
         $this->templateDate = now()->toDateString();
+
+        if ($this->userType === 'student' && empty($this->batchId)) {
+            $this->batchId = (string) (Batch::latestBatch()?->id ?? '');
+        }
     }
 
     public function updatedUserType(): void
     {
-        $this->batchId = '';
+        $this->batchId = $this->userType === 'student'
+            ? (string) (Batch::latestBatch()?->id ?? '')
+            : '';
         $this->courseId = '';
         $this->sectionId = '';
     }
@@ -62,7 +68,7 @@ new #[Layout('layouts.app')] #[Title('Smart Attendance Import')] class extends C
     #[Computed]
     public function batches()
     {
-        return Batch::where('status', '!=', 'archived')->orderByDesc('academic_year')->get();
+        return Batch::where('status', '!=', 'archived')->latestFirst()->get();
     }
 
     #[Computed]
@@ -296,22 +302,22 @@ new #[Layout('layouts.app')] #[Title('Smart Attendance Import')] class extends C
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label class="text-xs font-medium text-foreground mb-1 block">{{ __('Target Audience') }}</label>
-                    <select wire:model.live="userType" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs outline-none">
+                    <label for="fld-pages-admin-attendance-import-1" class="text-xs font-medium text-foreground mb-1 block">{{ __('Target Audience') }}</label>
+                    <select id="fld-pages-admin-attendance-import-1" aria-label="User Type" name="userType" wire:model.live="userType" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs outline-none">
                         <option value="student">{{ __('Students') }}</option>
                         <option value="staff">{{ __('Staff & Faculty') }}</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="text-xs font-medium text-foreground mb-1 block">{{ __('Default Attendance Date') }}</label>
-                    <input type="date" wire:model="templateDate" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs outline-none" />
+                    <label for="fld-pages-admin-attendance-import-2" class="text-xs font-medium text-foreground mb-1 block">{{ __('Default Attendance Date') }}</label>
+                    <input id="fld-pages-admin-attendance-import-2" aria-label="Template Date" name="templateDate" type="date" wire:model="templateDate" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs outline-none" />
                 </div>
 
                 @if($userType === 'student')
                     <div>
-                        <label class="text-xs font-medium text-foreground mb-1 block">{{ __('Batch (Optional)') }}</label>
-                        <select wire:model.live="batchId" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs outline-none">
+                        <label for="fld-pages-admin-attendance-import-3" class="text-xs font-medium text-foreground mb-1 block">{{ __('Batch (Optional)') }}</label>
+                        <select id="fld-pages-admin-attendance-import-3" aria-label="Batch Id" name="batchId" wire:model.live="batchId" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs outline-none">
                             <option value="">{{ __('All Batches') }}</option>
                             @foreach($this->batches as $b)
                                 <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -320,8 +326,8 @@ new #[Layout('layouts.app')] #[Title('Smart Attendance Import')] class extends C
                     </div>
 
                     <div>
-                        <label class="text-xs font-medium text-foreground mb-1 block">{{ __('Course (Optional)') }}</label>
-                        <select wire:model.live="courseId" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs outline-none">
+                        <label for="fld-pages-admin-attendance-import-4" class="text-xs font-medium text-foreground mb-1 block">{{ __('Course (Optional)') }}</label>
+                        <select id="fld-pages-admin-attendance-import-4" aria-label="Course Id" name="courseId" wire:model.live="courseId" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs outline-none">
                             <option value="">{{ __('All Courses') }}</option>
                             @foreach($this->courses as $c)
                                 <option value="{{ $c->id }}">{{ $c->code }} - {{ $c->name }}</option>
@@ -330,8 +336,8 @@ new #[Layout('layouts.app')] #[Title('Smart Attendance Import')] class extends C
                     </div>
 
                     <div class="sm:col-span-2">
-                        <label class="text-xs font-medium text-foreground mb-1 block">{{ __('Section (Optional)') }}</label>
-                        <select wire:model="sectionId" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs outline-none">
+                        <label for="fld-pages-admin-attendance-import-5" class="text-xs font-medium text-foreground mb-1 block">{{ __('Section (Optional)') }}</label>
+                        <select id="fld-pages-admin-attendance-import-5" aria-label="Section Id" name="sectionId" wire:model="sectionId" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs outline-none">
                             <option value="">{{ __('All Sections') }}</option>
                             @foreach($this->sections as $s)
                                 <option value="{{ $s->id }}">{{ $s->name }}</option>
@@ -361,8 +367,8 @@ new #[Layout('layouts.app')] #[Title('Smart Attendance Import')] class extends C
 
             <form wire:submit="analyzeUpload" class="space-y-4">
                 <div>
-                    <label class="text-xs font-medium text-foreground mb-1.5 block">{{ __('Filled Attendance Spreadsheet *') }}</label>
-                    <input
+                    <label for="fld-pages-admin-attendance-import-6" class="text-xs font-medium text-foreground mb-1.5 block">{{ __('Filled Attendance Spreadsheet *') }}</label>
+                    <input id="fld-pages-admin-attendance-import-6" aria-label="Import File" name="importFile"
                         type="file"
                         wire:model="importFile"
                         accept=".xlsx,.xls,.csv"
@@ -375,11 +381,11 @@ new #[Layout('layouts.app')] #[Title('Smart Attendance Import')] class extends C
 
                 <div class="space-y-2 p-3 rounded-lg bg-muted/40 border border-border text-xs">
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" wire:model="overwriteExisting" class="rounded border-input text-primary focus:ring-ring" />
+                        <input name="overwriteExisting" type="checkbox" wire:model="overwriteExisting" class="rounded border-input text-primary focus:ring-ring" />
                         <span class="text-foreground font-medium">{{ __('Overwrite existing attendance records for matching user & date') }}</span>
                     </label>
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" wire:model="syncCalendarHolidays" class="rounded border-input text-primary focus:ring-ring" />
+                        <input name="syncCalendarHolidays" type="checkbox" wire:model="syncCalendarHolidays" class="rounded border-input text-primary focus:ring-ring" />
                         <span class="text-foreground font-medium">{{ __('Auto-sync Holidays between Sheet, Attendance Holidays & Academic Calendar') }}</span>
                     </label>
                 </div>

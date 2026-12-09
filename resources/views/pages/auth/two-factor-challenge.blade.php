@@ -38,7 +38,7 @@
                 </div>
 
                 <div x-show="showRecoveryInput" x-cloak>
-                    <input
+                    <input aria-label="xxxx-xxxx"
                         type="text"
                         name="recovery_code"
                         data-recovery-input

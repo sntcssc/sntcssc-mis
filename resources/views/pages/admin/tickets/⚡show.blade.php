@@ -377,7 +377,7 @@ new #[Layout('layouts.app')] #[Title('Ticket Desk Workspace')] class extends Com
                         </div>
                     @endif
 
-                    <textarea
+                    <textarea aria-label="Reply Message" name="replyMessage"
                         wire:model="replyMessage"
                         rows="5"
                         placeholder="{{ $activeTab === 'internal' ? __('Write private internal note for other agents...') : __('Type your public response to the student/customer...') }}"
@@ -387,7 +387,7 @@ new #[Layout('layouts.app')] #[Title('Ticket Desk Workspace')] class extends Com
 
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                         <div class="flex items-center gap-2">
-                            <input
+                            <input aria-label="Reply Attachments" name="replyAttachments"
                                 type="file"
                                 wire:model="replyAttachments"
                                 multiple
@@ -398,7 +398,7 @@ new #[Layout('layouts.app')] #[Title('Ticket Desk Workspace')] class extends Com
 
                         <div class="flex items-center gap-2">
                             @if ($activeTab === 'public')
-                                <select wire:model="replyNewStatus" class="py-1 px-2.5 text-xs bg-background rounded-lg border border-border text-foreground">
+                                <select aria-label="Reply New Status" name="replyNewStatus" wire:model="replyNewStatus" class="py-1 px-2.5 text-xs bg-background rounded-lg border border-border text-foreground">
                                     <option value="">{{ __('Keep Current Status') }}</option>
                                     <option value="pending_user">{{ __('Set Awaiting Customer') }}</option>
                                     <option value="in_progress">{{ __('Set In Progress') }}</option>
@@ -426,8 +426,8 @@ new #[Layout('layouts.app')] #[Title('Ticket Desk Workspace')] class extends Com
 
                 {{-- Status Selector --}}
                 <div class="space-y-1">
-                    <label class="text-[11px] text-muted-foreground font-medium">{{ __('Status') }}</label>
-                    <select wire:model.live="editStatus" wire:change="updateStatus($event.target.value)" class="w-full py-1.5 px-3 text-xs bg-background rounded-lg border border-border font-medium text-foreground">
+                    <label for="fld-pages-admin-tickets-show-1" class="text-[11px] text-muted-foreground font-medium">{{ __('Status') }}</label>
+                    <select id="fld-pages-admin-tickets-show-1" aria-label="Edit Status" name="editStatus" wire:model.live="editStatus" wire:change="updateStatus($event.target.value)" class="w-full py-1.5 px-3 text-xs bg-background rounded-lg border border-border font-medium text-foreground">
                         <option value="open">{{ __('Open') }}</option>
                         <option value="in_progress">{{ __('In Progress') }}</option>
                         <option value="pending_user">{{ __('Awaiting Customer') }}</option>
@@ -439,8 +439,8 @@ new #[Layout('layouts.app')] #[Title('Ticket Desk Workspace')] class extends Com
 
                 {{-- Priority Selector --}}
                 <div class="space-y-1">
-                    <label class="text-[11px] text-muted-foreground font-medium">{{ __('Priority') }}</label>
-                    <select wire:model.live="editPriority" class="w-full py-1.5 px-3 text-xs bg-background rounded-lg border border-border font-medium text-foreground">
+                    <label for="fld-pages-admin-tickets-show-2" class="text-[11px] text-muted-foreground font-medium">{{ __('Priority') }}</label>
+                    <select id="fld-pages-admin-tickets-show-2" aria-label="Edit Priority" name="editPriority" wire:model.live="editPriority" class="w-full py-1.5 px-3 text-xs bg-background rounded-lg border border-border font-medium text-foreground">
                         <option value="low">{{ __('Low') }}</option>
                         <option value="medium">{{ __('Medium') }}</option>
                         <option value="high">{{ __('High') }}</option>
@@ -450,8 +450,8 @@ new #[Layout('layouts.app')] #[Title('Ticket Desk Workspace')] class extends Com
 
                 {{-- Category Selector --}}
                 <div class="space-y-1">
-                    <label class="text-[11px] text-muted-foreground font-medium">{{ __('Category') }}</label>
-                    <select wire:model.live="editCategoryId" class="w-full py-1.5 px-3 text-xs bg-background rounded-lg border border-border font-medium text-foreground">
+                    <label for="fld-pages-admin-tickets-show-3" class="text-[11px] text-muted-foreground font-medium">{{ __('Category') }}</label>
+                    <select id="fld-pages-admin-tickets-show-3" aria-label="Edit Category Id" name="editCategoryId" wire:model.live="editCategoryId" class="w-full py-1.5 px-3 text-xs bg-background rounded-lg border border-border font-medium text-foreground">
                         @foreach ($categories as $cat)
                             <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                         @endforeach
@@ -460,8 +460,8 @@ new #[Layout('layouts.app')] #[Title('Ticket Desk Workspace')] class extends Com
 
                 {{-- Assignee Selector --}}
                 <div class="space-y-1">
-                    <label class="text-[11px] text-muted-foreground font-medium">{{ __('Assigned Staff Agent') }}</label>
-                    <select wire:model.live="editAssigneeId" class="w-full py-1.5 px-3 text-xs bg-background rounded-lg border border-border font-medium text-foreground">
+                    <label for="fld-pages-admin-tickets-show-4" class="text-[11px] text-muted-foreground font-medium">{{ __('Assigned Staff Agent') }}</label>
+                    <select id="fld-pages-admin-tickets-show-4" aria-label="Edit Assignee Id" name="editAssigneeId" wire:model.live="editAssigneeId" class="w-full py-1.5 px-3 text-xs bg-background rounded-lg border border-border font-medium text-foreground">
                         <option value="">{{ __('Unassigned') }}</option>
                         @foreach ($staffUsers as $staff)
                             <option value="{{ $staff->id }}">{{ $staff->name }}</option>

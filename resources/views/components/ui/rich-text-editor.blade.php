@@ -90,9 +90,9 @@
     class="rich-text-wrapper space-y-1.5"
 >
     @if ($label)
-        <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
             {{ $label }}@if ($attributes->get('required')) <span class="text-destructive">*</span>@endif
-        </label>
+        </span>
     @endif
 
     <div class="rounded-xl border border-input bg-card shadow-2xs overflow-hidden focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 transition-all">

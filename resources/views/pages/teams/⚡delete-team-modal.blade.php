@@ -1,13 +1,16 @@
 <?php
 
 use App\Data\UserTeam;
+use App\Models\Setting;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\AuditLogService;
 use App\Support\Toast;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
@@ -18,6 +21,7 @@ new class extends Component {
 
     public function mount(Team $team): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
         abort_unless(Auth::user()?->isAdmin(), 403, __('Team functionality is strictly restricted to administrators.'));
         $this->team = $team;
     }
@@ -30,6 +34,7 @@ new class extends Component {
 
     public function deleteTeam(): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
         abort_unless(Auth::user()?->isAdmin(), 403, __('Team functionality is strictly restricted to administrators.'));
         Gate::authorize('delete', $this->team);
 
@@ -45,27 +50,47 @@ new class extends Component {
 
         $user = Auth::user();
 
-        $fallbackTeam = $user->isCurrentTeam($this->team)
-            ? $user->fallbackTeam($this->team)
-            : null;
+        try {
+            $fallbackTeam = $user->isCurrentTeam($this->team)
+                ? $user->fallbackTeam($this->team)
+                : null;
 
-        DB::transaction(function () use ($user) {
-            User::where('current_team_id', $this->team->id)
-                ->where('id', '!=', $user->id)
-                ->each(fn (User $affectedUser) => $affectedUser->switchTeam($affectedUser->personalTeam()));
+            DB::transaction(function () use ($user) {
+                $teamName = $this->team->name;
+                $teamSlug = $this->team->slug;
+                $teamId = $this->team->id;
 
-            $this->team->invitations()->delete();
-            $this->team->memberships()->delete();
-            $this->team->delete();
-        });
+                User::where('current_team_id', $teamId)
+                    ->where('id', '!=', $user->id)
+                    ->each(fn (User $affectedUser) => $affectedUser->switchTeam($affectedUser->personalTeam()));
 
-        if ($fallbackTeam) {
-            $user->switchTeam($fallbackTeam);
+                $this->team->invitations()->delete();
+                $this->team->memberships()->delete();
+                $this->team->deleted_by = $user->id;
+                $this->team->saveQuietly();
+                $this->team->delete();
+
+                AuditLogService::log(
+                    event: 'team_soft_deleted',
+                    description: "Soft-deleted team '{$teamName}' (Slug: {$teamSlug}).",
+                    auditable: $this->team,
+                    oldValues: ['name' => $teamName, 'slug' => $teamSlug],
+                    userId: $user->id,
+                    teamId: $teamId,
+                );
+            });
+
+            if ($fallbackTeam) {
+                $user->switchTeam($fallbackTeam);
+            }
+
+            Toast::dispatch($this, 'success', __('Team deleted.'));
+
+            $this->redirectRoute('teams.index', navigate: true);
+        } catch (\Throwable $e) {
+            Log::error('Failed to delete team: '.$e->getMessage(), ['team_id' => $this->team->id, 'exception' => $e]);
+            Toast::dispatch($this, 'error', __('Failed to delete team. Please try again.'));
         }
-
-        Toast::dispatch($this, 'success', __('Team deleted.'));
-
-        $this->redirectRoute('teams.index', navigate: true);
     }
 
     /**

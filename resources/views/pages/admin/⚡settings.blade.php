@@ -374,7 +374,7 @@ new #[Layout('layouts.app')] #[Title('Settings')] class extends Component {
 
             <div class="relative">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search settings…') }}"
@@ -387,7 +387,7 @@ new #[Layout('layouts.app')] #[Title('Settings')] class extends Component {
                 @endif
             </div>
 
-            <select
+            <select aria-label="Group" name="tableFilters.group"
                 wire:model.live="tableFilters.group"
                 class="h-9 rounded-md border border-input bg-transparent px-3 pr-8 text-sm shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground"
             >
@@ -397,7 +397,7 @@ new #[Layout('layouts.app')] #[Title('Settings')] class extends Component {
                 @endforeach
             </select>
 
-            <select
+            <select aria-label="Type" name="tableFilters.type"
                 wire:model.live="tableFilters.type"
                 class="h-9 rounded-md border border-input bg-transparent px-3 pr-8 text-sm shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground"
             >
@@ -407,7 +407,7 @@ new #[Layout('layouts.app')] #[Title('Settings')] class extends Component {
                 @endforeach
             </select>
 
-            <select
+            <select aria-label="Status" name="tableFilters.status"
                 wire:model.live="tableFilters.status"
                 class="h-9 rounded-md border border-input bg-transparent px-3 pr-8 text-sm shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground"
             >
@@ -606,7 +606,7 @@ new #[Layout('layouts.app')] #[Title('Settings')] class extends Component {
                 </div>
                 <x-ui.input wire:model="form.group" :label="__('Group') .' *'" placeholder="general" required/>
                 <div>
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Type') }} *</label>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Type') }} *</span>
                     <x-ui.select wire:model.live="form.type" class="mt-2" :options="$this->types()" size="default"/>
                 </div>
                 <x-ui.input wire:model="form.label" :label="__('Label')" placeholder="OTP length"/>
@@ -626,8 +626,8 @@ new #[Layout('layouts.app')] #[Title('Settings')] class extends Component {
                     @elseif ($form['type'] === \App\Models\Setting::TYPE_IMAGE)
                         <div class="space-y-3">
                             <div>
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Image file') }}</label>
-                                <input
+                                <label for="fld-pages-admin-settings-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Image file') }}</label>
+                                <input id="fld-pages-admin-settings-1" aria-label="Setting File" name="settingFile"
                                     type="file"
                                     wire:model="settingFile"
                                     accept="image/*"
@@ -669,8 +669,8 @@ new #[Layout('layouts.app')] #[Title('Settings')] class extends Component {
                     @elseif ($form['type'] === \App\Models\Setting::TYPE_FILE)
                         <div class="space-y-3">
                             <div>
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('File') }}</label>
-                                <input
+                                <label for="fld-pages-admin-settings-2" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('File') }}</label>
+                                <input id="fld-pages-admin-settings-2" aria-label="Setting File" name="settingFile"
                                     type="file"
                                     wire:model="settingFile"
                                     class="mt-1.5 w-full text-sm border border-input rounded-md px-3 py-2 cursor-pointer file:mr-3 file:rounded-md file:border-0 file:bg-secondary file:px-3 file:py-1.5 file:text-sm file:cursor-pointer"
@@ -752,8 +752,8 @@ new #[Layout('layouts.app')] #[Title('Settings')] class extends Component {
     <x-ui.modal name="setting-import" :maxWidth="'max-w-md'" :title="__('Import settings')" :description="__('Upload an Excel (.xlsx) or CSV file with columns: Key, Value, Group, Type, Label, Status.')">
         <form wire:submit="import" class="space-y-4" enctype="multipart/form-data">
             <div>
-                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('File') }} *</label>
-                <input
+                <label for="fld-pages-admin-settings-3" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('File') }} *</label>
+                <input id="fld-pages-admin-settings-3" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".xlsx,.csv"

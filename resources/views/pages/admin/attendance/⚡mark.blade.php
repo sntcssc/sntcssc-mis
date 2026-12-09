@@ -50,14 +50,18 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
 
         $this->sendNotificationOnSave = (bool) Setting::get('attendance.notify_student_present', true);
 
-        // Preselect first course and batch if student mode
-        if ($this->mode === 'student' && ! $this->selectedCourseId) {
-            $firstCourse = Course::first();
-            if ($firstCourse) {
-                $this->selectedCourseId = $firstCourse->id;
-                $firstBatch = $firstCourse->batches()->first();
-                if ($firstBatch) {
-                    $this->selectedBatchId = $firstBatch->id;
+        // Preselect first course and latest batch if student mode
+        if ($this->mode === 'student') {
+            if (! $this->selectedCourseId) {
+                $firstCourse = Course::first();
+                if ($firstCourse) {
+                    $this->selectedCourseId = $firstCourse->id;
+                }
+            }
+            if (! $this->selectedBatchId) {
+                $latestBatch = Batch::latestBatch($this->selectedCourseId ? (int) $this->selectedCourseId : null);
+                if ($latestBatch) {
+                    $this->selectedBatchId = $latestBatch->id;
                 }
             }
         }
@@ -82,11 +86,10 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
         }
         $this->selectedBatchId = null;
         $this->selectedSectionId = null;
-        $course = $this->selectedCourseId ? Course::find((int) $this->selectedCourseId) : null;
-        $firstBatch = $course?->batches()->first();
-        if ($firstBatch) {
-            $this->selectedBatchId = $firstBatch->id;
-        }
+        $latestBatch = $this->selectedCourseId
+            ? Batch::latestBatch((int) $this->selectedCourseId)
+            : Batch::latestBatch();
+        $this->selectedBatchId = $latestBatch?->id;
         $this->loadRoster();
     }
 
@@ -124,7 +127,7 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
         return Batch::when($this->selectedCourseId, function ($q) {
             $q->whereHas('courses', fn ($cq) => $cq->where('courses.id', $this->selectedCourseId));
         })
-            ->orderBy('name')
+            ->latestFirst()
             ->get();
     }
 
@@ -401,8 +404,8 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
         <!-- Scope Controls -->
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
             <div>
-                <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Date') }} *</label>
-                <input
+                <label for="fld-pages-admin-attendance-mark-1" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Date') }} *</label>
+                <input id="fld-pages-admin-attendance-mark-1" aria-label="Selected Date" name="selectedDate"
                     type="date"
                     wire:model.live="selectedDate"
                     class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary"
@@ -411,8 +414,8 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
 
             @if($mode === 'student')
                 <div>
-                    <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Course') }} *</label>
-                    <select
+                    <label for="fld-pages-admin-attendance-mark-2" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Course') }} *</label>
+                    <select id="fld-pages-admin-attendance-mark-2" aria-label="Selected Course Id" name="selectedCourseId"
                         wire:model.live="selectedCourseId"
                         class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary"
                     >
@@ -424,8 +427,8 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Batch') }} *</label>
-                    <select
+                    <label for="fld-pages-admin-attendance-mark-3" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Batch') }} *</label>
+                    <select id="fld-pages-admin-attendance-mark-3" aria-label="Selected Batch Id" name="selectedBatchId"
                         wire:model.live="selectedBatchId"
                         class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary"
                     >
@@ -437,8 +440,8 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Section') }} ({{ __('Optional') }})</label>
-                    <select
+                    <label for="fld-pages-admin-attendance-mark-4" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Section') }} ({{ __('Optional') }})</label>
+                    <select id="fld-pages-admin-attendance-mark-4" aria-label="Selected Section Id" name="selectedSectionId"
                         wire:model.live="selectedSectionId"
                         class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary"
                     >
@@ -450,8 +453,8 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
                 </div>
             @else
                 <div>
-                    <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Department') }}</label>
-                    <select
+                    <label for="fld-pages-admin-attendance-mark-5" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Department') }}</label>
+                    <select id="fld-pages-admin-attendance-mark-5" aria-label="Selected Department" name="selectedDepartment"
                         wire:model.live="selectedDepartment"
                         class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary"
                     >
@@ -465,7 +468,7 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
 
             <div class="flex items-center pt-5">
                 <label class="flex items-center gap-2 cursor-pointer text-xs font-medium text-foreground">
-                    <input
+                    <input name="sendNotificationOnSave"
                         type="checkbox"
                         wire:model="sendNotificationOnSave"
                         class="rounded border-border text-primary focus:ring-primary"
@@ -575,7 +578,7 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
                             </td>
 
                             <td class="px-4 py-3">
-                                <input
+                                <input aria-label="Check In Time" name="roster.____userId___.check_in_time"
                                     type="time"
                                     wire:model="roster.{{ $userId }}.check_in_time"
                                     class="w-full px-2 py-1 text-xs font-mono bg-background border border-border rounded"
@@ -584,7 +587,7 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
                             </td>
 
                             <td class="px-4 py-3">
-                                <input
+                                <input aria-label="Check Out Time" name="roster.____userId___.check_out_time"
                                     type="time"
                                     wire:model="roster.{{ $userId }}.check_out_time"
                                     class="w-full px-2 py-1 text-xs font-mono bg-background border border-border rounded"
@@ -593,7 +596,7 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
                             </td>
 
                             <td class="px-4 py-3">
-                                <input
+                                <input aria-label="Remarks" name="roster.____userId___.remarks"
                                     type="text"
                                     wire:model="roster.{{ $userId }}.remarks"
                                     placeholder="{{ __('Notes...') }}"
@@ -645,8 +648,8 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
     <x-ui.modal name="single-mark-modal" :title="__('Detailed Attendance Entry')">
         <form wire:submit="saveSingleModal" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Status') }} *</label>
-                <select wire:model="singleStatus" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
+                <label for="fld-pages-admin-attendance-mark-6" class="block text-xs font-semibold text-foreground mb-1">{{ __('Status') }} *</label>
+                <select id="fld-pages-admin-attendance-mark-6" aria-label="Single Status" name="singleStatus" wire:model="singleStatus" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
                     <option value="present">{{ __('Present') }}</option>
                     <option value="absent">{{ __('Absent') }}</option>
                     <option value="late">{{ __('Late') }}</option>
@@ -659,18 +662,18 @@ new #[Layout('layouts.app')] #[Title('Daily Attendance Register')] class extends
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Punch In Time') }}</label>
-                    <input type="time" wire:model="singleCheckIn" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-attendance-mark-7" class="block text-xs font-semibold text-foreground mb-1">{{ __('Punch In Time') }}</label>
+                    <input id="fld-pages-admin-attendance-mark-7" aria-label="Single Check In" name="singleCheckIn" type="time" wire:model="singleCheckIn" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Punch Out Time') }}</label>
-                    <input type="time" wire:model="singleCheckOut" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-attendance-mark-8" class="block text-xs font-semibold text-foreground mb-1">{{ __('Punch Out Time') }}</label>
+                    <input id="fld-pages-admin-attendance-mark-8" aria-label="Single Check Out" name="singleCheckOut" type="time" wire:model="singleCheckOut" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Remarks / Reason') }}</label>
-                <textarea wire:model="singleRemarks" rows="2" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg"></textarea>
+                <label for="fld-pages-admin-attendance-mark-9" class="block text-xs font-semibold text-foreground mb-1">{{ __('Remarks / Reason') }}</label>
+                <textarea id="fld-pages-admin-attendance-mark-9" aria-label="Single Remarks" name="singleRemarks" wire:model="singleRemarks" rows="2" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg"></textarea>
             </div>
 
             <div class="pt-4 border-t border-border flex justify-end gap-2">

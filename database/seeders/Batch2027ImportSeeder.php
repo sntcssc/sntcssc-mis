@@ -283,6 +283,7 @@ class Batch2027ImportSeeder extends Seeder
         $paymentMode = trim((string) ($row[22] ?? ($admForm->payment_mode ?? 'UPI')));
         $selectedAt = $this->parseDateTime($row[16] ?? ($admSelection->selected_at ?? null));
         $verifiedAt = $this->parseDateTime($row[24] ?? ($admForm->verified_at ?? null));
+        $discontinuation = $this->parseDiscontinuation($row[2] ?? null, $row[17] ?? null);
 
         return DB::transaction(function () use (
             $otrApp, $otrUser, $otrProfile, $appProfile, $appAddresses, $appEducations,
@@ -291,7 +292,7 @@ class Batch2027ImportSeeder extends Seeder
             $appNo, $excelStudentId, $batch, $course, $section, $tuitionFeeType, $otrStoragePath, $adminId,
             $candidateName, $candidateEmail, $candidatePhone, $whatsapp, $urn, $dob, $gender,
             $rollNo, $formNo, $feeApplicableMonth, $selectionList, $paymentStatusRaw, $amountPaid,
-            $transactionId, $paymentDate, $paymentMode, $selectedAt, $verifiedAt
+            $transactionId, $paymentDate, $paymentMode, $selectedAt, $verifiedAt, $discontinuation
         ): string {
             // 1. Find or Create User
             $user = null;
@@ -570,7 +571,6 @@ class Batch2027ImportSeeder extends Seeder
             $enrollment = Enrollment::where('user_id', $user->id)
                 ->where('batch_id', $batch->id)
                 ->where('course_id', $course->id)
-                ->where('status', '!=', Enrollment::STATUS_CANCELLED)
                 ->first();
 
             $outcome = 'updated';
@@ -585,21 +585,39 @@ class Batch2027ImportSeeder extends Seeder
                     'roll_no' => $rollNo ?: null,
                     'application_no' => $appNo,
                     'enrolled_at' => $enrolledDate,
-                    'status' => Enrollment::STATUS_ACTIVE,
+                    'status' => $discontinuation['status'],
+                    'discontinued_at' => $discontinuation['discontinued_at'],
+                    'discontinued_by' => $discontinuation['is_discontinued'] ? $adminId : null,
+                    'cancellation_reason' => $discontinuation['reason'],
                     'fee_amount' => $amountPaid,
                     'fee_status' => $feeStatus,
                     'remarks' => "Imported from 2027 Batch Excel + OTR (Form: {$formNo}, List: {$selectionList}, Fee Month: {$feeApplicableMonth})",
                     'created_by' => $adminId,
                 ]);
             } else {
-                $enrollment->update([
+                $enrUpdates = [
                     'student_id' => $excelStudentId ?: $enrollment->student_id,
                     'section_id' => $section->id,
                     'roll_no' => $rollNo ?: $enrollment->roll_no,
                     'application_no' => $appNo,
                     'fee_amount' => $amountPaid,
                     'fee_status' => $feeStatus,
-                ]);
+                ];
+
+                if ($discontinuation['is_discontinued']) {
+                    $enrUpdates['status'] = $discontinuation['status'];
+                    $enrUpdates['discontinued_at'] = $discontinuation['discontinued_at'];
+                    $enrUpdates['discontinued_by'] = $enrollment->discontinued_by ?? $adminId;
+                    $enrUpdates['cancellation_reason'] = $discontinuation['reason'];
+                } elseif (in_array($enrollment->status, [Enrollment::STATUS_DISCONTINUED, Enrollment::STATUS_CANCELLED], true)) {
+                    $enrUpdates['status'] = Enrollment::STATUS_ACTIVE;
+                    $enrUpdates['discontinued_at'] = null;
+                    $enrUpdates['reinstated_at'] = now();
+                    $enrUpdates['reinstated_by'] = $adminId;
+                    $enrUpdates['reinstatement_reason'] = 'Reinstated from updated 2027 Batch Excel sheet';
+                }
+
+                $enrollment->update($enrUpdates);
             }
 
             // 10. Fee Invoice, Payment Transaction & Student Ledger
@@ -832,5 +850,61 @@ class Batch2027ImportSeeder extends Seeder
         } catch (\Throwable) {
             return ['month' => 8, 'year' => 2026];
         }
+    }
+
+    /**
+     * Parse Discontinued Status column (date or text keyword) and Admission Status.
+     *
+     * @return array{is_discontinued: bool, status: string, discontinued_at: ?string, reason: ?string}
+     */
+    protected function parseDiscontinuation(mixed $discontinuedCol, mixed $admissionStatusCol): array
+    {
+        $rawDisc = is_string($discontinuedCol) ? trim($discontinuedCol) : $discontinuedCol;
+        $rawAdm = strtolower(trim((string) ($admissionStatusCol ?? '')));
+
+        if ($rawDisc !== null && $rawDisc !== '' && ! in_array(strtoupper((string) $rawDisc), ['N/A', 'ACTIVE', 'NONE'], true)) {
+            $dt = $this->parseDate($rawDisc);
+            if ($dt) {
+                return [
+                    'is_discontinued' => true,
+                    'status' => Enrollment::STATUS_DISCONTINUED,
+                    'discontinued_at' => $dt->toDateString(),
+                    'reason' => "Discontinued from Composite Course (effective {$dt->format('d M Y')})",
+                ];
+            }
+
+            $lower = strtolower((string) $rawDisc);
+            if (str_contains($lower, 'withdraw') || str_contains($lower, 'cancel')) {
+                return [
+                    'is_discontinued' => true,
+                    'status' => Enrollment::STATUS_CANCELLED,
+                    'discontinued_at' => now()->toDateString(),
+                    'reason' => "Withdrawn from Composite Course ({$rawDisc})",
+                ];
+            }
+
+            return [
+                'is_discontinued' => true,
+                'status' => Enrollment::STATUS_DISCONTINUED,
+                'discontinued_at' => now()->toDateString(),
+                'reason' => "Discontinued from Composite Course ({$rawDisc})",
+            ];
+        }
+
+        if (str_contains($rawAdm, 'discontinu') || str_contains($rawAdm, 'withdraw')) {
+            return [
+                'is_discontinued' => true,
+                'status' => str_contains($rawAdm, 'withdraw') ? Enrollment::STATUS_CANCELLED : Enrollment::STATUS_DISCONTINUED,
+                'discontinued_at' => now()->toDateString(),
+                'reason' => "Marked {$admissionStatusCol} in 2027 Batch Excel",
+            ];
+        }
+
+        return [
+            'is_discontinued' => false,
+            'status' => Enrollment::STATUS_ACTIVE,
+            'discontinued_at' => null,
+            'reason' => null,
+        ];
     }
 }

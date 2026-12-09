@@ -786,7 +786,7 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
             {{-- Search Box with Clear Button --}}
             <div class="relative sm:col-span-2">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search by batch code, name, year...') }}"
@@ -799,7 +799,7 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
                 @endif
             </div>
 
-            <select
+            <select aria-label="Status Filter" name="statusFilter"
                 wire:model.live="statusFilter"
                 class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground"
             >
@@ -810,7 +810,7 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
                 <option value="archived">{{ __('Archived') }}</option>
             </select>
 
-            <select
+            <select aria-label="Year Filter" name="yearFilter"
                 wire:model.live="yearFilter"
                 class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground"
             >
@@ -1042,12 +1042,12 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
 
             {{-- Courses Multi-Select --}}
             <div>
-                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Programmes / Courses Offered Under this Batch') }}</label>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Programmes / Courses Offered Under this Batch') }}</span>
                 <p class="text-xs text-muted-foreground mb-2">{{ __('Select all UPSC courses conducted under this annual batch.') }}</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto p-2 border border-border rounded-lg bg-card">
                     @foreach($this->availableCourses as $course)
                         <label class="flex items-center gap-2 p-1.5 hover:bg-secondary/40 rounded cursor-pointer text-xs">
-                            <input
+                            <input name="form.courses"
                                 type="checkbox"
                                 value="{{ $course->id }}"
                                 wire:model="form.courses"
@@ -1451,10 +1451,10 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1.5">
+                <label for="fld-pages-admin-batches-1" class="block text-xs font-semibold text-foreground mb-1.5">
                     {{ __('Select Spreadsheet File') }} <span class="text-destructive">*</span>
                 </label>
-                <input
+                <input id="fld-pages-admin-batches-1" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".xlsx,.xls,.csv"
@@ -1523,14 +1523,14 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Inauguration / Orientation Date') }}</label>
-                                <input type="date" wire:model="offeringForm.inauguration_date" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+                                <label for="fld-pages-admin-batches-2" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Inauguration / Orientation Date') }}</label>
+                                <input id="fld-pages-admin-batches-2" aria-label="Inauguration Date" name="offeringForm.inauguration_date" type="date" wire:model="offeringForm.inauguration_date" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
                                 @error('offeringForm.inauguration_date') <span class="text-destructive text-[11px]">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Session Type') }}</label>
-                                <select wire:model="offeringForm.inauguration_type" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
+                                <label for="fld-pages-admin-batches-3" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Session Type') }}</label>
+                                <select id="fld-pages-admin-batches-3" aria-label="Inauguration Type" name="offeringForm.inauguration_type" wire:model="offeringForm.inauguration_type" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
                                     <option value="inauguration">{{ __('Inauguration') }}</option>
                                     <option value="orientation">{{ __('Orientation') }}</option>
                                     <option value="session">{{ __('Inaugural Session') }}</option>
@@ -1538,8 +1538,8 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
                             </div>
 
                             <div>
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Delivery Mode') }}</label>
-                                <select wire:model="offeringForm.mode" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
+                                <label for="fld-pages-admin-batches-4" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Delivery Mode') }}</label>
+                                <select id="fld-pages-admin-batches-4" aria-label="Mode" name="offeringForm.mode" wire:model="offeringForm.mode" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
                                     <option value="offline">{{ __('Offline (Classroom)') }}</option>
                                     <option value="online">{{ __('Online') }}</option>
                                     <option value="hybrid">{{ __('Hybrid') }}</option>
@@ -1547,20 +1547,20 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
                             </div>
 
                             <div>
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Classes Start Date') }}</label>
-                                <input type="date" wire:model="offeringForm.start_date" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+                                <label for="fld-pages-admin-batches-5" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Classes Start Date') }}</label>
+                                <input id="fld-pages-admin-batches-5" aria-label="Start Date" name="offeringForm.start_date" type="date" wire:model="offeringForm.start_date" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
                                 @error('offeringForm.start_date') <span class="text-destructive text-[11px]">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Classes End Date') }}</label>
-                                <input type="date" wire:model="offeringForm.end_date" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+                                <label for="fld-pages-admin-batches-6" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Classes End Date') }}</label>
+                                <input id="fld-pages-admin-batches-6" aria-label="End Date" name="offeringForm.end_date" type="date" wire:model="offeringForm.end_date" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
                                 @error('offeringForm.end_date') <span class="text-destructive text-[11px]">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Offering Status') }}</label>
-                                <select wire:model="offeringForm.status" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
+                                <label for="fld-pages-admin-batches-7" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Offering Status') }}</label>
+                                <select id="fld-pages-admin-batches-7" aria-label="Status" name="offeringForm.status" wire:model="offeringForm.status" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
                                     <option value="active">{{ __('Active') }}</option>
                                     <option value="upcoming">{{ __('Upcoming') }}</option>
                                     <option value="completed">{{ __('Completed') }}</option>
@@ -1571,30 +1571,30 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
                             <label class="flex items-center gap-2 text-xs cursor-pointer pt-2">
-                                <input type="checkbox" wire:model="offeringForm.is_end_date_expected" class="rounded border-input text-primary focus:ring-primary/50" />
+                                <input name="offeringForm.is_end_date_expected" type="checkbox" wire:model="offeringForm.is_end_date_expected" class="rounded border-input text-primary focus:ring-primary/50" />
                                 <span class="font-medium text-foreground">{{ __('End Date is Expected / Tentative') }}</span>
                             </label>
 
                             <div>
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Capacity Override') }}</label>
-                                <input type="number" min="1" wire:model="offeringForm.capacity" placeholder="{{ __('Unlimited') }}" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+                                <label for="fld-pages-admin-batches-8" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Capacity Override') }}</label>
+                                <input id="fld-pages-admin-batches-8" aria-label="Capacity" name="offeringForm.capacity" type="number" min="1" wire:model="offeringForm.capacity" placeholder="{{ __('Unlimited') }}" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
                             </div>
 
                             <div>
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Fee Override (₹)') }}</label>
-                                <input type="number" step="0.01" min="0" wire:model="offeringForm.fee" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+                                <label for="fld-pages-admin-batches-9" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Fee Override (₹)') }}</label>
+                                <input id="fld-pages-admin-batches-9" aria-label="Fee" name="offeringForm.fee" type="number" step="0.01" min="0" wire:model="offeringForm.fee" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
                             </div>
                         </div>
 
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Schedule Display Label') }}</label>
-                            <input type="text" wire:model="offeringForm.schedule_label" placeholder="{{ __('e.g. Expected April 2027, Orientation expected December 2026') }}" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
+                            <label for="fld-pages-admin-batches-10" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Schedule Display Label') }}</label>
+                            <input id="fld-pages-admin-batches-10" aria-label="Schedule Label" name="offeringForm.schedule_label" type="text" wire:model="offeringForm.schedule_label" placeholder="{{ __('e.g. Expected April 2027, Orientation expected December 2026') }}" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" />
                         </div>
 
                         {{-- Key Milestones (e.g., 1st Mock Interview, 2nd Mock Interview) --}}
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Key Milestones / Mock Interviews') }}</label>
+                                <label for="fld-pages-admin-batches-11" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Key Milestones / Mock Interviews') }}</label>
                                 <button type="button" wire:click="addMilestone" class="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                                     <x-icon name="plus" class="h-3 w-3"/>
                                     {{ __('Add Milestone') }}
@@ -1602,8 +1602,8 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
                             </div>
                             @forelse($offeringForm['milestones'] as $idx => $ms)
                                 <div class="flex items-center gap-2">
-                                    <input type="text" wire:model="offeringForm.milestones.{{ $idx }}.title" placeholder="{{ __('e.g. 1st Mock Interview') }}" class="h-8 flex-1 rounded-md border border-input bg-background px-2.5 text-xs outline-none focus-visible:border-ring" />
-                                    <input type="date" wire:model="offeringForm.milestones.{{ $idx }}.date" class="h-8 rounded-md border border-input bg-background px-2.5 text-xs outline-none focus-visible:border-ring" />
+                                    <input id="fld-pages-admin-batches-11" aria-label="Title" name="offeringForm.milestones.____idx___.title" type="text" wire:model="offeringForm.milestones.{{ $idx }}.title" placeholder="{{ __('e.g. 1st Mock Interview') }}" class="h-8 flex-1 rounded-md border border-input bg-background px-2.5 text-xs outline-none focus-visible:border-ring" />
+                                    <input aria-label="Date" name="offeringForm.milestones.____idx___.date" type="date" wire:model="offeringForm.milestones.{{ $idx }}.date" class="h-8 rounded-md border border-input bg-background px-2.5 text-xs outline-none focus-visible:border-ring" />
                                     <button type="button" wire:click="removeMilestone({{ $idx }})" class="p-1.5 rounded-md text-rose-600 hover:bg-rose-500/10 cursor-pointer" aria-label="{{ __('Remove milestone') }}">
                                         <x-icon name="trash" class="h-3.5 w-3.5"/>
                                     </button>
@@ -1614,8 +1614,8 @@ new #[Layout('layouts.app')] #[Title('Batch Management')] class extends Componen
                         </div>
 
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Remarks / Notes') }}</label>
-                            <textarea wire:model="offeringForm.remarks" rows="2" class="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"></textarea>
+                            <label for="fld-pages-admin-batches-12" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Remarks / Notes') }}</label>
+                            <textarea id="fld-pages-admin-batches-12" aria-label="Remarks" name="offeringForm.remarks" wire:model="offeringForm.remarks" rows="2" class="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"></textarea>
                         </div>
 
                         <div class="flex items-center justify-end gap-2 pt-2 border-t border-border">

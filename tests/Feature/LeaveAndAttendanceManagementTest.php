@@ -3,9 +3,11 @@
 use App\Models\Attendance;
 use App\Models\AttendanceHoliday;
 use App\Models\AttendanceNotificationLog;
+use App\Models\Batch;
 use App\Models\BiometricDevice;
 use App\Models\BiometricLog;
 use App\Models\Course;
+use App\Models\Enrollment;
 use App\Models\LeaveAllocation;
 use App\Models\LeaveCategory;
 use App\Models\User;
@@ -502,4 +504,62 @@ test('reports component export actions download files without UTF-8 malformed ex
         ->test('pages::admin.attendance.reports')
         ->call('exportExcel')
         ->assertFileDownloaded();
+});
+
+test('attendance dashboard, reports, mark, and import default batch filter to latest batch', function () {
+    /** @var User $admin */
+    $admin = User::factory()->create(['email' => 'admin_latest_batch@example.com']);
+    $admin->assignRole('Super Administrator');
+
+    $course = Course::create([
+        'name' => 'Test Course',
+        'code' => 'TC-01',
+        'status' => 'active',
+    ]);
+
+    $olderBatch = Batch::create([
+        'name' => '2025 Batch',
+        'code' => 'BATCH-2025-T',
+        'academic_year' => '2025',
+        'start_date' => '2024-07-01',
+        'status' => 'completed',
+    ]);
+
+    $latestBatch = Batch::create([
+        'name' => '2027 Batch',
+        'code' => 'BATCH-2027-T',
+        'academic_year' => '2027',
+        'start_date' => '2026-08-03',
+        'status' => 'active',
+    ]);
+
+    $course->batches()->attach([$olderBatch->id, $latestBatch->id]);
+
+    $s1 = User::factory()->create(['email' => 's1_batch_stat@example.com']);
+    $s2 = User::factory()->create(['email' => 's2_batch_stat@example.com']);
+    $s3 = User::factory()->create(['email' => 's3_batch_stat@example.com']);
+
+    Enrollment::create(['user_id' => $s1->id, 'course_id' => $course->id, 'batch_id' => $olderBatch->id, 'status' => 'active', 'enrolled_at' => now()]);
+    Enrollment::create(['user_id' => $s2->id, 'course_id' => $course->id, 'batch_id' => $latestBatch->id, 'status' => 'active', 'enrolled_at' => now()]);
+    Enrollment::create(['user_id' => $s3->id, 'course_id' => $course->id, 'batch_id' => $latestBatch->id, 'status' => 'active', 'enrolled_at' => now()]);
+
+    $indexTest = Livewire\Livewire::actingAs($admin)
+        ->test('pages::admin.attendance.index')
+        ->assertSet('batchFilter', (string) $latestBatch->id);
+    expect($indexTest->get('stats')['total_students'])->toBe(2);
+
+    $indexTest->set('batchFilter', '');
+    expect($indexTest->get('stats')['total_students'])->toBe(3);
+
+    Livewire\Livewire::actingAs($admin)
+        ->test('pages::admin.attendance.reports')
+        ->assertSet('selectedBatchId', $latestBatch->id);
+
+    Livewire\Livewire::actingAs($admin)
+        ->test('pages::admin.attendance.mark')
+        ->assertSet('selectedBatchId', $latestBatch->id);
+
+    Livewire\Livewire::actingAs($admin)
+        ->test('pages::admin.attendance.import')
+        ->assertSet('batchId', (string) $latestBatch->id);
 });

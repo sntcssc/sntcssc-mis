@@ -534,8 +534,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             <!-- Building -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Building') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-rooms-1" class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Building') }}</label>
+                <select id="fld-pages-admin-hostel-rooms-1" aria-label="Building Filter" name="buildingFilter"
                     wire:model.live="buildingFilter"
                     class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >
@@ -548,8 +548,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
 
             <!-- Floor -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Floor') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-rooms-2" class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Floor') }}</label>
+                <select id="fld-pages-admin-hostel-rooms-2" aria-label="Floor Filter" name="floorFilter"
                     wire:model.live="floorFilter"
                     class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                     @disabled(! $buildingFilter)
@@ -563,8 +563,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
 
             <!-- Room Type -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Room Type') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-rooms-3" class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Room Type') }}</label>
+                <select id="fld-pages-admin-hostel-rooms-3" aria-label="Room Type Filter" name="roomTypeFilter"
                     wire:model.live="roomTypeFilter"
                     class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >
@@ -576,8 +576,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
 
             <!-- Gender Indicator -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Gender Wing') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-rooms-4" class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Gender Wing') }}</label>
+                <select id="fld-pages-admin-hostel-rooms-4" aria-label="Gender Filter" name="genderFilter"
                     wire:model.live="genderFilter"
                     class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >
@@ -590,8 +590,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
 
             <!-- Status -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Room Status') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-rooms-5" class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Room Status') }}</label>
+                <select id="fld-pages-admin-hostel-rooms-5" aria-label="Status Filter" name="statusFilter"
                     wire:model.live="statusFilter"
                     class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >
@@ -605,8 +605,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
 
             <!-- Search -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Search') }}</label>
-                <input
+                <label for="fld-pages-admin-hostel-rooms-6" class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Search') }}</label>
+                <input id="fld-pages-admin-hostel-rooms-6" aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Room #, resident...') }}"
@@ -779,8 +779,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
             <div class="grid grid-cols-2 gap-3">
                 <!-- Building -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Building') }} *</label>
-                    <select
+                    <label for="fld-pages-admin-hostel-rooms-7" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Building') }} *</label>
+                    <select id="fld-pages-admin-hostel-rooms-7" aria-label="R Building Id" name="rBuildingId"
                         wire:model.live="rBuildingId"
                         class="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                         required
@@ -795,8 +795,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
 
                 <!-- Floor -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Floor') }} *</label>
-                    <select
+                    <label for="fld-pages-admin-hostel-rooms-8" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Floor') }} *</label>
+                    <select id="fld-pages-admin-hostel-rooms-8" aria-label="R Floor Id" name="rFloorId"
                         wire:model="rFloorId"
                         class="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                         required
@@ -813,8 +813,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
             <div class="grid grid-cols-2 gap-3">
                 <!-- Room Number -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Room Number') }} *</label>
-                    <input
+                    <label for="fld-pages-admin-hostel-rooms-9" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Room Number') }} *</label>
+                    <input id="fld-pages-admin-hostel-rooms-9" aria-label="R Room Number" name="rRoomNumber"
                         type="text"
                         wire:model="rRoomNumber"
                         placeholder="{{ __('e.g. G-101, M-204') }}"
@@ -826,8 +826,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
 
                 <!-- Room Type -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Room Type') }} *</label>
-                    <select
+                    <label for="fld-pages-admin-hostel-rooms-10" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Room Type') }} *</label>
+                    <select id="fld-pages-admin-hostel-rooms-10" aria-label="R Room Type" name="rRoomType"
                         wire:model.live="rRoomType"
                         class="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                     >
@@ -840,10 +840,10 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
             <div class="grid grid-cols-2 gap-3">
                 <!-- Capacity / Beds -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">
+                    <label for="fld-pages-admin-hostel-rooms-11" class="block text-xs font-semibold text-foreground uppercase mb-1">
                         {{ __('Bed Capacity') }} *
                     </label>
-                    <input
+                    <input id="fld-pages-admin-hostel-rooms-11" aria-label="R Capacity" name="rCapacity"
                         type="number"
                         wire:model="rCapacity"
                         min="1"
@@ -859,8 +859,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
 
                 <!-- Gender Allowance -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Gender Allocation Wing') }} *</label>
-                    <select
+                    <label for="fld-pages-admin-hostel-rooms-12" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Gender Allocation Wing') }} *</label>
+                    <select id="fld-pages-admin-hostel-rooms-12" aria-label="R Gender Allowed" name="rGenderAllowed"
                         wire:model="rGenderAllowed"
                         class="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                     >
@@ -873,8 +873,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
 
             <!-- Status -->
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Room Status') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-rooms-13" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Room Status') }}</label>
+                <select id="fld-pages-admin-hostel-rooms-13" aria-label="R Status" name="rStatus"
                     wire:model="rStatus"
                     class="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >
@@ -887,11 +887,11 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
 
             <!-- Amenities Checklist -->
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1.5">{{ __('Room Amenities & Features') }}</label>
+                <span class="block text-xs font-semibold text-foreground uppercase mb-1.5">{{ __('Room Amenities & Features') }}</span>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     @foreach (['attached_washroom' => 'Attached Washroom', 'ac' => 'Air Conditioned (AC)', 'study_table' => 'Study Desks', 'balcony' => 'Balcony', 'wifi' => 'Wi-Fi Enabled', 'geyser' => 'Water Geyser'] as $k => $label)
                         <label class="flex items-center gap-2 p-2 rounded-lg border border-border bg-background text-xs cursor-pointer">
-                            <input type="checkbox" value="{{ $k }}" wire:model="rAmenities" class="rounded text-primary focus:ring-primary" />
+                            <input name="rAmenities" type="checkbox" value="{{ $k }}" wire:model="rAmenities" class="rounded text-primary focus:ring-primary" />
                             <span>{{ $label }}</span>
                         </label>
                     @endforeach
@@ -899,8 +899,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Room Notes / Special Specs (Optional)') }}</label>
-                <textarea
+                <label for="fld-pages-admin-hostel-rooms-14" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Room Notes / Special Specs (Optional)') }}</label>
+                <textarea id="fld-pages-admin-hostel-rooms-14" aria-label="R Notes" name="rNotes"
                     wire:model="rNotes"
                     rows="2"
                     placeholder="{{ __('e.g. Corner room, extra ventilation, faculty preference...') }}"
@@ -945,7 +945,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
 
                 <!-- Add Bed Input -->
                 <div class="flex items-center gap-2">
-                    <input
+                    <input aria-label="New Bed Number" name="newBedNumber"
                         type="text"
                         wire:model="newBedNumber"
                         placeholder="{{ __('New bed label (e.g. Bed C, Bed 3)') }}"
@@ -1090,8 +1090,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Rooms & Beds')] class extends Compo
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Select Spreadsheet File (.csv, .xlsx)') }} *</label>
-                <input
+                <label for="fld-pages-admin-hostel-rooms-15" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Select Spreadsheet File (.csv, .xlsx)') }} *</label>
+                <input id="fld-pages-admin-hostel-rooms-15" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".csv,.xlsx,.xls,text/csv"

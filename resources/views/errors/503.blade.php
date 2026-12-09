@@ -25,7 +25,7 @@
                 <details class="text-left text-xs text-muted-foreground pt-2">
                     <summary class="cursor-pointer font-medium hover:text-foreground">{{ __('Have a Bypass Secret Key?') }}</summary>
                     <form method="GET" action="{{ url()->current() }}" class="mt-3 flex gap-2">
-                        <input
+                        <input aria-label="Secret"
                             type="text"
                             name="secret"
                             placeholder="{{ __('Enter secret key') }}"

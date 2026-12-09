@@ -489,6 +489,9 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
 
     public function saveSession(): void
     {
+        $requiredPerm = $this->editingSessionId ? 'mock_interviews.edit' : 'mock_interviews.create';
+        abort_unless(auth()->user()?->can($requiredPerm), 403);
+
         $this->validate([
             'sessionForm.title' => 'required|string|max:255',
             'sessionForm.session_number' => 'required|integer|min:1',
@@ -506,12 +509,22 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                 if ($this->editingSessionId) {
                     $session = MockInterviewSession::findOrFail($this->editingSessionId);
                     $session->update($this->sessionForm);
+                    AuditLogService::log(
+                        event: 'mock_interview_session_updated',
+                        description: "Updated Mock Interview Session {$session->session_code}: {$session->title}",
+                        auditable: $session
+                    );
                     Toast::dispatch($this, 'success', __('Mock Interview Session updated successfully.'));
                 } else {
                     $code = MockInterviewSession::generateNextSessionCode($this->sessionForm['academic_year']);
                     $session = MockInterviewSession::create(array_merge($this->sessionForm, [
                         'session_code' => $code,
                     ]));
+                    AuditLogService::log(
+                        event: 'mock_interview_session_created',
+                        description: "Created Mock Interview Session {$session->session_code}: {$session->title}",
+                        auditable: $session
+                    );
                     Toast::dispatch($this, 'success', __('Mock Interview Session created successfully.'));
                     $this->selectedSessionId = $session->id;
                 }
@@ -2431,6 +2444,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
 
     public function executeDelete(): void
     {
+        abort_unless(auth()->user()?->can('mock_interviews.delete'), 403);
+
         if (! $this->deleteActionType || ! $this->deleteTargetId) {
             return;
         }
@@ -2439,6 +2454,11 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
             DB::transaction(function () {
                 if ($this->deleteActionType === 'session') {
                     $session = MockInterviewSession::findOrFail($this->deleteTargetId);
+                    AuditLogService::log(
+                        event: 'mock_interview_session_deleted',
+                        description: "Soft-deleted Mock Interview Session {$session->session_code}: {$session->title}",
+                        auditable: $session
+                    );
                     $session->delete();
                     Toast::dispatch($this, 'success', __('Mock Interview Session soft-deleted.'));
                     if ($this->selectedSessionId === $session->id) {
@@ -2447,14 +2467,29 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                     }
                 } elseif ($this->deleteActionType === 'session_member') {
                     $sm = MockInterviewSessionMember::findOrFail($this->deleteTargetId);
+                    AuditLogService::log(
+                        event: 'mock_interview_session_member_removed',
+                        description: "Removed board member #{$sm->interview_board_member_id} from session #{$sm->mock_interview_session_id}",
+                        auditable: $sm
+                    );
                     $sm->delete();
                     Toast::dispatch($this, 'success', __('Board member removed from session.'));
                 } elseif ($this->deleteActionType === 'candidate') {
                     $candidate = MockInterviewCandidate::findOrFail($this->deleteTargetId);
+                    AuditLogService::log(
+                        event: 'mock_interview_candidate_removed',
+                        description: "Removed candidate #{$candidate->id} from session #{$candidate->mock_interview_session_id}",
+                        auditable: $candidate
+                    );
                     $candidate->delete();
                     Toast::dispatch($this, 'success', __('Candidate student removed from session.'));
                 } elseif ($this->deleteActionType === 'pool_member') {
                     $member = InterviewBoardMember::findOrFail($this->deleteTargetId);
+                    AuditLogService::log(
+                        event: 'mock_interview_board_member_deleted',
+                        description: "Soft-deleted Board Panelist Profile: {$member->name}",
+                        auditable: $member
+                    );
                     $member->delete();
                     Toast::dispatch($this, 'success', __('Panelist removed from pool directory.'));
                 }
@@ -2621,7 +2656,7 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                 <div class="flex flex-1 flex-wrap items-center gap-2">
                     <div class="relative w-full md:w-64">
                         <x-icon name="search" class="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground"/>
-                        <input
+                        <input aria-label="Search" name="search"
                             type="text"
                             wire:model.live.debounce.300ms="search"
                             placeholder="{{ __('Search session, venue, panel...') }}"
@@ -2629,7 +2664,7 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                         />
                     </div>
 
-                    <select wire:model.live="statusFilter" class="h-9 rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="h-9 rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="">{{ __('All Statuses') }}</option>
                         <option value="scheduled">{{ __('Scheduled') }}</option>
                         <option value="in_progress">{{ __('In Progress') }}</option>
@@ -2638,20 +2673,20 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                         <option value="cancelled">{{ __('Cancelled') }}</option>
                     </select>
 
-                    <select wire:model.live="yearFilter" class="h-9 rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <select aria-label="Year Filter" name="yearFilter" wire:model.live="yearFilter" class="h-9 rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="">{{ __('All Years') }}</option>
                         <option value="2026">2026</option>
                         <option value="2025">2025</option>
                         <option value="2024">2024</option>
                     </select>
 
-                    <input
+                    <input aria-label="From Date" name="dateFrom"
                         type="date"
                         wire:model.live="dateFrom"
                         placeholder="From Date"
                         class="h-9 rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none"
                     />
-                    <input
+                    <input aria-label="To Date" name="dateTo"
                         type="date"
                         wire:model.live="dateTo"
                         placeholder="To Date"
@@ -2661,7 +2696,7 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
 
                 <div class="flex items-center gap-2">
                     <span class="text-xs text-muted-foreground">{{ __('Per page:') }}</span>
-                    <select wire:model.live="perPage" class="h-9 rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
+                    <select aria-label="Per Page" name="perPage" wire:model.live="perPage" class="h-9 rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
                         <option value="10">10</option>
                         <option value="15">15</option>
                         <option value="25">25</option>
@@ -3424,7 +3459,7 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                 <div class="flex flex-1 items-center gap-2">
                     <div class="relative w-full md:w-72">
                         <x-icon name="search" class="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground"/>
-                        <input
+                        <input aria-label="Search" name="search"
                             type="text"
                             wire:model.live.debounce.300ms="search"
                             placeholder="{{ __('Search by name, organization, designation...') }}"
@@ -3545,7 +3580,7 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                 <div class="flex flex-1 items-center gap-2">
                     <div class="relative w-full md:w-72">
                         <x-icon name="search" class="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground"/>
-                        <input
+                        <input aria-label="Search" name="search"
                             type="text"
                             wire:model.live.debounce.300ms="search"
                             placeholder="{{ __('Search candidate, roll, session...') }}"
@@ -3553,7 +3588,7 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                         />
                     </div>
 
-                    <select wire:model.live="statusFilter" class="h-9 rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="h-9 rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="">{{ __('All Recording Statuses') }}</option>
                         <option value="available">{{ __('Available') }}</option>
                         <option value="processing">{{ __('Processing') }}</option>
@@ -3670,54 +3705,54 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
         <form wire:submit="saveSession" class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div class="col-span-full">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Session Title') }} *</label>
-                    <input type="text" wire:model="sessionForm.title" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-1" class="text-xs font-semibold text-foreground">{{ __('Session Title') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-1" aria-label="Title" name="sessionForm.title" type="text" wire:model="sessionForm.title" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                     @error('sessionForm.title') <span class="text-destructive text-[11px]">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Session Number') }} *</label>
-                    <input type="number" wire:model="sessionForm.session_number" min="1" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-2" class="text-xs font-semibold text-foreground">{{ __('Session Number') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-2" aria-label="Session Number" name="sessionForm.session_number" type="number" wire:model="sessionForm.session_number" min="1" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Academic Cycle / Year') }} *</label>
-                    <input type="text" wire:model="sessionForm.academic_year" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-3" class="text-xs font-semibold text-foreground">{{ __('Academic Cycle / Year') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-3" aria-label="Academic Year" name="sessionForm.academic_year" type="text" wire:model="sessionForm.academic_year" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Session Date') }} *</label>
-                    <input type="date" wire:model="sessionForm.session_date" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-4" class="text-xs font-semibold text-foreground">{{ __('Session Date') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-4" aria-label="Session Date" name="sessionForm.session_date" type="date" wire:model="sessionForm.session_date" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Reporting Time') }}</label>
-                    <input type="time" wire:model="sessionForm.reporting_time" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-5" class="text-xs font-semibold text-foreground">{{ __('Reporting Time') }}</label>
+                    <input id="fld-pages-admin-mock-interviews-5" aria-label="Reporting Time" name="sessionForm.reporting_time" type="time" wire:model="sessionForm.reporting_time" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Board Start Time') }} *</label>
-                    <input type="time" wire:model="sessionForm.start_time" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-6" class="text-xs font-semibold text-foreground">{{ __('Board Start Time') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-6" aria-label="Start Time" name="sessionForm.start_time" type="time" wire:model="sessionForm.start_time" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Board End Time') }} *</label>
-                    <input type="time" wire:model="sessionForm.end_time" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-7" class="text-xs font-semibold text-foreground">{{ __('Board End Time') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-7" aria-label="End Time" name="sessionForm.end_time" type="time" wire:model="sessionForm.end_time" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div class="col-span-full">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Offline Venue Address (Where Board Sits)') }} *</label>
-                    <textarea wire:model="sessionForm.venue_address" rows="2" required class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none"></textarea>
+                    <label for="fld-pages-admin-mock-interviews-8" class="text-xs font-semibold text-foreground">{{ __('Offline Venue Address (Where Board Sits)') }} *</label>
+                    <textarea id="fld-pages-admin-mock-interviews-8" aria-label="Venue Address" name="sessionForm.venue_address" wire:model="sessionForm.venue_address" rows="2" required class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none"></textarea>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Room Number / Chamber') }}</label>
-                    <input type="text" wire:model="sessionForm.room_number" placeholder="e.g. Board Room A" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-9" class="text-xs font-semibold text-foreground">{{ __('Room Number / Chamber') }}</label>
+                    <input id="fld-pages-admin-mock-interviews-9" aria-label="e.g. Board Room A" name="sessionForm.room_number" type="text" wire:model="sessionForm.room_number" placeholder="e.g. Board Room A" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Status') }} *</label>
-                    <select wire:model="sessionForm.status" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-10" class="text-xs font-semibold text-foreground">{{ __('Status') }} *</label>
+                    <select id="fld-pages-admin-mock-interviews-10" aria-label="Status" name="sessionForm.status" wire:model="sessionForm.status" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="scheduled">{{ __('Scheduled') }}</option>
                         <option value="in_progress">{{ __('In Progress') }}</option>
                         <option value="completed">{{ __('Completed') }}</option>
@@ -3727,24 +3762,24 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Default Slot Duration (Minutes)') }} *</label>
-                    <input type="number" wire:model="sessionForm.default_interview_duration" min="10" max="120" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-11" class="text-xs font-semibold text-foreground">{{ __('Default Slot Duration (Minutes)') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-11" aria-label="Default Interview Duration" name="sessionForm.default_interview_duration" type="number" wire:model="sessionForm.default_interview_duration" min="10" max="120" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                     <span class="text-[10px] text-muted-foreground">{{ __('Standard UPSC mock slot is 25 to 30 mins.') }}</span>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Buffer / Transition Break (Minutes)') }}</label>
-                    <input type="number" wire:model="sessionForm.default_buffer_duration" min="0" max="60" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-12" class="text-xs font-semibold text-foreground">{{ __('Buffer / Transition Break (Minutes)') }}</label>
+                    <input id="fld-pages-admin-mock-interviews-12" aria-label="Default Buffer Duration" name="sessionForm.default_buffer_duration" type="number" wire:model="sessionForm.default_buffer_duration" min="0" max="60" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div class="col-span-full">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Session Instructions') }}</label>
-                    <textarea wire:model="sessionForm.instructions" rows="2" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none" placeholder="{{ __('Guidelines for candidates and board panelists...') }}"></textarea>
+                    <label for="fld-pages-admin-mock-interviews-13" class="text-xs font-semibold text-foreground">{{ __('Session Instructions') }}</label>
+                    <textarea id="fld-pages-admin-mock-interviews-13" aria-label="Instructions" name="sessionForm.instructions" wire:model="sessionForm.instructions" rows="2" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none" placeholder="{{ __('Guidelines for candidates and board panelists...') }}"></textarea>
                 </div>
 
                 <div class="col-span-full">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Internal Administrative Remarks') }}</label>
-                    <textarea wire:model="sessionForm.remarks" rows="1" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none"></textarea>
+                    <label for="fld-pages-admin-mock-interviews-14" class="text-xs font-semibold text-foreground">{{ __('Internal Administrative Remarks') }}</label>
+                    <textarea id="fld-pages-admin-mock-interviews-14" aria-label="Remarks" name="sessionForm.remarks" wire:model="sessionForm.remarks" rows="1" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none"></textarea>
                 </div>
 
                 <div class="col-span-full border-t border-border pt-3">
@@ -3788,36 +3823,36 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                             <!-- Chairperson Template -->
                             <div x-show="templateTab === 'chair'" class="space-y-1.5">
                                 <div class="flex items-center justify-between">
-                                    <label class="text-xs font-semibold text-foreground">{{ __('Chairperson Invitation Template') }}</label>
+                                    <label for="fld-pages-admin-mock-interviews-15" class="text-xs font-semibold text-foreground">{{ __('Chairperson Invitation Template') }}</label>
                                     <button type="button" wire:click="loadDefaultTemplateForSession('chairman')" class="text-[11px] text-primary hover:underline cursor-pointer">
                                         {{ __('Load Default') }}
                                     </button>
                                 </div>
-                                <textarea wire:model="sessionForm.chairman_invitation_template" rows="5" class="w-full font-mono text-xs rounded-md border border-input bg-background p-2.5 focus:border-primary focus:outline-none" placeholder="{{ __('Leave blank to use system default...') }}"></textarea>
+                                <textarea id="fld-pages-admin-mock-interviews-15" aria-label="Chairman Invitation Template" name="sessionForm.chairman_invitation_template" wire:model="sessionForm.chairman_invitation_template" rows="5" class="w-full font-mono text-xs rounded-md border border-input bg-background p-2.5 focus:border-primary focus:outline-none" placeholder="{{ __('Leave blank to use system default...') }}"></textarea>
                                 <span class="text-[10px] text-muted-foreground">{{ __('Placeholders: {name}, {session_no}, {session_title}, {session_date}, {start_time}, {end_time}, {reporting_time}, {venue_address}, {room_number}, {candidates_count}, {board_members_list}, {instructions}') }}</span>
                             </div>
 
                             <!-- Member Template -->
                             <div x-show="templateTab === 'member'" class="space-y-1.5">
                                 <div class="flex items-center justify-between">
-                                    <label class="text-xs font-semibold text-foreground">{{ __('Board Panelist Invitation Template') }}</label>
+                                    <label for="fld-pages-admin-mock-interviews-16" class="text-xs font-semibold text-foreground">{{ __('Board Panelist Invitation Template') }}</label>
                                     <button type="button" wire:click="loadDefaultTemplateForSession('member')" class="text-[11px] text-primary hover:underline cursor-pointer">
                                         {{ __('Load Default') }}
                                     </button>
                                 </div>
-                                <textarea wire:model="sessionForm.member_invitation_template" rows="5" class="w-full font-mono text-xs rounded-md border border-input bg-background p-2.5 focus:border-primary focus:outline-none" placeholder="{{ __('Leave blank to use system default...') }}"></textarea>
+                                <textarea id="fld-pages-admin-mock-interviews-16" aria-label="Member Invitation Template" name="sessionForm.member_invitation_template" wire:model="sessionForm.member_invitation_template" rows="5" class="w-full font-mono text-xs rounded-md border border-input bg-background p-2.5 focus:border-primary focus:outline-none" placeholder="{{ __('Leave blank to use system default...') }}"></textarea>
                                 <span class="text-[10px] text-muted-foreground">{{ __('Placeholders: {name}, {chairperson_name}, {session_no}, {session_title}, {session_date}, {start_time}, {end_time}, {reporting_time}, {venue_address}, {room_number}, {candidates_count}, {instructions}') }}</span>
                             </div>
 
                             <!-- Student Template -->
                             <div x-show="templateTab === 'student'" class="space-y-1.5">
                                 <div class="flex items-center justify-between">
-                                    <label class="text-xs font-semibold text-foreground">{{ __('Attending Aspirant Student Invitation Template') }}</label>
+                                    <label for="fld-pages-admin-mock-interviews-17" class="text-xs font-semibold text-foreground">{{ __('Attending Aspirant Student Invitation Template') }}</label>
                                     <button type="button" wire:click="loadDefaultTemplateForSession('student')" class="text-[11px] text-primary hover:underline cursor-pointer">
                                         {{ __('Load Default') }}
                                     </button>
                                 </div>
-                                <textarea wire:model="sessionForm.student_invitation_template" rows="5" class="w-full font-mono text-xs rounded-md border border-input bg-background p-2.5 focus:border-primary focus:outline-none" placeholder="{{ __('Leave blank to use system default...') }}"></textarea>
+                                <textarea id="fld-pages-admin-mock-interviews-17" aria-label="Student Invitation Template" name="sessionForm.student_invitation_template" wire:model="sessionForm.student_invitation_template" rows="5" class="w-full font-mono text-xs rounded-md border border-input bg-background p-2.5 focus:border-primary focus:outline-none" placeholder="{{ __('Leave blank to use system default...') }}"></textarea>
                                 <span class="text-[10px] text-muted-foreground">{{ __('Placeholders: {name}, {session_no}, {session_title}, {session_date}, {attending_mode}, {sequence_number}, {slot_time}, {duration_minutes}, {reporting_time}, {location_or_platform_details}, {chairperson_name}, {candidate_instructions}') }}</span>
                             </div>
                         </div>
@@ -3842,12 +3877,12 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
             @if (! $isQuickCreatingBoardMember)
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label class="text-xs font-semibold text-foreground">{{ __('Select Board Panelist') }} *</label>
+                        <label for="fld-pages-admin-mock-interviews-18" class="text-xs font-semibold text-foreground">{{ __('Select Board Panelist') }} *</label>
                         <button type="button" wire:click="$set('isQuickCreatingBoardMember', true)" class="text-[11px] text-primary hover:underline font-semibold cursor-pointer">
                             + {{ __('Create New Panelist') }}
                         </button>
                     </div>
-                    <select wire:model="sessionMemberForm.interview_board_member_id" required class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <select id="fld-pages-admin-mock-interviews-18" aria-label="Interview Board Member Id" name="sessionMemberForm.interview_board_member_id" wire:model="sessionMemberForm.interview_board_member_id" required class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="">{{ __('-- Select Panelist from Pool --') }}</option>
                         @foreach ($this->activeBoardMembers as $bm)
                             <option value="{{ $bm->id }}">{{ $bm->name }} ({{ $bm->designation ?: 'Expert' }})</option>
@@ -3864,19 +3899,19 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div class="col-span-full">
-                            <input type="text" wire:model="quickBoardMemberForm.name" placeholder="Full Name *" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
+                            <input aria-label="Full Name *" name="quickBoardMemberForm.name" type="text" wire:model="quickBoardMemberForm.name" placeholder="Full Name *" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
                         </div>
                         <div>
-                            <input type="text" wire:model="quickBoardMemberForm.designation" placeholder="Designation (e.g. Ex-IAS)" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
+                            <input aria-label="Designation (e.g. Ex-IAS)" name="quickBoardMemberForm.designation" type="text" wire:model="quickBoardMemberForm.designation" placeholder="Designation (e.g. Ex-IAS)" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
                         </div>
                         <div>
-                            <input type="text" wire:model="quickBoardMemberForm.organization" placeholder="Organization" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
+                            <input aria-label="Organization" name="quickBoardMemberForm.organization" type="text" wire:model="quickBoardMemberForm.organization" placeholder="Organization" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
                         </div>
                         <div>
-                            <input type="email" wire:model="quickBoardMemberForm.email" placeholder="Email" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
+                            <input aria-label="Email" name="quickBoardMemberForm.email" type="email" wire:model="quickBoardMemberForm.email" placeholder="Email" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
                         </div>
                         <div>
-                            <input type="text" wire:model="quickBoardMemberForm.phone" placeholder="Phone" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
+                            <input aria-label="Phone" name="quickBoardMemberForm.phone" type="text" wire:model="quickBoardMemberForm.phone" placeholder="Phone" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
                         </div>
                     </div>
                     <x-ui.button type="button" size="sm" wire:click="quickCreateBoardMember" class="w-full text-xs h-7">
@@ -3887,21 +3922,21 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Board Role') }} *</label>
-                    <select wire:model="sessionMemberForm.role" required class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-19" class="text-xs font-semibold text-foreground">{{ __('Board Role') }} *</label>
+                    <select id="fld-pages-admin-mock-interviews-19" aria-label="Role" name="sessionMemberForm.role" wire:model="sessionMemberForm.role" required class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="chairperson">{{ __('♔ Board Chairperson') }}</option>
                         <option value="member">{{ __('Board Member') }}</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Order Index') }} *</label>
-                    <input type="number" wire:model="sessionMemberForm.order_index" min="1" max="10" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-20" class="text-xs font-semibold text-foreground">{{ __('Order Index') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-20" aria-label="Order Index" name="sessionMemberForm.order_index" type="number" wire:model="sessionMemberForm.order_index" min="1" max="10" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Attendance Status') }}</label>
-                    <select wire:model="sessionMemberForm.attendance_status" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-21" class="text-xs font-semibold text-foreground">{{ __('Attendance Status') }}</label>
+                    <select id="fld-pages-admin-mock-interviews-21" aria-label="Attendance Status" name="sessionMemberForm.attendance_status" wire:model="sessionMemberForm.attendance_status" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="confirmed">{{ __('Confirmed') }}</option>
                         <option value="invited">{{ __('Invited') }}</option>
                         <option value="attended">{{ __('Attended') }}</option>
@@ -3910,8 +3945,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Remarks') }}</label>
-                    <input type="text" wire:model="sessionMemberForm.remarks" placeholder="Optional notes" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-22" class="text-xs font-semibold text-foreground">{{ __('Remarks') }}</label>
+                    <input id="fld-pages-admin-mock-interviews-22" aria-label="Optional notes" name="sessionMemberForm.remarks" type="text" wire:model="sessionMemberForm.remarks" placeholder="Optional notes" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
             </div>
 
@@ -3932,8 +3967,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <!-- Academic Cohort Filters for quick student selection -->
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Filter Batch (Optional)') }}</label>
-                    <select wire:model.live="candidateForm.batch_id" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-23" class="text-xs font-semibold text-foreground">{{ __('Filter Batch (Optional)') }}</label>
+                    <select id="fld-pages-admin-mock-interviews-23" aria-label="Batch Id" name="candidateForm.batch_id" wire:model.live="candidateForm.batch_id" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="">{{ __('All Batches') }}</option>
                         @foreach ($this->batchesList as $b)
                             <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -3942,8 +3977,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Filter Course (Optional)') }}</label>
-                    <select wire:model.live="candidateForm.course_id" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-24" class="text-xs font-semibold text-foreground">{{ __('Filter Course (Optional)') }}</label>
+                    <select id="fld-pages-admin-mock-interviews-24" aria-label="Course Id" name="candidateForm.course_id" wire:model.live="candidateForm.course_id" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="">{{ __('All Courses') }}</option>
                         @foreach ($this->coursesList as $c)
                             <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -3952,8 +3987,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                 </div>
 
                 <div class="col-span-full">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Select Enrolled Student') }} *</label>
-                    <select wire:model="candidateForm.user_id" required class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-25" class="text-xs font-semibold text-foreground">{{ __('Select Enrolled Student') }} *</label>
+                    <select id="fld-pages-admin-mock-interviews-25" aria-label="User Id" name="candidateForm.user_id" wire:model="candidateForm.user_id" required class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="">{{ __('-- Select Student Candidate --') }}</option>
                         @foreach ($this->availableStudents as $s)
                             <option value="{{ $s->id }}">{{ $s->name }} ({{ $s->student_id ?: $s->email }})</option>
@@ -3963,13 +3998,13 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
 
                 <!-- Sequence & Mode -->
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Sequence / Order of Appearance') }} *</label>
-                    <input type="number" wire:model="candidateForm.sequence_number" min="1" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-26" class="text-xs font-semibold text-foreground">{{ __('Sequence / Order of Appearance') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-26" aria-label="Sequence Number" name="candidateForm.sequence_number" type="number" wire:model="candidateForm.sequence_number" min="1" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Attending Mode') }} *</label>
-                    <select wire:model.live="candidateForm.attending_mode" required class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-27" class="text-xs font-semibold text-foreground">{{ __('Attending Mode') }} *</label>
+                    <select id="fld-pages-admin-mock-interviews-27" aria-label="Attending Mode" name="candidateForm.attending_mode" wire:model.live="candidateForm.attending_mode" required class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="offline">{{ __('Offline / In-Person (at Location)') }}</option>
                         <option value="online">{{ __('Online (Remote Video Conference)') }}</option>
                     </select>
@@ -3977,23 +4012,23 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
 
                 <!-- Timings -->
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Scheduled Start Time') }} *</label>
-                    <input type="time" wire:model.live="candidateForm.scheduled_start_time" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-28" class="text-xs font-semibold text-foreground">{{ __('Scheduled Start Time') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-28" aria-label="Scheduled Start Time" name="candidateForm.scheduled_start_time" type="time" wire:model.live="candidateForm.scheduled_start_time" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Duration (Minutes)') }} *</label>
-                    <input type="number" wire:model.live="candidateForm.duration_minutes" min="10" max="120" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-29" class="text-xs font-semibold text-foreground">{{ __('Duration (Minutes)') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-29" aria-label="Duration Minutes" name="candidateForm.duration_minutes" type="number" wire:model.live="candidateForm.duration_minutes" min="10" max="120" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Scheduled End Time') }} *</label>
-                    <input type="time" wire:model="candidateForm.scheduled_end_time" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-30" class="text-xs font-semibold text-foreground">{{ __('Scheduled End Time') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-30" aria-label="Scheduled End Time" name="candidateForm.scheduled_end_time" type="time" wire:model="candidateForm.scheduled_end_time" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Status') }}</label>
-                    <select wire:model="candidateForm.status" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-31" class="text-xs font-semibold text-foreground">{{ __('Status') }}</label>
+                    <select id="fld-pages-admin-mock-interviews-31" aria-label="Status" name="candidateForm.status" wire:model="candidateForm.status" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="scheduled">{{ __('Scheduled') }}</option>
                         <option value="reported">{{ __('Reported') }}</option>
                         <option value="interviewing">{{ __('Interviewing') }}</option>
@@ -4012,8 +4047,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
-                                <label class="text-xs font-semibold text-foreground">{{ __('Platform') }} *</label>
-                                <select wire:model.live="candidateForm.platform" class="h-8 w-full rounded border border-input bg-background px-2 text-xs">
+                                <label for="fld-pages-admin-mock-interviews-32" class="text-xs font-semibold text-foreground">{{ __('Platform') }} *</label>
+                                <select id="fld-pages-admin-mock-interviews-32" aria-label="Platform" name="candidateForm.platform" wire:model.live="candidateForm.platform" class="h-8 w-full rounded border border-input bg-background px-2 text-xs">
                                     <option value="Zoom">Zoom Meetings</option>
                                     <option value="Google Meet">Google Meet</option>
                                     <option value="Microsoft Teams">Microsoft Teams</option>
@@ -4023,34 +4058,34 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                             </div>
                             @if ($candidateForm['platform'] === 'Others')
                                 <div>
-                                    <label class="text-xs font-semibold text-foreground">{{ __('Specify Platform Name') }}</label>
-                                    <input type="text" wire:model="candidateForm.platform_other" placeholder="e.g. Jitsi, WebRTC" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
+                                    <label for="fld-pages-admin-mock-interviews-33" class="text-xs font-semibold text-foreground">{{ __('Specify Platform Name') }}</label>
+                                    <input id="fld-pages-admin-mock-interviews-33" aria-label="e.g. Jitsi, WebRTC" name="candidateForm.platform_other" type="text" wire:model="candidateForm.platform_other" placeholder="e.g. Jitsi, WebRTC" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
                                 </div>
                             @endif
                             <div class="col-span-full">
-                                <label class="text-xs font-semibold text-foreground">{{ __('Meeting URL Link') }} *</label>
-                                <input type="url" wire:model="candidateForm.meeting_link" placeholder="https://zoom.us/j/... or https://meet.google.com/..." class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
+                                <label for="fld-pages-admin-mock-interviews-34" class="text-xs font-semibold text-foreground">{{ __('Meeting URL Link') }} *</label>
+                                <input id="fld-pages-admin-mock-interviews-34" aria-label="https://zoom.us/j/... or https://meet.google.com/..." name="candidateForm.meeting_link" type="url" wire:model="candidateForm.meeting_link" placeholder="https://zoom.us/j/... or https://meet.google.com/..." class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
                             </div>
                             <div>
-                                <label class="text-xs font-semibold text-foreground">{{ __('Meeting ID') }}</label>
-                                <input type="text" wire:model="candidateForm.meeting_id" placeholder="Optional" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
+                                <label for="fld-pages-admin-mock-interviews-35" class="text-xs font-semibold text-foreground">{{ __('Meeting ID') }}</label>
+                                <input id="fld-pages-admin-mock-interviews-35" aria-label="Optional" name="candidateForm.meeting_id" type="text" wire:model="candidateForm.meeting_id" placeholder="Optional" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
                             </div>
                             <div>
-                                <label class="text-xs font-semibold text-foreground">{{ __('Passcode / Password') }}</label>
-                                <input type="text" wire:model="candidateForm.meeting_password" placeholder="Optional" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
+                                <label for="fld-pages-admin-mock-interviews-36" class="text-xs font-semibold text-foreground">{{ __('Passcode / Password') }}</label>
+                                <input id="fld-pages-admin-mock-interviews-36" aria-label="Optional" name="candidateForm.meeting_password" type="text" wire:model="candidateForm.meeting_password" placeholder="Optional" class="h-8 w-full rounded border border-input bg-background px-2 text-xs"/>
                             </div>
                         </div>
                     </div>
                 @else
                     <div>
-                        <label class="text-xs font-semibold text-foreground">{{ __('Offline Room / Chamber') }}</label>
-                        <input type="text" wire:model="candidateForm.room_number" placeholder="Defaults to session room" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                        <label for="fld-pages-admin-mock-interviews-37" class="text-xs font-semibold text-foreground">{{ __('Offline Room / Chamber') }}</label>
+                        <input id="fld-pages-admin-mock-interviews-37" aria-label="Defaults to session room" name="candidateForm.room_number" type="text" wire:model="candidateForm.room_number" placeholder="Defaults to session room" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                     </div>
                 @endif
 
                 <div class="col-span-full">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Special Instructions for this Aspirant') }}</label>
-                    <textarea wire:model="candidateForm.candidate_instructions" rows="2" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none" placeholder="{{ __('e.g. Prepare Optional Subject Geography case studies, bring updated DAF...') }}"></textarea>
+                    <label for="fld-pages-admin-mock-interviews-38" class="text-xs font-semibold text-foreground">{{ __('Special Instructions for this Aspirant') }}</label>
+                    <textarea id="fld-pages-admin-mock-interviews-38" aria-label="Candidate Instructions" name="candidateForm.candidate_instructions" wire:model="candidateForm.candidate_instructions" rows="2" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none" placeholder="{{ __('e.g. Prepare Optional Subject Geography case studies, bring updated DAF...') }}"></textarea>
                 </div>
             </div>
 
@@ -4070,19 +4105,19 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
         <form wire:submit="executeAutoSlots" class="space-y-4">
             <div class="space-y-3">
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('First Interview Start Time') }} *</label>
-                    <input type="time" wire:model="autoSlotsForm.start_time" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-39" class="text-xs font-semibold text-foreground">{{ __('First Interview Start Time') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-39" aria-label="Start Time" name="autoSlotsForm.start_time" type="time" wire:model="autoSlotsForm.start_time" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Slot Duration per Candidate (Minutes)') }} *</label>
-                    <input type="number" wire:model="autoSlotsForm.duration_minutes" min="10" max="120" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-40" class="text-xs font-semibold text-foreground">{{ __('Slot Duration per Candidate (Minutes)') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-40" aria-label="Duration Minutes" name="autoSlotsForm.duration_minutes" type="number" wire:model="autoSlotsForm.duration_minutes" min="10" max="120" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                     <span class="text-[10px] text-muted-foreground">{{ __('Each candidate receives 25 to 30 minutes interview.') }}</span>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Buffer / Transition Between Slots (Minutes)') }} *</label>
-                    <input type="number" wire:model="autoSlotsForm.buffer_minutes" min="0" max="60" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-41" class="text-xs font-semibold text-foreground">{{ __('Buffer / Transition Between Slots (Minutes)') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-41" aria-label="Buffer Minutes" name="autoSlotsForm.buffer_minutes" type="number" wire:model="autoSlotsForm.buffer_minutes" min="0" max="60" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
             </div>
 
@@ -4108,8 +4143,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
             <!-- Top Selectors: Target Group & Template/Preview Role -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Recipient Target Group') }} *</label>
-                    <select wire:model.live="inviteTarget" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-42" class="text-xs font-semibold text-foreground">{{ __('Recipient Target Group') }} *</label>
+                    <select id="fld-pages-admin-mock-interviews-42" aria-label="Invite Target" name="inviteTarget" wire:model.live="inviteTarget" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="all">{{ __('All (Board Members & Candidates)') }}</option>
                         <option value="board_members">{{ __('All Board Members (Chair + Members)') }}</option>
                         <option value="candidates">{{ __('All Attending Aspirants') }}</option>
@@ -4117,8 +4152,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Template & Preview Role') }} *</label>
-                    <select wire:model.live="previewRecipientType" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-43" class="text-xs font-semibold text-foreground">{{ __('Template & Preview Role') }} *</label>
+                    <select id="fld-pages-admin-mock-interviews-43" aria-label="Preview Recipient Type" name="previewRecipientType" wire:model.live="previewRecipientType" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="chairman">{{ __('♔ Chairman of the Board (Custom Role)') }}</option>
                         <option value="board_member">{{ __('👥 Board Panelist Member') }}</option>
                         <option value="student">{{ __('🎓 Attending Aspirant Student') }}</option>
@@ -4206,10 +4241,10 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                 <!-- Edit Template Tab -->
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                        <label class="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                        <span class="text-xs font-semibold text-foreground flex items-center gap-1.5">
                             <x-icon name="file-text" class="h-3.5 w-3.5 text-primary"/>
                             <span>{{ __('Invitation Template Content') }} ({{ match ($previewRecipientType) { 'chairman' => __('Chairman'), 'board_member' => __('Board Member'), default => __('Student') } }})</span>
-                        </label>
+                        </span>
                         <div class="flex items-center gap-2">
                             <button
                                 type="button"
@@ -4232,7 +4267,7 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                         </div>
                     </div>
 
-                    <textarea
+                    <textarea aria-label="Active Template Text" name="activeTemplateText"
                         wire:model.live.debounce.300ms="activeTemplateText"
                         rows="9"
                         class="w-full font-mono text-xs rounded-md border border-input bg-background p-3 text-foreground focus:border-primary focus:outline-none leading-relaxed"
@@ -4272,26 +4307,26 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
 
             <!-- Delivery Channels -->
             <div>
-                <label class="text-xs font-semibold text-foreground mb-1 block">{{ __('Dispatch Delivery Channels') }} *</label>
+                <span class="text-xs font-semibold text-foreground mb-1 block">{{ __('Dispatch Delivery Channels') }} *</span>
                 <div class="flex flex-wrap gap-4 text-xs">
                     <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="inviteChannels" value="email" class="rounded border-input text-primary"/>
+                        <input name="inviteChannels" type="checkbox" wire:model="inviteChannels" value="email" class="rounded border-input text-primary"/>
                         <span>{{ __('Email Notification') }}</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="inviteChannels" value="whatsapp" class="rounded border-input text-primary"/>
+                        <input name="inviteChannels" type="checkbox" wire:model="inviteChannels" value="whatsapp" class="rounded border-input text-primary"/>
                         <span>{{ __('WhatsApp Message') }}</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="inviteChannels" value="sms" class="rounded border-input text-primary"/>
+                        <input name="inviteChannels" type="checkbox" wire:model="inviteChannels" value="sms" class="rounded border-input text-primary"/>
                         <span>{{ __('SMS Gateway') }}</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="inviteChannels" value="telegram" class="rounded border-input text-primary"/>
+                        <input name="inviteChannels" type="checkbox" wire:model="inviteChannels" value="telegram" class="rounded border-input text-primary"/>
                         <span>{{ __('Telegram Bot') }}</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="inviteChannels" value="in_app" class="rounded border-input text-primary"/>
+                        <input name="inviteChannels" type="checkbox" wire:model="inviteChannels" value="in_app" class="rounded border-input text-primary"/>
                         <span>{{ __('In-App Notification') }}</span>
                     </label>
                 </div>
@@ -4313,8 +4348,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
     <x-ui.modal name="recording-modal" maxWidth="max-w-lg" title="{{ __('Interview Video Recording') }}" description="{{ __('Attach cloud recording URL (Zoom Cloud, Google Drive, YouTube unlisted) or upload video file.') }}">
         <form wire:submit="saveRecording" class="space-y-4">
             <div>
-                <label class="text-xs font-semibold text-foreground">{{ __('Recording Storage Mode') }} *</label>
-                <select wire:model.live="recordingForm.recording_type" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                <label for="fld-pages-admin-mock-interviews-44" class="text-xs font-semibold text-foreground">{{ __('Recording Storage Mode') }} *</label>
+                <select id="fld-pages-admin-mock-interviews-44" aria-label="Recording Type" name="recordingForm.recording_type" wire:model.live="recordingForm.recording_type" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                     <option value="url">{{ __('External Cloud Video URL (Drive, YouTube, Vimeo, Zoom)') }}</option>
                     <option value="upload">{{ __('Direct File Upload (.mp4, .webm, .mkv)') }}</option>
                 </select>
@@ -4322,12 +4357,12 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
 
             @if ($recordingForm['recording_type'] === 'url')
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Video Recording URL') }} *</label>
-                    <input type="url" wire:model="recordingForm.recording_url" placeholder="https://drive.google.com/file/... or https://youtu.be/..." required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-45" class="text-xs font-semibold text-foreground">{{ __('Video Recording URL') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-45" aria-label="https://drive.google.com/file/... or https://youtu.be/..." name="recordingForm.recording_url" type="url" wire:model="recordingForm.recording_url" placeholder="https://drive.google.com/file/... or https://youtu.be/..." required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
             @else
                 <div>
-                    <label class="text-xs font-semibold text-foreground mb-1 block">{{ __('Upload Video File') }}</label>
+                    <span class="text-xs font-semibold text-foreground mb-1 block">{{ __('Upload Video File') }}</span>
                     @if ($existingRecordingFilePath && ! $removeRecordingFile)
                         <div class="mb-2 p-2.5 rounded-md border border-border bg-muted/30 flex items-center justify-between text-xs">
                             <div class="flex items-center gap-2 truncate">
@@ -4349,7 +4384,7 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                             {{ __('Uploaded video file will be removed upon saving.') }}
                         </div>
                     @endif
-                    <input type="file" wire:model="uploadedRecordingFile" accept="video/*" class="h-9 w-full text-xs file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-primary file:text-white file:text-xs cursor-pointer"/>
+                    <input aria-label="Uploaded Recording File" name="uploadedRecordingFile" type="file" wire:model="uploadedRecordingFile" accept="video/*" class="h-9 w-full text-xs file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-primary file:text-white file:text-xs cursor-pointer"/>
                     <div wire:loading wire:target="uploadedRecordingFile" class="text-[11px] text-primary mt-1 font-medium">
                         {{ __('Uploading video file...') }}
                     </div>
@@ -4358,13 +4393,13 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Access Passcode / Key') }}</label>
-                    <input type="text" wire:model="recordingForm.recording_password" placeholder="Optional" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-46" class="text-xs font-semibold text-foreground">{{ __('Access Passcode / Key') }}</label>
+                    <input id="fld-pages-admin-mock-interviews-46" aria-label="Optional" name="recordingForm.recording_password" type="text" wire:model="recordingForm.recording_password" placeholder="Optional" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Status') }} *</label>
-                    <select wire:model="recordingForm.recording_status" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-47" class="text-xs font-semibold text-foreground">{{ __('Status') }} *</label>
+                    <select id="fld-pages-admin-mock-interviews-47" aria-label="Recording Status" name="recordingForm.recording_status" wire:model="recordingForm.recording_status" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="available">{{ __('Available (Ready for student)') }}</option>
                         <option value="processing">{{ __('Processing') }}</option>
                         <option value="not_available">{{ __('Not Available') }}</option>
@@ -4373,8 +4408,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
             </div>
 
             <div>
-                <label class="text-xs font-semibold text-foreground">{{ __('Recording Notes / Timestamps Index') }}</label>
-                <textarea wire:model="recordingForm.recording_notes" rows="2" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none" placeholder="{{ __('e.g. 05:20 DAF questions, 15:40 International Relations questions...') }}"></textarea>
+                <label for="fld-pages-admin-mock-interviews-48" class="text-xs font-semibold text-foreground">{{ __('Recording Notes / Timestamps Index') }}</label>
+                <textarea id="fld-pages-admin-mock-interviews-48" aria-label="Recording Notes" name="recordingForm.recording_notes" wire:model="recordingForm.recording_notes" rows="2" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none" placeholder="{{ __('e.g. 05:20 DAF questions, 15:40 International Relations questions...') }}"></textarea>
             </div>
 
             <div class="flex items-center justify-end gap-2 border-t border-border pt-4">
@@ -4392,34 +4427,34 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
     <x-ui.modal name="dispatch-recording-modal" maxWidth="max-w-md" title="{{ __('Send Recording Download Link') }}" description="{{ __('Notify the student with direct video download/access link via selected communication channels.') }}">
         <form wire:submit="dispatchRecordingToStudent" class="space-y-4">
             <div>
-                <label class="text-xs font-semibold text-foreground mb-1 block">{{ __('Dispatch Via Channels') }} *</label>
+                <span class="text-xs font-semibold text-foreground mb-1 block">{{ __('Dispatch Via Channels') }} *</span>
                 <div class="flex flex-wrap gap-3 text-xs">
                     <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="dispatchRecordingForm.channels" value="email" class="rounded border-input text-primary"/>
+                        <input name="dispatchRecordingForm.channels" type="checkbox" wire:model="dispatchRecordingForm.channels" value="email" class="rounded border-input text-primary"/>
                         <span>{{ __('Email') }}</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="dispatchRecordingForm.channels" value="whatsapp" class="rounded border-input text-primary"/>
+                        <input name="dispatchRecordingForm.channels" type="checkbox" wire:model="dispatchRecordingForm.channels" value="whatsapp" class="rounded border-input text-primary"/>
                         <span>{{ __('WhatsApp') }}</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="dispatchRecordingForm.channels" value="sms" class="rounded border-input text-primary"/>
+                        <input name="dispatchRecordingForm.channels" type="checkbox" wire:model="dispatchRecordingForm.channels" value="sms" class="rounded border-input text-primary"/>
                         <span>{{ __('SMS') }}</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="dispatchRecordingForm.channels" value="telegram" class="rounded border-input text-primary"/>
+                        <input name="dispatchRecordingForm.channels" type="checkbox" wire:model="dispatchRecordingForm.channels" value="telegram" class="rounded border-input text-primary"/>
                         <span>{{ __('Telegram') }}</span>
                     </label>
                     <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" wire:model="dispatchRecordingForm.channels" value="in_app" class="rounded border-input text-primary"/>
+                        <input name="dispatchRecordingForm.channels" type="checkbox" wire:model="dispatchRecordingForm.channels" value="in_app" class="rounded border-input text-primary"/>
                         <span>{{ __('In-App') }}</span>
                     </label>
                 </div>
             </div>
 
             <div>
-                <label class="text-xs font-semibold text-foreground">{{ __('Custom Note / Message to Student') }}</label>
-                <textarea wire:model="dispatchRecordingForm.notes" rows="2" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none" placeholder="{{ __('Optional encouragement or feedback notes...') }}"></textarea>
+                <label for="fld-pages-admin-mock-interviews-49" class="text-xs font-semibold text-foreground">{{ __('Custom Note / Message to Student') }}</label>
+                <textarea id="fld-pages-admin-mock-interviews-49" aria-label="Notes" name="dispatchRecordingForm.notes" wire:model="dispatchRecordingForm.notes" rows="2" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none" placeholder="{{ __('Optional encouragement or feedback notes...') }}"></textarea>
             </div>
 
             <div class="flex items-center justify-end gap-2 border-t border-border pt-4">
@@ -4438,13 +4473,13 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
     <x-ui.modal name="evaluation-modal" maxWidth="max-w-md" title="{{ __('UPSC Personality Test Evaluation') }}" description="{{ __('Record interview marks out of 275 and board feedback recommendations.') }}">
         <form wire:submit="saveEvaluation" class="space-y-4">
             <div>
-                <label class="text-xs font-semibold text-foreground">{{ __('Interview Score (Out of 275 Marks)') }}</label>
-                <input type="number" step="0.5" wire:model="evaluationForm.interview_score" min="0" max="275" placeholder="e.g. 210.5" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                <label for="fld-pages-admin-mock-interviews-50" class="text-xs font-semibold text-foreground">{{ __('Interview Score (Out of 275 Marks)') }}</label>
+                <input id="fld-pages-admin-mock-interviews-50" aria-label="e.g. 210.5" name="evaluationForm.interview_score" type="number" step="0.5" wire:model="evaluationForm.interview_score" min="0" max="275" placeholder="e.g. 210.5" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
             </div>
 
             <div>
-                <label class="text-xs font-semibold text-foreground">{{ __('Candidate Status') }} *</label>
-                <select wire:model="evaluationForm.status" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                <label for="fld-pages-admin-mock-interviews-51" class="text-xs font-semibold text-foreground">{{ __('Candidate Status') }} *</label>
+                <select id="fld-pages-admin-mock-interviews-51" aria-label="Status" name="evaluationForm.status" wire:model="evaluationForm.status" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                     <option value="completed">{{ __('Completed') }}</option>
                     <option value="interviewing">{{ __('Interviewing') }}</option>
                     <option value="reported">{{ __('Reported') }}</option>
@@ -4454,8 +4489,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
             </div>
 
             <div>
-                <label class="text-xs font-semibold text-foreground">{{ __('Board Feedback & Remarks') }}</label>
-                <textarea wire:model="evaluationForm.board_feedback" rows="3" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none" placeholder="{{ __('Strengths, body language, DAF clarity, areas of improvement...') }}"></textarea>
+                <label for="fld-pages-admin-mock-interviews-52" class="text-xs font-semibold text-foreground">{{ __('Board Feedback & Remarks') }}</label>
+                <textarea id="fld-pages-admin-mock-interviews-52" aria-label="Board Feedback" name="evaluationForm.board_feedback" wire:model="evaluationForm.board_feedback" rows="3" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none" placeholder="{{ __('Strengths, body language, DAF clarity, areas of improvement...') }}"></textarea>
             </div>
 
             <div class="flex items-center justify-end gap-2 border-t border-border pt-4">
@@ -4486,15 +4521,15 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
             </div>
 
             <div>
-                <label class="text-xs font-semibold text-foreground">{{ __('Upload CSV / Excel File') }} *</label>
-                <input type="file" wire:model="candidateImportFile" accept=".csv,.xlsx,.txt" required class="h-9 w-full text-xs file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-primary file:text-white file:text-xs"/>
+                <label for="fld-pages-admin-mock-interviews-53" class="text-xs font-semibold text-foreground">{{ __('Upload CSV / Excel File') }} *</label>
+                <input id="fld-pages-admin-mock-interviews-53" aria-label="Candidate Import File" name="candidateImportFile" type="file" wire:model="candidateImportFile" accept=".csv,.xlsx,.txt" required class="h-9 w-full text-xs file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-primary file:text-white file:text-xs"/>
                 @error('candidateImportFile') <span class="text-destructive text-[11px]">{{ $message }}</span> @enderror
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Assign Batch (Optional)') }}</label>
-                    <select wire:model="importBatchId" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-54" class="text-xs font-semibold text-foreground">{{ __('Assign Batch (Optional)') }}</label>
+                    <select id="fld-pages-admin-mock-interviews-54" aria-label="Import Batch Id" name="importBatchId" wire:model="importBatchId" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="">{{ __('None') }}</option>
                         @foreach ($this->batchesList as $b)
                             <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -4502,8 +4537,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                     </select>
                 </div>
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Assign Course (Optional)') }}</label>
-                    <select wire:model="importCourseId" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-55" class="text-xs font-semibold text-foreground">{{ __('Assign Course (Optional)') }}</label>
+                    <select id="fld-pages-admin-mock-interviews-55" aria-label="Import Course Id" name="importCourseId" wire:model="importCourseId" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="">{{ __('None') }}</option>
                         @foreach ($this->coursesList as $c)
                             <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -4529,42 +4564,42 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
         <form wire:submit="savePoolMember" class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div class="col-span-full">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Full Name') }} *</label>
-                    <input type="text" wire:model="poolMemberForm.name" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-56" class="text-xs font-semibold text-foreground">{{ __('Full Name') }} *</label>
+                    <input id="fld-pages-admin-mock-interviews-56" aria-label="Name" name="poolMemberForm.name" type="text" wire:model="poolMemberForm.name" required class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Designation / Former Cadre') }}</label>
-                    <input type="text" wire:model="poolMemberForm.designation" placeholder="e.g. Ex-IAS, Former Secretary" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-57" class="text-xs font-semibold text-foreground">{{ __('Designation / Former Cadre') }}</label>
+                    <input id="fld-pages-admin-mock-interviews-57" aria-label="e.g. Ex-IAS, Former Secretary" name="poolMemberForm.designation" type="text" wire:model="poolMemberForm.designation" placeholder="e.g. Ex-IAS, Former Secretary" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Organization') }}</label>
-                    <input type="text" wire:model="poolMemberForm.organization" placeholder="e.g. Govt of West Bengal" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-58" class="text-xs font-semibold text-foreground">{{ __('Organization') }}</label>
+                    <input id="fld-pages-admin-mock-interviews-58" aria-label="e.g. Govt of West Bengal" name="poolMemberForm.organization" type="text" wire:model="poolMemberForm.organization" placeholder="e.g. Govt of West Bengal" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Email Address') }}</label>
-                    <input type="email" wire:model="poolMemberForm.email" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-59" class="text-xs font-semibold text-foreground">{{ __('Email Address') }}</label>
+                    <input id="fld-pages-admin-mock-interviews-59" aria-label="Email" name="poolMemberForm.email" type="email" wire:model="poolMemberForm.email" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground">{{ __('Phone / WhatsApp') }}</label>
-                    <input type="text" wire:model="poolMemberForm.phone" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-60" class="text-xs font-semibold text-foreground">{{ __('Phone / WhatsApp') }}</label>
+                    <input id="fld-pages-admin-mock-interviews-60" aria-label="Phone" name="poolMemberForm.phone" type="text" wire:model="poolMemberForm.phone" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div class="col-span-full">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Specialization & Domain') }}</label>
-                    <input type="text" wire:model="poolMemberForm.specialization" placeholder="e.g. International Relations, Internal Security, Ethics" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
+                    <label for="fld-pages-admin-mock-interviews-61" class="text-xs font-semibold text-foreground">{{ __('Specialization & Domain') }}</label>
+                    <input id="fld-pages-admin-mock-interviews-61" aria-label="e.g. International Relations, Internal Security, Ethics" name="poolMemberForm.specialization" type="text" wire:model="poolMemberForm.specialization" placeholder="e.g. International Relations, Internal Security, Ethics" class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs focus:border-primary focus:outline-none"/>
                 </div>
 
                 <div class="col-span-full">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Brief Bio / Experience Dossier') }}</label>
-                    <textarea wire:model="poolMemberForm.bio" rows="2" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none"></textarea>
+                    <label for="fld-pages-admin-mock-interviews-62" class="text-xs font-semibold text-foreground">{{ __('Brief Bio / Experience Dossier') }}</label>
+                    <textarea id="fld-pages-admin-mock-interviews-62" aria-label="Bio" name="poolMemberForm.bio" wire:model="poolMemberForm.bio" rows="2" class="w-full rounded-md border border-input bg-background p-2.5 text-xs focus:border-primary focus:outline-none"></textarea>
                 </div>
 
                 <div class="col-span-full">
-                    <label class="text-xs font-semibold text-foreground mb-1 block">{{ __('Profile Photo') }}</label>
+                    <span class="text-xs font-semibold text-foreground mb-1 block">{{ __('Profile Photo') }}</span>
                     <div class="flex items-center gap-3">
                         @if ($poolMemberAvatar)
                             <img src="{{ $poolMemberAvatar->temporaryUrl() }}" class="w-12 h-12 rounded-full object-cover border border-border">
@@ -4576,7 +4611,7 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                             </div>
                         @endif
                         <div class="flex-1 space-y-1">
-                            <input type="file" wire:model="poolMemberAvatar" accept="image/*" class="h-9 w-full text-xs file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-primary file:text-white file:text-xs cursor-pointer"/>
+                            <input aria-label="Pool Member Avatar" name="poolMemberAvatar" type="file" wire:model="poolMemberAvatar" accept="image/*" class="h-9 w-full text-xs file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-primary file:text-white file:text-xs cursor-pointer"/>
                             @if ($poolMemberAvatar || ($existingAvatarUrl && ! $removeAvatar))
                                 <div>
                                     <button type="button" wire:click="$set('removeAvatar', true); $set('poolMemberAvatar', null)" class="inline-flex items-center gap-1 text-[11px] text-destructive hover:underline cursor-pointer">
@@ -4594,8 +4629,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                 </div>
 
                 <div class="col-span-full">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Status') }}</label>
-                    <select wire:model="poolMemberForm.status" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
+                    <label for="fld-pages-admin-mock-interviews-63" class="text-xs font-semibold text-foreground">{{ __('Status') }}</label>
+                    <select id="fld-pages-admin-mock-interviews-63" aria-label="Status" name="poolMemberForm.status" wire:model="poolMemberForm.status" class="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs focus:border-primary focus:outline-none">
                         <option value="active">{{ __('Active') }}</option>
                         <option value="inactive">{{ __('Inactive') }}</option>
                     </select>
@@ -4630,8 +4665,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
             </div>
 
             <div>
-                <label class="text-xs font-semibold text-foreground">{{ __('Upload CSV / Excel File') }} *</label>
-                <input type="file" wire:model="sessionImportFile" accept=".csv,.xlsx,.txt" required class="h-9 w-full text-xs file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-primary file:text-white file:text-xs cursor-pointer"/>
+                <label for="fld-pages-admin-mock-interviews-64" class="text-xs font-semibold text-foreground">{{ __('Upload CSV / Excel File') }} *</label>
+                <input id="fld-pages-admin-mock-interviews-64" aria-label="Session Import File" name="sessionImportFile" type="file" wire:model="sessionImportFile" accept=".csv,.xlsx,.txt" required class="h-9 w-full text-xs file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-primary file:text-white file:text-xs cursor-pointer"/>
                 @error('sessionImportFile') <span class="text-destructive text-[11px]">{{ $message }}</span> @enderror
             </div>
 
@@ -4664,8 +4699,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
             </div>
 
             <div>
-                <label class="text-xs font-semibold text-foreground">{{ __('Upload CSV / Excel File') }} *</label>
-                <input type="file" wire:model="boardMemberImportFile" accept=".csv,.xlsx,.txt" required class="h-9 w-full text-xs file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-primary file:text-white file:text-xs cursor-pointer"/>
+                <label for="fld-pages-admin-mock-interviews-65" class="text-xs font-semibold text-foreground">{{ __('Upload CSV / Excel File') }} *</label>
+                <input id="fld-pages-admin-mock-interviews-65" aria-label="Board Member Import File" name="boardMemberImportFile" type="file" wire:model="boardMemberImportFile" accept=".csv,.xlsx,.txt" required class="h-9 w-full text-xs file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-primary file:text-white file:text-xs cursor-pointer"/>
                 @error('boardMemberImportFile') <span class="text-destructive text-[11px]">{{ $message }}</span> @enderror
             </div>
 
@@ -5372,8 +5407,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
                     <!-- Academic Cycle -->
                     <div>
-                        <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Academic Cycle') }}</label>
-                        <select wire:model.live="reportAcademicYear" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
+                        <label for="fld-pages-admin-mock-interviews-66" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Academic Cycle') }}</label>
+                        <select id="fld-pages-admin-mock-interviews-66" aria-label="Report Academic Year" name="reportAcademicYear" wire:model.live="reportAcademicYear" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
                             <option value="">{{ __('All Cycles') }}</option>
                             @foreach ($this->availableAcademicYears as $year)
                                 <option value="{{ $year }}">{{ $year }}</option>
@@ -5384,8 +5419,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                     <!-- Mock Interview Session -->
                     @if ($reportType !== 'year_wise')
                         <div class="sm:col-span-2">
-                            <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Interview Session') }}</label>
-                            <select wire:model.live="reportSessionId" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
+                            <label for="fld-pages-admin-mock-interviews-67" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Interview Session') }}</label>
+                            <select id="fld-pages-admin-mock-interviews-67" aria-label="Report Session Id" name="reportSessionId" wire:model.live="reportSessionId" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
                                 <option value="">{{ __('All Sessions') }}</option>
                                 @foreach ($this->reportFilterSessions as $s)
                                     <option value="{{ $s->id }}">{{ $s->session_code }} — {{ $s->title }} ({{ $s->formatted_date }})</option>
@@ -5398,8 +5433,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                     @if ($reportType === 'student_wise')
                         <!-- Mode Filter -->
                         <div>
-                            <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Attending Mode') }}</label>
-                            <select wire:model.live="reportMode" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
+                            <label for="fld-pages-admin-mock-interviews-68" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Attending Mode') }}</label>
+                            <select id="fld-pages-admin-mock-interviews-68" aria-label="Report Mode" name="reportMode" wire:model.live="reportMode" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
                                 <option value="">{{ __('All Modes') }}</option>
                                 <option value="offline">{{ __('In-Person (Offline)') }}</option>
                                 <option value="online">{{ __('Remote (Online)') }}</option>
@@ -5408,8 +5443,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
 
                         <!-- Evaluation Status -->
                         <div>
-                            <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Evaluation Status') }}</label>
-                            <select wire:model.live="reportEvaluationStatus" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
+                            <label for="fld-pages-admin-mock-interviews-69" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Evaluation Status') }}</label>
+                            <select id="fld-pages-admin-mock-interviews-69" aria-label="Report Evaluation Status" name="reportEvaluationStatus" wire:model.live="reportEvaluationStatus" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
                                 <option value="">{{ __('All Aspirants') }}</option>
                                 <option value="evaluated">{{ __('Evaluated (Marks Given)') }}</option>
                                 <option value="pending">{{ __('Pending Marks') }}</option>
@@ -5418,8 +5453,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
 
                         <!-- Candidate Attendance Status -->
                         <div>
-                            <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Attendance Status') }}</label>
-                            <select wire:model.live="reportStatus" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
+                            <label for="fld-pages-admin-mock-interviews-70" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Attendance Status') }}</label>
+                            <select id="fld-pages-admin-mock-interviews-70" aria-label="Report Status" name="reportStatus" wire:model.live="reportStatus" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
                                 <option value="">{{ __('All Statuses') }}</option>
                                 <option value="scheduled">{{ __('Scheduled') }}</option>
                                 <option value="completed">{{ __('Completed') }}</option>
@@ -5433,8 +5468,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                     <!-- Board Member Wise Specific Filters -->
                     @if ($reportType === 'board_member_wise')
                         <div class="sm:col-span-2">
-                            <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Board Panelist') }}</label>
-                            <select wire:model.live="reportBoardMemberId" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
+                            <label for="fld-pages-admin-mock-interviews-71" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Board Panelist') }}</label>
+                            <select id="fld-pages-admin-mock-interviews-71" aria-label="Report Board Member Id" name="reportBoardMemberId" wire:model.live="reportBoardMemberId" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
                                 <option value="">{{ __('All Panelists') }}</option>
                                 @foreach ($this->reportFilterBoardMembers as $bm)
                                     <option value="{{ $bm->id }}">{{ $bm->name }} ({{ $bm->designation ?: 'Expert' }})</option>
@@ -5446,8 +5481,8 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
                     <!-- Year Wise Specific Filters -->
                     @if ($reportType === 'year_wise')
                         <div>
-                            <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Session Status') }}</label>
-                            <select wire:model.live="reportStatus" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
+                            <label for="fld-pages-admin-mock-interviews-72" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('Session Status') }}</label>
+                            <select id="fld-pages-admin-mock-interviews-72" aria-label="Report Status" name="reportStatus" wire:model.live="reportStatus" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none">
                                 <option value="">{{ __('All Statuses') }}</option>
                                 <option value="scheduled">{{ __('Scheduled') }}</option>
                                 <option value="in_progress">{{ __('In Progress') }}</option>
@@ -5460,14 +5495,14 @@ new #[Layout('layouts.app')] #[Title('UPSC Mock Interview Management')] class ex
 
                     <!-- Date Range: Start Date -->
                     <div>
-                        <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('From Date') }}</label>
-                        <input type="date" wire:model.live="reportStartDate" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none"/>
+                        <label for="fld-pages-admin-mock-interviews-73" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('From Date') }}</label>
+                        <input id="fld-pages-admin-mock-interviews-73" aria-label="Report Start Date" name="reportStartDate" type="date" wire:model.live="reportStartDate" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none"/>
                     </div>
 
                     <!-- Date Range: End Date -->
                     <div>
-                        <label class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('To Date') }}</label>
-                        <input type="date" wire:model.live="reportEndDate" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none"/>
+                        <label for="fld-pages-admin-mock-interviews-74" class="block text-[11px] font-medium text-muted-foreground mb-1">{{ __('To Date') }}</label>
+                        <input id="fld-pages-admin-mock-interviews-74" aria-label="Report End Date" name="reportEndDate" type="date" wire:model.live="reportEndDate" class="h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus:border-primary focus:outline-none"/>
                     </div>
                 </div>
 

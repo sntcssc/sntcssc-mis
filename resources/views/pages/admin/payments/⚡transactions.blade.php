@@ -425,7 +425,7 @@ new #[Layout('layouts.app')] #[Title('Financial Transactions & Ledger')] class e
 
             @if($viewMode === 'transactions')
                 <div>
-                    <select wire:model.live="statusFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                    <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                         <option value="all">{{ __('All Statuses') }}</option>
                         <option value="successful">{{ __('Successful') }}</option>
                         <option value="pending">{{ __('Pending (Initiated)') }}</option>
@@ -438,7 +438,7 @@ new #[Layout('layouts.app')] #[Title('Financial Transactions & Ledger')] class e
                 </div>
 
                 <div>
-                    <select wire:model.live="gatewayFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                    <select aria-label="Gateway Filter" name="gatewayFilter" wire:model.live="gatewayFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                         <option value="all">{{ __('All Gateways') }}</option>
                         <option value="ccavenue">{{ __('CCAVenue') }}</option>
                         <option value="razorpay">{{ __('Razorpay') }}</option>
@@ -448,7 +448,7 @@ new #[Layout('layouts.app')] #[Title('Financial Transactions & Ledger')] class e
                 </div>
             @else
                 <div>
-                    <select wire:model.live="entryType" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                    <select aria-label="Entry Type" name="entryType" wire:model.live="entryType" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                         <option value="all">{{ __('All Entries (Debit & Credit)') }}</option>
                         <option value="debit">{{ __('Debit Entries (Liability Added)') }}</option>
                         <option value="credit">{{ __('Credit Entries (Payment Received)') }}</option>
@@ -456,7 +456,7 @@ new #[Layout('layouts.app')] #[Title('Financial Transactions & Ledger')] class e
                 </div>
 
                 <div>
-                    <select wire:model.live="refType" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                    <select aria-label="Ref Type" name="refType" wire:model.live="refType" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                         <option value="all">{{ __('All Reference Types') }}</option>
                         <option value="invoice">{{ __('Invoice Dues') }}</option>
                         <option value="payment">{{ __('Fee Payments') }}</option>
@@ -850,8 +850,8 @@ new #[Layout('layouts.app')] #[Title('Financial Transactions & Ledger')] class e
     <x-ui.modal name="transaction-update-modal" maxWidth="max-w-lg" :title="__('Manual Payment Status & Gateway Update')" :description="__('Verify payment details manually from CCAvenue dashboard and update transaction record.')">
         <form wire:submit="saveStatusUpdate" class="space-y-4 text-xs">
             <div>
-                <label class="text-xs font-semibold text-foreground mb-1 block">{{ __('Update Status') }}</label>
-                <select wire:model="updateStatus" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <label for="fld-pages-admin-payments-transaction-1" class="text-xs font-semibold text-foreground mb-1 block">{{ __('Update Status') }}</label>
+                <select id="fld-pages-admin-payments-transaction-1" aria-label="Update Status" name="updateStatus" wire:model="updateStatus" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="successful">{{ __('Successful (Approve & Settle Invoice + Issue Receipt)') }}</option>
                     <option value="under_review">{{ __('Under Review (Flag for Inspection)') }}</option>
                     <option value="failed">{{ __('Failed (Gateway Declined / Aborted)') }}</option>
@@ -878,8 +878,8 @@ new #[Layout('layouts.app')] #[Title('Financial Transactions & Ledger')] class e
             </div>
 
             <div>
-                <label class="text-xs font-semibold text-foreground mb-1 block">{{ __('Payment Method Mode') }}</label>
-                <select wire:model="updatePaymentMethod" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <label for="fld-pages-admin-payments-transaction-2" class="text-xs font-semibold text-foreground mb-1 block">{{ __('Payment Method Mode') }}</label>
+                <select id="fld-pages-admin-payments-transaction-2" aria-label="Update Payment Method" name="updatePaymentMethod" wire:model="updatePaymentMethod" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="online">{{ __('Online (Automated)') }}</option>
                     <option value="card">{{ __('Credit / Debit Card') }}</option>
                     <option value="upi">{{ __('UPI') }}</option>
@@ -891,8 +891,8 @@ new #[Layout('layouts.app')] #[Title('Financial Transactions & Ledger')] class e
             </div>
 
             <div>
-                <label class="text-xs font-semibold text-foreground mb-1 block">{{ __('Administrative Verification Remarks (Required)') }}</label>
-                <textarea wire:model="updateAdminRemarks" rows="3" class="w-full rounded-lg border border-border bg-background p-2.5 text-xs text-foreground focus:ring-1 focus:ring-primary" placeholder="{{ __('Verified from CCAvenue M.A.R.S dashboard against Order Ref #...') }}"></textarea>
+                <label for="fld-pages-admin-payments-transaction-3" class="text-xs font-semibold text-foreground mb-1 block">{{ __('Administrative Verification Remarks (Required)') }}</label>
+                <textarea id="fld-pages-admin-payments-transaction-3" aria-label="Update Admin Remarks" name="updateAdminRemarks" wire:model="updateAdminRemarks" rows="3" class="w-full rounded-lg border border-border bg-background p-2.5 text-xs text-foreground focus:ring-1 focus:ring-primary" placeholder="{{ __('Verified from CCAvenue M.A.R.S dashboard against Order Ref #...') }}"></textarea>
                 @error('updateAdminRemarks') <span class="text-[11px] text-destructive">{{ $message }}</span> @enderror
             </div>
 
@@ -927,8 +927,8 @@ new #[Layout('layouts.app')] #[Title('Financial Transactions & Ledger')] class e
                     />
                 </div>
                 <div>
-                    <label class="text-xs font-semibold text-foreground mb-1 block">{{ __('Refund Mode') }}</label>
-                    <select wire:model="refundMode" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                    <label for="fld-pages-admin-payments-transaction-4" class="text-xs font-semibold text-foreground mb-1 block">{{ __('Refund Mode') }}</label>
+                    <select id="fld-pages-admin-payments-transaction-4" aria-label="Refund Mode" name="refundMode" wire:model="refundMode" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                         <option value="online_api">{{ __('Online via CCAvenue Refund API') }}</option>
                         <option value="manual">{{ __('Manual Record (Dashboard / Bank Transfer)') }}</option>
                     </select>
@@ -944,8 +944,8 @@ new #[Layout('layouts.app')] #[Title('Financial Transactions & Ledger')] class e
             </div>
 
             <div>
-                <label class="text-xs font-semibold text-foreground mb-1 block">{{ __('Reason for Refund (Mandatory)') }}</label>
-                <textarea wire:model="refundReason" rows="3" class="w-full rounded-lg border border-border bg-background p-2.5 text-xs text-foreground focus:ring-1 focus:ring-primary" placeholder="{{ __('Duplicate payment made by student unintentionally / excess payment / withdrawal...') }}"></textarea>
+                <label for="fld-pages-admin-payments-transaction-5" class="text-xs font-semibold text-foreground mb-1 block">{{ __('Reason for Refund (Mandatory)') }}</label>
+                <textarea id="fld-pages-admin-payments-transaction-5" aria-label="Refund Reason" name="refundReason" wire:model="refundReason" rows="3" class="w-full rounded-lg border border-border bg-background p-2.5 text-xs text-foreground focus:ring-1 focus:ring-primary" placeholder="{{ __('Duplicate payment made by student unintentionally / excess payment / withdrawal...') }}"></textarea>
                 @error('refundReason') <span class="text-[11px] text-destructive">{{ $message }}</span> @enderror
             </div>
 

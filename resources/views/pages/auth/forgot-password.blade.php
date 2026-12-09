@@ -59,10 +59,10 @@
             {{-- Step 1: Request OTP --}}
             <div x-show="step === 'request'" class="space-y-4">
                 <div class="space-y-1.5">
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <label for="fld-pages-auth-forgot-password-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                         {{ __('Registered Email or Mobile Number') }} *
                     </label>
-                    <input
+                    <input id="fld-pages-auth-forgot-password-1" aria-label="Identifier" name="identifier"
                         type="text"
                         x-model="identifier"
                         placeholder="{{ $smsEnabled ? __('email@example.com or +91 98765 43210') : __('email@example.com') }}"
@@ -101,10 +101,10 @@
                 </div>
 
                 <div class="space-y-1.5">
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <label for="fld-pages-auth-forgot-password-2" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                         {{ __('Verification Code') }} *
                     </label>
-                    <input
+                    <input id="fld-pages-auth-forgot-password-2" aria-label="• • • • • •" name="otpCode"
                         type="text"
                         x-model="otpCode"
                         maxlength="8"
@@ -120,10 +120,10 @@
                 </template>
 
                 <div class="space-y-1.5">
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <label for="fld-pages-auth-forgot-password-3" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                         {{ __('New Password') }} *
                     </label>
-                    <input
+                    <input id="fld-pages-auth-forgot-password-3" aria-label="Password" name="password"
                         type="password"
                         x-model="password"
                         placeholder="{{ __('New Password') }}"
@@ -132,10 +132,10 @@
                 </div>
 
                 <div class="space-y-1.5">
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <label for="fld-pages-auth-forgot-password-4" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                         {{ __('Confirm New Password') }} *
                     </label>
-                    <input
+                    <input id="fld-pages-auth-forgot-password-4" aria-label="Password Confirmation" name="passwordConfirmation"
                         type="password"
                         x-model="passwordConfirmation"
                         placeholder="{{ __('Confirm New Password') }}"

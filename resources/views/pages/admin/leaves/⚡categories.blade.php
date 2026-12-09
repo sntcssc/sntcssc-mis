@@ -353,7 +353,7 @@ new #[Layout('layouts.app')] #[Title('Leave Categories & Policies')] class exten
                     {{ __('Staff Leave Quota Allocations (:year)', ['year' => $selectedYear]) }}
                 </h2>
                 <div class="flex items-center gap-2">
-                    <select wire:model.live="selectedYear" class="px-3 py-1 text-xs bg-background border border-border rounded-lg font-mono">
+                    <select aria-label="Selected Year" name="selectedYear" wire:model.live="selectedYear" class="px-3 py-1 text-xs bg-background border border-border rounded-lg font-mono">
                         @for($y = Carbon::now()->year + 1; $y >= Carbon::now()->year - 2; $y--)
                             <option value="{{ $y }}">{{ $y }}</option>
                         @endfor
@@ -429,29 +429,29 @@ new #[Layout('layouts.app')] #[Title('Leave Categories & Policies')] class exten
         <form wire:submit="saveCategory" class="space-y-4">
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Category Name') }} *</label>
-                    <input type="text" wire:model="catName" placeholder="{{ __('e.g. Casual Leave') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-leaves-categories-1" class="block text-xs font-semibold text-foreground mb-1">{{ __('Category Name') }} *</label>
+                    <input id="fld-pages-admin-leaves-categories-1" aria-label="Cat Name" name="catName" type="text" wire:model="catName" placeholder="{{ __('e.g. Casual Leave') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg" />
                     @error('catName') <span class="text-xs text-rose-600 mt-1 block">{{ $message }}</span> @enderror
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Short Code') }} *</label>
-                    <input type="text" wire:model="catCode" placeholder="{{ __('e.g. CL') }}" class="w-full px-3 py-2 text-xs font-mono uppercase bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-leaves-categories-2" class="block text-xs font-semibold text-foreground mb-1">{{ __('Short Code') }} *</label>
+                    <input id="fld-pages-admin-leaves-categories-2" aria-label="Cat Code" name="catCode" type="text" wire:model="catCode" placeholder="{{ __('e.g. CL') }}" class="w-full px-3 py-2 text-xs font-mono uppercase bg-background border border-border rounded-lg" />
                     @error('catCode') <span class="text-xs text-rose-600 mt-1 block">{{ $message }}</span> @enderror
                 </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Applicability') }} *</label>
-                    <select wire:model="catApplicableTo" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
+                    <label for="fld-pages-admin-leaves-categories-3" class="block text-xs font-semibold text-foreground mb-1">{{ __('Applicability') }} *</label>
+                    <select id="fld-pages-admin-leaves-categories-3" aria-label="Cat Applicable To" name="catApplicableTo" wire:model="catApplicableTo" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
                         <option value="both">{{ __('Both (Staff & Students)') }}</option>
                         <option value="staff">{{ __('Office Staff & Faculty Only') }}</option>
                         <option value="student">{{ __('Students / Aspirants Only') }}</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Badge Accent Color') }}</label>
-                    <select wire:model="catColor" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
+                    <label for="fld-pages-admin-leaves-categories-4" class="block text-xs font-semibold text-foreground mb-1">{{ __('Badge Accent Color') }}</label>
+                    <select id="fld-pages-admin-leaves-categories-4" aria-label="Cat Color" name="catColor" wire:model="catColor" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
                         <option value="blue">{{ __('Blue') }}</option>
                         <option value="emerald">{{ __('Emerald Green') }}</option>
                         <option value="rose">{{ __('Rose Red') }}</option>
@@ -464,35 +464,35 @@ new #[Layout('layouts.app')] #[Title('Leave Categories & Policies')] class exten
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Default Annual Quota (Days)') }} *</label>
-                    <input type="number" step="0.5" wire:model="catAnnualQuota" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-leaves-categories-5" class="block text-xs font-semibold text-foreground mb-1">{{ __('Default Annual Quota (Days)') }} *</label>
+                    <input id="fld-pages-admin-leaves-categories-5" aria-label="Cat Annual Quota" name="catAnnualQuota" type="number" step="0.5" wire:model="catAnnualQuota" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Monthly Limit (Days)') }}</label>
-                    <input type="number" step="0.5" wire:model="catMonthlyLimit" placeholder="{{ __('Optional') }}" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-leaves-categories-6" class="block text-xs font-semibold text-foreground mb-1">{{ __('Monthly Limit (Days)') }}</label>
+                    <input id="fld-pages-admin-leaves-categories-6" aria-label="Cat Monthly Limit" name="catMonthlyLimit" type="number" step="0.5" wire:model="catMonthlyLimit" placeholder="{{ __('Optional') }}" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
             </div>
 
             <div class="space-y-2">
                 <label class="flex items-center gap-2 cursor-pointer text-xs font-medium text-foreground">
-                    <input type="checkbox" wire:model="catRequiresAttachment" class="rounded border-border text-primary focus:ring-primary" />
+                    <input name="catRequiresAttachment" type="checkbox" wire:model="catRequiresAttachment" class="rounded border-border text-primary focus:ring-primary" />
                     <span>{{ __('Mandatory Supporting Document / Medical Certificate') }}</span>
                 </label>
 
                 <label class="flex items-center gap-2 cursor-pointer text-xs font-medium text-foreground">
-                    <input type="checkbox" wire:model="catIsPaid" class="rounded border-border text-primary focus:ring-primary" />
+                    <input name="catIsPaid" type="checkbox" wire:model="catIsPaid" class="rounded border-border text-primary focus:ring-primary" />
                     <span>{{ __('Paid Leave (For Office Staff)') }}</span>
                 </label>
 
                 <label class="flex items-center gap-2 cursor-pointer text-xs font-medium text-foreground">
-                    <input type="checkbox" wire:model="catIsActive" class="rounded border-border text-primary focus:ring-primary" />
+                    <input name="catIsActive" type="checkbox" wire:model="catIsActive" class="rounded border-border text-primary focus:ring-primary" />
                     <span>{{ __('Active Category in Application Form') }}</span>
                 </label>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Description / Rules') }}</label>
-                <textarea wire:model="catDescription" rows="2" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg"></textarea>
+                <label for="fld-pages-admin-leaves-categories-7" class="block text-xs font-semibold text-foreground mb-1">{{ __('Description / Rules') }}</label>
+                <textarea id="fld-pages-admin-leaves-categories-7" aria-label="Cat Description" name="catDescription" wire:model="catDescription" rows="2" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg"></textarea>
             </div>
 
             <div class="pt-4 border-t border-border flex justify-end gap-2">
@@ -510,8 +510,8 @@ new #[Layout('layouts.app')] #[Title('Leave Categories & Policies')] class exten
     <x-ui.modal name="allocation-form-modal" :title="__('Allocate Staff Member Leave Quota')">
         <form wire:submit="saveAllocation" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Staff Member') }} *</label>
-                <select wire:model="allocUserId" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
+                <label for="fld-pages-admin-leaves-categories-8" class="block text-xs font-semibold text-foreground mb-1">{{ __('Staff Member') }} *</label>
+                <select id="fld-pages-admin-leaves-categories-8" aria-label="Alloc User Id" name="allocUserId" wire:model="allocUserId" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
                     <option value="">{{ __('Select Staff Member') }}</option>
                     @foreach($this->staffUsers as $st)
                         <option value="{{ $st->id }}">{{ $st->name }} ({{ $st->employee_id ?? $st->email }})</option>
@@ -521,8 +521,8 @@ new #[Layout('layouts.app')] #[Title('Leave Categories & Policies')] class exten
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Leave Category') }} *</label>
-                <select wire:model="allocCategoryId" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
+                <label for="fld-pages-admin-leaves-categories-9" class="block text-xs font-semibold text-foreground mb-1">{{ __('Leave Category') }} *</label>
+                <select id="fld-pages-admin-leaves-categories-9" aria-label="Alloc Category Id" name="allocCategoryId" wire:model="allocCategoryId" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
                     @foreach($this->categories as $c)
                         <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
                     @endforeach
@@ -531,18 +531,18 @@ new #[Layout('layouts.app')] #[Title('Leave Categories & Policies')] class exten
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Total Annual Days') }} *</label>
-                    <input type="number" step="0.5" wire:model="allocTotalDays" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-leaves-categories-10" class="block text-xs font-semibold text-foreground mb-1">{{ __('Total Annual Days') }} *</label>
+                    <input id="fld-pages-admin-leaves-categories-10" aria-label="Alloc Total Days" name="allocTotalDays" type="number" step="0.5" wire:model="allocTotalDays" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Carried Forward Days') }}</label>
-                    <input type="number" step="0.5" wire:model="allocCarriedForward" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-leaves-categories-11" class="block text-xs font-semibold text-foreground mb-1">{{ __('Carried Forward Days') }}</label>
+                    <input id="fld-pages-admin-leaves-categories-11" aria-label="Alloc Carried Forward" name="allocCarriedForward" type="number" step="0.5" wire:model="allocCarriedForward" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Reason / Allocation Note') }}</label>
-                <input type="text" wire:model="allocNotes" placeholder="{{ __('e.g. Special institutional allowance') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg" />
+                <label for="fld-pages-admin-leaves-categories-12" class="block text-xs font-semibold text-foreground mb-1">{{ __('Reason / Allocation Note') }}</label>
+                <input id="fld-pages-admin-leaves-categories-12" aria-label="Alloc Notes" name="allocNotes" type="text" wire:model="allocNotes" placeholder="{{ __('e.g. Special institutional allowance') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg" />
             </div>
 
             <div class="pt-4 border-t border-border flex justify-end gap-2">

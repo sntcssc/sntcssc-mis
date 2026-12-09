@@ -93,7 +93,7 @@ new #[Layout('layouts.app')] #[Title('Reports')] class extends Component {
 
             <div class="relative">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search reports…') }}"

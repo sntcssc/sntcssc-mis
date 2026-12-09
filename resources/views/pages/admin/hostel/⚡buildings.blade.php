@@ -529,7 +529,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
 
     <!-- Search input -->
     <div class="max-w-md relative">
-        <input
+        <input aria-label="Search" name="search"
             type="text"
             wire:model.live.debounce.300ms="search"
             placeholder="{{ __('Search buildings, warden, manager, or caretakers...') }}"
@@ -712,8 +712,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
         <form wire:submit="saveBuilding" class="space-y-4">
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Building Name') }} *</label>
-                    <input
+                    <label for="fld-pages-admin-hostel-buildings-1" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Building Name') }} *</label>
+                    <input id="fld-pages-admin-hostel-buildings-1" aria-label="B Name" name="bName"
                         type="text"
                         wire:model="bName"
                         placeholder="{{ __('e.g. Ganga Hostel') }}"
@@ -724,8 +724,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Building Code') }} *</label>
-                    <input
+                    <label for="fld-pages-admin-hostel-buildings-2" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Building Code') }} *</label>
+                    <input id="fld-pages-admin-hostel-buildings-2" aria-label="B Code" name="bCode"
                         type="text"
                         wire:model="bCode"
                         placeholder="{{ __('e.g. GH') }}"
@@ -738,8 +738,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Gender Designation') }} *</label>
-                    <select
+                    <label for="fld-pages-admin-hostel-buildings-3" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Gender Designation') }} *</label>
+                    <select id="fld-pages-admin-hostel-buildings-3" aria-label="B Gender Type" name="bGenderType"
                         wire:model="bGenderType"
                         class="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                     >
@@ -750,8 +750,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Total Floors') }} *</label>
-                    <input
+                    <label for="fld-pages-admin-hostel-buildings-4" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Total Floors') }} *</label>
+                    <input id="fld-pages-admin-hostel-buildings-4" aria-label="B Total Floors" name="bTotalFloors"
                         type="number"
                         wire:model="bTotalFloors"
                         min="1"
@@ -769,8 +769,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
                 </span>
 
                 <div>
-                    <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Manager Name') }}</label>
-                    <input
+                    <label for="fld-pages-admin-hostel-buildings-5" class="block text-[11px] text-muted-foreground mb-1">{{ __('Manager Name') }}</label>
+                    <input id="fld-pages-admin-hostel-buildings-5" aria-label="B Manager Name" name="bManagerName"
                         type="text"
                         wire:model="bManagerName"
                         placeholder="{{ __('e.g. Mr. Biplab Karmakar') }}"
@@ -780,8 +780,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
 
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Manager Phone / Mobile') }}</label>
-                        <input
+                        <label for="fld-pages-admin-hostel-buildings-6" class="block text-[11px] text-muted-foreground mb-1">{{ __('Manager Phone / Mobile') }}</label>
+                        <input id="fld-pages-admin-hostel-buildings-6" aria-label="B Manager Contact" name="bManagerContact"
                             type="text"
                             wire:model="bManagerContact"
                             placeholder="{{ __('+91 98300 11223') }}"
@@ -789,8 +789,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
                         />
                     </div>
                     <div>
-                        <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Manager Email Address') }}</label>
-                        <input
+                        <label for="fld-pages-admin-hostel-buildings-7" class="block text-[11px] text-muted-foreground mb-1">{{ __('Manager Email Address') }}</label>
+                        <input id="fld-pages-admin-hostel-buildings-7" aria-label="B Manager Email" name="bManagerEmail"
                             type="email"
                             wire:model="bManagerEmail"
                             placeholder="{{ __('manager.ganga@sntcssc.edu.in') }}"
@@ -807,8 +807,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
                 </span>
 
                 <div>
-                    <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Warden Name') }}</label>
-                    <input
+                    <label for="fld-pages-admin-hostel-buildings-8" class="block text-[11px] text-muted-foreground mb-1">{{ __('Warden Name') }}</label>
+                    <input id="fld-pages-admin-hostel-buildings-8" aria-label="B Warden Name" name="bWardenName"
                         type="text"
                         wire:model="bWardenName"
                         placeholder="{{ __('e.g. Prof. S. K. Banerjee') }}"
@@ -818,8 +818,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
 
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Phone / Mobile') }}</label>
-                        <input
+                        <label for="fld-pages-admin-hostel-buildings-9" class="block text-[11px] text-muted-foreground mb-1">{{ __('Phone / Mobile') }}</label>
+                        <input id="fld-pages-admin-hostel-buildings-9" aria-label="B Warden Contact" name="bWardenContact"
                             type="text"
                             wire:model="bWardenContact"
                             placeholder="{{ __('+91 98301 23456') }}"
@@ -827,8 +827,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
                         />
                     </div>
                     <div>
-                        <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Email Address') }}</label>
-                        <input
+                        <label for="fld-pages-admin-hostel-buildings-10" class="block text-[11px] text-muted-foreground mb-1">{{ __('Email Address') }}</label>
+                        <input id="fld-pages-admin-hostel-buildings-10" aria-label="B Warden Email" name="bWardenEmail"
                             type="email"
                             wire:model="bWardenEmail"
                             placeholder="{{ __('warden@institution.edu.in') }}"
@@ -839,8 +839,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Description & Facilities') }}</label>
-                <textarea
+                <label for="fld-pages-admin-hostel-buildings-11" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Description & Facilities') }}</label>
+                <textarea id="fld-pages-admin-hostel-buildings-11" aria-label="B Description" name="bDescription"
                     wire:model="bDescription"
                     rows="2"
                     placeholder="{{ __('Residential blocks, study rooms, recreation, security specs...') }}"
@@ -873,8 +873,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
     <x-ui.modal name="floor-form-modal" max-width="max-w-md" :title="$editingFloorId ? __('Edit Floor') : __('Add Floor to Building')">
         <form wire:submit="saveFloor" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Floor Number (0 = Ground)') }} *</label>
-                <input
+                <label for="fld-pages-admin-hostel-buildings-12" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Floor Number (0 = Ground)') }} *</label>
+                <input id="fld-pages-admin-hostel-buildings-12" aria-label="F Floor Number" name="fFloorNumber"
                     type="number"
                     wire:model="fFloorNumber"
                     min="0"
@@ -885,8 +885,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Floor Display Name') }} *</label>
-                <input
+                <label for="fld-pages-admin-hostel-buildings-13" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Floor Display Name') }} *</label>
+                <input id="fld-pages-admin-hostel-buildings-13" aria-label="F Name" name="fName"
                     type="text"
                     wire:model="fName"
                     placeholder="{{ __('e.g. Ground Floor, 1st Floor, Wing A') }}"
@@ -896,8 +896,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Floor Gender Wing') }} *</label>
-                <select
+                <label for="fld-pages-admin-hostel-buildings-14" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Floor Gender Wing') }} *</label>
+                <select id="fld-pages-admin-hostel-buildings-14" aria-label="F Gender Type" name="fGenderType"
                     wire:model="fGenderType"
                     class="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >
@@ -959,8 +959,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <div>
-                            <label class="block text-[11px] font-semibold text-muted-foreground mb-1">{{ __('Full Name') }} *</label>
-                            <input
+                            <label for="fld-pages-admin-hostel-buildings-15" class="block text-[11px] font-semibold text-muted-foreground mb-1">{{ __('Full Name') }} *</label>
+                            <input id="fld-pages-admin-hostel-buildings-15" aria-label="Ct Name" name="ctName"
                                 type="text"
                                 wire:model="ctName"
                                 placeholder="{{ __('e.g. Ramesh Chandra') }}"
@@ -971,8 +971,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
                         </div>
 
                         <div>
-                            <label class="block text-[11px] font-semibold text-muted-foreground mb-1">{{ __('Phone / Mobile') }} *</label>
-                            <input
+                            <label for="fld-pages-admin-hostel-buildings-16" class="block text-[11px] font-semibold text-muted-foreground mb-1">{{ __('Phone / Mobile') }} *</label>
+                            <input id="fld-pages-admin-hostel-buildings-16" aria-label="Ct Phone" name="ctPhone"
                                 type="text"
                                 wire:model="ctPhone"
                                 placeholder="{{ __('+91 98300 44556') }}"
@@ -983,8 +983,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
                         </div>
 
                         <div>
-                            <label class="block text-[11px] font-semibold text-muted-foreground mb-1">{{ __('Email Address') }}</label>
-                            <input
+                            <label for="fld-pages-admin-hostel-buildings-17" class="block text-[11px] font-semibold text-muted-foreground mb-1">{{ __('Email Address') }}</label>
+                            <input id="fld-pages-admin-hostel-buildings-17" aria-label="Ct Email" name="ctEmail"
                                 type="email"
                                 wire:model="ctEmail"
                                 placeholder="{{ __('caretaker@sntcssc.edu.in') }}"
@@ -995,8 +995,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
                         <div>
-                            <label class="block text-[11px] font-semibold text-muted-foreground mb-1">{{ __('Duty Shift') }} *</label>
-                            <select
+                            <label for="fld-pages-admin-hostel-buildings-18" class="block text-[11px] font-semibold text-muted-foreground mb-1">{{ __('Duty Shift') }} *</label>
+                            <select id="fld-pages-admin-hostel-buildings-18" aria-label="Ct Shift" name="ctShift"
                                 wire:model="ctShift"
                                 class="w-full h-8 px-2 text-xs rounded-md border border-border bg-background"
                             >
@@ -1234,8 +1234,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Buildings, Management & Caretakers'
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Select Spreadsheet File (.csv, .xlsx)') }} *</label>
-                <input
+                <label for="fld-pages-admin-hostel-buildings-19" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Select Spreadsheet File (.csv, .xlsx)') }} *</label>
+                <input id="fld-pages-admin-hostel-buildings-19" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".csv,.xlsx,.xls,text/csv"

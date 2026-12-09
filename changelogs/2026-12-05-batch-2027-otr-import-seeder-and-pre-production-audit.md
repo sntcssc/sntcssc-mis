@@ -105,3 +105,25 @@
   - Added API endpoints in `AttendanceApiController` & `routes/api.php`: `/api/v1/attendance/import/template`, `/import/analyze`, `/import/confirm`, `/import/{id}/revert`, `/calendar/sync-holidays`, and `/import/history`.
   - Updated `SmartAttendanceImportService` to use `Illuminate\Support\Carbon` (matching `WorkingCalendar::isWorkingDay()`), parse `dd/mm/yyyy` dates, strip leading apostrophes, and resolve users across both `users` (`student_id`, `employee_id`, `email`, `urn`, `biometric_pin`, `phone`) and `enrollments` (`student_id`, `application_no`, `enrollment_no`).
 - **Translations & Tests:** Added `31` translation keys to `en.json`, `hi.json`, `bn.json`, and added `tests/Feature/SmartAttendanceImportTest.php` (covering template generation, two-phase analysis/confirmation, calendar holiday sync, `WorkingCalendar` compatibility, enrollment ID matching, and RBAC).
+
+---
+
+## 11. Fee Invoices Overdue Filter Fix & App-Wide Form Field `id`/`name` Accessibility Remediation
+- **Fee Management & Invoices (`resources/views/pages/admin/payments/⚡fees.blade.php`):**
+  - Fixed the `Overdue Only` (`statusFilter === 'overdue'`) query to include invoices with `status = 'overdue'` in addition to past-due `pending` / `partial` invoices.
+  - Added `Cancelled` and `Waived` options to the `statusFilter` dropdown.
+- **App-Wide Form Field `id`/`name` Attributes:**
+  - Updated all reusable UI form components (`components/ui/input.blade.php`, `select.blade.php`, `textarea.blade.php`, `checkbox.blade.php`, `switch.blade.php`, `password.blade.php`, `file-upload.blade.php`) to automatically resolve deterministic `id` and `name` attributes from `wire:model` when not explicitly provided.
+  - Added `name` attributes across `1,693` raw `<input>`, `<select>`, and `<textarea>` elements across `131` Blade views to eliminate browser accessibility warnings (`A form field element should have an id or name attribute`).
+  - Added `<label for="...">` and `aria-label` associations across all reusable UI form components (`input`, `select`, `textarea`, `password`, `file-upload`) and `1,465` raw form elements across `133` Blade views to eliminate `No label associated with a form field` browser warnings.
+  - Bound `1,071` unassociated `<label>` tags to matching form field `id` / `for` pairs across `104` Blade views and converted `145` non-field display captions (including `rich-text-editor.blade.php`) from `<label>` to `<span>` to eliminate `A <label> isn't associated with a form field` warnings.
+  - Verified full Blade compilation via `php artisan view:cache` (`0` errors).
+
+---
+
+## 12. Batch 2027 Discontinued Students Seeder Sync & Future-Month Exclusion
+- Updated `Batch2027ImportSeeder.php` (`parseDiscontinuation()`) to read the `Discontinued Status` column (`row[2]`) from `batch_2027_cc_admitted_students.xlsx` (supporting Excel dates, date strings, and status keywords) and seamlessly create, update, discontinue, or reinstate enrollments on re-runs.
+- Updated `Batch2027TuitionFeesSeeder.php` so any student marked discontinued is excluded from unpaid/overdue tuition invoices **from their discontinuation month onwards** (`targetYm >= discontinuedYm`), any existing unpaid/overdue invoices for those months are automatically cancelled via `FeePaymentService::cancelInvoice()`, and `fee_schedules` totals exclude cancelled invoices.
+- Re-ran both seeders against `laravelx`:
+  - Marked `4` students as `discontinued` (`202710007` effective `2026-08-23`, `202710067` effective `2026-08-22`, `202720098` effective `2026-09-10`, `202710020` effective `2026-11-05`).
+  - Cancelled `11` unpaid future-month invoices (`₹11,000.00` ledger credit adjustments); updated `fee_schedules` (`FS-2026-09-CC`: `208` targeted / `₹150,000.00`; `FS-2026-10-CC` & `FS-2026-11-CC`: `207` targeted / `₹149,000.00`); final unpaid balance reconciled to `₹75,000.00`.

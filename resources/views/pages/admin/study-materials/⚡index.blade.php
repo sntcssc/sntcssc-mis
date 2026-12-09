@@ -1066,7 +1066,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
             <!-- Search -->
             <div class="lg:col-span-2 relative">
                 <x-icon name="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                <input type="text" wire:model.live.debounce.300ms="search"
+                <input aria-label="Search" name="search" type="text" wire:model.live.debounce.300ms="search"
                        placeholder="{{ __('Search by title, subject, topic, course...') }}"
                        class="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary focus:outline-none" />
                 @if($search)
@@ -1078,7 +1078,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
             <!-- Course Filter -->
             <div>
-                <select wire:model.live="courseFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
+                <select aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
                     <option value="">{{ __('All Courses') }}</option>
                     @foreach($this->courses as $c)
                         <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
@@ -1088,7 +1088,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
             <!-- Batch Filter -->
             <div>
-                <select wire:model.live="batchFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
+                <select aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
                     <option value="">{{ __('All Batches') }}</option>
                     @foreach($this->courseFilterBatches as $b)
                         <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -1098,7 +1098,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
             <!-- Material Type Filter -->
             <div>
-                <select wire:model.live="typeFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
+                <select aria-label="Type Filter" name="typeFilter" wire:model.live="typeFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
                     <option value="">{{ __('All Material Types') }}</option>
                     @foreach(StudyMaterial::materialTypes() as $k => $label)
                         <option value="{{ $k }}">{{ $label }}</option>
@@ -1108,7 +1108,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
             <!-- Status Filter -->
             <div>
-                <select wire:model.live="statusFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
+                <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
                     <option value="">{{ __('All Statuses') }}</option>
                     <option value="published">{{ __('Published') }}</option>
                     <option value="draft">{{ __('Draft') }}</option>
@@ -1144,7 +1144,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                 </div>
 
                 <!-- Sort Field -->
-                <select wire:model.live="sortField" class="py-1 px-2 text-xs rounded-lg border border-border bg-background text-foreground">
+                <select aria-label="Sort Field" name="sortField" wire:model.live="sortField" class="py-1 px-2 text-xs rounded-lg border border-border bg-background text-foreground">
                     <option value="display_order">{{ __('Display Order (Sequence)') }}</option>
                     <option value="class_date">{{ __('Class Date') }}</option>
                     <option value="created_at">{{ __('Newest First') }}</option>
@@ -1583,10 +1583,10 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <!-- Course -->
                                 <div>
-                                    <label class="block font-semibold text-foreground mb-1">
+                                    <label for="fld-pages-admin-study-materials-inde-1" class="block font-semibold text-foreground mb-1">
                                         {{ __('Course') }} <span class="text-muted-foreground font-normal">({{ __('Optional for Public Materials') }})</span>
                                     </label>
-                                    <select wire:model.live="form.course_id" class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none">
+                                    <select id="fld-pages-admin-study-materials-inde-1" aria-label="Course Id" name="form.course_id" wire:model.live="form.course_id" class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none">
                                         <option value="">{{ __('-- General / All Courses (Public Publication) --') }}</option>
                                         @foreach($this->courses as $c)
                                             <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
@@ -1598,13 +1598,13 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                                 <!-- Material Type -->
                                 <div>
                                     <div class="flex items-center justify-between mb-1">
-                                        <label class="block font-semibold text-foreground">{{ __('Material Type') }} <span class="text-destructive">*</span></label>
+                                        <label for="fld-pages-admin-study-materials-inde-2" class="block font-semibold text-foreground">{{ __('Material Type') }} <span class="text-destructive">*</span></label>
                                         <button type="button" wire:click="openQuickCreateTypeModal" class="text-primary hover:underline text-[11px] font-medium flex items-center gap-1">
                                             <x-icon name="plus" class="w-3 h-3" />
                                             <span>{{ __('+ Custom Type') }}</span>
                                         </button>
                                     </div>
-                                    <select wire:model="form.material_type" class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none">
+                                    <select id="fld-pages-admin-study-materials-inde-2" aria-label="Material Type" name="form.material_type" wire:model="form.material_type" class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none">
                                         @foreach(StudyMaterial::materialTypes() as $k => $label)
                                             <option value="{{ $k }}">{{ $label }}</option>
                                         @endforeach
@@ -1615,10 +1615,10 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                             <!-- Batches Association -->
                             <div class="p-4 rounded-xl border border-border bg-muted/20 space-y-2">
                                 <div class="flex items-center justify-between">
-                                    <label class="font-semibold text-foreground flex items-center gap-1.5">
+                                    <span class="font-semibold text-foreground flex items-center gap-1.5">
                                         <x-icon name="layers" class="w-4 h-4 text-primary" />
                                         <span>{{ __('Target Batches') }}</span>
-                                    </label>
+                                    </span>
                                     <div class="flex items-center gap-2">
                                         <button type="button" wire:click="selectAllBatches" class="text-primary hover:underline text-[11px] font-medium">
                                             {{ __('Select All Batches') }}
@@ -1637,7 +1637,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2">
                                         @foreach($this->availableBatches as $batch)
                                             <label class="flex items-center gap-2 p-2 rounded-lg border border-border bg-card hover:bg-muted/50 cursor-pointer transition-colors text-xs">
-                                                <input type="checkbox" value="{{ $batch->id }}" wire:model="form.batch_ids" class="rounded border-border text-primary focus:ring-primary" />
+                                                <input name="form.batch_ids" type="checkbox" value="{{ $batch->id }}" wire:model="form.batch_ids" class="rounded border-border text-primary focus:ring-primary" />
                                                 <div class="truncate">
                                                     <span class="font-semibold text-foreground block truncate">{{ $batch->name }}</span>
                                                     <span class="text-[10px] text-muted-foreground">{{ $batch->academic_year ?: $batch->code }}</span>
@@ -1654,8 +1654,8 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
                             <!-- Title -->
                             <div>
-                                <label class="block font-semibold text-foreground mb-1">{{ __('Material Title') }} <span class="text-destructive">*</span></label>
-                                <input type="text" wire:model="form.title" placeholder="{{ __('e.g., Indian Polity & Governance - Fundamental Rights Comprehensive Notes') }}"
+                                <label for="fld-pages-admin-study-materials-inde-3" class="block font-semibold text-foreground mb-1">{{ __('Material Title') }} <span class="text-destructive">*</span></label>
+                                <input id="fld-pages-admin-study-materials-inde-3" aria-label="Title" name="form.title" type="text" wire:model="form.title" placeholder="{{ __('e.g., Indian Polity & Governance - Fundamental Rights Comprehensive Notes') }}"
                                        class="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none" />
                                 @error('form.title') <span class="text-destructive text-[11px] mt-0.5 block">{{ $message }}</span> @enderror
                             </div>
@@ -1663,38 +1663,38 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                             <!-- Subject, Topic, Module Code -->
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div>
-                                    <label class="block font-medium text-foreground mb-1">{{ __('Subject') }}</label>
-                                    <input type="text" wire:model="form.subject" placeholder="{{ __('e.g., Indian Polity') }}"
+                                    <label for="fld-pages-admin-study-materials-inde-4" class="block font-medium text-foreground mb-1">{{ __('Subject') }}</label>
+                                    <input id="fld-pages-admin-study-materials-inde-4" aria-label="Subject" name="form.subject" type="text" wire:model="form.subject" placeholder="{{ __('e.g., Indian Polity') }}"
                                            class="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none" />
                                 </div>
                                 <div>
-                                    <label class="block font-medium text-foreground mb-1">{{ __('Topic / Chapter') }}</label>
-                                    <input type="text" wire:model="form.topic" placeholder="{{ __('e.g., Articles 12-35 Fundamental Rights') }}"
+                                    <label for="fld-pages-admin-study-materials-inde-5" class="block font-medium text-foreground mb-1">{{ __('Topic / Chapter') }}</label>
+                                    <input id="fld-pages-admin-study-materials-inde-5" aria-label="Topic" name="form.topic" type="text" wire:model="form.topic" placeholder="{{ __('e.g., Articles 12-35 Fundamental Rights') }}"
                                            class="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none" />
                                 </div>
                                 <div>
-                                    <label class="block font-medium text-foreground mb-1">{{ __('Module Code') }}</label>
-                                    <input type="text" wire:model="form.module_code" placeholder="{{ __('e.g., GS-POL-02') }}"
+                                    <label for="fld-pages-admin-study-materials-inde-6" class="block font-medium text-foreground mb-1">{{ __('Module Code') }}</label>
+                                    <input id="fld-pages-admin-study-materials-inde-6" aria-label="Module Code" name="form.module_code" type="text" wire:model="form.module_code" placeholder="{{ __('e.g., GS-POL-02') }}"
                                            class="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none" />
                                 </div>
                             </div>
 
                             <!-- Description -->
                             <div>
-                                <label class="block font-medium text-foreground mb-1">{{ __('Brief Summary / Instructions') }}</label>
-                                <textarea wire:model="form.description" rows="3" placeholder="{{ __('Provide brief guidelines for students reading this material...') }}"
+                                <label for="fld-pages-admin-study-materials-inde-7" class="block font-medium text-foreground mb-1">{{ __('Brief Summary / Instructions') }}</label>
+                                <textarea id="fld-pages-admin-study-materials-inde-7" aria-label="Description" name="form.description" wire:model="form.description" rows="3" placeholder="{{ __('Provide brief guidelines for students reading this material...') }}"
                                           class="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
                             </div>
 
                             <!-- Class Date & Display Order -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl border border-border bg-muted/20">
                                 <div>
-                                    <label class="block font-semibold text-foreground mb-1 flex items-center gap-1.5">
+                                    <label for="fld-pages-admin-study-materials-inde-8" class="block font-semibold text-foreground mb-1 flex items-center gap-1.5">
                                         <x-icon name="calendar" class="w-3.5 h-3.5 text-primary" />
                                         <span>{{ __('Class / Session Date') }}</span>
                                         <span class="text-muted-foreground font-normal">({{ __('Optional') }})</span>
                                     </label>
-                                    <input type="date" wire:model="form.class_date"
+                                    <input id="fld-pages-admin-study-materials-inde-8" aria-label="Class Date" name="form.class_date" type="date" wire:model="form.class_date"
                                            class="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none" />
                                     <span class="text-[10px] text-muted-foreground mt-0.5 block">
                                         {{ __('Associates this material with a specific lecture day so students can easily find notes for that day\'s class.') }}
@@ -1702,11 +1702,11 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                                     @error('form.class_date') <span class="text-destructive text-[11px] mt-0.5 block">{{ $message }}</span> @enderror
                                 </div>
                                 <div>
-                                    <label class="block font-semibold text-foreground mb-1 flex items-center gap-1.5">
+                                    <label for="fld-pages-admin-study-materials-inde-9" class="block font-semibold text-foreground mb-1 flex items-center gap-1.5">
                                         <x-icon name="arrow-up-down" class="w-3.5 h-3.5 text-primary" />
                                         <span>{{ __('Display Order / Sequence') }}</span>
                                     </label>
-                                    <input type="number" min="0" wire:model="form.display_order" placeholder="0"
+                                    <input id="fld-pages-admin-study-materials-inde-9" aria-label="0" name="form.display_order" type="number" min="0" wire:model="form.display_order" placeholder="0"
                                            class="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none" />
                                     <span class="text-[10px] text-muted-foreground mt-0.5 block">
                                         {{ __('Sequence priority (lower numbers appear first). Can also be adjusted directly from the materials table.') }}
@@ -1718,8 +1718,8 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                             <!-- Status, Pinned & Access Level -->
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-border/60">
                                 <div>
-                                    <label class="block font-medium text-foreground mb-1">{{ __('Publication Status') }}</label>
-                                    <select wire:model="form.status" class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs">
+                                    <label for="fld-pages-admin-study-materials-inde-10" class="block font-medium text-foreground mb-1">{{ __('Publication Status') }}</label>
+                                    <select id="fld-pages-admin-study-materials-inde-10" aria-label="Status" name="form.status" wire:model="form.status" class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs">
                                         <option value="published">{{ __('Published (Visible to Students)') }}</option>
                                         <option value="draft">{{ __('Draft (Hidden from Students)') }}</option>
                                         <option value="archived">{{ __('Archived') }}</option>
@@ -1727,8 +1727,8 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                                 </div>
 
                                 <div>
-                                    <label class="block font-medium text-foreground mb-1">{{ __('Access Level') }}</label>
-                                    <select wire:model="form.access_level" class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs">
+                                    <label for="fld-pages-admin-study-materials-inde-11" class="block font-medium text-foreground mb-1">{{ __('Access Level') }}</label>
+                                    <select id="fld-pages-admin-study-materials-inde-11" aria-label="Access Level" name="form.access_level" wire:model="form.access_level" class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs">
                                         <option value="enrolled_only">{{ __('Enrolled Course/Batch Students Only') }}</option>
                                         <option value="public_link">{{ __('Anyone with Public Link') }}</option>
                                         <option value="restricted_students">{{ __('Restricted Selected Students') }}</option>
@@ -1737,7 +1737,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
                                 <div class="flex items-center gap-2 pt-6">
                                     <label class="flex items-center gap-2 cursor-pointer">
-                                        <input type="checkbox" wire:model="form.is_pinned" class="rounded border-border text-primary focus:ring-primary" />
+                                        <input name="form.is_pinned" type="checkbox" wire:model="form.is_pinned" class="rounded border-border text-primary focus:ring-primary" />
                                         <span class="font-semibold text-foreground">{{ __('Pin to Top of List') }}</span>
                                     </label>
                                 </div>
@@ -1758,7 +1758,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                                 <label class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-semibold text-xs cursor-pointer hover:bg-primary/90 shadow transition-all">
                                     <x-icon name="paperclip" class="w-4 h-4" />
                                     <span>{{ __('Browse Files') }}</span>
-                                    <input type="file" wire:model="newFiles" multiple class="hidden" />
+                                    <input name="newFiles" type="file" wire:model="newFiles" multiple class="hidden" />
                                 </label>
                                 <div wire:loading wire:target="newFiles" class="text-xs text-primary font-medium mt-2">
                                     {{ __('Uploading and verifying files...') }}
@@ -1811,11 +1811,11 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
                             <!-- External Link / Video Recording URL -->
                             <div class="pt-2 border-t border-border">
-                                <label class="block font-semibold text-foreground mb-1 flex items-center gap-1.5">
+                                <label for="fld-pages-admin-study-materials-inde-12" class="block font-semibold text-foreground mb-1 flex items-center gap-1.5">
                                     <x-icon name="external-link" class="w-4 h-4 text-primary" />
                                     <span>{{ __('External Resource / Class Recording URL') }}</span>
                                 </label>
-                                <input type="url" wire:model="form.external_url" placeholder="{{ __('https://youtu.be/... or Google Drive / Zoom recording link') }}"
+                                <input id="fld-pages-admin-study-materials-inde-12" aria-label="External Url" name="form.external_url" type="url" wire:model="form.external_url" placeholder="{{ __('https://youtu.be/... or Google Drive / Zoom recording link') }}"
                                        class="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none" />
                                 <span class="text-[11px] text-muted-foreground mt-0.5 block">
                                     {{ __('Students can directly launch high-bandwidth video lectures or cloud folders without exhausting server storage.') }}
@@ -1838,12 +1838,12 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-muted/20 p-4 rounded-xl border border-border">
                                     <!-- Option A: File Upload -->
                                     <div class="space-y-2">
-                                        <label class="block font-medium text-foreground text-[11px]">{{ __('Option A: Upload Image File (PNG, JPG, WEBP max 5MB)') }}</label>
+                                        <span class="block font-medium text-foreground text-[11px]">{{ __('Option A: Upload Image File (PNG, JPG, WEBP max 5MB)') }}</span>
                                         <label class="flex flex-col items-center justify-center border-2 border-dashed border-border hover:border-primary rounded-xl p-4 cursor-pointer bg-card transition-colors">
                                             <x-icon name="upload" class="w-6 h-6 text-primary mb-1" />
                                             <span class="text-[11px] font-semibold text-foreground">{{ __('Select Thumbnail File') }}</span>
                                             <span class="text-[10px] text-muted-foreground mt-0.5">{{ __('Recommended aspect ratio 16:9 or 4:3') }}</span>
-                                            <input type="file" wire:model="thumbnailFile" accept="image/*" class="hidden" />
+                                            <input name="thumbnailFile" type="file" wire:model="thumbnailFile" accept="image/*" class="hidden" />
                                         </label>
                                         <div wire:loading wire:target="thumbnailFile" class="text-[11px] text-primary font-medium">
                                             {{ __('Uploading thumbnail...') }}
@@ -1853,8 +1853,8 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
                                     <!-- Option B: Custom URL -->
                                     <div class="space-y-2">
-                                        <label class="block font-medium text-foreground text-[11px]">{{ __('Option B: Custom Image URL (CDN / Hosted Image)') }}</label>
-                                        <input type="url" wire:model.live="form.thumbnail_url" placeholder="https://example.com/images/polity-thumbnail.jpg"
+                                        <label for="fld-pages-admin-study-materials-inde-13" class="block font-medium text-foreground text-[11px]">{{ __('Option B: Custom Image URL (CDN / Hosted Image)') }}</label>
+                                        <input id="fld-pages-admin-study-materials-inde-13" aria-label="https://example.com/images/polity-thumbnail.jpg" name="form.thumbnail_url" type="url" wire:model.live="form.thumbnail_url" placeholder="https://example.com/images/polity-thumbnail.jpg"
                                                class="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none" />
                                         <span class="text-[10px] text-muted-foreground block">
                                             {{ __('You can directly paste an external image link if hosted on Google Drive, Cloudinary, AWS S3, or Unsplash.') }}
@@ -1901,13 +1901,13 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                     <!-- TAB 3: RICH NOTES / CONTENT -->
                     @if($formTab === 'content')
                         <div class="space-y-3">
-                            <label class="block font-semibold text-foreground">
+                            <label for="fld-pages-admin-study-materials-inde-14" class="block font-semibold text-foreground">
                                 {{ __('Lecture Notes & Structured Content') }}
                             </label>
                             <p class="text-[11px] text-muted-foreground">
                                 {{ __('Optional embedded text or markdown notes. Students can read this directly in the portal without downloading files.') }}
                             </p>
-                            <textarea wire:model="form.content" rows="12" placeholder="{{ __('Write lecture notes, key bullet points, exam tips, syllabus references...') }}"
+                            <textarea id="fld-pages-admin-study-materials-inde-14" aria-label="Content" name="form.content" wire:model="form.content" rows="12" placeholder="{{ __('Write lecture notes, key bullet points, exam tips, syllabus references...') }}"
                                       class="w-full p-4 rounded-xl border border-border bg-background text-foreground font-mono text-xs focus:ring-2 focus:ring-primary focus:outline-none leading-relaxed"></textarea>
                         </div>
                     @endif
@@ -1917,7 +1917,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                         <div class="space-y-4">
                             <div class="p-4 rounded-xl border border-border bg-muted/20 space-y-3">
                                 <label class="flex items-center gap-2 cursor-pointer">
-                                    <input type="checkbox" wire:model.live="notifyOnSave" class="rounded border-border text-primary focus:ring-primary" />
+                                    <input name="notifyOnSave" type="checkbox" wire:model.live="notifyOnSave" class="rounded border-border text-primary focus:ring-primary" />
                                     <div>
                                         <span class="font-bold text-foreground text-sm">{{ __('Notify Enrolled Students Automatically on Save') }}</span>
                                         <p class="text-muted-foreground text-[11px]">
@@ -1931,25 +1931,25 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                                 <div class="space-y-4 p-4 rounded-xl border border-primary/20 bg-primary/[0.02]">
                                     <!-- Channels Selection -->
                                     <div>
-                                        <label class="font-semibold text-foreground block mb-2">{{ __('Notification Channels:') }}</label>
+                                        <span class="font-semibold text-foreground block mb-2">{{ __('Notification Channels:') }}</span>
                                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                             <label class="flex items-center gap-2 p-2.5 rounded-lg border border-border bg-card cursor-pointer">
-                                                <input type="checkbox" value="database" wire:model="notifyChannels" class="rounded border-border text-primary" />
+                                                <input name="notifyChannels" type="checkbox" value="database" wire:model="notifyChannels" class="rounded border-border text-primary" />
                                                 <x-icon name="bell" class="w-4 h-4 text-primary" />
                                                 <span class="font-medium text-foreground">{{ __('In-App Alert') }}</span>
                                             </label>
                                             <label class="flex items-center gap-2 p-2.5 rounded-lg border border-border bg-card cursor-pointer">
-                                                <input type="checkbox" value="email" wire:model="notifyChannels" class="rounded border-border text-blue-600" />
+                                                <input name="notifyChannels" type="checkbox" value="email" wire:model="notifyChannels" class="rounded border-border text-blue-600" />
                                                 <x-icon name="mail" class="w-4 h-4 text-blue-600" />
                                                 <span class="font-medium text-foreground">{{ __('Email') }}</span>
                                             </label>
                                             <label class="flex items-center gap-2 p-2.5 rounded-lg border border-border bg-card cursor-pointer">
-                                                <input type="checkbox" value="whatsapp" wire:model="notifyChannels" class="rounded border-border text-emerald-600" />
+                                                <input name="notifyChannels" type="checkbox" value="whatsapp" wire:model="notifyChannels" class="rounded border-border text-emerald-600" />
                                                 <x-icon name="message-circle" class="w-4 h-4 text-emerald-600" />
                                                 <span class="font-medium text-foreground">{{ __('WhatsApp') }}</span>
                                             </label>
                                             <label class="flex items-center gap-2 p-2.5 rounded-lg border border-border bg-card cursor-pointer">
-                                                <input type="checkbox" value="sms" wire:model="notifyChannels" class="rounded border-border text-amber-600" />
+                                                <input name="notifyChannels" type="checkbox" value="sms" wire:model="notifyChannels" class="rounded border-border text-amber-600" />
                                                 <x-icon name="smartphone" class="w-4 h-4 text-amber-600" />
                                                 <span class="font-medium text-foreground">{{ __('SMS') }}</span>
                                             </label>
@@ -1958,14 +1958,14 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
                                     <!-- Recipient Audience -->
                                     <div>
-                                        <label class="font-semibold text-foreground block mb-2">{{ __('Target Audience:') }}</label>
+                                        <span class="font-semibold text-foreground block mb-2">{{ __('Target Audience:') }}</span>
                                         <div class="flex items-center gap-4">
                                             <label class="flex items-center gap-2 cursor-pointer">
-                                                <input type="radio" value="batch" wire:model.live="notifyAudience" class="text-primary focus:ring-primary" />
+                                                <input name="notifyAudience" type="radio" value="batch" wire:model.live="notifyAudience" class="text-primary focus:ring-primary" />
                                                 <span>{{ __('All Enrolled Students in Selected Batches') }}</span>
                                             </label>
                                             <label class="flex items-center gap-2 cursor-pointer">
-                                                <input type="radio" value="specific" wire:model.live="notifyAudience" class="text-primary focus:ring-primary" />
+                                                <input name="notifyAudience" type="radio" value="specific" wire:model.live="notifyAudience" class="text-primary focus:ring-primary" />
                                                 <span>{{ __('Select Specific Students') }}</span>
                                             </label>
                                         </div>
@@ -1974,7 +1974,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                                             <div class="mt-3 p-3 rounded-lg border border-border bg-card max-h-40 overflow-y-auto space-y-1">
                                                 @foreach($this->eligibleStudents as $student)
                                                     <label class="flex items-center gap-2 text-xs py-1 hover:bg-muted/50 px-2 rounded cursor-pointer">
-                                                        <input type="checkbox" value="{{ $student->id }}" wire:model="notifySpecificStudents" class="rounded border-border text-primary" />
+                                                        <input name="notifySpecificStudents" type="checkbox" value="{{ $student->id }}" wire:model="notifySpecificStudents" class="rounded border-border text-primary" />
                                                         <span class="font-medium text-foreground">{{ $student->name }}</span>
                                                         <span class="text-muted-foreground text-[10px]">({{ $student->email }})</span>
                                                     </label>
@@ -1985,8 +1985,8 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
                                     <!-- Custom Message Note -->
                                     <div>
-                                        <label class="font-semibold text-foreground block mb-1">{{ __('Custom Faculty Note (Optional):') }}</label>
-                                        <input type="text" wire:model="notifyCustomMessage" placeholder="{{ __('e.g., Please review Chapter 3 before tomorrow\'s 10 AM class.') }}"
+                                        <label for="fld-pages-admin-study-materials-inde-15" class="font-semibold text-foreground block mb-1">{{ __('Custom Faculty Note (Optional):') }}</label>
+                                        <input id="fld-pages-admin-study-materials-inde-15" aria-label="Notify Custom Message" name="notifyCustomMessage" type="text" wire:model="notifyCustomMessage" placeholder="{{ __('e.g., Please review Chapter 3 before tomorrow\'s 10 AM class.') }}"
                                                class="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none" />
                                     </div>
                                 </div>
@@ -2047,7 +2047,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                             </span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <input type="text" readonly value="{{ $sharingMaterial->public_share_url }}"
+                            <input aria-label="Input 34" name="input_34" type="text" readonly value="{{ $sharingMaterial->public_share_url }}"
                                    class="w-full px-3 py-1.5 rounded-lg border border-border bg-background text-foreground text-xs font-mono select-all" />
                             <button type="button" @click="navigator.clipboard.writeText('{{ $sharingMaterial->public_share_url }}'); $dispatch('toast', { type: 'success', message: @js(__('Link copied to clipboard!')) });"
                                     class="px-3 py-1.5 rounded-lg bg-card border border-border hover:bg-muted font-semibold text-foreground text-xs shrink-0 flex items-center gap-1">
@@ -2059,25 +2059,25 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
                     <!-- Channel Selection Checkboxes -->
                     <div>
-                        <label class="font-semibold text-foreground block mb-2">{{ __('Select Broadcast Channels:') }}</label>
+                        <span class="font-semibold text-foreground block mb-2">{{ __('Select Broadcast Channels:') }}</span>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                             <label class="flex items-center gap-2 p-2.5 rounded-lg border border-border bg-card cursor-pointer">
-                                <input type="checkbox" value="whatsapp" wire:model="shareChannels" class="rounded border-border text-emerald-600" />
+                                <input name="shareChannels" type="checkbox" value="whatsapp" wire:model="shareChannels" class="rounded border-border text-emerald-600" />
                                 <x-icon name="message-circle" class="w-4 h-4 text-emerald-600" />
                                 <span class="font-medium text-foreground">{{ __('WhatsApp') }}</span>
                             </label>
                             <label class="flex items-center gap-2 p-2.5 rounded-lg border border-border bg-card cursor-pointer">
-                                <input type="checkbox" value="email" wire:model="shareChannels" class="rounded border-border text-blue-600" />
+                                <input name="shareChannels" type="checkbox" value="email" wire:model="shareChannels" class="rounded border-border text-blue-600" />
                                 <x-icon name="mail" class="w-4 h-4 text-blue-600" />
                                 <span class="font-medium text-foreground">{{ __('Email') }}</span>
                             </label>
                             <label class="flex items-center gap-2 p-2.5 rounded-lg border border-border bg-card cursor-pointer">
-                                <input type="checkbox" value="sms" wire:model="shareChannels" class="rounded border-border text-amber-600" />
+                                <input name="shareChannels" type="checkbox" value="sms" wire:model="shareChannels" class="rounded border-border text-amber-600" />
                                 <x-icon name="smartphone" class="w-4 h-4 text-amber-600" />
                                 <span class="font-medium text-foreground">{{ __('SMS') }}</span>
                             </label>
                             <label class="flex items-center gap-2 p-2.5 rounded-lg border border-border bg-card cursor-pointer">
-                                <input type="checkbox" value="telegram" wire:model="shareChannels" class="rounded border-border text-sky-500" />
+                                <input name="shareChannels" type="checkbox" value="telegram" wire:model="shareChannels" class="rounded border-border text-sky-500" />
                                 <x-icon name="send" class="w-4 h-4 text-sky-500" />
                                 <span class="font-medium text-foreground">{{ __('Telegram') }}</span>
                             </label>
@@ -2086,14 +2086,14 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
                     <!-- Target Recipient Selection -->
                     <div>
-                        <label class="font-semibold text-foreground block mb-2">{{ __('Target Recipients:') }}</label>
+                        <span class="font-semibold text-foreground block mb-2">{{ __('Target Recipients:') }}</span>
                         <div class="flex items-center gap-4">
                             <label class="flex items-center gap-2 cursor-pointer">
-                                <input type="radio" value="batch" wire:model.live="shareTarget" class="text-primary focus:ring-primary" />
+                                <input name="shareTarget" type="radio" value="batch" wire:model.live="shareTarget" class="text-primary focus:ring-primary" />
                                 <span>{{ __('All Enrolled Students (:count)', ['count' => $this->shareEligibleStudents->count()]) }}</span>
                             </label>
                             <label class="flex items-center gap-2 cursor-pointer">
-                                <input type="radio" value="specific" wire:model.live="shareTarget" class="text-primary focus:ring-primary" />
+                                <input name="shareTarget" type="radio" value="specific" wire:model.live="shareTarget" class="text-primary focus:ring-primary" />
                                 <span>{{ __('Select Specific Students') }}</span>
                             </label>
                         </div>
@@ -2102,7 +2102,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                             <div class="mt-3 p-3 rounded-lg border border-border bg-muted/20 max-h-40 overflow-y-auto space-y-1">
                                 @foreach($this->shareEligibleStudents as $student)
                                     <label class="flex items-center gap-2 text-xs py-1 hover:bg-muted/50 px-2 rounded cursor-pointer">
-                                        <input type="checkbox" value="{{ $student->id }}" wire:model="shareSelectedStudents" class="rounded border-border text-primary" />
+                                        <input name="shareSelectedStudents" type="checkbox" value="{{ $student->id }}" wire:model="shareSelectedStudents" class="rounded border-border text-primary" />
                                         <span class="font-medium text-foreground">{{ $student->name }}</span>
                                         <span class="text-muted-foreground text-[10px]">({{ $student->phone ?: $student->email }})</span>
                                     </label>
@@ -2113,8 +2113,8 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
                     <!-- Custom Message Note -->
                     <div>
-                        <label class="font-semibold text-foreground block mb-1">{{ __('Personal Note / Instructions (Optional):') }}</label>
-                        <textarea wire:model="shareCustomMessage" rows="2" placeholder="{{ __('Add a personal note to accompany the material...') }}"
+                        <label for="fld-pages-admin-study-materials-inde-16" class="font-semibold text-foreground block mb-1">{{ __('Personal Note / Instructions (Optional):') }}</label>
+                        <textarea id="fld-pages-admin-study-materials-inde-16" aria-label="Share Custom Message" name="shareCustomMessage" wire:model="shareCustomMessage" rows="2" placeholder="{{ __('Add a personal note to accompany the material...') }}"
                                   class="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
                     </div>
 
@@ -2319,8 +2319,8 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                     </div>
 
                     <div>
-                        <label class="block font-semibold text-foreground mb-1">{{ __('Select Spreadsheet File:') }}</label>
-                        <input type="file" wire:model="importFile" accept=".csv,.xlsx,.xls,.txt"
+                        <label for="fld-pages-admin-study-materials-inde-17" class="block font-semibold text-foreground mb-1">{{ __('Select Spreadsheet File:') }}</label>
+                        <input id="fld-pages-admin-study-materials-inde-17" aria-label="Import File" name="importFile" type="file" wire:model="importFile" accept=".csv,.xlsx,.xls,.txt"
                                class="w-full text-xs text-muted-foreground file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90 cursor-pointer" />
                         @error('importFile') <span class="text-destructive text-[11px] mt-1 block">{{ $message }}</span> @enderror
                     </div>
@@ -2582,32 +2582,32 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                     <div class="p-4 sm:p-6 overflow-y-auto space-y-3.5 sm:space-y-4 flex-1 text-xs scrollbar-thin">
                         <!-- Type Name -->
                         <div>
-                            <label class="block font-semibold text-foreground mb-1">{{ __('Material Type Name') }} <span class="text-destructive">*</span></label>
-                            <input type="text" wire:model="typeForm.name" placeholder="{{ __('e.g., PIB Sandhan, Monthly Current Affairs, Prelims Booster') }}"
+                            <label for="fld-pages-admin-study-materials-inde-18" class="block font-semibold text-foreground mb-1">{{ __('Material Type Name') }} <span class="text-destructive">*</span></label>
+                            <input id="fld-pages-admin-study-materials-inde-18" aria-label="Name" name="typeForm.name" type="text" wire:model="typeForm.name" placeholder="{{ __('e.g., PIB Sandhan, Monthly Current Affairs, Prelims Booster') }}"
                                    class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none transition-shadow" />
                             @error('typeForm.name') <span class="text-destructive text-[11px] mt-0.5 block">{{ $message }}</span> @enderror
                         </div>
 
                         <!-- Code / Slug -->
                         <div>
-                            <label class="block font-semibold text-foreground mb-1">{{ __('Code / Slug Identifier') }} <span class="text-muted-foreground font-normal">({{ __('Auto-generated if blank') }})</span></label>
-                            <input type="text" wire:model="typeForm.code" placeholder="{{ __('e.g., pib_sandhan, current_affairs') }}"
+                            <label for="fld-pages-admin-study-materials-inde-19" class="block font-semibold text-foreground mb-1">{{ __('Code / Slug Identifier') }} <span class="text-muted-foreground font-normal">({{ __('Auto-generated if blank') }})</span></label>
+                            <input id="fld-pages-admin-study-materials-inde-19" aria-label="Code" name="typeForm.code" type="text" wire:model="typeForm.code" placeholder="{{ __('e.g., pib_sandhan, current_affairs') }}"
                                    class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none font-mono transition-shadow" />
                             @error('typeForm.code') <span class="text-destructive text-[11px] mt-0.5 block">{{ $message }}</span> @enderror
                         </div>
 
                         <!-- Description -->
                         <div>
-                            <label class="block font-semibold text-foreground mb-1">{{ __('Description') }}</label>
-                            <textarea wire:model="typeForm.description" rows="2" placeholder="{{ __('Optional summary of what this material type covers...') }}"
+                            <label for="fld-pages-admin-study-materials-inde-20" class="block font-semibold text-foreground mb-1">{{ __('Description') }}</label>
+                            <textarea id="fld-pages-admin-study-materials-inde-20" aria-label="Description" name="typeForm.description" wire:model="typeForm.description" rows="2" placeholder="{{ __('Optional summary of what this material type covers...') }}"
                                       class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none transition-shadow"></textarea>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <!-- Icon -->
                             <div>
-                                <label class="block font-semibold text-foreground mb-1">{{ __('Icon') }}</label>
-                                <select wire:model="typeForm.icon" class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none transition-shadow">
+                                <label for="fld-pages-admin-study-materials-inde-21" class="block font-semibold text-foreground mb-1">{{ __('Icon') }}</label>
+                                <select id="fld-pages-admin-study-materials-inde-21" aria-label="Icon" name="typeForm.icon" wire:model="typeForm.icon" class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none transition-shadow">
                                     <option value="file-text">{{ __('File / Notes (file-text)') }}</option>
                                     <option value="newspaper">{{ __('Newspaper (newspaper)') }}</option>
                                     <option value="book-marked">{{ __('Book Marked (book-marked)') }}</option>
@@ -2625,8 +2625,8 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
 
                             <!-- Badge Color -->
                             <div>
-                                <label class="block font-semibold text-foreground mb-1">{{ __('Badge Color') }}</label>
-                                <select wire:model="typeForm.badge_color" class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none transition-shadow">
+                                <label for="fld-pages-admin-study-materials-inde-22" class="block font-semibold text-foreground mb-1">{{ __('Badge Color') }}</label>
+                                <select id="fld-pages-admin-study-materials-inde-22" aria-label="Badge Color" name="typeForm.badge_color" wire:model="typeForm.badge_color" class="w-full py-2 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:ring-2 focus:ring-primary focus:outline-none transition-shadow">
                                     <option value="primary">{{ __('Primary (Brand)') }}</option>
                                     <option value="emerald">{{ __('Emerald (Green)') }}</option>
                                     <option value="blue">{{ __('Blue') }}</option>
@@ -2647,7 +2647,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                             <!-- Visibility Toggle Card -->
                             <div class="p-3 rounded-xl border border-border bg-muted/20 space-y-2">
                                 <label class="flex items-start gap-2.5 cursor-pointer">
-                                    <input type="checkbox" wire:model.live="typeForm.is_public" class="mt-0.5 rounded border-border text-primary focus:ring-primary h-4 w-4 shrink-0" />
+                                    <input name="typeForm.is_public" type="checkbox" wire:model.live="typeForm.is_public" class="mt-0.5 rounded border-border text-primary focus:ring-primary h-4 w-4 shrink-0" />
                                     <div class="min-w-0 flex-1">
                                         <div class="flex items-center justify-between gap-2">
                                             <span class="font-semibold text-foreground">{{ __('Public API Access & Discovery') }}</span>
@@ -2677,7 +2677,7 @@ new #[Layout('layouts.app')] #[Title('Study Materials Management')] class extend
                             <!-- Active Status Toggle Card -->
                             <div class="p-3 rounded-xl border border-border bg-muted/20 space-y-2">
                                 <label class="flex items-start gap-2.5 cursor-pointer">
-                                    <input type="checkbox" wire:model.live="typeForm.is_active" class="mt-0.5 rounded border-border text-primary focus:ring-primary h-4 w-4 shrink-0" />
+                                    <input name="typeForm.is_active" type="checkbox" wire:model.live="typeForm.is_active" class="mt-0.5 rounded border-border text-primary focus:ring-primary h-4 w-4 shrink-0" />
                                     <div class="min-w-0 flex-1">
                                         <div class="flex items-center justify-between gap-2">
                                             <span class="font-semibold text-foreground">{{ __('Active Status') }}</span>

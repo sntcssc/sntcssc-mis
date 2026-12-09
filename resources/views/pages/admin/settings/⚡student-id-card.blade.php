@@ -145,7 +145,7 @@ new #[Layout('layouts.app')] #[Title('Student ID Card Settings')] class extends 
                     </div>
 
                     <label class="relative inline-flex items-center cursor-pointer">
-                        <input
+                        <input name="form.enable_student_download"
                             type="checkbox"
                             wire:model.live="form.enable_student_download"
                             class="sr-only peer"
@@ -164,27 +164,27 @@ new #[Layout('layouts.app')] #[Title('Student ID Card Settings')] class extends 
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Institution Name') }}</label>
+                        <span class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Institution Name') }}</span>
                         <x-ui.input wire:model="form.institution_name" placeholder="e.g. Satyendranath Tagore Civil Services Study Centre" />
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Sub-Header / Department') }}</label>
+                        <span class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Sub-Header / Department') }}</span>
                         <x-ui.input wire:model="form.institution_sub" placeholder="e.g. Government of West Bengal" />
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Card Badge Title') }}</label>
+                        <span class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Card Badge Title') }}</span>
                         <x-ui.input wire:model="form.card_title" placeholder="e.g. STUDENT IDENTITY CARD" />
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Validity Academic Session') }}</label>
+                        <span class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Validity Academic Session') }}</span>
                         <x-ui.input wire:model="form.validity_period" placeholder="e.g. Academic Session 2026-2027" />
                     </div>
 
                     <div class="sm:col-span-2 space-y-1">
-                        <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Authorized Signatory Title') }}</label>
+                        <span class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Authorized Signatory Title') }}</span>
                         <x-ui.input wire:model="form.authorized_signatory_title" placeholder="e.g. Course Director / Authorized Signatory" />
                     </div>
                 </div>
@@ -199,7 +199,7 @@ new #[Layout('layouts.app')] #[Title('Student ID Card Settings')] class extends 
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/40 cursor-pointer">
-                        <input type="checkbox" wire:model.live="form.show_optional_subject" class="w-4 h-4 text-blue-600 rounded border-zinc-300 focus:ring-blue-500" />
+                        <input name="form.show_optional_subject" type="checkbox" wire:model.live="form.show_optional_subject" class="w-4 h-4 text-blue-600 rounded border-zinc-300 focus:ring-blue-500" />
                         <div>
                             <span class="font-semibold text-zinc-800 dark:text-zinc-200 block">{{ __('Show Optional Subject') }}</span>
                             <span class="text-[11px] text-zinc-500">{{ __('Prints the student’s UPSC optional subject on the front card face.') }}</span>
@@ -207,7 +207,7 @@ new #[Layout('layouts.app')] #[Title('Student ID Card Settings')] class extends 
                     </label>
 
                     <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/40 cursor-pointer">
-                        <input type="checkbox" wire:model.live="form.show_blood_group" class="w-4 h-4 text-blue-600 rounded border-zinc-300 focus:ring-blue-500" />
+                        <input name="form.show_blood_group" type="checkbox" wire:model.live="form.show_blood_group" class="w-4 h-4 text-blue-600 rounded border-zinc-300 focus:ring-blue-500" />
                         <div>
                             <span class="font-semibold text-zinc-800 dark:text-zinc-200 block">{{ __('Show Blood Group') }}</span>
                             <span class="text-[11px] text-zinc-500">{{ __('Includes student medical blood group.') }}</span>
@@ -215,7 +215,7 @@ new #[Layout('layouts.app')] #[Title('Student ID Card Settings')] class extends 
                     </label>
 
                     <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/40 cursor-pointer">
-                        <input type="checkbox" wire:model.live="form.show_barcode" class="w-4 h-4 text-blue-600 rounded border-zinc-300 focus:ring-blue-500" />
+                        <input name="form.show_barcode" type="checkbox" wire:model.live="form.show_barcode" class="w-4 h-4 text-blue-600 rounded border-zinc-300 focus:ring-blue-500" />
                         <div>
                             <span class="font-semibold text-zinc-800 dark:text-zinc-200 block">{{ __('Generate Code 128 Barcode') }}</span>
                             <span class="text-[11px] text-zinc-500">{{ __('Renders scannable barcode for biometric and access desks.') }}</span>
@@ -223,7 +223,7 @@ new #[Layout('layouts.app')] #[Title('Student ID Card Settings')] class extends 
                     </label>
 
                     <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/40 cursor-pointer">
-                        <input type="checkbox" wire:model.live="form.show_qr_code" class="w-4 h-4 text-blue-600 rounded border-zinc-300 focus:ring-blue-500" />
+                        <input name="form.show_qr_code" type="checkbox" wire:model.live="form.show_qr_code" class="w-4 h-4 text-blue-600 rounded border-zinc-300 focus:ring-blue-500" />
                         <div>
                             <span class="font-semibold text-zinc-800 dark:text-zinc-200 block">{{ __('Generate Verification QR Code') }}</span>
                             <span class="text-[11px] text-zinc-500">{{ __('Embeds digital verification payload on card back.') }}</span>
@@ -231,7 +231,7 @@ new #[Layout('layouts.app')] #[Title('Student ID Card Settings')] class extends 
                     </label>
 
                     <label class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/40 cursor-pointer sm:col-span-2">
-                        <input type="checkbox" wire:model.live="form.show_emergency_contact" class="w-4 h-4 text-blue-600 rounded border-zinc-300 focus:ring-blue-500" />
+                        <input name="form.show_emergency_contact" type="checkbox" wire:model.live="form.show_emergency_contact" class="w-4 h-4 text-blue-600 rounded border-zinc-300 focus:ring-blue-500" />
                         <div>
                             <span class="font-semibold text-zinc-800 dark:text-zinc-200 block">{{ __('Show Emergency Contacts') }}</span>
                             <span class="text-[11px] text-zinc-500">{{ __('Prints emergency telephone line and support email on card back.') }}</span>
@@ -248,8 +248,8 @@ new #[Layout('layouts.app')] #[Title('Student ID Card Settings')] class extends 
                 </h3>
 
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Terms & Regulations (One item per line)') }}</label>
-                    <textarea
+                    <label for="fld-pages-admin-settings-student-id--1" class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Terms & Regulations (One item per line)') }}</label>
+                    <textarea id="fld-pages-admin-settings-student-id--1" aria-label="Enter terms and conditions line by line..." name="form.terms_and_conditions"
                         wire:model="form.terms_and_conditions"
                         rows="6"
                         class="w-full rounded-md border border-input bg-card p-3 text-xs shadow-xs focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 font-sans"

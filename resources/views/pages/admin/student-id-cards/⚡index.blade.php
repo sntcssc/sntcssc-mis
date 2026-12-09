@@ -292,21 +292,21 @@ new #[Layout('layouts.app')] #[Title('Student Identity Cards')] class extends Co
                 />
             </div>
 
-            <select wire:model.live="batchFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+            <select aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                 <option value="">{{ __('All Batches') }}</option>
                 @foreach($this->batches as $batch)
                     <option value="{{ $batch->id }}">{{ $batch->name }}</option>
                 @endforeach
             </select>
 
-            <select wire:model.live="courseFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+            <select aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                 <option value="">{{ __('All Courses') }}</option>
                 @foreach($this->courses as $course)
                     <option value="{{ $course->id }}">{{ $course->name }}</option>
                 @endforeach
             </select>
 
-            <select wire:model.live="sectionFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+            <select aria-label="Section Filter" name="sectionFilter" wire:model.live="sectionFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                 <option value="">{{ __('All Sections') }}</option>
                 @foreach($this->sections as $sec)
                     <option value="{{ $sec->id }}">{{ $sec->name }}</option>
@@ -322,7 +322,7 @@ new #[Layout('layouts.app')] #[Title('Student Identity Cards')] class extends Co
                 <thead class="bg-zinc-50 dark:bg-zinc-800/50 border-b border-zinc-200 dark:border-zinc-800 text-zinc-500 uppercase tracking-wider font-semibold">
                     <tr>
                         <th class="px-4 py-3 w-8">
-                            <input type="checkbox" wire:model.live="selectAll" class="rounded border-zinc-300 dark:border-zinc-700 text-blue-600 focus:ring-blue-500" />
+                            <input aria-label="Select All" name="selectAll" type="checkbox" wire:model.live="selectAll" class="rounded border-zinc-300 dark:border-zinc-700 text-blue-600 focus:ring-blue-500" />
                         </th>
                         <th class="px-4 py-3">{{ __('Student / Identity') }}</th>
                         <th class="px-4 py-3">{{ __('Course & Batch') }}</th>
@@ -339,7 +339,7 @@ new #[Layout('layouts.app')] #[Title('Student Identity Cards')] class extends Co
                         @endphp
                         <tr class="hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40 transition">
                             <td class="px-4 py-3">
-                                <input
+                                <input aria-label="Selected Student Ids" name="selectedStudentIds"
                                     type="checkbox"
                                     wire:model.live="selectedStudentIds"
                                     value="{{ (string) $student->id }}"

@@ -135,7 +135,7 @@ new #[Layout('layouts.app')] #[Title('Attendance & Leave Settings')] class exten
 
             <div class="space-y-3">
                 <label class="flex items-start gap-3 p-3 rounded-lg border border-border bg-muted/20 cursor-pointer">
-                    <input type="checkbox" wire:model="notifyPresent" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
+                    <input name="notifyPresent" type="checkbox" wire:model="notifyPresent" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
                     <div>
                         <strong class="text-xs text-foreground block">{{ __('Notify Student When Marked Present') }}</strong>
                         <span class="text-[11px] text-muted-foreground">{{ __('Sends positive confirmation of classroom presence with punch timestamp.') }}</span>
@@ -143,7 +143,7 @@ new #[Layout('layouts.app')] #[Title('Attendance & Leave Settings')] class exten
                 </label>
 
                 <label class="flex items-start gap-3 p-3 rounded-lg border border-border bg-muted/20 cursor-pointer">
-                    <input type="checkbox" wire:model="notifyAbsent" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
+                    <input name="notifyAbsent" type="checkbox" wire:model="notifyAbsent" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
                     <div>
                         <strong class="text-xs text-foreground block">{{ __('Notify Student When Marked Absent') }}</strong>
                         <span class="text-[11px] text-muted-foreground">{{ __('Sends immediate absence alert with attendance percentage warning.') }}</span>
@@ -151,7 +151,7 @@ new #[Layout('layouts.app')] #[Title('Attendance & Leave Settings')] class exten
                 </label>
 
                 <label class="flex items-start gap-3 p-3 rounded-lg border border-border bg-muted/20 cursor-pointer">
-                    <input type="checkbox" wire:model="notifyLate" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
+                    <input name="notifyLate" type="checkbox" wire:model="notifyLate" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
                     <div>
                         <strong class="text-xs text-foreground block">{{ __('Notify Student When Marked Late') }}</strong>
                         <span class="text-[11px] text-muted-foreground">{{ __('Notifies when punch time exceeds the late grace window threshold.') }}</span>
@@ -161,11 +161,11 @@ new #[Layout('layouts.app')] #[Title('Attendance & Leave Settings')] class exten
 
             <!-- Active Channels Selection -->
             <div class="pt-3 border-t border-border">
-                <label class="block text-xs font-semibold text-foreground mb-2">{{ __('Enabled Delivery Channels') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-2">{{ __('Enabled Delivery Channels') }}</span>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
                     @foreach(['database' => 'In-App Notification', 'email' => 'Email Dispatch', 'sms' => 'SMS Gateway', 'whatsapp' => 'WhatsApp Service', 'telegram' => 'Telegram Bot'] as $key => $label)
                         <label class="flex items-center gap-2 p-2 rounded-lg border border-border bg-muted/20 cursor-pointer">
-                            <input type="checkbox" value="{{ $key }}" wire:model="channels" class="rounded border-border text-primary focus:ring-primary" />
+                            <input name="channels" type="checkbox" value="{{ $key }}" wire:model="channels" class="rounded border-border text-primary focus:ring-primary" />
                             <span>{{ $label }}</span>
                         </label>
                     @endforeach
@@ -182,10 +182,10 @@ new #[Layout('layouts.app')] #[Title('Attendance & Leave Settings')] class exten
 
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-settings-attendance-1" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Mandatory Minimum Attendance Percentage (%)') }} *
                     </label>
-                    <input
+                    <input id="fld-pages-admin-settings-attendance-1" aria-label="Mandatory Percentage" name="mandatoryPercentage"
                         type="number"
                         min="50"
                         max="100"
@@ -199,7 +199,7 @@ new #[Layout('layouts.app')] #[Title('Attendance & Leave Settings')] class exten
 
                 <div class="p-3.5 rounded-lg border border-border bg-muted/20 space-y-3">
                     <label class="flex items-start gap-3 cursor-pointer">
-                        <input type="checkbox" wire:model="dailyAutoNotifyEnabled" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
+                        <input name="dailyAutoNotifyEnabled" type="checkbox" wire:model="dailyAutoNotifyEnabled" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
                         <div>
                             <strong class="text-xs text-foreground block">{{ __('Enable Automatic Daily Absentee Notifications') }}</strong>
                             <span class="text-[11px] text-muted-foreground">{{ __('Scheduled command (attendance:daily-notify) dispatches alerts automatically every evening.') }}</span>
@@ -208,14 +208,14 @@ new #[Layout('layouts.app')] #[Title('Attendance & Leave Settings')] class exten
 
                     @if($dailyAutoNotifyEnabled)
                         <div class="pt-2 border-t border-border">
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Daily Dispatch Time') }}</label>
-                            <input type="time" wire:model="dailyAutoNotifyTime" class="w-48 px-3 py-1.5 text-xs font-mono bg-background border border-border rounded-lg" />
+                            <label for="fld-pages-admin-settings-attendance-2" class="block text-xs font-semibold text-foreground mb-1">{{ __('Daily Dispatch Time') }}</label>
+                            <input id="fld-pages-admin-settings-attendance-2" aria-label="Daily Auto Notify Time" name="dailyAutoNotifyTime" type="time" wire:model="dailyAutoNotifyTime" class="w-48 px-3 py-1.5 text-xs font-mono bg-background border border-border rounded-lg" />
                         </div>
                     @endif
                 </div>
 
                 <label class="flex items-start gap-3 p-3 rounded-lg border border-border bg-muted/20 cursor-pointer">
-                    <input type="checkbox" wire:model="allowStaffWebCheckin" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
+                    <input name="allowStaffWebCheckin" type="checkbox" wire:model="allowStaffWebCheckin" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
                     <div>
                         <strong class="text-xs text-foreground block">{{ __('Allow Office Staff Web Check-In / Check-Out') }}</strong>
                         <span class="text-[11px] text-muted-foreground">{{ __('Enables office staff and faculty to clock in/out directly from their dashboard.') }}</span>
@@ -233,7 +233,7 @@ new #[Layout('layouts.app')] #[Title('Attendance & Leave Settings')] class exten
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <label class="flex items-start gap-3 p-3 rounded-lg border border-border bg-muted/20 cursor-pointer">
-                    <input type="checkbox" wire:model="autoSyncLeave" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
+                    <input name="autoSyncLeave" type="checkbox" wire:model="autoSyncLeave" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
                     <div>
                         <strong class="text-xs text-foreground block">{{ __('Auto-Sync Approved Leaves to Attendance Register') }}</strong>
                         <span class="text-[11px] text-muted-foreground">{{ __('When leave is approved, system automatically creates "On Leave" attendance records for those dates.') }}</span>
@@ -241,7 +241,7 @@ new #[Layout('layouts.app')] #[Title('Attendance & Leave Settings')] class exten
                 </label>
 
                 <label class="flex items-start gap-3 p-3 rounded-lg border border-border bg-muted/20 cursor-pointer">
-                    <input type="checkbox" wire:model="allowHalfDay" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
+                    <input name="allowHalfDay" type="checkbox" wire:model="allowHalfDay" class="mt-0.5 rounded border-border text-primary focus:ring-primary" />
                     <div>
                         <strong class="text-xs text-foreground block">{{ __('Allow Half-Day Leave Applications') }}</strong>
                         <span class="text-[11px] text-muted-foreground">{{ __('Permits applicants to select First Half or Second Half 0.5-day leaves.') }}</span>
@@ -249,13 +249,13 @@ new #[Layout('layouts.app')] #[Title('Attendance & Leave Settings')] class exten
                 </label>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Default Annual Office Staff Leave Quota (Days)') }}</label>
-                    <input type="number" min="0" max="60" wire:model="defaultStaffQuota" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-settings-attendance-3" class="block text-xs font-semibold text-foreground mb-1">{{ __('Default Annual Office Staff Leave Quota (Days)') }}</label>
+                    <input id="fld-pages-admin-settings-attendance-3" aria-label="Default Staff Quota" name="defaultStaffQuota" type="number" min="0" max="60" wire:model="defaultStaffQuota" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Default Annual Student Leave Quota (Days)') }}</label>
-                    <input type="number" min="0" max="60" wire:model="defaultStudentQuota" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-settings-attendance-4" class="block text-xs font-semibold text-foreground mb-1">{{ __('Default Annual Student Leave Quota (Days)') }}</label>
+                    <input id="fld-pages-admin-settings-attendance-4" aria-label="Default Student Quota" name="defaultStudentQuota" type="number" min="0" max="60" wire:model="defaultStudentQuota" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
             </div>
         </div>

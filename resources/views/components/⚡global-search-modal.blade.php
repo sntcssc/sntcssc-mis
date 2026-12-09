@@ -225,7 +225,7 @@ new class extends Component {
         <div class="relative flex items-center border-b border-border px-4 py-3 sm:py-3.5 bg-card shrink-0">
             <x-icon name="search" class="h-5 w-5 text-muted-foreground mr-3 shrink-0"/>
 
-            <input
+            <input aria-label="Search" name="search"
                 x-ref="searchInput"
                 type="text"
                 wire:model.live.debounce.250ms="search"

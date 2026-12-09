@@ -465,7 +465,7 @@ new #[Layout('layouts.app')] #[Title('Book Reservations Desk')] class extends Co
     <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col sm:flex-row items-center gap-3">
         <div class="relative flex-1 w-full">
             <x-icon name="magnifying-glass" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
+            <input aria-label="Search" name="search"
                 type="text"
                 wire:model.live.debounce.300ms="search"
                 placeholder="{{ __('Search by reservation #, book title, ISBN, member name, or student ID...') }}"
@@ -474,7 +474,7 @@ new #[Layout('layouts.app')] #[Title('Book Reservations Desk')] class extends Co
         </div>
 
         <div class="flex items-center gap-2 w-full sm:w-auto">
-            <select
+            <select aria-label="Status Filter" name="statusFilter"
                 wire:model.live="statusFilter"
                 class="w-full sm:w-44 px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-purple-500"
             >
@@ -647,9 +647,9 @@ new #[Layout('layouts.app')] #[Title('Book Reservations Desk')] class extends Co
                 <div class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
                     <!-- Member Lookup -->
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <span class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Select Borrower Member / Student *') }}
-                        </label>
+                        </span>
                         @if($selectedMember)
                             <div class="p-3 rounded-xl border border-purple-200 dark:border-purple-800/60 bg-purple-50/50 dark:bg-purple-950/20 flex items-center justify-between">
                                 <div>
@@ -668,7 +668,7 @@ new #[Layout('layouts.app')] #[Title('Book Reservations Desk')] class extends Co
                             </div>
                         @else
                             <div class="relative">
-                                <input
+                                <input aria-label="Member Search Query" name="memberSearchQuery"
                                     type="text"
                                     wire:model.live.debounce.300ms="memberSearchQuery"
                                     placeholder="{{ __('Type member name, card #, or student ID...') }}"
@@ -698,9 +698,9 @@ new #[Layout('layouts.app')] #[Title('Book Reservations Desk')] class extends Co
 
                     <!-- Book Lookup -->
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <span class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Select Book Title to Reserve *') }}
-                        </label>
+                        </span>
                         @if($selectedBook)
                             <div class="p-3 rounded-xl border border-purple-200 dark:border-purple-800/60 bg-purple-50/50 dark:bg-purple-950/20 flex items-center justify-between">
                                 <div>
@@ -715,7 +715,7 @@ new #[Layout('layouts.app')] #[Title('Book Reservations Desk')] class extends Co
                             </div>
                         @else
                             <div class="relative">
-                                <input
+                                <input aria-label="Book Search Query" name="bookSearchQuery"
                                     type="text"
                                     wire:model.live.debounce.300ms="bookSearchQuery"
                                     placeholder="{{ __('Type book title, ISBN, or classification...') }}"
@@ -761,10 +761,10 @@ new #[Layout('layouts.app')] #[Title('Book Reservations Desk')] class extends Co
                     @endif
 
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-admin-library-reservations-1" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Reservation Notes (Optional)') }}
                         </label>
-                        <textarea
+                        <textarea id="fld-pages-admin-library-reservations-1" aria-label="Reservation Notes" name="reservationNotes"
                             wire:model="reservationNotes"
                             rows="2"
                             placeholder="{{ __('e.g., student requested priority hold for upcoming civil services exam...') }}"
@@ -818,9 +818,9 @@ new #[Layout('layouts.app')] #[Title('Book Reservations Desk')] class extends Co
 
                     <!-- Available Copy Selection -->
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <span class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Select Physical Copy (Available in Stack) *') }}
-                        </label>
+                        </span>
                         @php
                             $availableCopies = $fulfillingReservation->book?->copies()->where('status', BookCopy::STATUS_AVAILABLE)->get() ?? collect();
                         @endphp
@@ -830,7 +830,7 @@ new #[Layout('layouts.app')] #[Title('Book Reservations Desk')] class extends Co
                                 {{ __('Warning: No physical copies are currently marked as Available for this book. A copy must be returned or accessioned before issuing.') }}
                             </div>
                         @else
-                            <select
+                            <select aria-label="Selected Copy Id" name="selectedCopyId"
                                 wire:model="selectedCopyId"
                                 class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-purple-500"
                             >
@@ -846,10 +846,10 @@ new #[Layout('layouts.app')] #[Title('Book Reservations Desk')] class extends Co
 
                     <!-- Loan Duration -->
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-admin-library-reservations-2" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Loan Timeline (Days) *') }}
                         </label>
-                        <input
+                        <input id="fld-pages-admin-library-reservations-2" aria-label="Loan Duration Days" name="loanDurationDays"
                             type="number"
                             wire:model="loanDurationDays"
                             min="1"
@@ -862,7 +862,7 @@ new #[Layout('layouts.app')] #[Title('Book Reservations Desk')] class extends Co
                     <!-- Deposit Bypass Feature -->
                     <div class="p-3 rounded-xl border border-amber-200 dark:border-amber-900/40 bg-amber-50/60 dark:bg-amber-950/20 space-y-2">
                         <label class="flex items-center gap-2 cursor-pointer">
-                            <input
+                            <input name="bypassDepositCheck"
                                 type="checkbox"
                                 wire:model.live="bypassDepositCheck"
                                 class="w-4 h-4 text-purple-600 rounded border-zinc-300 dark:border-zinc-700 focus:ring-purple-500"
@@ -876,10 +876,10 @@ new #[Layout('layouts.app')] #[Title('Book Reservations Desk')] class extends Co
                         </p>
                         @if($bypassDepositCheck)
                             <div class="pt-2">
-                                <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                                <label for="fld-pages-admin-library-reservations-3" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                     {{ __('Mandatory Justification for Bypass *') }}
                                 </label>
-                                <textarea
+                                <textarea id="fld-pages-admin-library-reservations-3" aria-label="Bypass Justification" name="bypassJustification"
                                     wire:model="bypassJustification"
                                     rows="2"
                                     placeholder="{{ __('Enter formal reason for bypassing deposit validation...') }}"
@@ -930,10 +930,10 @@ new #[Layout('layouts.app')] #[Title('Book Reservations Desk')] class extends Co
                     </p>
 
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-admin-library-reservations-4" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Cancellation Reason') }}
                         </label>
-                        <input
+                        <input id="fld-pages-admin-library-reservations-4" aria-label="Cancellation Reason" name="cancellationReason"
                             type="text"
                             wire:model="cancellationReason"
                             placeholder="{{ __('e.g., student cancelled request, hold window passed...') }}"

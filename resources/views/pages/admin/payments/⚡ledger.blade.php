@@ -852,7 +852,7 @@ new #[Layout('layouts.app')] #[Title('Student Financial Ledger & Statements')] c
 
             {{-- Batch Filter --}}
             <div>
-                <select wire:model.live="batchFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Batches') }}</option>
                     @foreach($batches as $b)
                         <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -862,7 +862,7 @@ new #[Layout('layouts.app')] #[Title('Student Financial Ledger & Statements')] c
 
             {{-- Course Filter --}}
             <div>
-                <select wire:model.live="courseFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Courses') }}</option>
                     @foreach($courses as $c)
                         <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
@@ -872,7 +872,7 @@ new #[Layout('layouts.app')] #[Title('Student Financial Ledger & Statements')] c
 
             {{-- Section Filter --}}
             <div>
-                <select wire:model.live="sectionFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Section Filter" name="sectionFilter" wire:model.live="sectionFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Sections') }}</option>
                     @foreach($sections as $sec)
                         <option value="{{ $sec->id }}">{{ $sec->name }}</option>
@@ -882,7 +882,7 @@ new #[Layout('layouts.app')] #[Title('Student Financial Ledger & Statements')] c
 
             {{-- Fee Type Filter --}}
             <div>
-                <select wire:model.live="feeTypeFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Fee Type Filter" name="feeTypeFilter" wire:model.live="feeTypeFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Fee Heads') }}</option>
                     @foreach($feeTypes as $ft)
                         <option value="{{ $ft->id }}">{{ $ft->name }}</option>
@@ -895,7 +895,7 @@ new #[Layout('layouts.app')] #[Title('Student Financial Ledger & Statements')] c
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-2 border-t border-border/60">
             {{-- Entry Type Filter --}}
             <div>
-                <select wire:model.live="entryTypeFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Entry Type Filter" name="entryTypeFilter" wire:model.live="entryTypeFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Entries (Debit & Credit)') }}</option>
                     <option value="debit">{{ __('Debit Entries (Payable Liability)') }}</option>
                     <option value="credit">{{ __('Credit Entries (Payment Received)') }}</option>
@@ -904,7 +904,7 @@ new #[Layout('layouts.app')] #[Title('Student Financial Ledger & Statements')] c
 
             {{-- Reference Type Filter --}}
             <div>
-                <select wire:model.live="refTypeFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Ref Type Filter" name="refTypeFilter" wire:model.live="refTypeFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Reference Types') }}</option>
                     <option value="invoice">{{ __('Fee Invoices') }}</option>
                     <option value="payment">{{ __('Payment Receipts') }}</option>
@@ -918,7 +918,7 @@ new #[Layout('layouts.app')] #[Title('Student Financial Ledger & Statements')] c
             {{-- Balance Standing (When in cohort mode) --}}
             @if($viewMode === 'cohort')
                 <div>
-                    <select wire:model.live="balanceFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                    <select aria-label="Balance Filter" name="balanceFilter" wire:model.live="balanceFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                         <option value="all">{{ __('All Balances') }}</option>
                         <option value="dues">{{ __('Has Dues Outstanding (> ₹0)') }}</option>
                         <option value="cleared">{{ __('Settled / Cleared (₹0)') }}</option>
@@ -927,7 +927,7 @@ new #[Layout('layouts.app')] #[Title('Student Financial Ledger & Statements')] c
                 </div>
             @else
                 <div>
-                    <select wire:model.live="sortBy" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                    <select aria-label="Sort By" name="sortBy" wire:model.live="sortBy" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                         <option value="transaction_date">{{ __('Sort by Date') }}</option>
                         <option value="amount">{{ __('Sort by Amount') }}</option>
                         <option value="balance_after">{{ __('Sort by Running Balance') }}</option>
@@ -938,7 +938,7 @@ new #[Layout('layouts.app')] #[Title('Student Financial Ledger & Statements')] c
 
             {{-- From Date --}}
             <div>
-                <input
+                <input aria-label="From Date" name="fromDate"
                     type="date"
                     wire:model.live="fromDate"
                     class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs text-foreground"
@@ -949,7 +949,7 @@ new #[Layout('layouts.app')] #[Title('Student Financial Ledger & Statements')] c
 
             {{-- To Date --}}
             <div>
-                <input
+                <input aria-label="To Date" name="toDate"
                     type="date"
                     wire:model.live="toDate"
                     class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs text-foreground"

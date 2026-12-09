@@ -390,6 +390,13 @@ class RbacService
                 'site-modes.logs.view' => 'View site mode access and write-block logs',
                 'site-modes.bypass' => 'Bypass site mode restrictions automatically',
             ],
+            'Teams & Workspaces' => [
+                'teams.view' => 'View teams list, workspace switcher, and team details',
+                'teams.create' => 'Create new teams and collaborative workspaces',
+                'teams.edit' => 'Update team settings, roles, and manage team members or invitations',
+                'teams.delete' => 'Soft-delete and archive non-personal teams',
+                'teams.manage_settings' => 'Enable or disable global team functionality in system settings',
+            ],
         ];
     }
 

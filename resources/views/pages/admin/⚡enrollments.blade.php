@@ -798,7 +798,7 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
             <div class="md:col-span-2 lg:col-span-2 relative">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search student, ID, roll #, enrollment #...') }}"
@@ -811,28 +811,28 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
                 @endif
             </div>
 
-            <select wire:model.live="batchFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Batches') }}</option>
                 @foreach($this->batches as $b)
                     <option value="{{ $b->id }}">{{ $b->name }}</option>
                 @endforeach
             </select>
 
-            <select wire:model.live="courseFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Courses') }}</option>
                 @foreach($this->courses as $c)
                     <option value="{{ $c->id }}">{{ $c->code }} - {{ $c->name }}</option>
                 @endforeach
             </select>
 
-            <select wire:model.live="sectionFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Section Filter" name="sectionFilter" wire:model.live="sectionFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Sections') }}</option>
                 @foreach($this->sections as $s)
                     <option value="{{ $s->id }}">{{ $s->name }}@if($s->code) ({{ $s->code }})@endif</option>
                 @endforeach
             </select>
 
-            <select wire:model.live="statusFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Statuses') }}</option>
                 <option value="active">{{ __('Active') }}</option>
                 <option value="completed">{{ __('Completed') }}</option>
@@ -844,7 +844,7 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
                 <option value="alumni">{{ __('Alumni') }}</option>
             </select>
 
-            <select wire:model.live="feeFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Fee Filter" name="feeFilter" wire:model.live="feeFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Fee Statuses') }}</option>
                 <option value="paid">{{ __('Paid') }}</option>
                 <option value="pending">{{ __('Pending') }}</option>
@@ -1070,8 +1070,8 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
         <form wire:submit="save" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="sm:col-span-2 space-y-1">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Candidate Student *') }}</label>
-                    <select wire:model.live="form.user_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                    <label for="fld-pages-admin-enrollments-1" class="text-xs font-semibold text-foreground">{{ __('Candidate Student *') }}</label>
+                    <select id="fld-pages-admin-enrollments-1" aria-label="User Id" name="form.user_id" wire:model.live="form.user_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                         <option value="">{{ __('Select Student') }}</option>
                         @foreach($this->eligibleStudents as $st)
                             <option value="{{ $st->id }}">
@@ -1082,8 +1082,8 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
                 </div>
 
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Batch Session *') }}</label>
-                    <select wire:model.live="form.batch_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                    <label for="fld-pages-admin-enrollments-2" class="text-xs font-semibold text-foreground">{{ __('Batch Session *') }}</label>
+                    <select id="fld-pages-admin-enrollments-2" aria-label="Batch Id" name="form.batch_id" wire:model.live="form.batch_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                         <option value="">{{ __('Select Batch') }}</option>
                         @foreach($this->batches as $b)
                             <option value="{{ $b->id }}">{{ $b->name }} ({{ $b->academic_year }})</option>
@@ -1092,8 +1092,8 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
                 </div>
 
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Course Programme *') }}</label>
-                    <select wire:model.live="form.course_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                    <label for="fld-pages-admin-enrollments-3" class="text-xs font-semibold text-foreground">{{ __('Course Programme *') }}</label>
+                    <select id="fld-pages-admin-enrollments-3" aria-label="Course Id" name="form.course_id" wire:model.live="form.course_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                         <option value="">{{ __('Select Course') }}</option>
                         @foreach($this->courses as $c)
                             <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
@@ -1108,7 +1108,7 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
                 @endphp
                 <div class="sm:col-span-2 space-y-1">
                     <div class="flex items-center justify-between">
-                        <label class="text-xs font-semibold text-foreground">
+                        <label for="fld-pages-admin-enrollments-4" class="text-xs font-semibold text-foreground">
                             {{ __('Section Assignment') }}
                             @if($needsSections)
                                 <span class="text-primary font-bold">({{ __('Cohort Selection for :code', ['code' => $curCourse->code]) }})</span>
@@ -1120,7 +1120,7 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
                             <span class="text-[11px] text-muted-foreground font-mono">{{ __('Sets ID digit: Sec A = 1, Sec B = 2') }}</span>
                         @endif
                     </div>
-                    <select wire:model="form.section_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                    <select id="fld-pages-admin-enrollments-4" aria-label="Section Id" name="form.section_id" wire:model="form.section_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                         <option value="">{{ $needsSections ? __('-- Select Section (e.g. Section A or B) --') : __('No Section / General Cohort') }}</option>
                         @foreach($this->formSections as $sec)
                             <option value="{{ $sec->id }}">
@@ -1158,8 +1158,8 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
                 />
 
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Fee Status *') }}</label>
-                    <select wire:model="form.fee_status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                    <label for="fld-pages-admin-enrollments-5" class="text-xs font-semibold text-foreground">{{ __('Fee Status *') }}</label>
+                    <select id="fld-pages-admin-enrollments-5" aria-label="Fee Status" name="form.fee_status" wire:model="form.fee_status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                         <option value="paid">{{ __('Paid') }}</option>
                         <option value="pending">{{ __('Pending') }}</option>
                         <option value="partial">{{ __('Partial') }}</option>
@@ -1168,8 +1168,8 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
                 </div>
 
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Enrollment Status *') }}</label>
-                    <select wire:model="form.status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                    <label for="fld-pages-admin-enrollments-6" class="text-xs font-semibold text-foreground">{{ __('Enrollment Status *') }}</label>
+                    <select id="fld-pages-admin-enrollments-6" aria-label="Status" name="form.status" wire:model="form.status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                         <option value="active">{{ __('Active') }}</option>
                         <option value="completed">{{ __('Completed') }}</option>
                         <option value="dropped">{{ __('Dropped') }}</option>
@@ -1195,7 +1195,7 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
             @if(! $editingId)
                 @can('students.edit')
                 <label class="flex items-start gap-2 pt-1 cursor-pointer text-xs">
-                    <input
+                    <input name="form.override_restrictions"
                         type="checkbox"
                         wire:model="form.override_restrictions"
                         class="mt-0.5 rounded border-input text-amber-600 focus:ring-amber-500"
@@ -1375,8 +1375,8 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
             </div>
 
             <div class="space-y-1">
-                <label class="text-xs font-semibold text-foreground">{{ __('Choose File *') }}</label>
-                <input
+                <label for="fld-pages-admin-enrollments-7" class="text-xs font-semibold text-foreground">{{ __('Choose File *') }}</label>
+                <input id="fld-pages-admin-enrollments-7" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".csv,.xlsx,.xls,.txt"
@@ -1458,8 +1458,8 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
 
                 <div class="space-y-3">
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-foreground">{{ __('Administrative Action / Target Status *') }}</label>
-                        <select wire:model="directCancelForm.status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                        <label for="fld-pages-admin-enrollments-8" class="text-xs font-semibold text-foreground">{{ __('Administrative Action / Target Status *') }}</label>
+                        <select id="fld-pages-admin-enrollments-8" aria-label="Status" name="directCancelForm.status" wire:model="directCancelForm.status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                             <option value="cancelled">{{ __('Cancelled (Official Admission Revocation / Nullified)') }}</option>
                             <option value="discontinued">{{ __('Discontinued (Administrative / Student Discontinuation)') }}</option>
                             <option value="withdrawn">{{ __('Withdrawn (Voluntary / Mutual Withdrawal)') }}</option>
@@ -1468,8 +1468,8 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-foreground">{{ __('Cancellation Reason Category *') }}</label>
-                        <select wire:model="directCancelForm.reason" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                        <label for="fld-pages-admin-enrollments-9" class="text-xs font-semibold text-foreground">{{ __('Cancellation Reason Category *') }}</label>
+                        <select id="fld-pages-admin-enrollments-9" aria-label="Reason" name="directCancelForm.reason" wire:model="directCancelForm.reason" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                             <option value="disciplinary">{{ __('Disciplinary Sanction / Misconduct') }}</option>
                             <option value="non_attendance">{{ __('Prolonged Non-Attendance / Absenteeism') }}</option>
                             <option value="failed_qualification">{{ __('Ineligible / Failed Minimum Criteria') }}</option>
@@ -1564,7 +1564,7 @@ new #[Layout('layouts.app')] #[Title('Enrollments Management')] class extends Co
 
                     <div class="p-2.5 bg-muted/40 rounded-lg border border-border">
                         <label class="flex items-center gap-2 cursor-pointer text-xs">
-                            <input
+                            <input name="reinstateForm.activate_user"
                                 type="checkbox"
                                 wire:model="reinstateForm.activate_user"
                                 class="rounded border-input text-primary focus:ring-ring"

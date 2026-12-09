@@ -59,13 +59,18 @@ new #[Layout('layouts.app')] #[Title('Attendance Matrix & Reports')] class exten
             $this->selectedMonth = (int) Carbon::now()->month;
         }
 
-        if ($this->targetMode === 'student' && ! $this->selectedCourseId) {
-            $firstCourse = Course::first();
-            if ($firstCourse) {
-                $this->selectedCourseId = $firstCourse->id;
-                $firstBatch = $firstCourse->batches()->first();
-                if ($firstBatch) {
-                    $this->selectedBatchId = $firstBatch->id;
+        if ($this->targetMode === 'student') {
+            if (! $this->selectedCourseId) {
+                $firstCourse = Course::first();
+                if ($firstCourse) {
+                    $this->selectedCourseId = $firstCourse->id;
+                }
+            }
+
+            if (! $this->selectedBatchId) {
+                $latestBatch = Batch::latestBatch($this->selectedCourseId ? (int) $this->selectedCourseId : null);
+                if ($latestBatch) {
+                    $this->selectedBatchId = $latestBatch->id;
                 }
             }
         }
@@ -76,7 +81,9 @@ new #[Layout('layouts.app')] #[Title('Attendance Matrix & Reports')] class exten
         if ($this->selectedCourseId === '') {
             $this->selectedCourseId = null;
         }
-        $this->selectedBatchId = null;
+        $this->selectedBatchId = $this->selectedCourseId
+            ? Batch::latestBatch((int) $this->selectedCourseId)?->id
+            : Batch::latestBatch()?->id;
     }
 
     public function updatedSelectedBatchId(): void
@@ -98,7 +105,7 @@ new #[Layout('layouts.app')] #[Title('Attendance Matrix & Reports')] class exten
         return Batch::when($this->selectedCourseId, function ($q) {
             $q->whereHas('courses', fn ($cq) => $cq->where('courses.id', $this->selectedCourseId));
         })
-            ->orderBy('name')
+            ->latestFirst()
             ->get();
     }
 
@@ -386,8 +393,8 @@ new #[Layout('layouts.app')] #[Title('Attendance Matrix & Reports')] class exten
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
             <!-- Year -->
             <div>
-                <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Year') }}</label>
-                <select wire:model.live="selectedYear" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
+                <label for="fld-pages-admin-attendance-reports-1" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Year') }}</label>
+                <select id="fld-pages-admin-attendance-reports-1" aria-label="Selected Year" name="selectedYear" wire:model.live="selectedYear" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
                     @for($y = Carbon::now()->year; $y >= Carbon::now()->year - 3; $y--)
                         <option value="{{ $y }}">{{ $y }}</option>
                     @endfor
@@ -396,8 +403,8 @@ new #[Layout('layouts.app')] #[Title('Attendance Matrix & Reports')] class exten
 
             <!-- Month -->
             <div>
-                <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Month') }}</label>
-                <select wire:model.live="selectedMonth" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
+                <label for="fld-pages-admin-attendance-reports-2" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Month') }}</label>
+                <select id="fld-pages-admin-attendance-reports-2" aria-label="Selected Month" name="selectedMonth" wire:model.live="selectedMonth" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
                     @for($m = 1; $m <= 12; $m++)
                         <option value="{{ $m }}">{{ Carbon::create(2026, $m, 1)->format('F') }}</option>
                     @endfor
@@ -406,8 +413,8 @@ new #[Layout('layouts.app')] #[Title('Attendance Matrix & Reports')] class exten
 
             <!-- Role / Mode -->
             <div>
-                <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Role Scope') }}</label>
-                <select wire:model.live="targetMode" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
+                <label for="fld-pages-admin-attendance-reports-3" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Role Scope') }}</label>
+                <select id="fld-pages-admin-attendance-reports-3" aria-label="Target Mode" name="targetMode" wire:model.live="targetMode" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
                     <option value="student">{{ __('Students') }}</option>
                     <option value="staff">{{ __('Office Staff & Faculty') }}</option>
                 </select>
@@ -416,8 +423,8 @@ new #[Layout('layouts.app')] #[Title('Attendance Matrix & Reports')] class exten
             @if($targetMode === 'student')
                 <!-- Course -->
                 <div>
-                    <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Course') }}</label>
-                    <select wire:model.live="selectedCourseId" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
+                    <label for="fld-pages-admin-attendance-reports-4" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Course') }}</label>
+                    <select id="fld-pages-admin-attendance-reports-4" aria-label="Selected Course Id" name="selectedCourseId" wire:model.live="selectedCourseId" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
                         <option value="">{{ __('All Courses') }}</option>
                         @foreach($this->courses as $c)
                             <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -427,8 +434,8 @@ new #[Layout('layouts.app')] #[Title('Attendance Matrix & Reports')] class exten
 
                 <!-- Batch -->
                 <div>
-                    <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Batch') }}</label>
-                    <select wire:model.live="selectedBatchId" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
+                    <label for="fld-pages-admin-attendance-reports-5" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Batch') }}</label>
+                    <select id="fld-pages-admin-attendance-reports-5" aria-label="Selected Batch Id" name="selectedBatchId" wire:model.live="selectedBatchId" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
                         <option value="">{{ __('All Batches') }}</option>
                         @foreach($this->batches as $b)
                             <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -439,8 +446,8 @@ new #[Layout('layouts.app')] #[Title('Attendance Matrix & Reports')] class exten
 
             <!-- Search -->
             <div>
-                <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Search') }}</label>
-                <input
+                <label for="fld-pages-admin-attendance-reports-6" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Search') }}</label>
+                <input id="fld-pages-admin-attendance-reports-6" aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Name or ID...') }}"
@@ -682,7 +689,7 @@ new #[Layout('layouts.app')] #[Title('Attendance Matrix & Reports')] class exten
                     {{ __('Upload a CSV or Excel file containing attendance logs. Mandatory headers: "date", "student_id" or "employee_id" or "email", and "status" (present/absent/late/half_day). Optional: "check_in_time", "check_out_time", "remarks".') }}
                 </p>
 
-                <input
+                <input aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".csv,.xlsx,.xls"
@@ -734,8 +741,8 @@ new #[Layout('layouts.app')] #[Title('Attendance Matrix & Reports')] class exten
     <x-ui.modal name="attendance-reminder-modal" :title="__('Dispatch Attendance Shortage Notice')">
         <form wire:submit="sendReminder" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Custom Message') }} *</label>
-                <textarea
+                <label for="fld-pages-admin-attendance-reports-7" class="block text-xs font-semibold text-foreground mb-1">{{ __('Custom Message') }} *</label>
+                <textarea id="fld-pages-admin-attendance-reports-7" aria-label="Reminder Message" name="reminderMessage"
                     wire:model="reminderMessage"
                     rows="4"
                     class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary"

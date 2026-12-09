@@ -75,7 +75,11 @@ class CreateNewUser implements CreatesNewUsers
                     'password' => $input['password'],
                 ]);
 
-                $this->createTeam->handle($user, $user->name."'s Team", isPersonal: true);
+                if (Setting::teamsEnabled()) {
+                    $this->createTeam->handle($user, $user->name."'s Team", isPersonal: true);
+                } else {
+                    $user->ensureCurrentTeam();
+                }
 
                 // Trigger registration verification OTPs / notifications based on settings
                 if (EmailService::isEnabled()) {

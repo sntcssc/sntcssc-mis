@@ -131,11 +131,11 @@
             {{-- Step 1: Request OTP --}}
             <div x-show="step === 'request'" class="space-y-4">
                 <div class="space-y-1.5">
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <label for="fld-pages-auth-login-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                         {{ __('Registered Email or Mobile Number') }} *
                     </label>
                     <div class="relative">
-                        <input
+                        <input id="fld-pages-auth-login-1" aria-label="Identifier" name="identifier"
                             type="text"
                             x-model="identifier"
                             placeholder="{{ $smsEnabled ? __('name@example.com or +91 9876543210') : __('name@example.com') }}"
@@ -164,7 +164,7 @@
 
                 <div class="flex items-center justify-between">
                     <label class="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
-                        <input type="checkbox" x-model="remember" class="rounded border-input text-primary focus:ring-primary h-4 w-4"/>
+                        <input name="remember" type="checkbox" x-model="remember" class="rounded border-input text-primary focus:ring-primary h-4 w-4"/>
                         <span>{{ __('Remember this device') }}</span>
                     </label>
                 </div>
@@ -202,10 +202,10 @@
                 </div>
 
                 <div class="space-y-1.5">
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground text-center block">
+                    <label for="fld-pages-auth-login-2" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground text-center block">
                         {{ __('Enter Verification Code') }}
                     </label>
-                    <input
+                    <input id="fld-pages-auth-login-2" aria-label="• • • • • •" name="otpCode"
                         type="text"
                         x-model="otpCode"
                         maxlength="8"

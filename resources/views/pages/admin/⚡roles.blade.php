@@ -379,7 +379,7 @@ new #[Layout('layouts.app')] #[Title('Roles & Permissions Management')] class ex
         <div class="xl:col-span-4 space-y-3">
             <div class="relative">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search roles…') }}"
@@ -496,7 +496,7 @@ new #[Layout('layouts.app')] #[Title('Roles & Permissions Management')] class ex
                 <div class="flex flex-col sm:flex-row items-center gap-2.5 p-3 rounded-xl border border-border bg-card shadow-xs">
                     <div class="relative flex-1 w-full">
                         <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                        <input
+                        <input aria-label="Permission Search" name="permissionSearch"
                             type="text"
                             wire:model.live.debounce.250ms="permissionSearch"
                             placeholder="{{ __('Search permissions by key name, module, or description…') }}"
@@ -514,7 +514,7 @@ new #[Layout('layouts.app')] #[Title('Roles & Permissions Management')] class ex
                     </div>
 
                     <div class="w-full sm:w-auto shrink-0">
-                        <select
+                        <select aria-label="Selected Module Filter" name="selectedModuleFilter"
                             wire:model.live="selectedModuleFilter"
                             class="h-8 w-full sm:w-48 rounded-lg border border-input bg-card px-2.5 text-xs text-foreground outline-none focus:ring-1 focus:ring-primary cursor-pointer"
                         >
@@ -603,8 +603,8 @@ new #[Layout('layouts.app')] #[Title('Roles & Permissions Management')] class ex
             <x-ui.textarea wire:model="roleForm.description" :label="__('Role Description')" placeholder="Briefly describe what this role enables users to do"/>
 
             <div>
-                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Badge & Theme Accent Color') }} *</label>
-                <select
+                <label for="fld-pages-admin-roles-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Badge & Theme Accent Color') }} *</label>
+                <select id="fld-pages-admin-roles-1" aria-label="Color" name="roleForm.color"
                     wire:model="roleForm.color"
                     class="mt-1 h-9 w-full rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none focus-visible:border-ring"
                 >

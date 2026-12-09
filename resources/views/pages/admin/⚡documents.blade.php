@@ -994,7 +994,7 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
             {{-- Search Input --}}
             <div class="lg:col-span-2 relative">
                 <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <input
+                <input aria-label="Search" name="search"
                     wire:model.live.debounce.300ms="search"
                     type="search"
                     placeholder="{{ __('Search document name, purpose, tags, doc#...') }}"
@@ -1012,7 +1012,7 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
             {{-- Category Filter --}}
             <div>
-                <select
+                <select aria-label="Category Filter" name="categoryFilter"
                     wire:model.live="categoryFilter"
                     class="w-full py-2 px-3 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -1025,7 +1025,7 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
             {{-- Department Filter --}}
             <div>
-                <select
+                <select aria-label="Department Filter" name="departmentFilter"
                     wire:model.live="departmentFilter"
                     class="w-full py-2 px-3 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -1038,7 +1038,7 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
             {{-- Access Level Filter --}}
             <div>
-                <select
+                <select aria-label="Access Filter" name="accessFilter"
                     wire:model.live="accessFilter"
                     class="w-full py-2 px-3 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -1052,7 +1052,7 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
             {{-- Status Filter --}}
             <div>
-                <select
+                <select aria-label="Status Filter" name="statusFilter"
                     wire:model.live="statusFilter"
                     class="w-full py-2 px-3 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
@@ -1069,13 +1069,13 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
             <div class="flex flex-wrap items-center gap-3">
                 <div class="flex items-center gap-1.5 text-muted-foreground">
                     <span>{{ __('Created between:') }}</span>
-                    <input
+                    <input aria-label="Date From" name="dateFrom"
                         wire:model.live="dateFrom"
                         type="date"
                         class="px-2 py-1 rounded-md border border-border bg-background text-foreground text-xs"
                     />
                     <span>{{ __('to') }}</span>
-                    <input
+                    <input aria-label="Date To" name="dateTo"
                         wire:model.live="dateTo"
                         type="date"
                         class="px-2 py-1 rounded-md border border-border bg-background text-foreground text-xs"
@@ -1095,7 +1095,7 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
             <div class="flex items-center gap-2 text-muted-foreground">
                 <span>{{ __('Rows per page:') }}</span>
-                <select wire:model.live="perPage" class="py-1 px-2 rounded-md border border-border bg-background text-foreground text-xs">
+                <select aria-label="Per Page" name="perPage" wire:model.live="perPage" class="py-1 px-2 rounded-md border border-border bg-background text-foreground text-xs">
                     <option value="10">10</option>
                     <option value="15">15</option>
                     <option value="25">25</option>
@@ -1411,11 +1411,11 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
         <form wire:submit="saveDocument" class="space-y-4">
             {{-- File Upload Drop Zone --}}
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                <label for="newDocumentFileInput" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                     {{ __('Document File (PDF, DOCX, XLSX, PPTX, JPG, PNG, ZIP etc.)') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative border-2 border-dashed border-border hover:border-primary rounded-xl p-5 text-center transition-colors bg-secondary/30">
-                    <input
+                    <input aria-label="Input field"
                         wire:model="newDocumentFile"
                         type="file"
                         id="newDocumentFileInput"
@@ -1458,10 +1458,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {{-- Title --}}
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-1" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Document Title / Name') }} <span class="text-red-500">*</span>
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-1" aria-label="Title" name="createForm.title"
                         wire:model="createForm.title"
                         type="text"
                         placeholder="{{ __('e.g., Annual UPSC Mains Foundation Syllabus 2026-27') }}"
@@ -1472,10 +1472,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
                 {{-- Purpose --}}
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-2" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Purpose / Objective') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-2" aria-label="Purpose" name="createForm.purpose"
                         wire:model="createForm.purpose"
                         type="text"
                         placeholder="{{ __('e.g., Student Curriculum Guidance, Gazetted Order') }}"
@@ -1486,10 +1486,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
                 {{-- Category --}}
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-3" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Document Category') }}
                     </label>
-                    <select
+                    <select id="fld-pages-admin-documents-3" aria-label="Document Category Id" name="createForm.document_category_id"
                         wire:model="createForm.document_category_id"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                     >
@@ -1503,10 +1503,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
                 {{-- Department --}}
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-4" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Department') }}
                     </label>
-                    <select
+                    <select id="fld-pages-admin-documents-4" aria-label="Department" name="createForm.department"
                         wire:model="createForm.department"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                     >
@@ -1519,10 +1519,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
                 {{-- Access Level --}}
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-5" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Access Level') }}
                     </label>
-                    <select
+                    <select id="fld-pages-admin-documents-5" aria-label="Access Level" name="createForm.access_level"
                         wire:model="createForm.access_level"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                     >
@@ -1535,10 +1535,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
                 {{-- Tags --}}
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-6" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Search Tags (Comma-Separated)') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-6" aria-label="Tags" name="createForm.tags"
                         wire:model="createForm.tags"
                         type="text"
                         placeholder="{{ __('syllabus, upsc, mains, 2026') }}"
@@ -1548,10 +1548,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
                 {{-- Initial Version Code & Title --}}
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-7" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Initial Version Code') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-7" aria-label="Version Number" name="createForm.version_number"
                         wire:model="createForm.version_number"
                         type="text"
                         placeholder="{{ __('1.0') }}"
@@ -1561,10 +1561,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
                 {{-- Effective Date --}}
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-8" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Effective Operational Date') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-8" aria-label="Effective Date" name="createForm.effective_date"
                         wire:model="createForm.effective_date"
                         type="date"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -1573,10 +1573,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
                 {{-- Description --}}
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-9" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Document Description / Synopsis') }}
                     </label>
-                    <textarea
+                    <textarea id="fld-pages-admin-documents-9" aria-label="Description" name="createForm.description"
                         wire:model="createForm.description"
                         rows="2"
                         placeholder="{{ __('Detailed background and summary of this document...') }}"
@@ -1586,10 +1586,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
                 {{-- Notes / Remarks --}}
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-10" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Internal Notes') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-10" aria-label="Notes" name="createForm.notes"
                         wire:model="createForm.notes"
                         type="text"
                         placeholder="{{ __('Notes for internal administrative staff') }}"
@@ -1598,10 +1598,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-11" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Approval Remarks') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-11" aria-label="Remarks" name="createForm.remarks"
                         wire:model="createForm.remarks"
                         type="text"
                         placeholder="{{ __('Ratified by Academic Council') }}"
@@ -1653,11 +1653,11 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
         <form wire:submit="saveRevision" class="space-y-4">
             {{-- File Upload --}}
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                <label for="fld-pages-admin-documents-12" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                     {{ __('Revised Document File') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative border-2 border-dashed border-border hover:border-primary rounded-xl p-5 text-center transition-colors bg-secondary/30">
-                    <input
+                    <input id="fld-pages-admin-documents-12" aria-label="Revised File" name="revisedFile"
                         wire:model="revisedFile"
                         type="file"
                         class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
@@ -1699,10 +1699,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {{-- Revision Version Number --}}
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-13" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('New Version Code') }} <span class="text-red-500">*</span>
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-13" aria-label="Version Number" name="revisionForm.version_number"
                         wire:model="revisionForm.version_number"
                         type="text"
                         placeholder="{{ __('e.g., 1.1 or 2.0') }}"
@@ -1713,10 +1713,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
                 {{-- Version Title --}}
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-14" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Revision Headline / Title') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-14" aria-label="Version Title" name="revisionForm.version_title"
                         wire:model="revisionForm.version_title"
                         type="text"
                         placeholder="{{ __('e.g., Revised Examination Schedule') }}"
@@ -1726,10 +1726,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
                 {{-- Change Summary (Required) --}}
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-15" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Change Summary / Revision Notes') }} <span class="text-red-500">*</span>
                     </label>
-                    <textarea
+                    <textarea id="fld-pages-admin-documents-15" aria-label="Change Summary" name="revisionForm.change_summary"
                         wire:model="revisionForm.change_summary"
                         rows="2"
                         placeholder="{{ __('Explain what was modified or revised in this version so it is visible in the audit trail...') }}"
@@ -1740,10 +1740,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
                 {{-- Effective Date --}}
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-16" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Effective From') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-16" aria-label="Effective Date" name="revisionForm.effective_date"
                         wire:model="revisionForm.effective_date"
                         type="date"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -1752,10 +1752,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
                 {{-- Remarks --}}
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-17" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Authority Remarks') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-17" aria-label="Remarks" name="revisionForm.remarks"
                         wire:model="revisionForm.remarks"
                         type="text"
                         placeholder="{{ __('Approved by Directorate') }}"
@@ -1934,10 +1934,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
         <form wire:submit="updateDocument" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-18" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Document Title') }} <span class="text-red-500">*</span>
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-18" aria-label="Title" name="editForm.title"
                         wire:model="editForm.title"
                         type="text"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -1946,10 +1946,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-19" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Purpose') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-19" aria-label="Purpose" name="editForm.purpose"
                         wire:model="editForm.purpose"
                         type="text"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -1957,10 +1957,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-20" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Category') }}
                     </label>
-                    <select
+                    <select id="fld-pages-admin-documents-20" aria-label="Document Category Id" name="editForm.document_category_id"
                         wire:model="editForm.document_category_id"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                     >
@@ -1972,10 +1972,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-21" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Department') }}
                     </label>
-                    <select
+                    <select id="fld-pages-admin-documents-21" aria-label="Department" name="editForm.department"
                         wire:model="editForm.department"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                     >
@@ -1987,10 +1987,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-22" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Access Level') }}
                     </label>
-                    <select
+                    <select id="fld-pages-admin-documents-22" aria-label="Access Level" name="editForm.access_level"
                         wire:model="editForm.access_level"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                     >
@@ -2002,10 +2002,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-23" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Status') }}
                     </label>
-                    <select
+                    <select id="fld-pages-admin-documents-23" aria-label="Status" name="editForm.status"
                         wire:model="editForm.status"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                     >
@@ -2016,10 +2016,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-24" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Tags (Comma-Separated)') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-24" aria-label="Tags" name="editForm.tags"
                         wire:model="editForm.tags"
                         type="text"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -2027,10 +2027,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-25" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Description / Synopsis') }}
                     </label>
-                    <textarea
+                    <textarea id="fld-pages-admin-documents-25" aria-label="Description" name="editForm.description"
                         wire:model="editForm.description"
                         rows="2"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -2038,10 +2038,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-26" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Internal Notes') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-26" aria-label="Notes" name="editForm.notes"
                         wire:model="editForm.notes"
                         type="text"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -2049,10 +2049,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-27" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Approval Remarks') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-documents-27" aria-label="Remarks" name="editForm.remarks"
                         wire:model="editForm.remarks"
                         type="text"
                         class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -2098,10 +2098,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                <label for="fld-pages-admin-documents-28" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                     {{ __('Select Spreadsheet File (.xlsx or .csv)') }} <span class="text-red-500">*</span>
                 </label>
-                <input
+                <input id="fld-pages-admin-documents-28" aria-label="Import File" name="importFile"
                     wire:model="importFile"
                     type="file"
                     accept=".xlsx,.xls,.csv"
@@ -2177,10 +2177,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
     <x-ui.modal name="document-category-modal" maxWidth="max-w-md" :title="__('Add Document Category Taxonomy')" :description="__('Create a new classification bucket for soft copy documents.')">
         <form wire:submit="saveCategory" class="space-y-3">
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                <label for="fld-pages-admin-documents-29" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                     {{ __('Category Name') }} <span class="text-red-500">*</span>
                 </label>
-                <input
+                <input id="fld-pages-admin-documents-29" aria-label="Name" name="categoryForm.name"
                     wire:model="categoryForm.name"
                     type="text"
                     placeholder="{{ __('e.g., Annual Accreditation Reports') }}"
@@ -2190,10 +2190,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                <label for="fld-pages-admin-documents-30" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                     {{ __('Description') }}
                 </label>
-                <input
+                <input id="fld-pages-admin-documents-30" aria-label="Description" name="categoryForm.description"
                     wire:model="categoryForm.description"
                     type="text"
                     placeholder="{{ __('Description of this classification') }}"
@@ -2203,10 +2203,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-31" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Icon') }}
                     </label>
-                    <select wire:model="categoryForm.icon" class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground">
+                    <select id="fld-pages-admin-documents-31" aria-label="Icon" name="categoryForm.icon" wire:model="categoryForm.icon" class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground">
                         <option value="folder">Folder</option>
                         <option value="graduation-cap">Academic</option>
                         <option value="landmark">Government</option>
@@ -2219,10 +2219,10 @@ new #[Layout('layouts.app')] #[Title('Soft Copies Documents Management')] class 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+                    <label for="fld-pages-admin-documents-32" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
                         {{ __('Theme Color') }}
                     </label>
-                    <select wire:model="categoryForm.color" class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground">
+                    <select id="fld-pages-admin-documents-32" aria-label="Color" name="categoryForm.color" wire:model="categoryForm.color" class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background text-foreground">
                         <option value="blue">Blue</option>
                         <option value="indigo">Indigo</option>
                         <option value="emerald">Emerald</option>

@@ -578,7 +578,7 @@ new #[Layout('layouts.app')] #[Title('Sections Management')] class extends Compo
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-3">
             <div class="md:col-span-2 relative">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search section, code, room, timing...') }}"
@@ -591,21 +591,21 @@ new #[Layout('layouts.app')] #[Title('Sections Management')] class extends Compo
                 @endif
             </div>
 
-            <select wire:model.live="batchFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Batches') }}</option>
                 @foreach($this->batches as $b)
                     <option value="{{ $b->id }}">{{ $b->name }}</option>
                 @endforeach
             </select>
 
-            <select wire:model.live="courseFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Courses') }}</option>
                 @foreach($this->courses as $c)
                     <option value="{{ $c->id }}">{{ $c->code }} - {{ $c->name }}</option>
                 @endforeach
             </select>
 
-            <select wire:model.live="statusFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Statuses') }}</option>
                 <option value="active">{{ __('Active') }}</option>
                 <option value="inactive">{{ __('Inactive') }}</option>
@@ -824,10 +824,10 @@ new #[Layout('layouts.app')] #[Title('Sections Management')] class extends Compo
 
             <div class="space-y-3.5">
                 <div>
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <label for="fld-pages-admin-sections-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                         {{ __('Academic Batch') }} <span class="text-destructive">*</span>
                     </label>
-                    <select
+                    <select id="fld-pages-admin-sections-1" aria-label="Batch Id" name="form.batch_id"
                         wire:model.live="form.batch_id"
                         class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring"
                     >
@@ -840,10 +840,10 @@ new #[Layout('layouts.app')] #[Title('Sections Management')] class extends Compo
                 </div>
 
                 <div>
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <label for="fld-pages-admin-sections-2" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                         {{ __('Academic Course') }} <span class="text-destructive">*</span>
                     </label>
-                    <select
+                    <select id="fld-pages-admin-sections-2" aria-label="Course Id" name="form.course_id"
                         wire:model="form.course_id"
                         class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring"
                     >
@@ -889,10 +889,10 @@ new #[Layout('layouts.app')] #[Title('Sections Management')] class extends Compo
                     />
 
                     <div>
-                        <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        <label for="fld-pages-admin-sections-3" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                             {{ __('Status') }} <span class="text-destructive">*</span>
                         </label>
-                        <select
+                        <select id="fld-pages-admin-sections-3" aria-label="Status" name="form.status"
                             wire:model="form.status"
                             class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring"
                         >
@@ -1120,10 +1120,10 @@ new #[Layout('layouts.app')] #[Title('Sections Management')] class extends Compo
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1.5">
+                <label for="fld-pages-admin-sections-4" class="block text-xs font-semibold text-foreground mb-1.5">
                     {{ __('Select Spreadsheet File') }} <span class="text-destructive">*</span>
                 </label>
-                <input
+                <input id="fld-pages-admin-sections-4" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".xlsx,.xls,.csv"

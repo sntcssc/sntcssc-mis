@@ -1436,8 +1436,8 @@ class GlobalSearchService
             return true;
         }
 
-        // Teams management is restricted strictly to administrators
-        if (isset($item['id']) && $item['id'] === 'nav_teams' && ! $user->isAdmin()) {
+        // Teams management is restricted strictly to administrators and requires Teams to be enabled
+        if (isset($item['id']) && $item['id'] === 'nav_teams' && (! $user->isAdmin() || ! Setting::teamsEnabled())) {
             return false;
         }
 

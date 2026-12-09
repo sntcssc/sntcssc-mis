@@ -757,9 +757,9 @@ new #[Layout('layouts.app')] #[Title('Academics & Enrolments')] class extends Co
 
                 <!-- Request Nature Selection: Interactive Choice Cards -->
                 <div class="space-y-1.5">
-                    <label class="text-xs font-semibold text-foreground block">
+                    <span class="text-xs font-semibold text-foreground block">
                         {{ __('Choose Request Nature *') }}
-                    </label>
+                    </span>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <button
                             type="button"
@@ -796,8 +796,8 @@ new #[Layout('layouts.app')] #[Title('Academics & Enrolments')] class extends Co
 
                 <!-- Primary Reason Category -->
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-foreground block">{{ __('Primary Reason Category *') }}</label>
-                    <select
+                    <label for="fld-pages-student-academics-1" class="text-xs font-semibold text-foreground block">{{ __('Primary Reason Category *') }}</label>
+                    <select id="fld-pages-student-academics-1" aria-label="Reason Category" name="withdrawalForm.reason_category"
                         wire:model="withdrawalForm.reason_category"
                         class="h-9 w-full rounded-md border border-input bg-card text-foreground px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                         required
@@ -835,13 +835,13 @@ new #[Layout('layouts.app')] #[Title('Academics & Enrolments')] class extends Co
                 <!-- Supporting Document Upload with Progress Indicator -->
                 <div class="space-y-1.5 p-3 rounded-lg border border-border/80 bg-muted/20">
                     <div class="flex items-center justify-between">
-                        <label class="text-xs font-semibold text-foreground">
+                        <label for="fld-pages-student-academics-2" class="text-xs font-semibold text-foreground">
                             {{ __('Supporting Document (Optional)') }}
                         </label>
                         <span class="text-[10px] text-muted-foreground">{{ __('PDF, JPG, PNG up to 10MB') }}</span>
                     </div>
 
-                    <input
+                    <input id="fld-pages-student-academics-2" aria-label="Withdrawal Document" name="withdrawalDocument"
                         type="file"
                         wire:model="withdrawalDocument"
                         accept=".pdf,.png,.jpg,.jpeg"

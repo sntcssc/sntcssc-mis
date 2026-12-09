@@ -772,7 +772,7 @@ new #[Layout('layouts.app')] #[Title('Library Security Deposit & Refund Portal')
                                     @if($activeDeposits->isNotEmpty())
                                         <td class="px-4 py-3">
                                             @if($dep->status === LibraryDeposit::STATUS_ACTIVE)
-                                                <input
+                                                <input aria-label="Input 1" name="input_1"
                                                     type="checkbox"
                                                     wire:click="toggleSelectDepositForRefund({{ $dep->id }})"
                                                     @checked($isSelected)
@@ -1030,10 +1030,10 @@ new #[Layout('layouts.app')] #[Title('Library Security Deposit & Refund Portal')
                 {{-- Custom Amount Box & Trigger --}}
                 <div class="p-4 rounded-xl bg-muted/20 border border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div class="flex-1 max-w-sm">
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Or Enter Custom Security Amount (₹):') }}</label>
+                        <label for="fld-pages-student-library-deposit-1" class="block text-xs font-semibold text-foreground mb-1">{{ __('Or Enter Custom Security Amount (₹):') }}</label>
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-muted-foreground font-semibold text-xs">₹</span>
-                            <input
+                            <input id="fld-pages-student-library-deposit-1" aria-label="Custom Deposit Amount" name="customDepositAmount"
                                 type="number"
                                 step="50"
                                 min="100"
@@ -1348,7 +1348,7 @@ new #[Layout('layouts.app')] #[Title('Library Security Deposit & Refund Portal')
 
                 {{-- Payment Gateway Selection --}}
                 <div class="space-y-3">
-                    <label class="block text-xs font-bold text-foreground">{{ __('Select Payment Channel') }}</label>
+                    <span class="block text-xs font-bold text-foreground">{{ __('Select Payment Channel') }}</span>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         @foreach($gateways as $gw)
                             <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all {{ $selectedGateway === $gw->id() ? 'border-primary bg-primary/5 shadow-xs' : 'border-border bg-card hover:bg-muted/30' }}">
@@ -1375,15 +1375,15 @@ new #[Layout('layouts.app')] #[Title('Library Security Deposit & Refund Portal')
                             <span class="font-bold text-foreground">{{ __('Offline Payment Mode:') }}</span>
                             <div class="flex items-center gap-1.5">
                                 <label class="inline-flex items-center gap-1 cursor-pointer">
-                                    <input type="radio" value="static_qr" wire:model.live="offlineMethod" class="text-primary focus:ring-primary h-3 w-3"/>
+                                    <input name="offlineMethod" type="radio" value="static_qr" wire:model.live="offlineMethod" class="text-primary focus:ring-primary h-3 w-3"/>
                                     <span class="text-xs">{{ __('UPI QR') }}</span>
                                 </label>
                                 <label class="inline-flex items-center gap-1 cursor-pointer ml-2">
-                                    <input type="radio" value="bank_transfer" wire:model.live="offlineMethod" class="text-primary focus:ring-primary h-3 w-3"/>
+                                    <input name="offlineMethod" type="radio" value="bank_transfer" wire:model.live="offlineMethod" class="text-primary focus:ring-primary h-3 w-3"/>
                                     <span class="text-xs">{{ __('Bank (NEFT)') }}</span>
                                 </label>
                                 <label class="inline-flex items-center gap-1 cursor-pointer ml-2">
-                                    <input type="radio" value="cash" wire:model.live="offlineMethod" class="text-primary focus:ring-primary h-3 w-3"/>
+                                    <input name="offlineMethod" type="radio" value="cash" wire:model.live="offlineMethod" class="text-primary focus:ring-primary h-3 w-3"/>
                                     <span class="text-xs">{{ __('Cash') }}</span>
                                 </label>
                             </div>
@@ -1446,8 +1446,8 @@ new #[Layout('layouts.app')] #[Title('Library Security Deposit & Refund Portal')
                             </div>
 
                             <div>
-                                <label class="block font-medium text-foreground text-xs mb-1">{{ __('Payment Screenshot / Slip') }}</label>
-                                <input type="file" wire:model="offlineProofFile" class="block w-full text-xs text-muted-foreground file:mr-3 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:opacity-90"/>
+                                <label for="fld-pages-student-library-deposit-2" class="block font-medium text-foreground text-xs mb-1">{{ __('Payment Screenshot / Slip') }}</label>
+                                <input id="fld-pages-student-library-deposit-2" aria-label="Offline Proof File" name="offlineProofFile" type="file" wire:model="offlineProofFile" class="block w-full text-xs text-muted-foreground file:mr-3 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:opacity-90"/>
                                 @error('offlineProofFile') <span class="text-rose-600 text-[11px] block mt-1">{{ $message }}</span> @enderror
                             </div>
 

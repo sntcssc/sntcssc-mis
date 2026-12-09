@@ -120,6 +120,7 @@ class SettingsSeeder extends Seeder
             ['key' => 'system.maintenance_mode', 'value' => false, 'group' => 'system', 'type' => Setting::TYPE_BOOLEAN, 'label' => 'Maintenance mode'],
             ['key' => 'system.debug_mode', 'value' => false, 'group' => 'system', 'type' => Setting::TYPE_BOOLEAN, 'label' => 'Debug mode'],
             ['key' => 'system.allow_account_deletion', 'value' => false, 'group' => 'system', 'type' => Setting::TYPE_BOOLEAN, 'label' => 'Allow Account Self-Deletion'],
+            ['key' => 'system.teams_enabled', 'value' => true, 'group' => 'system', 'type' => Setting::TYPE_BOOLEAN, 'label' => 'Enable Teams & Workspace Switching'],
             ['key' => 'system.app_name', 'value' => 'SNT CSSC MIS', 'group' => 'system', 'type' => Setting::TYPE_STRING, 'label' => 'System app name'],
             ['key' => 'system.app_version', 'value' => '1.0.0', 'group' => 'system', 'type' => Setting::TYPE_STRING, 'label' => 'App version'],
             ['key' => 'system.developed_by', 'value' => 'SNT CSSC IT Team', 'group' => 'system', 'type' => Setting::TYPE_STRING, 'label' => 'Developed by'],
@@ -186,7 +187,7 @@ class SettingsSeeder extends Seeder
             ['key' => 'payment.offline_upi_id', 'value' => 'sntcssc@indianbk', 'group' => 'payment', 'type' => Setting::TYPE_STRING, 'label' => 'UPI VPA Address'],
             ['key' => 'payment.offline_upi_payee_name', 'value' => 'SNTCSSC Kolkata', 'group' => 'payment', 'type' => Setting::TYPE_STRING, 'label' => 'UPI Payee Name'],
             ['key' => 'payment.offline_cash_enabled', 'value' => true, 'group' => 'payment', 'type' => Setting::TYPE_BOOLEAN, 'label' => 'In-Person Cash Payment enabled'],
-            ['key' => 'payment.offline_cash_instructions', 'value' => 'Pay cash directly at Accounts Counter, Room 102, Administrative Block between 10:00 AM and 4:00 PM on working days and collect official signed receipt.', 'group' => 'payment', 'type' => Setting::TYPE_TEXT, 'label' => 'Cash in-person instructions'],
+            ['key' => 'payment.offline_cash_instructions', 'value' => 'Pay directly at the SNTCSSC Office, Annexe Building, Ground Floor, using the UPI QR Code between 10:00 AM and 4:00 PM on working days and collect the official payment receipt.', 'group' => 'payment', 'type' => Setting::TYPE_TEXT, 'label' => 'Cash in-person instructions'],
 
             /* ------------------------------------------------------- *
              *  Email — SMTP / log mailer

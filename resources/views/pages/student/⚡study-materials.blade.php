@@ -224,7 +224,7 @@ new #[Layout('layouts.app')] #[Title('My Study Materials')] class extends Compon
             <!-- Search -->
             <div class="lg:col-span-2 relative">
                 <x-icon name="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                <input type="text" wire:model.live.debounce.300ms="search"
+                <input aria-label="Search" name="search" type="text" wire:model.live.debounce.300ms="search"
                        placeholder="{{ __('Search study materials, topics, notes...') }}"
                        class="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary focus:outline-none" />
                 @if($search)
@@ -236,7 +236,7 @@ new #[Layout('layouts.app')] #[Title('My Study Materials')] class extends Compon
 
             <!-- Course Filter -->
             <div>
-                <select wire:model.live="courseFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
+                <select aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
                     <option value="">{{ __('All Enrolled Courses') }}</option>
                     <option value="public">{{ __('Public & General Publications') }}</option>
                     @foreach($this->myCourses as $c)
@@ -247,7 +247,7 @@ new #[Layout('layouts.app')] #[Title('My Study Materials')] class extends Compon
 
             <!-- Batch Filter -->
             <div>
-                <select wire:model.live="batchFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
+                <select aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
                     <option value="">{{ __('All My Batches') }}</option>
                     @foreach($this->myBatches as $b)
                         <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -257,7 +257,7 @@ new #[Layout('layouts.app')] #[Title('My Study Materials')] class extends Compon
 
             <!-- Type Filter -->
             <div>
-                <select wire:model.live="typeFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
+                <select aria-label="Type Filter" name="typeFilter" wire:model.live="typeFilter" class="w-full py-2 px-3 text-xs rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none">
                     <option value="">{{ __('All Types') }}</option>
                     @foreach(StudyMaterial::materialTypes() as $k => $label)
                         <option value="{{ $k }}">{{ $label }}</option>

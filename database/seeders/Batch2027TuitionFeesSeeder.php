@@ -14,6 +14,7 @@ use App\Models\StudentFeeInvoice;
 use App\Models\StudentLedger;
 use App\Models\User;
 use App\Services\AuditLogService;
+use App\Services\Payment\FeePaymentService;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -173,8 +174,17 @@ class Batch2027TuitionFeesSeeder extends Seeder
                         $monthPaid++;
                         $totalPaidSynced++;
                     } else {
-                        // Never assign new unpaid/overdue fees to discontinued or cancelled students
-                        if ($enrollment->status !== Enrollment::STATUS_ACTIVE || $enrollment->discontinued_at !== null) {
+                        // Discontinued/cancelled students: from their discontinuation month onwards, cancel any unpaid invoices and never assign new fees
+                        $discontinuedYm = $enrollment->discontinued_at
+                            ? (($enrollment->discontinued_at->year * 100) + $enrollment->discontinued_at->month)
+                            : null;
+
+                        $isDiscontinuedForMonth = $enrollment->status !== Enrollment::STATUS_ACTIVE
+                            || ($discontinuedYm !== null && $targetYm >= $discontinuedYm);
+
+                        if ($isDiscontinuedForMonth) {
+                            $this->cancelUnpaidMonthInvoiceIfPresent($enrollment, $tuitionFeeType, $month, $year, $adminId);
+
                             continue;
                         }
 
@@ -200,7 +210,7 @@ class Batch2027TuitionFeesSeeder extends Seeder
                 }
             }
 
-            // Refresh schedule totals
+            // Refresh schedule totals (excluding cancelled invoices)
             $baseInvoicesQuery = StudentFeeInvoice::where('fee_type_id', $tuitionFeeType->id)
                 ->where('period_month', $month)
                 ->where('period_year', $year)
@@ -208,10 +218,12 @@ class Batch2027TuitionFeesSeeder extends Seeder
 
             (clone $baseInvoicesQuery)->whereNull('fee_schedule_id')->update(['fee_schedule_id' => $schedule->id]);
 
+            $activeScheduleInvoices = (clone $baseInvoicesQuery)->where('status', '!=', StudentFeeInvoice::STATUS_CANCELLED);
+
             $schedule->update([
-                'total_targeted_students' => (clone $baseInvoicesQuery)->count(),
-                'total_invoiced_amount' => (float) (clone $baseInvoicesQuery)->sum('total_amount'),
-                'total_collected_amount' => (float) (clone $baseInvoicesQuery)->sum('paid_amount'),
+                'total_targeted_students' => (clone $activeScheduleInvoices)->count(),
+                'total_invoiced_amount' => (float) (clone $activeScheduleInvoices)->sum('total_amount'),
+                'total_collected_amount' => (float) (clone $activeScheduleInvoices)->sum('paid_amount'),
             ]);
 
             $this->command?->info("{$monthLabel} (Due {$dueDate->toDateString()}): {$monthPaid} paid, {$monthUnpaid} unpaid/overdue.");
@@ -716,6 +728,34 @@ class Batch2027TuitionFeesSeeder extends Seeder
                 ]);
             }
         });
+    }
+
+    protected function cancelUnpaidMonthInvoiceIfPresent(
+        Enrollment $enrollment,
+        FeeType $tuitionFeeType,
+        int $month,
+        int $year,
+        ?int $adminId
+    ): void {
+        $invoice = StudentFeeInvoice::where('enrollment_id', $enrollment->id)
+            ->where('fee_type_id', $tuitionFeeType->id)
+            ->where('period_month', $month)
+            ->where('period_year', $year)
+            ->whereIn('status', [
+                StudentFeeInvoice::STATUS_PENDING,
+                StudentFeeInvoice::STATUS_OVERDUE,
+                StudentFeeInvoice::STATUS_PARTIAL,
+            ])
+            ->first();
+
+        if ($invoice) {
+            FeePaymentService::cancelInvoice(
+                $invoice,
+                $enrollment->cancellation_reason ?: "Discontinued from course (effective {$enrollment->discontinued_at?->format('d M Y')})",
+                $adminId
+            );
+            $this->recalculateStudentLedgerBalances($enrollment->user_id);
+        }
     }
 
     protected function resolveStudentMonthlyFee(Enrollment $enrollment): float

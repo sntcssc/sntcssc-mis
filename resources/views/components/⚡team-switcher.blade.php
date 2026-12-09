@@ -1,7 +1,9 @@
 <?php
 
 use App\Data\UserTeam;
+use App\Models\Setting;
 use App\Models\Team;
+use App\Services\AuditLogService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
@@ -10,7 +12,7 @@ new class extends Component {
     public function currentTeam(): ?array
     {
         $user = Auth::user();
-        if (! $user?->isAdmin()) {
+        if (! $user?->isAdmin() || ! Setting::teamsEnabled()) {
             return null;
         }
 
@@ -29,7 +31,7 @@ new class extends Component {
     public function teams(): Collection
     {
         $user = Auth::user();
-        if (! $user?->isAdmin()) {
+        if (! $user?->isAdmin() || ! Setting::teamsEnabled()) {
             return collect();
         }
 
@@ -38,6 +40,8 @@ new class extends Component {
 
     public function switchTeam(string $slug): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
+
         $user = Auth::user();
 
         abort_unless($user?->isAdmin(), 403, __('Team switching is strictly restricted to administrators.'));
@@ -50,6 +54,16 @@ new class extends Component {
         $currentTeamSlug = $user->currentTeam?->slug;
 
         $user->switchTeam($team);
+
+        AuditLogService::log(
+            event: 'team_switched',
+            description: "Switched active team workspace from '{$currentTeamSlug}' to '{$team->slug}'.",
+            auditable: $team,
+            oldValues: ['team_slug' => $currentTeamSlug],
+            newValues: ['team_slug' => $team->slug],
+            userId: $user->id,
+            teamId: $team->id,
+        );
 
         if (! request()->header('Referer')) {
             $this->redirectRoute('dashboard', ['current_team' => $team->slug], navigate: true);
@@ -91,7 +105,7 @@ new class extends Component {
 }; ?>
 
 <div>
-    @if (auth()->user()?->isAdmin())
+    @if (auth()->user()?->isAdmin() && \App\Models\Setting::teamsEnabled())
         <div class="hidden sm:block">
             <x-ui.dropdown width="w-56" align="end" offset="mt-1">
                 <x-slot:trigger>

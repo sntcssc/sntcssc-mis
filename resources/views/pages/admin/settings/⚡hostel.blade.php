@@ -168,7 +168,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Configuration & Policy Settings')] 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <!-- Option A: Generated PDF -->
                     <label class="relative flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-colors {{ $form['form_download_mode'] === 'generated' ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'border-border bg-background hover:bg-muted/30' }}">
-                        <input
+                        <input name="form.form_download_mode"
                             type="radio"
                             wire:model.live="form.form_download_mode"
                             value="generated"
@@ -186,7 +186,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Configuration & Policy Settings')] 
 
                     <!-- Option B: Custom Uploaded PDF -->
                     <label class="relative flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-colors {{ $form['form_download_mode'] === 'uploaded' ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'border-border bg-background hover:bg-muted/30' }}">
-                        <input
+                        <input name="form.form_download_mode"
                             type="radio"
                             wire:model.live="form.form_download_mode"
                             value="uploaded"
@@ -211,7 +211,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Configuration & Policy Settings')] 
                         </span>
 
                         <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                            <input
+                            <input aria-label="Custom Form File" name="customFormFile"
                                 type="file"
                                 wire:model="customFormFile"
                                 accept=".pdf"
@@ -309,10 +309,10 @@ new #[Layout('layouts.app')] #[Title('Hostel Configuration & Policy Settings')] 
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">
+                    <label for="fld-pages-admin-settings-hostel-1" class="block text-xs font-semibold text-foreground uppercase mb-1">
                         {{ __('Default Accommodation Period (Months) *') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-settings-hostel-1" aria-label="Default Duration Months" name="form.default_duration_months"
                         type="number"
                         wire:model="form.default_duration_months"
                         min="1"
@@ -326,10 +326,10 @@ new #[Layout('layouts.app')] #[Title('Hostel Configuration & Policy Settings')] 
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">
+                    <label for="fld-pages-admin-settings-hostel-2" class="block text-xs font-semibold text-foreground uppercase mb-1">
                         {{ __('Stay Expiration Alert Notice Window (Days) *') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-settings-hostel-2" aria-label="Expiry Notice Days" name="form.expiry_notice_days"
                         type="number"
                         wire:model="form.expiry_notice_days"
                         min="1"
@@ -352,10 +352,10 @@ new #[Layout('layouts.app')] #[Title('Hostel Configuration & Policy Settings')] 
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">
+                <label for="fld-pages-admin-settings-hostel-3" class="block text-xs font-semibold text-foreground uppercase mb-1">
                     {{ __('Resident Code of Conduct & Guidelines') }}
                 </label>
-                <textarea
+                <textarea id="fld-pages-admin-settings-hostel-3" aria-label="Rules Notice" name="form.rules_notice"
                     wire:model="form.rules_notice"
                     rows="4"
                     placeholder="{{ __('Enter institution hostel rules, curfew timings, visitor policies, and contact information for the warden and caretakers...') }}"

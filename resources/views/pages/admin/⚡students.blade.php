@@ -2579,7 +2579,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-3">
             <div class="md:col-span-2 relative">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search by Student ID, name, email, phone, URN...') }}"
@@ -2592,28 +2592,28 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                 @endif
             </div>
 
-            <select wire:model.live="batchFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Batches') }}</option>
                 @foreach($this->batches as $b)
                     <option value="{{ $b->id }}">{{ $b->name }}</option>
                 @endforeach
             </select>
 
-            <select wire:model.live="courseFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Courses') }}</option>
                 @foreach($this->courses as $c)
                     <option value="{{ $c->id }}">{{ $c->code }} - {{ $c->name }}</option>
                 @endforeach
             </select>
 
-            <select wire:model.live="sectionFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Section Filter" name="sectionFilter" wire:model.live="sectionFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Sections') }}</option>
                 @foreach($this->sections as $s)
                     <option value="{{ $s->id }}">{{ $s->name }}@if($s->code) ({{ $s->code }})@endif</option>
                 @endforeach
             </select>
 
-            <select wire:model.live="categoryFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select aria-label="Category Filter" name="categoryFilter" wire:model.live="categoryFilter" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Categories') }}</option>
                 <option value="UR">UR / General</option>
                 <option value="SC">SC</option>
@@ -2623,7 +2623,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                 <option value="EWS">EWS</option>
             </select>
 
-            <select wire:model.live="statusFilter" aria-label="{{ __('Student Status') }}" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <select name="statusFilter" wire:model.live="statusFilter" aria-label="{{ __('Student Status') }}" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                 <option value="">{{ __('All Statuses') }}</option>
                 <option value="active">{{ __('Active') }}</option>
                 <option value="inactive">{{ __('Inactive') }}</option>
@@ -3027,7 +3027,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                                     <x-icon name="upload" class="w-3.5 h-3.5" />
                                     {{ ($avatarFile || $this->currentEditingStudent?->avatar) ? __('Replace Photo') : __('Upload Photo') }}
                                 </span>
-                                <input type="file" wire:model="avatarFile" accept="image/png,image/jpeg,image/jpg,image/webp" class="sr-only" />
+                                <input name="avatarFile" type="file" wire:model="avatarFile" accept="image/png,image/jpeg,image/jpg,image/webp" class="sr-only" />
                             </label>
                             @if ($avatarFile)
                                 <button type="button" wire:click="updateBasicInfo" class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-xs cursor-pointer">
@@ -3092,8 +3092,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         />
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Gender *') }}</label>
-                            <select wire:model="userForm.gender" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                            <label for="fld-pages-admin-students-1" class="text-xs font-semibold text-foreground">{{ __('Gender *') }}</label>
+                            <select id="fld-pages-admin-students-1" aria-label="Gender" name="userForm.gender" wire:model="userForm.gender" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                                 <option value="male">{{ __('Male') }}</option>
                                 <option value="female">{{ __('Female') }}</option>
                                 <option value="others">{{ __('Others') }}</option>
@@ -3101,8 +3101,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Account Status *') }}</label>
-                            <select wire:model="userForm.status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                            <label for="fld-pages-admin-students-2" class="text-xs font-semibold text-foreground">{{ __('Account Status *') }}</label>
+                            <select id="fld-pages-admin-students-2" aria-label="Status" name="userForm.status" wire:model="userForm.status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                                 <option value="active">{{ __('Active') }}</option>
                                 <option value="inactive">{{ __('Inactive') }}</option>
                                 <option value="suspended">{{ __('Suspended') }}</option>
@@ -3124,8 +3124,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         />
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Photo ID Type') }}</label>
-                            <select wire:model="userForm.id_type" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-3" class="text-xs font-semibold text-foreground">{{ __('Photo ID Type') }}</label>
+                            <select id="fld-pages-admin-students-3" aria-label="Id Type" name="userForm.id_type" wire:model="userForm.id_type" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="Aadhaar">Aadhaar Card</option>
                                 <option value="Voter ID">Voter ID</option>
                                 <option value="Passport">Passport</option>
@@ -3176,8 +3176,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         />
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Social Category') }}</label>
-                            <select wire:model.live="profileForm.category" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-4" class="text-xs font-semibold text-foreground">{{ __('Social Category') }}</label>
+                            <select id="fld-pages-admin-students-4" aria-label="Category" name="profileForm.category" wire:model.live="profileForm.category" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('-- Select Category --') }}</option>
                                 @foreach(\App\Helpers\CategoryData::getCategoryOptions() as $catCode => $catLabel)
                                     <option value="{{ $catCode }}">{{ $catLabel }}</option>
@@ -3187,8 +3187,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                         @if(in_array($profileForm['category'] ?? '', ['OBC', 'OBCA', 'OBCB'], true))
                             <div class="space-y-1">
-                                <label class="text-xs font-semibold text-foreground">{{ __('Creamy Layer Status (OBC only) *') }}</label>
-                                <select wire:model="profileForm.creamy_layer" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                <label for="fld-pages-admin-students-5" class="text-xs font-semibold text-foreground">{{ __('Creamy Layer Status (OBC only) *') }}</label>
+                                <select id="fld-pages-admin-students-5" aria-label="Creamy Layer" name="profileForm.creamy_layer" wire:model="profileForm.creamy_layer" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                     <option value="">{{ __('-- Select Creamy / Non-Creamy --') }}</option>
                                     <option value="NCL">{{ __('Non-Creamy Layer (NCL)') }}</option>
                                     <option value="CL">{{ __('Creamy Layer (CL)') }}</option>
@@ -3208,8 +3208,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         @php $subcastes = \App\Helpers\CategoryData::getSubcastes($profileForm['category'] ?? ''); @endphp
                         @if(!empty($subcastes))
                             <div class="space-y-1">
-                                <label class="text-xs font-semibold text-foreground">{{ __('Subcaste') }}</label>
-                                <select wire:model="profileForm.subcaste" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                <label for="fld-pages-admin-students-6" class="text-xs font-semibold text-foreground">{{ __('Subcaste') }}</label>
+                                <select id="fld-pages-admin-students-6" aria-label="Subcaste" name="profileForm.subcaste" wire:model="profileForm.subcaste" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                     <option value="">{{ __('-- Select Subcaste --') }}</option>
                                     @foreach($subcastes as $sc)
                                         <option value="{{ $sc }}">{{ $sc }}</option>
@@ -3256,14 +3256,14 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         />
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Currently a Working Professional?') }}</label>
+                            <span class="text-xs font-semibold text-foreground">{{ __('Currently a Working Professional?') }}</span>
                             <div class="flex items-center gap-4 pt-1">
                                 <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer text-foreground">
-                                    <input type="radio" value="0" wire:model.boolean="profileForm.is_working_professional" class="text-primary border-border focus:ring-primary" />
+                                    <input name="profileForm.is_working_professional" type="radio" value="0" wire:model.boolean="profileForm.is_working_professional" class="text-primary border-border focus:ring-primary" />
                                     <span>{{ __('No (Full-time Student / Aspirant)') }}</span>
                                 </label>
                                 <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer text-foreground">
-                                    <input type="radio" value="1" wire:model.boolean="profileForm.is_working_professional" class="text-primary border-border focus:ring-primary" />
+                                    <input name="profileForm.is_working_professional" type="radio" value="1" wire:model.boolean="profileForm.is_working_professional" class="text-primary border-border focus:ring-primary" />
                                     <span>{{ __('Yes (Employed / Working)') }}</span>
                                 </label>
                             </div>
@@ -3285,8 +3285,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         />
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Highest Qualification') }}</label>
-                            <select wire:model="profileForm.highest_edu" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-7" class="text-xs font-semibold text-foreground">{{ __('Highest Qualification') }}</label>
+                            <select id="fld-pages-admin-students-7" aria-label="Highest Edu" name="profileForm.highest_edu" wire:model="profileForm.highest_edu" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('-- Select Highest Qualification --') }}</option>
                                 <option value="10th">10th / Secondary (Madhyamik)</option>
                                 <option value="12th">12th / Higher Secondary (HS)</option>
@@ -3299,8 +3299,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Medium / School Language') }}</label>
-                            <select wire:model="profileForm.school_language" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-8" class="text-xs font-semibold text-foreground">{{ __('Medium / School Language') }}</label>
+                            <select id="fld-pages-admin-students-8" aria-label="School Language" name="profileForm.school_language" wire:model="profileForm.school_language" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('-- Select Language --') }}</option>
                                 <option value="Bengali">Bengali</option>
                                 <option value="English">English</option>
@@ -3318,7 +3318,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         <!-- PwBD Block -->
                         <div class="sm:col-span-2 md:col-span-3 p-3 bg-muted/30 border border-border rounded-lg space-y-3">
                             <label class="flex items-center gap-2 cursor-pointer text-xs">
-                                <input
+                                <input name="profileForm.is_pwbd"
                                     type="checkbox"
                                     wire:model.live="profileForm.is_pwbd"
                                     class="rounded border-input text-primary focus:ring-ring"
@@ -3329,8 +3329,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                             @if($profileForm['is_pwbd'])
                                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2">
                                     <div class="space-y-1">
-                                        <label class="text-xs font-semibold text-foreground">{{ __('Disability Type *') }}</label>
-                                        <select wire:model="profileForm.pwbd_type" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                        <label for="fld-pages-admin-students-9" class="text-xs font-semibold text-foreground">{{ __('Disability Type *') }}</label>
+                                        <select id="fld-pages-admin-students-9" aria-label="Pwbd Type" name="profileForm.pwbd_type" wire:model="profileForm.pwbd_type" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                             <option value="">-- Select Type --</option>
                                             <optgroup label="Physical Disabilities">
                                                 <option value="VI">Visual Impairment (Blindness and Low Vision)</option>
@@ -3380,8 +3380,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         </div>
 
                         <div class="sm:col-span-2 md:col-span-3">
-                            <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Activities & Achievements') }}</label>
-                            <textarea
+                            <label for="fld-pages-admin-students-10" class="text-xs font-semibold text-foreground block mb-1">{{ __('Activities & Achievements') }}</label>
+                            <textarea id="fld-pages-admin-students-10" aria-label="Activities" name="profileForm.activities"
                                 wire:model="profileForm.activities"
                                 rows="2"
                                 placeholder="{{ __('Sports, cultural events, awards, social initiatives...') }}"
@@ -3390,8 +3390,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         </div>
 
                         <div class="sm:col-span-2 md:col-span-3">
-                            <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Hobbies & Interests') }}</label>
-                            <textarea
+                            <label for="fld-pages-admin-students-11" class="text-xs font-semibold text-foreground block mb-1">{{ __('Hobbies & Interests') }}</label>
+                            <textarea id="fld-pages-admin-students-11" aria-label="Hobbies" name="profileForm.hobbies"
                                 wire:model="profileForm.hobbies"
                                 rows="2"
                                 placeholder="{{ __('Reading non-fiction, chess, debating...') }}"
@@ -3447,8 +3447,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('State') }}</label>
-                            <select wire:model.live="addressForm.state" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-12" class="text-xs font-semibold text-foreground">{{ __('State') }}</label>
+                            <select id="fld-pages-admin-students-12" aria-label="State" name="addressForm.state" wire:model.live="addressForm.state" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('-- Select State --') }}</option>
                                 @foreach(\App\Helpers\LocationData::getStateNames() as $st)
                                     <option value="{{ $st }}">{{ $st }}</option>
@@ -3457,8 +3457,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('District') }}</label>
-                            <select wire:model="addressForm.district" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-13" class="text-xs font-semibold text-foreground">{{ __('District') }}</label>
+                            <select id="fld-pages-admin-students-13" aria-label="District" name="addressForm.district" wire:model="addressForm.district" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('-- Select District --') }}</option>
                                 @foreach(\App\Helpers\LocationData::getDistrictsByState($addressForm['state'] ?? 'West Bengal') as $dist)
                                     <option value="{{ $dist }}">{{ $dist }}</option>
@@ -3619,8 +3619,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                             <div class="space-y-1">
-                                <label class="text-xs font-semibold text-foreground">{{ __('Level *') }}</label>
-                                <select wire:model="educationForm.level" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                                <label for="fld-pages-admin-students-14" class="text-xs font-semibold text-foreground">{{ __('Level *') }}</label>
+                                <select id="fld-pages-admin-students-14" aria-label="Level" name="educationForm.level" wire:model="educationForm.level" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                                     <option value="">Select Level</option>
                                     <option value="10th">10th / Secondary (Madhyamik)</option>
                                     <option value="12th">12th / Higher Secondary (HS)</option>
@@ -3696,8 +3696,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                             />
 
                             <div class="space-y-1">
-                                <label class="text-xs font-semibold text-foreground">{{ __('Division / Grade') }}</label>
-                                <select wire:model="educationForm.division" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                <label for="fld-pages-admin-students-15" class="text-xs font-semibold text-foreground">{{ __('Division / Grade') }}</label>
+                                <select id="fld-pages-admin-students-15" aria-label="Division" name="educationForm.division" wire:model="educationForm.division" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                     <option value="">{{ __('-- Select Division --') }}</option>
                                     <option value="1st Division / Class">{{ __('1st Division / Class') }}</option>
                                     <option value="2nd Division / Class">{{ __('2nd Division / Class') }}</option>
@@ -3712,8 +3712,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                             </div>
 
                             <div class="space-y-1">
-                                <label class="text-xs font-semibold text-foreground">{{ __('Completion Status') }}</label>
-                                <select wire:model="educationForm.completion_status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                <label for="fld-pages-admin-students-16" class="text-xs font-semibold text-foreground">{{ __('Completion Status') }}</label>
+                                <select id="fld-pages-admin-students-16" aria-label="Completion Status" name="educationForm.completion_status" wire:model="educationForm.completion_status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                     <option value="Completed">{{ __('Completed') }}</option>
                                     <option value="Pursuing">{{ __('Pursuing / Ongoing') }}</option>
                                     <option value="Appeared">{{ __('Final Year Appeared') }}</option>
@@ -3722,7 +3722,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                             <div class="sm:col-span-2 md:col-span-4 flex items-center justify-between pt-1">
                                 <label class="flex items-center gap-2 cursor-pointer text-xs">
-                                    <input
+                                    <input name="educationForm.is_highest"
                                         type="checkbox"
                                         wire:model="educationForm.is_highest"
                                         class="rounded border-input text-primary focus:ring-ring"
@@ -3897,10 +3897,10 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                             />
 
                             <div class="space-y-1">
-                                <label class="text-xs font-semibold text-foreground">
+                                <label for="fld-pages-admin-students-17" class="text-xs font-semibold text-foreground">
                                     {{ $isStudentWorking ? __('Nature of Employment *') : __('Nature of Employment') }}
                                 </label>
-                                <select wire:model="employmentForm.nature_of_employment" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                <select id="fld-pages-admin-students-17" aria-label="Nature Of Employment" name="employmentForm.nature_of_employment" wire:model="employmentForm.nature_of_employment" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                     <option value="Full-time">Full-time Regular</option>
                                     <option value="Part-time">Part-time</option>
                                     <option value="Contract">Contract / Fixed-Term</option>
@@ -3932,7 +3932,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                             <div class="sm:col-span-2 md:col-span-3">
                                 <label class="flex items-center gap-2 cursor-pointer text-xs mb-3">
-                                    <input
+                                    <input name="employmentForm.is_current"
                                         type="checkbox"
                                         wire:model="employmentForm.is_current"
                                         class="rounded border-input text-primary focus:ring-ring"
@@ -3940,8 +3940,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                                     <span class="font-medium text-foreground">{{ __('Candidate is currently working in this organization') }}</span>
                                 </label>
 
-                                <label class="text-xs font-semibold text-foreground block mb-1">{{ __('Job Responsibilities / Description') }}</label>
-                                <textarea
+                                <label for="fld-pages-admin-students-18" class="text-xs font-semibold text-foreground block mb-1">{{ __('Job Responsibilities / Description') }}</label>
+                                <textarea id="fld-pages-admin-students-18" aria-label="Description" name="employmentForm.description"
                                     wire:model="employmentForm.description"
                                     rows="2"
                                     placeholder="{{ __('Brief description of role and key achievements...') }}"
@@ -3988,8 +3988,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         />
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Optional Subject Selected') }}</label>
-                            <select wire:model="otherForm.optional_subject" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-19" class="text-xs font-semibold text-foreground">{{ __('Optional Subject Selected') }}</label>
+                            <select id="fld-pages-admin-students-19" aria-label="Optional Subject" name="otherForm.optional_subject" wire:model="otherForm.optional_subject" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('-- Select Optional Subject --') }}</option>
                                 @foreach(\App\Helpers\UpscData::getOptionalSubjects() as $subj)
                                     <option value="{{ $subj }}">{{ $subj }}</option>
@@ -4142,24 +4142,24 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                                 />
 
                                 <div class="space-y-1">
-                                    <label class="text-xs font-semibold text-foreground">{{ __('Prelims Cleared? *') }}</label>
-                                    <select wire:model="attemptForm.prelims_cleared" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                    <label for="fld-pages-admin-students-20" class="text-xs font-semibold text-foreground">{{ __('Prelims Cleared? *') }}</label>
+                                    <select id="fld-pages-admin-students-20" aria-label="Prelims Cleared" name="attemptForm.prelims_cleared" wire:model="attemptForm.prelims_cleared" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                         <option value="0">{{ __('No') }}</option>
                                         <option value="1">{{ __('Yes') }}</option>
                                     </select>
                                 </div>
 
                                 <div class="space-y-1">
-                                    <label class="text-xs font-semibold text-foreground">{{ __('Mains Cleared? *') }}</label>
-                                    <select wire:model="attemptForm.mains_cleared" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                    <label for="fld-pages-admin-students-21" class="text-xs font-semibold text-foreground">{{ __('Mains Cleared? *') }}</label>
+                                    <select id="fld-pages-admin-students-21" aria-label="Mains Cleared" name="attemptForm.mains_cleared" wire:model="attemptForm.mains_cleared" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                         <option value="0">{{ __('No') }}</option>
                                         <option value="1">{{ __('Yes') }}</option>
                                     </select>
                                 </div>
 
                                 <div class="space-y-1">
-                                    <label class="text-xs font-semibold text-foreground">{{ __('Interview Cleared? *') }}</label>
-                                    <select wire:model="attemptForm.interview_cleared" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                    <label for="fld-pages-admin-students-22" class="text-xs font-semibold text-foreground">{{ __('Interview Cleared? *') }}</label>
+                                    <select id="fld-pages-admin-students-22" aria-label="Interview Cleared" name="attemptForm.interview_cleared" wire:model="attemptForm.interview_cleared" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                         <option value="0">{{ __('No') }}</option>
                                         <option value="1">{{ __('Yes') }}</option>
                                     </select>
@@ -4221,7 +4221,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                                                     @endif
                                                 </td>
                                                 <td class="p-2.5">
-                                                    @php $docUrl = $doc->file_url ?: ($doc->file_path ? Storage::url($doc->file_path) : '#'); @endphp
+                                                    @php $docUrl = $doc->file_url ?: ($doc->file_path ? \App\Services\FileUploadService::url($doc->file_path) : '#'); @endphp
                                                     <a href="{{ $docUrl }}" target="_blank" class="text-primary hover:underline font-mono text-[11px] inline-flex items-center gap-1">
                                                         <span>{{ $doc->file_name ?? basename($docUrl) }}</span>
                                                         <x-icon name="external-link" class="w-3 h-3" />
@@ -4262,8 +4262,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                             <div class="space-y-1">
-                                <label class="text-xs font-semibold text-foreground">{{ __('Document Type *') }}</label>
-                                <select wire:model.live="documentForm.document_type" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                                <label for="fld-pages-admin-students-23" class="text-xs font-semibold text-foreground">{{ __('Document Type *') }}</label>
+                                <select id="fld-pages-admin-students-23" aria-label="Document Type" name="documentForm.document_type" wire:model.live="documentForm.document_type" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                                     <option value="Photo">{{ __('Candidate Photo') }}</option>
                                     <option value="Signature">{{ __('Candidate Signature') }}</option>
                                     <option value="10th Admit Card">{{ __('10th Admit Card / Proof of Age') }}</option>
@@ -4280,8 +4280,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                             @if(($documentForm['document_type'] ?? '') === 'Custom')
                                 <div class="space-y-1">
-                                    <label class="text-xs font-semibold text-foreground">{{ __('Custom Document Name *') }}</label>
-                                    <input
+                                    <label for="fld-pages-admin-students-24" class="text-xs font-semibold text-foreground">{{ __('Custom Document Name *') }}</label>
+                                    <input id="fld-pages-admin-students-24" aria-label="Custom Document Type" name="documentForm.custom_document_type"
                                         type="text"
                                         wire:model="documentForm.custom_document_type"
                                         placeholder="{{ __('e.g. Migration Certificate, Residential Proof, etc.') }}"
@@ -4293,8 +4293,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                             @endif
 
                             <div class="space-y-1">
-                                <label class="text-xs font-semibold text-foreground">{{ __('Option A: Upload File') }}</label>
-                                <input
+                                <label for="fld-pages-admin-students-25" class="text-xs font-semibold text-foreground">{{ __('Option A: Upload File') }}</label>
+                                <input id="fld-pages-admin-students-25" aria-label="File" name="documentForm.file"
                                     type="file"
                                     wire:model="documentForm.file"
                                     class="h-9 w-full rounded-md border border-input bg-card px-3 py-1.5 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
@@ -4303,8 +4303,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                             </div>
 
                             <div class="space-y-1">
-                                <label class="text-xs font-semibold text-foreground">{{ __('Option B: External / OTR Document URL') }}</label>
-                                <input
+                                <label for="fld-pages-admin-students-26" class="text-xs font-semibold text-foreground">{{ __('Option B: External / OTR Document URL') }}</label>
+                                <input id="fld-pages-admin-students-26" aria-label="https://otr.example.com/docs/file.pdf" name="documentForm.file_url"
                                     type="url"
                                     wire:model="documentForm.file_url"
                                     placeholder="https://otr.example.com/docs/file.pdf"
@@ -4393,7 +4393,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                                     <x-icon name="upload" class="w-3.5 h-3.5" />
                                     {{ $avatarFile ? __('Change Photo') : __('Upload Photo') }}
                                 </span>
-                                <input type="file" wire:model="avatarFile" accept="image/png,image/jpeg,image/jpg,image/webp" class="sr-only" />
+                                <input name="avatarFile" type="file" wire:model="avatarFile" accept="image/png,image/jpeg,image/jpg,image/webp" class="sr-only" />
                             </label>
                             @if ($avatarFile)
                                 <button type="button" wire:click="$set('avatarFile', null)" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
@@ -4449,8 +4449,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         />
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Gender *') }}</label>
-                            <select wire:model="form.gender" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                            <label for="fld-pages-admin-students-27" class="text-xs font-semibold text-foreground">{{ __('Gender *') }}</label>
+                            <select id="fld-pages-admin-students-27" aria-label="Gender" name="form.gender" wire:model="form.gender" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                                 <option value="male">{{ __('Male') }}</option>
                                 <option value="female">{{ __('Female') }}</option>
                                 <option value="others">{{ __('Others') }}</option>
@@ -4458,8 +4458,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Category') }}</label>
-                            <select wire:model.live="form.category" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-28" class="text-xs font-semibold text-foreground">{{ __('Category') }}</label>
+                            <select id="fld-pages-admin-students-28" aria-label="Category" name="form.category" wire:model.live="form.category" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('-- Select Category --') }}</option>
                                 @foreach(\App\Helpers\CategoryData::getCategoryOptions() as $catCode => $catLabel)
                                     <option value="{{ $catCode }}">{{ $catLabel }}</option>
@@ -4469,8 +4469,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                         @if(in_array($form['category'] ?? '', ['OBC', 'OBCA', 'OBCB'], true))
                             <div class="space-y-1">
-                                <label class="text-xs font-semibold text-foreground">{{ __('Creamy Layer Status (OBC only) *') }}</label>
-                                <select wire:model="form.creamy_layer" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                <label for="fld-pages-admin-students-29" class="text-xs font-semibold text-foreground">{{ __('Creamy Layer Status (OBC only) *') }}</label>
+                                <select id="fld-pages-admin-students-29" aria-label="Creamy Layer" name="form.creamy_layer" wire:model="form.creamy_layer" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                     <option value="">{{ __('-- Select Creamy / Non-Creamy --') }}</option>
                                     <option value="NCL">{{ __('Non-Creamy Layer (NCL)') }}</option>
                                     <option value="CL">{{ __('Creamy Layer (CL)') }}</option>
@@ -4481,8 +4481,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         @php $createSubcastes = \App\Helpers\CategoryData::getSubcastes($form['category'] ?? ''); @endphp
                         @if(!empty($createSubcastes))
                             <div class="space-y-1">
-                                <label class="text-xs font-semibold text-foreground">{{ __('Subcaste') }}</label>
-                                <select wire:model="form.subcaste" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                <label for="fld-pages-admin-students-30" class="text-xs font-semibold text-foreground">{{ __('Subcaste') }}</label>
+                                <select id="fld-pages-admin-students-30" aria-label="Subcaste" name="form.subcaste" wire:model="form.subcaste" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                     <option value="">{{ __('-- Select Subcaste --') }}</option>
                                     @foreach($createSubcastes as $sc)
                                         <option value="{{ $sc }}">{{ $sc }}</option>
@@ -4518,8 +4518,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         @endif
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('UPSC Community Representation') }}</label>
-                            <select wire:model="form.upsc_community" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-31" class="text-xs font-semibold text-foreground">{{ __('UPSC Community Representation') }}</label>
+                            <select id="fld-pages-admin-students-31" aria-label="Upsc Community" name="form.upsc_community" wire:model="form.upsc_community" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('-- Select Community --') }}</option>
                                 <option value="General">{{ __('General') }}</option>
                                 <option value="EWS">{{ __('EWS') }}</option>
@@ -4530,8 +4530,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Highest Qualification') }}</label>
-                            <select wire:model="form.highest_edu" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-32" class="text-xs font-semibold text-foreground">{{ __('Highest Qualification') }}</label>
+                            <select id="fld-pages-admin-students-32" aria-label="Highest Edu" name="form.highest_edu" wire:model="form.highest_edu" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('-- Select Highest Qualification --') }}</option>
                                 <option value="10th">10th / Secondary (Madhyamik)</option>
                                 <option value="12th">12th / Higher Secondary (HS)</option>
@@ -4544,8 +4544,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Medium / School Language') }}</label>
-                            <select wire:model="form.school_language" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-33" class="text-xs font-semibold text-foreground">{{ __('Medium / School Language') }}</label>
+                            <select id="fld-pages-admin-students-33" aria-label="School Language" name="form.school_language" wire:model="form.school_language" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('-- Select Language --') }}</option>
                                 <option value="Bengali">Bengali</option>
                                 <option value="English">English</option>
@@ -4616,8 +4616,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         />
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('State') }}</label>
-                            <select wire:model.live="form.state" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-34" class="text-xs font-semibold text-foreground">{{ __('State') }}</label>
+                            <select id="fld-pages-admin-students-34" aria-label="State" name="form.state" wire:model.live="form.state" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('-- Select State --') }}</option>
                                 @foreach(\App\Helpers\LocationData::getStateNames() as $st)
                                     <option value="{{ $st }}">{{ $st }}</option>
@@ -4626,8 +4626,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('District') }}</label>
-                            <select wire:model="form.district" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-35" class="text-xs font-semibold text-foreground">{{ __('District') }}</label>
+                            <select id="fld-pages-admin-students-35" aria-label="District" name="form.district" wire:model="form.district" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('-- Select District --') }}</option>
                                 @foreach(\App\Helpers\LocationData::getDistrictsByState($form['state'] ?? 'West Bengal') as $dist)
                                     <option value="{{ $dist }}">{{ $dist }}</option>
@@ -4687,7 +4687,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         <!-- PwBD Block in Create Form -->
                         <div class="sm:col-span-2 md:col-span-3 p-3 bg-muted/30 border border-border rounded-lg space-y-3">
                             <label class="flex items-center gap-2 cursor-pointer text-xs">
-                                <input
+                                <input name="form.is_pwbd"
                                     type="checkbox"
                                     wire:model.live="form.is_pwbd"
                                     class="rounded border-input text-primary focus:ring-ring"
@@ -4698,8 +4698,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                             @if(!empty($form['is_pwbd']))
                                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2">
                                     <div class="space-y-1">
-                                        <label class="text-xs font-semibold text-foreground">{{ __('Disability Type *') }}</label>
-                                        <select wire:model="form.pwbd_type" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                        <label for="fld-pages-admin-students-36" class="text-xs font-semibold text-foreground">{{ __('Disability Type *') }}</label>
+                                        <select id="fld-pages-admin-students-36" aria-label="Pwbd Type" name="form.pwbd_type" wire:model="form.pwbd_type" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                             <option value="">-- Select Type --</option>
                                             <optgroup label="Physical Disabilities">
                                                 <option value="VI">Visual Impairment (Blindness and Low Vision)</option>
@@ -4758,8 +4758,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Select Batch') }}</label>
-                            <select wire:model="form.enroll_batch_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-37" class="text-xs font-semibold text-foreground">{{ __('Select Batch') }}</label>
+                            <select id="fld-pages-admin-students-37" aria-label="Enroll Batch Id" name="form.enroll_batch_id" wire:model="form.enroll_batch_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('No Immediate Enrollment') }}</option>
                                 @foreach($this->batches as $b)
                                     <option value="{{ $b->id }}">{{ $b->name }} ({{ $b->academic_year }})</option>
@@ -4768,8 +4768,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Select Course') }}</label>
-                            <select wire:model="form.enroll_course_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-38" class="text-xs font-semibold text-foreground">{{ __('Select Course') }}</label>
+                            <select id="fld-pages-admin-students-38" aria-label="Enroll Course Id" name="form.enroll_course_id" wire:model="form.enroll_course_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('Select Course Programme') }}</option>
                                 @foreach($this->courses as $c)
                                     <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
@@ -4790,8 +4790,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                         />
 
                         <div class="space-y-1">
-                            <label class="text-xs font-semibold text-foreground">{{ __('Fee Status') }}</label>
-                            <select wire:model="form.enroll_fee_status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <label for="fld-pages-admin-students-39" class="text-xs font-semibold text-foreground">{{ __('Fee Status') }}</label>
+                            <select id="fld-pages-admin-students-39" aria-label="Enroll Fee Status" name="form.enroll_fee_status" wire:model="form.enroll_fee_status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="paid">{{ __('Paid') }}</option>
                                 <option value="pending">{{ __('Pending') }}</option>
                                 <option value="partial">{{ __('Partial') }}</option>
@@ -5229,7 +5229,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                                             @endif
                                         </td>
                                         <td class="p-2.5">
-                                            @php $targetUrl = $doc->file_url ?: ($doc->file_path ? Storage::url($doc->file_path) : '#'); @endphp
+                                            @php $targetUrl = $doc->file_url ?: ($doc->file_path ? \App\Services\FileUploadService::url($doc->file_path) : '#'); @endphp
                                             <a href="{{ $targetUrl }}" target="_blank" class="text-primary hover:underline font-mono text-[11px] inline-flex items-center gap-1">
                                                 <span>{{ $doc->file_name ?? basename($targetUrl) }}</span>
                                                 <x-icon name="external-link" class="w-3 h-3" />
@@ -5428,8 +5428,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                 </div>
 
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Target Batch *') }}</label>
-                    <select wire:model.live="quickEnrollForm.batch_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                    <label for="fld-pages-admin-students-40" class="text-xs font-semibold text-foreground">{{ __('Target Batch *') }}</label>
+                    <select id="fld-pages-admin-students-40" aria-label="Batch Id" name="quickEnrollForm.batch_id" wire:model.live="quickEnrollForm.batch_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                         <option value="">{{ __('Select Academic Batch') }}</option>
                         @foreach($this->batches as $b)
                             <option value="{{ $b->id }}">{{ $b->name }} ({{ $b->academic_year }})</option>
@@ -5438,8 +5438,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                 </div>
 
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Target Course *') }}</label>
-                    <select wire:model.live="quickEnrollForm.course_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                    <label for="fld-pages-admin-students-41" class="text-xs font-semibold text-foreground">{{ __('Target Course *') }}</label>
+                    <select id="fld-pages-admin-students-41" aria-label="Course Id" name="quickEnrollForm.course_id" wire:model.live="quickEnrollForm.course_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                         <option value="">{{ __('Select Course Programme') }}</option>
                         @foreach($this->courses as $c)
                             <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
@@ -5450,8 +5450,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                 <!-- Optional Section Selection -->
                 @if($this->quickEnrollSections->isNotEmpty())
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-foreground">{{ __('Section Assignment (Optional)') }}</label>
-                        <select wire:model="quickEnrollForm.section_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                        <label for="fld-pages-admin-students-42" class="text-xs font-semibold text-foreground">{{ __('Section Assignment (Optional)') }}</label>
+                        <select id="fld-pages-admin-students-42" aria-label="Section Id" name="quickEnrollForm.section_id" wire:model="quickEnrollForm.section_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                             <option value="">{{ __('No Section / General Cohort') }}</option>
                             @foreach($this->quickEnrollSections as $sec)
                                 <option value="{{ $sec->id }}">
@@ -5487,8 +5487,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                 </div>
 
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Fee Status *') }}</label>
-                    <select wire:model="quickEnrollForm.fee_status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                    <label for="fld-pages-admin-students-43" class="text-xs font-semibold text-foreground">{{ __('Fee Status *') }}</label>
+                    <select id="fld-pages-admin-students-43" aria-label="Fee Status" name="quickEnrollForm.fee_status" wire:model="quickEnrollForm.fee_status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                         <option value="paid">{{ __('Paid') }}</option>
                         <option value="pending">{{ __('Pending') }}</option>
                         <option value="partial">{{ __('Partial') }}</option>
@@ -5498,7 +5498,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                 @can('students.edit')
                 <label class="flex items-start gap-2 pt-1 cursor-pointer text-xs">
-                    <input
+                    <input name="quickEnrollForm.override_restrictions"
                         type="checkbox"
                         wire:model="quickEnrollForm.override_restrictions"
                         class="mt-0.5 rounded border-input text-amber-600 focus:ring-amber-500"
@@ -5544,8 +5544,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
             </div>
 
             <div class="space-y-1">
-                <label class="text-xs font-semibold text-foreground">{{ __('Choose File *') }}</label>
-                <input
+                <label for="fld-pages-admin-students-44" class="text-xs font-semibold text-foreground">{{ __('Choose File *') }}</label>
+                <input id="fld-pages-admin-students-44" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".csv,.xlsx,.xls,.txt"
@@ -5655,8 +5655,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-foreground">{{ __('Sanction Type *') }}</label>
-                        <select wire:model.live="disciplineForm.action_type" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                        <label for="fld-pages-admin-students-45" class="text-xs font-semibold text-foreground">{{ __('Sanction Type *') }}</label>
+                        <select id="fld-pages-admin-students-45" aria-label="Action Type" name="disciplineForm.action_type" wire:model.live="disciplineForm.action_type" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                             <option value="temporary_suspension">{{ __('Temporary Suspension (Defined Period)') }}</option>
                             <option value="lifetime_ban">{{ __('Lifetime Ban / Permanent Blacklist') }}</option>
                             <option value="course_disbarment">{{ __('Course Disbarment (Specific Programme)') }}</option>
@@ -5666,8 +5666,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-xs font-semibold text-foreground">{{ __('Reason Category *') }}</label>
-                        <select wire:model="disciplineForm.reason_category" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                        <label for="fld-pages-admin-students-46" class="text-xs font-semibold text-foreground">{{ __('Reason Category *') }}</label>
+                        <select id="fld-pages-admin-students-46" aria-label="Reason Category" name="disciplineForm.reason_category" wire:model="disciplineForm.reason_category" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                             <option value="misconduct">{{ __('Gross Misconduct / Behavioral Breach') }}</option>
                             <option value="malpractice">{{ __('Academic Dishonesty / Exam Malpractice') }}</option>
                             <option value="attendance_shortage">{{ __('Chronic Absenteeism / Below Mandatory Attendance') }}</option>
@@ -5715,11 +5715,11 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                     @if($disciplineStudent->activeEnrollments->isNotEmpty())
                         <div class="sm:col-span-2 space-y-1">
-                            <label class="text-xs font-semibold text-foreground">
+                            <label for="fld-pages-admin-students-47" class="text-xs font-semibold text-foreground">
                                 {{ __('Specific Course Scope') }}
                                 <span class="text-muted-foreground font-normal">({{ __('Optional — leaves all courses if blank') }})</span>
                             </label>
-                            <select wire:model="disciplineForm.course_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                            <select id="fld-pages-admin-students-47" aria-label="Course Id" name="disciplineForm.course_id" wire:model="disciplineForm.course_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                 <option value="">{{ __('-- Entire Institute / All Programmes --') }}</option>
                                 @foreach($disciplineStudent->activeEnrollments as $enr)
                                     <option value="{{ $enr->course_id }}">
@@ -5740,8 +5740,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                 />
 
                 <div class="space-y-1">
-                    <label class="text-xs font-semibold text-foreground">{{ __('Upload Signed Order Document (Optional, PDF / Image max 10MB)') }}</label>
-                    <input
+                    <label for="fld-pages-admin-students-48" class="text-xs font-semibold text-foreground">{{ __('Upload Signed Order Document (Optional, PDF / Image max 10MB)') }}</label>
+                    <input id="fld-pages-admin-students-48" aria-label="Discipline Order Copy" name="disciplineOrderCopy"
                         type="file"
                         wire:model="disciplineOrderCopy"
                         accept=".pdf,.png,.jpg,.jpeg"
@@ -5866,7 +5866,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                     <div class="p-2.5 bg-muted/40 rounded-lg border border-border">
                         <label class="flex items-center gap-2 cursor-pointer text-xs">
-                            <input
+                            <input name="reinstateForm.activate_user"
                                 type="checkbox"
                                 wire:model="reinstateForm.activate_user"
                                 class="rounded border-input text-primary focus:ring-ring"
@@ -5909,8 +5909,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-foreground mb-1.5 block">{{ __('Active Course Enrollment *') }}</label>
-                    <select wire:model="withdrawForm.enrollment_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                    <label for="fld-pages-admin-students-49" class="text-xs font-semibold text-foreground mb-1.5 block">{{ __('Active Course Enrollment *') }}</label>
+                    <select id="fld-pages-admin-students-49" aria-label="Enrollment Id" name="withdrawForm.enrollment_id" wire:model="withdrawForm.enrollment_id" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                         @foreach($withdrawStudent->enrollments->where('status', 'active') as $activeEnr)
                             <option value="{{ $activeEnr->id }}">
                                 {{ $activeEnr->enrollment_no }} — {{ $activeEnr->course?->name }} ({{ $activeEnr->batch?->name }})
@@ -5921,8 +5921,8 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="text-xs font-semibold text-foreground mb-1.5 block">{{ __('Action Type *') }}</label>
-                        <select wire:model="withdrawForm.action_status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
+                        <label for="fld-pages-admin-students-50" class="text-xs font-semibold text-foreground mb-1.5 block">{{ __('Action Type *') }}</label>
+                        <select id="fld-pages-admin-students-50" aria-label="Action Status" name="withdrawForm.action_status" wire:model="withdrawForm.action_status" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50" required>
                             <option value="discontinued">{{ __('Discontinued') }}</option>
                             <option value="cancelled">{{ __('Withdrawn / Cancelled') }}</option>
                         </select>
@@ -5945,7 +5945,7 @@ new #[Layout('layouts.app')] #[Title('Student Management')] class extends Compon
 
                 <div class="p-2.5 bg-muted/40 rounded-lg border border-border">
                     <label class="flex items-center gap-2 cursor-pointer text-xs">
-                        <input
+                        <input name="withdrawForm.deactivate_user"
                             type="checkbox"
                             wire:model="withdrawForm.deactivate_user"
                             class="rounded border-input text-primary focus:ring-ring"

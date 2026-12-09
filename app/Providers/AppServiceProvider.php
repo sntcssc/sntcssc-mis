@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Setting;
+use App\Models\Team;
 use Carbon\CarbonImmutable;
 use GuzzleHttp\Client as GuzzleClient;
 use Illuminate\Broadcasting\Broadcasters\NullBroadcaster;
@@ -36,7 +38,15 @@ class AppServiceProvider extends ServiceProvider
         $this->registerBladeDirectives();
         $this->registerBroadcasters();
 
-        Gate::before(function ($user, $ability) {
+        Gate::before(function ($user, $ability, $arguments = []) {
+            $firstArgument = $arguments[0] ?? null;
+            $isTeamSubject = $firstArgument === Team::class || $firstArgument instanceof Team;
+            $isTeamAbility = in_array($ability, ['teams.view', 'teams.create', 'teams.edit', 'teams.delete'], true);
+
+            if (($isTeamSubject || $isTeamAbility) && ! Setting::teamsEnabled()) {
+                return false;
+            }
+
             if ($user->hasRole('Super Administrator')) {
                 return true;
             }

@@ -233,7 +233,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Accommodation Extension Requests')]
 
         <!-- Search input -->
         <div class="relative w-full md:w-64">
-            <input
+            <input aria-label="Search" name="search"
                 type="text"
                 wire:model.live.debounce.300ms="search"
                 placeholder="{{ __('Search by request #, student...') }}"
@@ -392,8 +392,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Accommodation Extension Requests')]
             </p>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Administrative Approval Remarks (Optional)') }}</label>
-                <textarea
+                <label for="fld-pages-admin-hostel-requests-1" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Administrative Approval Remarks (Optional)') }}</label>
+                <textarea id="fld-pages-admin-hostel-requests-1" aria-label="Approval Notes" name="approvalNotes"
                     wire:model="approvalNotes"
                     rows="3"
                     placeholder="{{ __('e.g. Approved per Academic Council circular / Examination extension...') }}"
@@ -430,8 +430,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Accommodation Extension Requests')]
             </p>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Mandatory Rejection Reason') }} *</label>
-                <textarea
+                <label for="fld-pages-admin-hostel-requests-2" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Mandatory Rejection Reason') }} *</label>
+                <textarea id="fld-pages-admin-hostel-requests-2" aria-label="Rejection Reason" name="rejectionReason"
                     wire:model="rejectionReason"
                     rows="4"
                     placeholder="{{ __('Explain why the extension cannot be granted (e.g. room scheduled for renovation, batch tenure concluded, capacity full for upcoming batch)...') }}"

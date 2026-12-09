@@ -188,14 +188,14 @@ new #[Layout('layouts.app')] #[Title('Ticket Conversation')] class extends Compo
                     <div class="flex items-center gap-3">
                         @for ($i = 1; $i <= 5; $i++)
                             <label class="cursor-pointer">
-                                <input type="radio" wire:model="rating" value="{{ $i }}" class="sr-only"/>
+                                <input name="rating" type="radio" wire:model="rating" value="{{ $i }}" class="sr-only"/>
                                 <span class="flex h-8 w-8 items-center justify-center rounded-lg border text-sm font-bold transition-all {{ $rating === $i ? 'border-amber-500 bg-amber-500 text-white shadow-xs' : 'border-border bg-background text-muted-foreground hover:text-foreground' }}">
                                     {{ $i }}★
                                 </span>
                             </label>
                         @endfor
                     </div>
-                    <input
+                    <input aria-label="Feedback" name="feedback"
                         type="text"
                         wire:model="feedback"
                         placeholder="{{ __('Optional feedback or comments...') }}"
@@ -279,7 +279,7 @@ new #[Layout('layouts.app')] #[Title('Ticket Conversation')] class extends Compo
         </h3>
 
         <form wire:submit="postReply" class="space-y-3">
-            <textarea
+            <textarea aria-label="Reply Message" name="replyMessage"
                 wire:model="replyMessage"
                 rows="4"
                 placeholder="{{ __('Type your message to support here...') }}"
@@ -289,7 +289,7 @@ new #[Layout('layouts.app')] #[Title('Ticket Conversation')] class extends Compo
 
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                 <div class="flex items-center gap-2">
-                    <input
+                    <input aria-label="Reply Attachments" name="replyAttachments"
                         type="file"
                         wire:model="replyAttachments"
                         multiple

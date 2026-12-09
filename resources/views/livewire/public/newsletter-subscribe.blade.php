@@ -66,17 +66,17 @@
             {{-- Subscription Form --}}
             <form wire:submit="subscribe" class="space-y-4 text-left">
                 {{-- Anti-Spam Honeypot field (hidden from real users) --}}
-                <input type="text" wire:model="honeypot" class="sr-only" tabindex="-1" autocomplete="off"/>
+                <input aria-label="Honeypot" name="honeypot" type="text" wire:model="honeypot" class="sr-only" tabindex="-1" autocomplete="off"/>
 
                 <div class="grid grid-cols-1 {{ $type === 'both' ? 'sm:grid-cols-2' : '' }} gap-3">
                     @if ($type === 'email' || $type === 'both')
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                            <label for="fld-livewire-public-newsletter-subsc-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                 {{ __('Email Address') }} <span class="text-destructive">*</span>
                             </label>
                             <div class="relative">
                                 <x-icon name="mail" class="absolute left-3 top-3 h-4 w-4 text-muted-foreground pointer-events-none"/>
-                                <input
+                                <input id="fld-livewire-public-newsletter-subsc-1" aria-label="your.email@example.com" name="email"
                                     type="email"
                                     wire:model="email"
                                     placeholder="your.email@example.com"
@@ -89,11 +89,11 @@
 
                     @if ($type === 'whatsapp' || $type === 'both')
                         <div>
-                            <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                            <label for="fld-livewire-public-newsletter-subsc-2" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                 {{ __('WhatsApp Number') }} <span class="text-destructive">*</span>
                             </label>
                             <div class="flex gap-2">
-                                <select
+                                <select id="fld-livewire-public-newsletter-subsc-2" aria-label="Country Code" name="country_code"
                                     wire:model="country_code"
                                     class="py-2.5 px-2.5 text-xs bg-background rounded-xl border border-border focus:outline-hidden focus:ring-2 focus:ring-primary/20 text-foreground font-mono w-24 shrink-0 shadow-2xs"
                                 >
@@ -105,7 +105,7 @@
                                 </select>
                                 <div class="relative flex-1">
                                     <x-icon name="phone" class="absolute left-3 top-3 h-4 w-4 text-muted-foreground pointer-events-none"/>
-                                    <input
+                                    <input aria-label="9876543210" name="phone"
                                         type="tel"
                                         wire:model="phone"
                                         placeholder="9876543210"
@@ -119,7 +119,7 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row items-center gap-3">
-                    <input
+                    <input aria-label="Name" name="name"
                         type="text"
                         wire:model="name"
                         placeholder="{{ __('Your Name (Optional)') }}"

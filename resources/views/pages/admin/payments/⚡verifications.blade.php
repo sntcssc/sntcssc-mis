@@ -170,14 +170,14 @@ new #[Layout('layouts.app')] #[Title('Offline Payment Verifications')] class ext
                 placeholder="{{ __('Search transaction #, UTR, student name or ID...') }}"
             />
 
-            <select wire:model.live="statusFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+            <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                 <option value="under_review">{{ __('Pending Review (Action Required)') }}</option>
                 <option value="all">{{ __('All Transactions') }}</option>
                 <option value="successful">{{ __('Approved / Verified') }}</option>
                 <option value="rejected">{{ __('Rejected') }}</option>
             </select>
 
-            <select wire:model.live="methodFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+            <select aria-label="Method Filter" name="methodFilter" wire:model.live="methodFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                 <option value="all">{{ __('All Payment Methods') }}</option>
                 <option value="static_qr">{{ __('Static UPI QR') }}</option>
                 <option value="neft">{{ __('NEFT / RTGS') }}</option>
@@ -238,7 +238,7 @@ new #[Layout('layouts.app')] #[Title('Offline Payment Verifications')] class ext
                             </td>
                             <td class="px-4 py-3 whitespace-nowrap">
                                 @if($txn->proof_document_path)
-                                    <a href="{{ Storage::url($txn->proof_document_path) }}" target="_blank" class="inline-flex items-center text-primary hover:underline font-medium text-xs">
+                                    <a href="{{ \App\Services\FileUploadService::url($txn->proof_document_path) }}" target="_blank" class="inline-flex items-center text-primary hover:underline font-medium text-xs">
                                         <x-icon name="paperclip" class="h-3.5 w-3.5 mr-1"/>
                                         {{ __('View Slip') }}
                                     </a>
@@ -336,10 +336,10 @@ new #[Layout('layouts.app')] #[Title('Offline Payment Verifications')] class ext
                 {{-- Payment Slip Preview if attached --}}
                 @if($selectedTransaction->proof_document_path)
                     <div class="space-y-1.5">
-                        <label class="block font-medium text-foreground text-xs">{{ __('Uploaded Payment Slip / Bank Advice:') }}</label>
+                        <span class="block font-medium text-foreground text-xs">{{ __('Uploaded Payment Slip / Bank Advice:') }}</span>
                         <div class="p-3 rounded-lg border border-border bg-muted/20 flex items-center justify-between">
                             <span class="text-xs text-muted-foreground truncate">{{ basename($selectedTransaction->proof_document_path) }}</span>
-                            <a href="{{ Storage::url($selectedTransaction->proof_document_path) }}" target="_blank" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:opacity-90">
+                            <a href="{{ \App\Services\FileUploadService::url($selectedTransaction->proof_document_path) }}" target="_blank" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:opacity-90">
                                 <x-icon name="external-link" class="h-3.5 w-3.5 mr-1"/>
                                 {{ __('Inspect Slip') }}
                             </a>

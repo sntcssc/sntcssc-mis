@@ -172,7 +172,7 @@ new #[Layout('layouts.app')] #[Title('Leaderboard & Top Rankers')] class extends
         <div class="flex flex-wrap items-center gap-2.5">
             @if($scope === 'test')
                 <div class="w-full sm:w-72">
-                    <select wire:model.live="selectedTestId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs font-semibold shadow-xs outline-none focus-visible:ring-[2px] focus-visible:ring-ring">
+                    <select aria-label="Selected Test Id" name="selectedTestId" wire:model.live="selectedTestId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs font-semibold shadow-xs outline-none focus-visible:ring-[2px] focus-visible:ring-ring">
                         @foreach($this->tests as $t)
                             <option value="{{ $t->id }}">
                                 [{{ $t->code }}] {{ $t->title }} ({{ $t->test_date->format('d M Y') }})
@@ -185,7 +185,7 @@ new #[Layout('layouts.app')] #[Title('Leaderboard & Top Rankers')] class extends
             <!-- Configurable Top Rankers Limit -->
             <div class="flex items-center gap-1.5">
                 <span class="text-xs font-bold uppercase tracking-wider text-muted-foreground">{{ __('Show Top:') }}</span>
-                <select wire:model.live="topLimit" class="h-9 rounded-md border border-input bg-card px-2.5 text-xs font-bold shadow-xs outline-none text-foreground">
+                <select aria-label="Top Limit" name="topLimit" wire:model.live="topLimit" class="h-9 rounded-md border border-input bg-card px-2.5 text-xs font-bold shadow-xs outline-none text-foreground">
                     <option value="3">Top 3 (Podium)</option>
                     <option value="5">Top 5</option>
                     <option value="10">Top 10</option>
@@ -416,7 +416,7 @@ new #[Layout('layouts.app')] #[Title('Leaderboard & Top Rankers')] class extends
 
                 <div class="relative w-full sm:w-64">
                     <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                    <input
+                    <input aria-label="Search" name="search"
                         type="text"
                         wire:model.live.debounce.300ms="search"
                         placeholder="{{ __('Search candidate in merit list...') }}"

@@ -427,12 +427,12 @@ new #[Layout('layouts.app')] #[Title('Compose & Bulk Messaging')] class extends 
 
                     {{-- Channel Selector --}}
                     <div>
-                        <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                        <span class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
                             {{ __('Dispatch Channel') }} *
-                        </label>
+                        </span>
                         <div class="grid grid-cols-3 gap-2.5">
                             <label class="flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors {{ $channel === 'email' ? 'border-primary bg-primary/5 text-foreground' : 'border-border bg-transparent text-muted-foreground hover:bg-secondary/30' }}">
-                                <input type="radio" wire:model.live="channel" value="email" class="text-primary focus:ring-primary h-4 w-4"/>
+                                <input name="channel" type="radio" wire:model.live="channel" value="email" class="text-primary focus:ring-primary h-4 w-4"/>
                                 <div class="flex items-center gap-1.5 text-xs font-bold">
                                     <x-icon name="mail" class="h-4 w-4 text-violet-500"/>
                                     {{ __('Email') }}
@@ -440,7 +440,7 @@ new #[Layout('layouts.app')] #[Title('Compose & Bulk Messaging')] class extends 
                             </label>
 
                             <label class="flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors {{ $channel === 'sms' ? 'border-primary bg-primary/5 text-foreground' : 'border-border bg-transparent text-muted-foreground hover:bg-secondary/30' }}">
-                                <input type="radio" wire:model.live="channel" value="sms" class="text-primary focus:ring-primary h-4 w-4"/>
+                                <input name="channel" type="radio" wire:model.live="channel" value="sms" class="text-primary focus:ring-primary h-4 w-4"/>
                                 <div class="flex items-center gap-1.5 text-xs font-bold">
                                     <x-icon name="smartphone" class="h-4 w-4 text-cyan-500"/>
                                     {{ __('SMS') }}
@@ -448,7 +448,7 @@ new #[Layout('layouts.app')] #[Title('Compose & Bulk Messaging')] class extends 
                             </label>
 
                             <label class="flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors {{ $channel === 'both' ? 'border-primary bg-primary/5 text-foreground' : 'border-border bg-transparent text-muted-foreground hover:bg-secondary/30' }}">
-                                <input type="radio" wire:model.live="channel" value="both" class="text-primary focus:ring-primary h-4 w-4"/>
+                                <input name="channel" type="radio" wire:model.live="channel" value="both" class="text-primary focus:ring-primary h-4 w-4"/>
                                 <div class="flex items-center gap-1.5 text-xs font-bold">
                                     <x-icon name="send" class="h-4 w-4 text-emerald-500"/>
                                     {{ __('Both') }}
@@ -459,9 +459,9 @@ new #[Layout('layouts.app')] #[Title('Compose & Bulk Messaging')] class extends 
 
                     {{-- Recipient Targeting --}}
                     <div>
-                        <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                        <span class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
                             {{ __('Target Audience') }} *
-                        </label>
+                        </span>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
                             <button
                                 type="button"
@@ -499,7 +499,7 @@ new #[Layout('layouts.app')] #[Title('Compose & Bulk Messaging')] class extends 
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="relative flex-1">
                                         <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground"/>
-                                        <input
+                                        <input aria-label="User Search" name="userSearch"
                                             type="text"
                                             wire:model.live.debounce.250ms="userSearch"
                                             placeholder="{{ __('Search users by name, email, phone...') }}"
@@ -558,7 +558,7 @@ new #[Layout('layouts.app')] #[Title('Compose & Bulk Messaging')] class extends 
                                                     <div class="text-[11px] text-muted-foreground truncate">{{ $u->email ?: $u->phone }}</div>
                                                 </div>
                                             </div>
-                                            <input
+                                            <input name="selectedUserIds"
                                                 type="checkbox"
                                                 wire:model.live="selectedUserIds"
                                                 value="{{ (string) $u->id }}"
@@ -573,8 +573,8 @@ new #[Layout('layouts.app')] #[Title('Compose & Bulk Messaging')] class extends 
                             </div>
                         @elseif ($recipientType === 'role')
                             <div class="p-3.5 rounded-xl bg-secondary/20 border border-border space-y-2">
-                                <label class="text-xs font-medium text-foreground">{{ __('Select Target Role') }}</label>
-                                <select
+                                <label for="fld-pages-admin-communications-compo-1" class="text-xs font-medium text-foreground">{{ __('Select Target Role') }}</label>
+                                <select id="fld-pages-admin-communications-compo-1" aria-label="Recipient Role" name="recipientRole"
                                     wire:model="recipientRole"
                                     class="h-9 w-full rounded-lg border border-input bg-transparent px-3 text-xs outline-none focus:border-ring"
                                 >
@@ -585,8 +585,8 @@ new #[Layout('layouts.app')] #[Title('Compose & Bulk Messaging')] class extends 
                             </div>
                         @elseif ($recipientType === 'custom_list')
                             <div class="p-3.5 rounded-xl bg-secondary/20 border border-border space-y-2">
-                                <label class="text-xs font-medium text-foreground">{{ __('Enter Phone Numbers or Email Addresses (Comma or Newline separated)') }}</label>
-                                <textarea
+                                <label for="fld-pages-admin-communications-compo-2" class="text-xs font-medium text-foreground">{{ __('Enter Phone Numbers or Email Addresses (Comma or Newline separated)') }}</label>
+                                <textarea id="fld-pages-admin-communications-compo-2" aria-label="student1@gmail.com, +919876543210&#10;student2@gmail.com" name="customRecipientsText"
                                     wire:model="customRecipientsText"
                                     rows="3"
                                     placeholder="student1@gmail.com, +919876543210&#10;student2@gmail.com"
@@ -604,10 +604,10 @@ new #[Layout('layouts.app')] #[Title('Compose & Bulk Messaging')] class extends 
 
                     {{-- Template Preset Loader --}}
                     <div>
-                        <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5">
+                        <label for="fld-pages-admin-communications-compo-3" class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5">
                             {{ __('Pre-fill From Template (Optional)') }}
                         </label>
-                        <select
+                        <select id="fld-pages-admin-communications-compo-3" aria-label="Selected Template Code" name="selectedTemplateCode"
                             wire:model.live="selectedTemplateCode"
                             class="h-9 w-full rounded-lg border border-input bg-transparent px-3 text-xs outline-none focus:border-ring text-muted-foreground"
                         >
@@ -644,9 +644,9 @@ new #[Layout('layouts.app')] #[Title('Compose & Bulk Messaging')] class extends 
                     {{-- Personalisation Tag Toolbar --}}
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label class="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                            <span class="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                                 {{ __('Personalisation Tags') }}
-                            </label>
+                            </span>
                             <span class="text-[10px] text-muted-foreground">{{ __('Click to insert tag') }}</span>
                         </div>
                         <div class="flex flex-wrap gap-1.5">
@@ -667,9 +667,9 @@ new #[Layout('layouts.app')] #[Title('Compose & Bulk Messaging')] class extends 
                     {{-- Content Body with Editor Mode Toggle --}}
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between">
-                            <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                            <span class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                                 {{ __('Message Body / Content') }} *
-                            </label>
+                            </span>
 
                             @if ($channel === 'email' || $channel === 'both')
                                 <div class="flex items-center rounded-lg border border-border bg-secondary/30 p-0.5 text-[11px]">
@@ -691,7 +691,7 @@ new #[Layout('layouts.app')] #[Title('Compose & Bulk Messaging')] class extends 
                             @endif
                         </div>
 
-                        <textarea
+                        <textarea aria-label="Content" name="content"
                             wire:model.live.debounce.250ms="content"
                             rows="7"
                             placeholder="{{ __('Dear {name}, we would like to inform you that...') }}"

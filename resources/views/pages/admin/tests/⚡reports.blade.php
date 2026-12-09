@@ -409,8 +409,8 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
             <!-- Test Selector Bar & Export Toolbar -->
             <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 p-4 bg-card rounded-lg border border-border shadow-xs">
                 <div class="flex-1 max-w-xl">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">{{ __('Select Examination to Analyze') }}</label>
-                    <select wire:model.live="selectedTestId" class="h-10 w-full rounded-md border border-input bg-card px-3 text-sm font-semibold shadow-xs outline-none focus-visible:ring-[2px] focus-visible:ring-ring">
+                    <label for="fld-pages-admin-tests-reports-1" class="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">{{ __('Select Examination to Analyze') }}</label>
+                    <select id="fld-pages-admin-tests-reports-1" aria-label="Selected Test Id" name="selectedTestId" wire:model.live="selectedTestId" class="h-10 w-full rounded-md border border-input bg-card px-3 text-sm font-semibold shadow-xs outline-none focus-visible:ring-[2px] focus-visible:ring-ring">
                         @foreach($this->tests as $t)
                             <option value="{{ $t->id }}">
                                 [{{ $t->code }}] {{ $t->title }} — {{ $t->test_date->format('d M Y') }} ({{ $t->course?->name }})
@@ -518,7 +518,7 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
                         <!-- Search Candidate -->
                         <div class="relative w-full sm:w-60">
                             <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                            <input
+                            <input aria-label="Test Wise Search" name="testWiseSearch"
                                 type="text"
                                 wire:model.live.debounce.300ms="testWiseSearch"
                                 placeholder="{{ __('Search candidate, roll...') }}"
@@ -527,7 +527,7 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
                         </div>
 
                         <!-- Section Filter -->
-                        <select wire:model.live="testWiseSectionId" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none">
+                        <select aria-label="Test Wise Section Id" name="testWiseSectionId" wire:model.live="testWiseSectionId" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none">
                             <option value="">{{ __('All Sections') }}</option>
                             @foreach($this->sections as $sec)
                                 <option value="{{ $sec->id }}">{{ $sec->name }}</option>
@@ -535,14 +535,14 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
                         </select>
 
                         <!-- Attendance Filter -->
-                        <select wire:model.live="testWiseAttendance" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none">
+                        <select aria-label="Test Wise Attendance" name="testWiseAttendance" wire:model.live="testWiseAttendance" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none">
                             <option value="">{{ __('All Attendance') }}</option>
                             <option value="present">{{ __('Present Only') }}</option>
                             <option value="absent">{{ __('Absent Only') }}</option>
                         </select>
 
                         <!-- Result Status Filter -->
-                        <select wire:model.live="testWisePassStatus" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none">
+                        <select aria-label="Test Wise Pass Status" name="testWisePassStatus" wire:model.live="testWisePassStatus" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none">
                             <option value="">{{ __('All Results') }}</option>
                             <option value="passed">{{ __('Passed Only') }}</option>
                             <option value="failed">{{ __('Remedial / Failed') }}</option>
@@ -552,7 +552,7 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
                     <!-- Sort Controls -->
                     <div class="flex items-center gap-1.5 text-muted-foreground">
                         <span>{{ __('Sort:') }}</span>
-                        <select wire:model.live="testWiseSortField" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none font-semibold text-foreground">
+                        <select aria-label="Test Wise Sort Field" name="testWiseSortField" wire:model.live="testWiseSortField" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none font-semibold text-foreground">
                             <option value="rank">{{ __('Merit Rank') }}</option>
                             <option value="marks">{{ __('Marks Obtained') }}</option>
                             <option value="percentage">{{ __('Percentage') }}</option>
@@ -648,10 +648,10 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
         <div class="space-y-4">
             <!-- Student Selector & Search Bar -->
             <div class="p-4 bg-card rounded-lg border border-border shadow-xs space-y-3">
-                <label class="block text-xs font-bold uppercase tracking-wider text-muted-foreground">{{ __('Search Student to Generate Cross-Test Dossier') }}</label>
+                <label for="fld-pages-admin-tests-reports-2" class="block text-xs font-bold uppercase tracking-wider text-muted-foreground">{{ __('Search Student to Generate Cross-Test Dossier') }}</label>
                 <div class="relative max-w-lg">
                     <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"/>
-                    <input
+                    <input id="fld-pages-admin-tests-reports-2" aria-label="Student Search" name="studentSearch"
                         type="text"
                         wire:model.live.debounce.300ms="studentSearch"
                         placeholder="{{ __('Type candidate name, roll number, or email...') }}"
@@ -766,14 +766,14 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
                 <div class="p-3 bg-card rounded-lg border border-border shadow-xs flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div class="flex flex-wrap items-center gap-2">
                         <!-- Stage Filter -->
-                        <select wire:model.live="studentStage" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none">
+                        <select aria-label="Student Stage" name="studentStage" wire:model.live="studentStage" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none">
                             <option value="">{{ __('All Stages') }}</option>
                             <option value="prelims">{{ __('Prelims') }}</option>
                             <option value="mains">{{ __('Mains') }}</option>
                         </select>
 
                         <!-- Type Filter -->
-                        <select wire:model.live="studentType" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none">
+                        <select aria-label="Student Type" name="studentType" wire:model.live="studentType" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none">
                             <option value="">{{ __('All Types') }}</option>
                             <option value="mcq">{{ __('MCQ') }}</option>
                             <option value="descriptive">{{ __('Descriptive') }}</option>
@@ -781,7 +781,7 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
                         </select>
 
                         <!-- Attendance Filter -->
-                        <select wire:model.live="studentAttendance" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none">
+                        <select aria-label="Student Attendance" name="studentAttendance" wire:model.live="studentAttendance" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none">
                             <option value="">{{ __('All Attendance') }}</option>
                             <option value="present">{{ __('Present Only') }}</option>
                             <option value="absent">{{ __('Absent Only') }}</option>
@@ -791,7 +791,7 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
                     <!-- Sort -->
                     <div class="flex items-center gap-1.5 text-muted-foreground">
                         <span>{{ __('Sort:') }}</span>
-                        <select wire:model.live="studentSortField" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none font-semibold text-foreground">
+                        <select aria-label="Student Sort Field" name="studentSortField" wire:model.live="studentSortField" class="h-8 rounded border border-input bg-card px-2 text-xs outline-none font-semibold text-foreground">
                             <option value="date">{{ __('Test Date') }}</option>
                             <option value="marks">{{ __('Marks Obtained') }}</option>
                             <option value="percentage">{{ __('Percentage') }}</option>
@@ -900,28 +900,28 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
             <!-- Filter Bar with Dynamic Search & Exports -->
             <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 p-4 bg-card rounded-lg border border-border shadow-xs">
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 flex-1 max-w-3xl">
-                    <select wire:model.live="partBatchId" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+                    <select aria-label="Part Batch Id" name="partBatchId" wire:model.live="partBatchId" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                         <option value="">{{ __('All Batches') }}</option>
                         @foreach($this->batches as $b)
                             <option value="{{ $b->id }}">{{ $b->name }}</option>
                         @endforeach
                     </select>
 
-                    <select wire:model.live="partCourseId" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+                    <select aria-label="Part Course Id" name="partCourseId" wire:model.live="partCourseId" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                         <option value="">{{ __('All Courses') }}</option>
                         @foreach($this->courses as $c)
                             <option value="{{ $c->id }}">{{ $c->name }}</option>
                         @endforeach
                     </select>
 
-                    <select wire:model.live="partSectionId" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+                    <select aria-label="Part Section Id" name="partSectionId" wire:model.live="partSectionId" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                         <option value="">{{ __('All Sections') }}</option>
                         @foreach($this->sections as $sec)
                             <option value="{{ $sec->id }}">{{ $sec->name }}</option>
                         @endforeach
                     </select>
 
-                    <select wire:model.live="partCategory" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none font-semibold">
+                    <select aria-label="Part Category" name="partCategory" wire:model.live="partCategory" class="h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none font-semibold">
                         <option value="all">{{ __('All Turnout Categories') }}</option>
                         <option value="champions">{{ __('100% Champions') }}</option>
                         <option value="absentees">{{ __('Chronic Absentees (0%)') }}</option>
@@ -1147,8 +1147,8 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
             <div class="p-4 bg-card rounded-lg border border-border shadow-xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2 flex-1 max-w-2xl">
                     <div class="w-full sm:w-64">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">{{ __('Course Breakdown') }}</label>
-                        <select wire:model.live="compCourseId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+                        <label for="fld-pages-admin-tests-reports-3" class="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">{{ __('Course Breakdown') }}</label>
+                        <select id="fld-pages-admin-tests-reports-3" aria-label="Comp Course Id" name="compCourseId" wire:model.live="compCourseId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                             @foreach($this->courses as $c)
                                 <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
                             @endforeach
@@ -1156,8 +1156,8 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
                     </div>
 
                     <div class="w-full sm:w-48">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">{{ __('Filter Batch') }}</label>
-                        <select wire:model.live="compBatchId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
+                        <label for="fld-pages-admin-tests-reports-4" class="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">{{ __('Filter Batch') }}</label>
+                        <select id="fld-pages-admin-tests-reports-4" aria-label="Comp Batch Id" name="compBatchId" wire:model.live="compBatchId" class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none">
                             <option value="">{{ __('All Batches') }}</option>
                             @foreach($this->batches as $b)
                                 <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -1166,8 +1166,8 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
                     </div>
 
                     <div class="w-full sm:w-48">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">{{ __('Search Section') }}</label>
-                        <input
+                        <label for="fld-pages-admin-tests-reports-5" class="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">{{ __('Search Section') }}</label>
+                        <input id="fld-pages-admin-tests-reports-5" aria-label="Section Search" name="sectionSearch"
                             type="text"
                             wire:model.live.debounce.300ms="sectionSearch"
                             placeholder="{{ __('Filter name/code...') }}"
@@ -1381,11 +1381,11 @@ new #[Layout('layouts.app')] #[Title('Examinations & Performance Analytics')] cl
 
             <!-- Step 4: File Upload & Action -->
             <div class="space-y-2">
-                <label class="block text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
+                <label for="fld-pages-admin-tests-reports-6" class="block text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
                     <span class="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-primary text-[11px] font-black">3</span>
                     {{ __('Select Completed File (.csv, .xlsx, .xls)') }} <span class="text-destructive">*</span>
                 </label>
-                <input
+                <input id="fld-pages-admin-tests-reports-6" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".csv, .xlsx, .xls"

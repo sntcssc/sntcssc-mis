@@ -267,7 +267,7 @@ new #[Layout('layouts.app')] #[Title('Permissions Management')] class extends Co
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="relative lg:col-span-2">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search permission key, module, description…') }}"
@@ -275,7 +275,7 @@ new #[Layout('layouts.app')] #[Title('Permissions Management')] class extends Co
                 />
             </div>
 
-            <select
+            <select aria-label="Module Filter" name="moduleFilter"
                 wire:model.live="moduleFilter"
                 class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:border-ring"
             >
@@ -285,7 +285,7 @@ new #[Layout('layouts.app')] #[Title('Permissions Management')] class extends Co
                 @endforeach
             </select>
 
-            <select
+            <select aria-label="Per Page" name="perPage"
                 wire:model.live="perPage"
                 class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus-visible:border-ring"
             >
@@ -401,8 +401,8 @@ new #[Layout('layouts.app')] #[Title('Permissions Management')] class extends Co
             <x-ui.input wire:model="form.name" :label="__('Permission Key (e.g. reports.export_financial)') .' *'" required :error="$errors->first('form.name')"/>
 
             <div>
-                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Module / Area') }} *</label>
-                <input
+                <label for="fld-pages-admin-permissions-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Module / Area') }} *</label>
+                <input id="fld-pages-admin-permissions-1" aria-label="e.g. Users, Academics, Reports & BI" name="form.module"
                     type="text"
                     wire:model="form.module"
                     list="modules-datalist"
@@ -436,12 +436,12 @@ new #[Layout('layouts.app')] #[Title('Permissions Management')] class extends Co
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-2">{{ __('Select Roles Granted This Permission:') }}</label>
+                    <span class="block text-xs font-semibold text-foreground mb-2">{{ __('Select Roles Granted This Permission:') }}</span>
                     <div class="max-h-64 overflow-y-auto space-y-1.5 p-2 rounded-xl border border-border bg-background">
                         @foreach ($this->allRoles as $role)
                             <label class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-secondary/50 cursor-pointer select-none">
                                 <div class="flex items-center gap-2">
-                                    <input
+                                    <input name="assignedRoleIds"
                                         type="checkbox"
                                         wire:model="assignedRoleIds"
                                         value="{{ $role->id }}"

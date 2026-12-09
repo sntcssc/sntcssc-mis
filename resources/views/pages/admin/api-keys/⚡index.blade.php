@@ -712,7 +712,7 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
         <!-- Search bar -->
         <div class="relative flex-1">
             <x-icon name="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <input type="text" wire:model.live.debounce.300ms="search"
+            <input aria-label="Search" name="search" type="text" wire:model.live.debounce.300ms="search"
                    placeholder="{{ __('Search by client name, prefix, or description...') }}"
                    class="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary">
             @if($search)
@@ -725,7 +725,7 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
         <!-- Filter Selectors -->
         <div class="flex flex-wrap items-center gap-2">
             <!-- Status Filter -->
-            <select wire:model.live="statusFilter" class="px-2.5 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="px-2.5 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                 <option value="">{{ __('All Statuses') }}</option>
                 <option value="active">{{ __('Active Only') }}</option>
                 <option value="suspended">{{ __('Suspended') }}</option>
@@ -735,7 +735,7 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
             </select>
 
             <!-- Type Filter -->
-            <select wire:model.live="typeFilter" class="px-2.5 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <select aria-label="Type Filter" name="typeFilter" wire:model.live="typeFilter" class="px-2.5 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                 <option value="">{{ __('All Client Types') }}</option>
                 <option value="mobile_app">{{ __('Mobile App (iOS/Android)') }}</option>
                 <option value="desktop_app">{{ __('Desktop App') }}</option>
@@ -745,14 +745,14 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
             </select>
 
             <!-- Environment Filter -->
-            <select wire:model.live="environmentFilter" class="px-2.5 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <select aria-label="Environment Filter" name="environmentFilter" wire:model.live="environmentFilter" class="px-2.5 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                 <option value="">{{ __('All Environments') }}</option>
                 <option value="production">{{ __('Production') }}</option>
                 <option value="sandbox">{{ __('Sandbox / Testing') }}</option>
             </select>
 
             <!-- Per Page -->
-            <select wire:model.live="perPage" class="px-2 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <select aria-label="Per Page" name="perPage" wire:model.live="perPage" class="px-2 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                 <option value="15">15 / page</option>
                 <option value="30">30 / page</option>
                 <option value="50">50 / page</option>
@@ -1056,15 +1056,15 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
                     <!-- Key Name & Client Type -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Application / Client Name') }} <span class="text-destructive">*</span></label>
-                            <input type="text" wire:model="createForm.name" placeholder="e.g. SNTCSSC Student Mobile App (Flutter)"
+                            <label for="fld-pages-admin-api-keys-index-1" class="block text-xs font-semibold text-foreground mb-1">{{ __('Application / Client Name') }} <span class="text-destructive">*</span></label>
+                            <input id="fld-pages-admin-api-keys-index-1" aria-label="e.g. SNTCSSC Student Mobile App (Flutter)" name="createForm.name" type="text" wire:model="createForm.name" placeholder="e.g. SNTCSSC Student Mobile App (Flutter)"
                                    class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary">
                             @error('createForm.name') <span class="text-destructive text-[11px] block mt-1">{{ $message }}</span> @enderror
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Integration Type') }} <span class="text-destructive">*</span></label>
-                            <select wire:model="createForm.type" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
+                            <label for="fld-pages-admin-api-keys-index-2" class="block text-xs font-semibold text-foreground mb-1">{{ __('Integration Type') }} <span class="text-destructive">*</span></label>
+                            <select id="fld-pages-admin-api-keys-index-2" aria-label="Type" name="createForm.type" wire:model="createForm.type" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                                 <option value="mobile_app">{{ __('Mobile Application (iOS / Android)') }}</option>
                                 <option value="desktop_app">{{ __('Desktop Application (Windows / macOS)') }}</option>
                                 <option value="external_app">{{ __('External Web Application') }}</option>
@@ -1078,16 +1078,16 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
                     <!-- Environment & Rate Limit -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Target Environment') }} <span class="text-destructive">*</span></label>
-                            <select wire:model="createForm.environment" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
+                            <label for="fld-pages-admin-api-keys-index-3" class="block text-xs font-semibold text-foreground mb-1">{{ __('Target Environment') }} <span class="text-destructive">*</span></label>
+                            <select id="fld-pages-admin-api-keys-index-3" aria-label="Environment" name="createForm.environment" wire:model="createForm.environment" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                                 <option value="production">{{ __('Production (sntc_live_...)') }}</option>
                                 <option value="sandbox">{{ __('Sandbox / Testing (sntc_test_...)') }}</option>
                             </select>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Rate Limit (Requests / Minute)') }} <span class="text-destructive">*</span></label>
-                            <input type="number" wire:model="createForm.rate_limit_per_minute" min="1" max="10000"
+                            <label for="fld-pages-admin-api-keys-index-4" class="block text-xs font-semibold text-foreground mb-1">{{ __('Rate Limit (Requests / Minute)') }} <span class="text-destructive">*</span></label>
+                            <input id="fld-pages-admin-api-keys-index-4" aria-label="Rate Limit Per Minute" name="createForm.rate_limit_per_minute" type="number" wire:model="createForm.rate_limit_per_minute" min="1" max="10000"
                                    class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary">
                             <span class="text-[10px] text-muted-foreground block mt-1">{{ __('Default is 60 req/min. High-traffic services can set up to 10,000.') }}</span>
                             @error('createForm.rate_limit_per_minute') <span class="text-destructive text-[11px] block mt-1">{{ $message }}</span> @enderror
@@ -1097,8 +1097,8 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
                     <!-- Expiration Preset -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Key Expiration') }}</label>
-                            <select wire:model.live="createForm.expires_preset" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
+                            <label for="fld-pages-admin-api-keys-index-5" class="block text-xs font-semibold text-foreground mb-1">{{ __('Key Expiration') }}</label>
+                            <select id="fld-pages-admin-api-keys-index-5" aria-label="Expires Preset" name="createForm.expires_preset" wire:model.live="createForm.expires_preset" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                                 <option value="30_days">{{ __('30 Days') }}</option>
                                 <option value="60_days">{{ __('60 Days') }}</option>
                                 <option value="90_days">{{ __('90 Days (Recommended)') }}</option>
@@ -1110,14 +1110,14 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
 
                         @if($createForm['expires_preset'] === 'custom')
                             <div>
-                                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Custom Expiry Timestamp') }}</label>
-                                <input type="datetime-local" wire:model="createForm.custom_expires_at"
+                                <label for="fld-pages-admin-api-keys-index-6" class="block text-xs font-semibold text-foreground mb-1">{{ __('Custom Expiry Timestamp') }}</label>
+                                <input id="fld-pages-admin-api-keys-index-6" aria-label="Custom Expires At" name="createForm.custom_expires_at" type="datetime-local" wire:model="createForm.custom_expires_at"
                                        class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                             </div>
                         @else
                             <div>
-                                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Description / Notes') }}</label>
-                                <input type="text" wire:model="createForm.description" placeholder="e.g. Production iOS app integration token"
+                                <label for="fld-pages-admin-api-keys-index-7" class="block text-xs font-semibold text-foreground mb-1">{{ __('Description / Notes') }}</label>
+                                <input id="fld-pages-admin-api-keys-index-7" aria-label="e.g. Production iOS app integration token" name="createForm.description" type="text" wire:model="createForm.description" placeholder="e.g. Production iOS app integration token"
                                        class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                             </div>
                         @endif
@@ -1126,21 +1126,21 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
                     <!-- IP Allowlist & Allowed Domains -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">
+                            <label for="fld-pages-admin-api-keys-index-8" class="block text-xs font-semibold text-foreground mb-1">
                                 {{ __('IP Address Whitelist (Optional)') }}
                                 <span class="text-[10px] font-normal text-muted-foreground">({{ __('One per line or comma') }})</span>
                             </label>
-                            <textarea wire:model="createForm.ip_allowlist" rows="2" placeholder="e.g. 192.168.1.100&#10;10.0.0.0/24"
+                            <textarea id="fld-pages-admin-api-keys-index-8" aria-label="e.g. 192.168.1.100&#10;10.0.0.0/24" name="createForm.ip_allowlist" wire:model="createForm.ip_allowlist" rows="2" placeholder="e.g. 192.168.1.100&#10;10.0.0.0/24"
                                       class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
                             <span class="text-[10px] text-muted-foreground block">{{ __('Leave empty to allow all IP addresses.') }}</span>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">
+                            <label for="fld-pages-admin-api-keys-index-9" class="block text-xs font-semibold text-foreground mb-1">
                                 {{ __('Allowed Web Origins (CORS / Domains)') }}
                                 <span class="text-[10px] font-normal text-muted-foreground">({{ __('Optional') }})</span>
                             </label>
-                            <textarea wire:model="createForm.allowed_domains" rows="2" placeholder="e.g. app.sntcssc.ac.in&#10;https://portal.domain.com"
+                            <textarea id="fld-pages-admin-api-keys-index-9" aria-label="e.g. app.sntcssc.ac.in&#10;https://portal.domain.com" name="createForm.allowed_domains" wire:model="createForm.allowed_domains" rows="2" placeholder="e.g. app.sntcssc.ac.in&#10;https://portal.domain.com"
                                       class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
                             <span class="text-[10px] text-muted-foreground block">{{ __('Optional domain restriction for web clients.') }}</span>
                         </div>
@@ -1150,7 +1150,7 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
                     <div>
                         <div class="flex items-center justify-between mb-2">
                             <div>
-                                <label class="block text-xs font-semibold text-foreground">{{ __('API Resource Scopes & Permissions') }} <span class="text-destructive">*</span></label>
+                                <span class="block text-xs font-semibold text-foreground">{{ __('API Resource Scopes & Permissions') }} <span class="text-destructive">*</span></span>
                                 <span class="text-[11px] text-muted-foreground">{{ __('Select what services and data endpoints this API key can access.') }}</span>
                             </div>
                             <div class="flex items-center gap-2">
@@ -1182,7 +1182,7 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                         @foreach($scopes as $scopeKey => $scopeDesc)
                                             <label class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-muted/40 cursor-pointer">
-                                                <input type="checkbox" wire:model="createForm.scopes" value="{{ $scopeKey }}"
+                                                <input name="createForm.scopes" type="checkbox" wire:model="createForm.scopes" value="{{ $scopeKey }}"
                                                        class="mt-0.5 rounded border-border text-primary focus:ring-primary/20">
                                                 <div class="leading-tight">
                                                     <span class="font-mono text-xs text-foreground font-semibold block">{{ $scopeKey }}</span>
@@ -1255,7 +1255,7 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
 
                         <!-- Plain Key Copy Box -->
                         <div class="relative flex items-center">
-                            <input type="text" readonly value="{{ $revealedSecret }}" id="secretKeyInput"
+                            <input aria-label="Input field" type="text" readonly value="{{ $revealedSecret }}" id="secretKeyInput"
                                    class="w-full pl-3 pr-24 py-3 font-mono text-xs sm:text-sm bg-muted/60 text-foreground border border-border rounded-xl font-bold select-all focus:outline-none">
                             <button type="button"
                                     @click="navigator.clipboard.writeText('{{ $revealedSecret }}'); copied = true; setTimeout(() => copied = false, 2500)"
@@ -1338,14 +1338,14 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
                 <form wire:submit="updateKey" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Client Name') }} <span class="text-destructive">*</span></label>
-                            <input type="text" wire:model="editForm.name" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
+                            <label for="fld-pages-admin-api-keys-index-10" class="block text-xs font-semibold text-foreground mb-1">{{ __('Client Name') }} <span class="text-destructive">*</span></label>
+                            <input id="fld-pages-admin-api-keys-index-10" aria-label="Name" name="editForm.name" type="text" wire:model="editForm.name" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                             @error('editForm.name') <span class="text-destructive text-[11px] block mt-1">{{ $message }}</span> @enderror
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Integration Type') }}</label>
-                            <select wire:model="editForm.type" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground">
+                            <label for="fld-pages-admin-api-keys-index-11" class="block text-xs font-semibold text-foreground mb-1">{{ __('Integration Type') }}</label>
+                            <select id="fld-pages-admin-api-keys-index-11" aria-label="Type" name="editForm.type" wire:model="editForm.type" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground">
                                 <option value="mobile_app">{{ __('Mobile Application (iOS / Android)') }}</option>
                                 <option value="desktop_app">{{ __('Desktop Application') }}</option>
                                 <option value="external_app">{{ __('External Web Application') }}</option>
@@ -1357,32 +1357,32 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Rate Limit (req / min)') }}</label>
-                            <input type="number" wire:model="editForm.rate_limit_per_minute" min="1" max="10000" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground">
+                            <label for="fld-pages-admin-api-keys-index-12" class="block text-xs font-semibold text-foreground mb-1">{{ __('Rate Limit (req / min)') }}</label>
+                            <input id="fld-pages-admin-api-keys-index-12" aria-label="Rate Limit Per Minute" name="editForm.rate_limit_per_minute" type="number" wire:model="editForm.rate_limit_per_minute" min="1" max="10000" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Expiration Timestamp') }}</label>
-                            <input type="datetime-local" wire:model="editForm.expires_at" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground">
+                            <label for="fld-pages-admin-api-keys-index-13" class="block text-xs font-semibold text-foreground mb-1">{{ __('Expiration Timestamp') }}</label>
+                            <input id="fld-pages-admin-api-keys-index-13" aria-label="Expires At" name="editForm.expires_at" type="datetime-local" wire:model="editForm.expires_at" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground">
                             <span class="text-[10px] text-muted-foreground block mt-1">{{ __('Clear field to make this key lifetime / no expiration.') }}</span>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('IP Allowlist') }}</label>
-                            <textarea wire:model="editForm.ip_allowlist" rows="2" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-border bg-background text-foreground"></textarea>
+                            <label for="fld-pages-admin-api-keys-index-14" class="block text-xs font-semibold text-foreground mb-1">{{ __('IP Allowlist') }}</label>
+                            <textarea id="fld-pages-admin-api-keys-index-14" aria-label="Ip Allowlist" name="editForm.ip_allowlist" wire:model="editForm.ip_allowlist" rows="2" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-border bg-background text-foreground"></textarea>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Description') }}</label>
-                            <textarea wire:model="editForm.description" rows="2" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground"></textarea>
+                            <label for="fld-pages-admin-api-keys-index-15" class="block text-xs font-semibold text-foreground mb-1">{{ __('Description') }}</label>
+                            <textarea id="fld-pages-admin-api-keys-index-15" aria-label="Description" name="editForm.description" wire:model="editForm.description" rows="2" class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground"></textarea>
                         </div>
                     </div>
 
                     <!-- Scopes Selector -->
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-2">{{ __('Granted Scopes') }} <span class="text-destructive">*</span></label>
+                        <span class="block text-xs font-semibold text-foreground mb-2">{{ __('Granted Scopes') }} <span class="text-destructive">*</span></span>
                         <div class="space-y-3">
                             @foreach($this->availableScopes as $module => $scopes)
                                 <div class="rounded-xl border border-border bg-muted/10 p-3">
@@ -1390,7 +1390,7 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                         @foreach($scopes as $scopeKey => $scopeDesc)
                                             <label class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-muted/40 cursor-pointer">
-                                                <input type="checkbox" wire:model="editForm.scopes" value="{{ $scopeKey }}"
+                                                <input name="editForm.scopes" type="checkbox" wire:model="editForm.scopes" value="{{ $scopeKey }}"
                                                        class="mt-0.5 rounded border-border text-primary focus:ring-primary/20">
                                                 <div class="leading-tight">
                                                     <span class="font-mono text-xs text-foreground font-semibold block">{{ $scopeKey }}</span>
@@ -1476,8 +1476,8 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
                 </p>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Revocation Reason (Optional)') }}</label>
-                    <input type="text" wire:model="revocationReason" placeholder="e.g. Compromised token, decommissioned service"
+                    <label for="fld-pages-admin-api-keys-index-16" class="block text-xs font-semibold text-foreground mb-1">{{ __('Revocation Reason (Optional)') }}</label>
+                    <input id="fld-pages-admin-api-keys-index-16" aria-label="e.g. Compromised token, decommissioned service" name="revocationReason" type="text" wire:model="revocationReason" placeholder="e.g. Compromised token, decommissioned service"
                            class="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20">
                 </div>
 
@@ -1559,9 +1559,9 @@ new #[Layout('layouts.app')] #[Title('API Key Management - SNTCSSC MIS')] class 
                 <!-- Body -->
                 <div class="p-6 space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Select Test Target Endpoint') }}</label>
+                        <label for="fld-pages-admin-api-keys-index-17" class="block text-xs font-semibold text-foreground mb-1">{{ __('Select Test Target Endpoint') }}</label>
                         <div class="flex items-center gap-2">
-                            <select wire:model="testEndpoint" class="flex-1 px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground font-mono">
+                            <select id="fld-pages-admin-api-keys-index-17" aria-label="Test Endpoint" name="testEndpoint" wire:model="testEndpoint" class="flex-1 px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground font-mono">
                                 <optgroup label="{{ __('Diagnostics & Core') }}">
                                     <option value="ping">GET /api/v1/ping (Diagnostic Ping)</option>
                                     <option value="app-info">GET /api/v1/app/info (App Metadata)</option>

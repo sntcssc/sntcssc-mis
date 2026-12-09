@@ -88,7 +88,7 @@ new #[Layout('layouts.app')] #[Title('Working Days & Holiday Calendar')] class e
         return Batch::when($this->calCourseId, function ($q) {
             $q->whereHas('courses', fn ($cq) => $cq->where('courses.id', $this->calCourseId));
         })
-            ->orderBy('name')
+            ->latestFirst()
             ->get();
     }
 
@@ -466,7 +466,7 @@ new #[Layout('layouts.app')] #[Title('Working Days & Holiday Calendar')] class e
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <select wire:model.live="selectedYear" class="px-3 py-1 text-xs bg-background border border-border rounded-lg font-mono">
+                    <select aria-label="Selected Year" name="selectedYear" wire:model.live="selectedYear" class="px-3 py-1 text-xs bg-background border border-border rounded-lg font-mono">
                         @for($y = Carbon::now()->year + 1; $y >= Carbon::now()->year - 2; $y--)
                             <option value="{{ $y }}">{{ $y }}</option>
                         @endfor
@@ -557,22 +557,22 @@ new #[Layout('layouts.app')] #[Title('Working Days & Holiday Calendar')] class e
     <x-ui.modal name="calendar-form-modal" :title="$isEditingCalendar ? __('Edit Working Calendar & Shift') : __('New Working Calendar & Shift')">
         <form wire:submit="saveCalendar" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Schedule Title') }} *</label>
-                <input type="text" wire:model="calName" placeholder="{{ __('e.g. Office Staff General Schedule') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg" />
+                <label for="fld-pages-admin-attendance-calendar-1" class="block text-xs font-semibold text-foreground mb-1">{{ __('Schedule Title') }} *</label>
+                <input id="fld-pages-admin-attendance-calendar-1" aria-label="Cal Name" name="calName" type="text" wire:model="calName" placeholder="{{ __('e.g. Office Staff General Schedule') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg" />
                 @error('calName') <span class="text-xs text-rose-600 mt-1 block">{{ $message }}</span> @enderror
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Target User Role') }} *</label>
-                    <select wire:model.live="calTargetType" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
+                    <label for="fld-pages-admin-attendance-calendar-2" class="block text-xs font-semibold text-foreground mb-1">{{ __('Target User Role') }} *</label>
+                    <select id="fld-pages-admin-attendance-calendar-2" aria-label="Cal Target Type" name="calTargetType" wire:model.live="calTargetType" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
                         <option value="staff">{{ __('Office Staff & Faculty') }}</option>
                         <option value="student">{{ __('Students / Aspirants') }}</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Saturday Rule') }}</label>
-                    <select wire:model="calSatRules" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
+                    <label for="fld-pages-admin-attendance-calendar-3" class="block text-xs font-semibold text-foreground mb-1">{{ __('Saturday Rule') }}</label>
+                    <select id="fld-pages-admin-attendance-calendar-3" aria-label="Cal Sat Rules" name="calSatRules" wire:model="calSatRules" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
                         <option value="2nd_4th_off">{{ __('2nd & 4th Saturday Off (Office standard)') }}</option>
                         <option value="all_off">{{ __('All Saturdays Off') }}</option>
                         <option value="all_working">{{ __('All Saturdays Working (Full Day)') }}</option>
@@ -582,34 +582,34 @@ new #[Layout('layouts.app')] #[Title('Working Days & Holiday Calendar')] class e
 
             <!-- Active Days Toggles -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-2">{{ __('Active Days in Week') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-2">{{ __('Active Days in Week') }}</span>
                 <div class="grid grid-cols-4 sm:grid-cols-7 gap-2 text-xs">
                     <label class="flex items-center gap-1.5 cursor-pointer p-2 rounded-lg border border-border bg-muted/20">
-                        <input type="checkbox" wire:model="calMon" class="rounded text-primary focus:ring-primary" />
+                        <input name="calMon" type="checkbox" wire:model="calMon" class="rounded text-primary focus:ring-primary" />
                         <span>Mon</span>
                     </label>
                     <label class="flex items-center gap-1.5 cursor-pointer p-2 rounded-lg border border-border bg-muted/20">
-                        <input type="checkbox" wire:model="calTue" class="rounded text-primary focus:ring-primary" />
+                        <input name="calTue" type="checkbox" wire:model="calTue" class="rounded text-primary focus:ring-primary" />
                         <span>Tue</span>
                     </label>
                     <label class="flex items-center gap-1.5 cursor-pointer p-2 rounded-lg border border-border bg-muted/20">
-                        <input type="checkbox" wire:model="calWed" class="rounded text-primary focus:ring-primary" />
+                        <input name="calWed" type="checkbox" wire:model="calWed" class="rounded text-primary focus:ring-primary" />
                         <span>Wed</span>
                     </label>
                     <label class="flex items-center gap-1.5 cursor-pointer p-2 rounded-lg border border-border bg-muted/20">
-                        <input type="checkbox" wire:model="calThu" class="rounded text-primary focus:ring-primary" />
+                        <input name="calThu" type="checkbox" wire:model="calThu" class="rounded text-primary focus:ring-primary" />
                         <span>Thu</span>
                     </label>
                     <label class="flex items-center gap-1.5 cursor-pointer p-2 rounded-lg border border-border bg-muted/20">
-                        <input type="checkbox" wire:model="calFri" class="rounded text-primary focus:ring-primary" />
+                        <input name="calFri" type="checkbox" wire:model="calFri" class="rounded text-primary focus:ring-primary" />
                         <span>Fri</span>
                     </label>
                     <label class="flex items-center gap-1.5 cursor-pointer p-2 rounded-lg border border-border bg-muted/20">
-                        <input type="checkbox" wire:model="calSat" class="rounded text-primary focus:ring-primary" />
+                        <input name="calSat" type="checkbox" wire:model="calSat" class="rounded text-primary focus:ring-primary" />
                         <span>Sat</span>
                     </label>
                     <label class="flex items-center gap-1.5 cursor-pointer p-2 rounded-lg border border-border bg-muted/20">
-                        <input type="checkbox" wire:model="calSun" class="rounded text-primary focus:ring-primary" />
+                        <input name="calSun" type="checkbox" wire:model="calSun" class="rounded text-primary focus:ring-primary" />
                         <span>Sun</span>
                     </label>
                 </div>
@@ -617,29 +617,29 @@ new #[Layout('layouts.app')] #[Title('Working Days & Holiday Calendar')] class e
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Shift Start Time') }} *</label>
-                    <input type="time" wire:model="calStartTime" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-attendance-calendar-4" class="block text-xs font-semibold text-foreground mb-1">{{ __('Shift Start Time') }} *</label>
+                    <input id="fld-pages-admin-attendance-calendar-4" aria-label="Cal Start Time" name="calStartTime" type="time" wire:model="calStartTime" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Shift End Time') }} *</label>
-                    <input type="time" wire:model="calEndTime" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-attendance-calendar-5" class="block text-xs font-semibold text-foreground mb-1">{{ __('Shift End Time') }} *</label>
+                    <input id="fld-pages-admin-attendance-calendar-5" aria-label="Cal End Time" name="calEndTime" type="time" wire:model="calEndTime" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Late Grace Window (Minutes)') }}</label>
-                    <input type="number" wire:model="calLateGrace" min="0" max="120" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-attendance-calendar-6" class="block text-xs font-semibold text-foreground mb-1">{{ __('Late Grace Window (Minutes)') }}</label>
+                    <input id="fld-pages-admin-attendance-calendar-6" aria-label="Cal Late Grace" name="calLateGrace" type="number" wire:model="calLateGrace" min="0" max="120" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Half-Day Min Hours') }}</label>
-                    <input type="number" step="0.5" wire:model="calHalfDayHours" min="1" max="10" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-attendance-calendar-7" class="block text-xs font-semibold text-foreground mb-1">{{ __('Half-Day Min Hours') }}</label>
+                    <input id="fld-pages-admin-attendance-calendar-7" aria-label="Cal Half Day Hours" name="calHalfDayHours" type="number" step="0.5" wire:model="calHalfDayHours" min="1" max="10" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
             </div>
 
             <div>
                 <label class="flex items-center gap-2 cursor-pointer text-xs font-medium text-foreground">
-                    <input type="checkbox" wire:model="calIsDefault" class="rounded border-border text-primary focus:ring-primary" />
+                    <input name="calIsDefault" type="checkbox" wire:model="calIsDefault" class="rounded border-border text-primary focus:ring-primary" />
                     <span>{{ __('Set as primary default calendar for this target role') }}</span>
                 </label>
             </div>
@@ -659,27 +659,27 @@ new #[Layout('layouts.app')] #[Title('Working Days & Holiday Calendar')] class e
     <x-ui.modal name="holiday-form-modal" :title="$isEditingHoliday ? __('Edit Holiday / Test Day') : __('Add Holiday / Special Day')">
         <form wire:submit="saveHoliday" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Event Title') }} *</label>
-                <input type="text" wire:model="holTitle" placeholder="{{ __('e.g. Durga Puja Holiday or Weekly UPSC Test Day') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg" />
+                <label for="fld-pages-admin-attendance-calendar-8" class="block text-xs font-semibold text-foreground mb-1">{{ __('Event Title') }} *</label>
+                <input id="fld-pages-admin-attendance-calendar-8" aria-label="Hol Title" name="holTitle" type="text" wire:model="holTitle" placeholder="{{ __('e.g. Durga Puja Holiday or Weekly UPSC Test Day') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg" />
                 @error('holTitle') <span class="text-xs text-rose-600 mt-1 block">{{ $message }}</span> @enderror
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Date') }} *</label>
-                    <input type="date" wire:model="holDate" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-attendance-calendar-9" class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Date') }} *</label>
+                    <input id="fld-pages-admin-attendance-calendar-9" aria-label="Hol Date" name="holDate" type="date" wire:model="holDate" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                     @error('holDate') <span class="text-xs text-rose-600 mt-1 block">{{ $message }}</span> @enderror
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('End Date (Optional)') }}</label>
-                    <input type="date" wire:model="holToDate" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-attendance-calendar-10" class="block text-xs font-semibold text-foreground mb-1">{{ __('End Date (Optional)') }}</label>
+                    <input id="fld-pages-admin-attendance-calendar-10" aria-label="Hol To Date" name="holToDate" type="date" wire:model="holToDate" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Holiday Category Type') }} *</label>
-                    <select wire:model="holType" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
+                    <label for="fld-pages-admin-attendance-calendar-11" class="block text-xs font-semibold text-foreground mb-1">{{ __('Holiday Category Type') }} *</label>
+                    <select id="fld-pages-admin-attendance-calendar-11" aria-label="Hol Type" name="holType" wire:model="holType" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
                         <option value="govt_holiday">{{ __('Govt. Holiday (National / Gazetted)') }}</option>
                         <option value="institution_holiday">{{ __('Institutional Holiday') }}</option>
                         <option value="weekly_off">{{ __('Weekly Off') }}</option>
@@ -691,8 +691,8 @@ new #[Layout('layouts.app')] #[Title('Working Days & Holiday Calendar')] class e
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Applicability') }} *</label>
-                    <select wire:model="holTargetType" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
+                    <label for="fld-pages-admin-attendance-calendar-12" class="block text-xs font-semibold text-foreground mb-1">{{ __('Applicability') }} *</label>
+                    <select id="fld-pages-admin-attendance-calendar-12" aria-label="Hol Target Type" name="holTargetType" wire:model="holTargetType" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
                         <option value="all">{{ __('All Users (Staff + Students)') }}</option>
                         <option value="student">{{ __('Students Only') }}</option>
                         <option value="staff">{{ __('Office Staff & Faculty Only') }}</option>
@@ -701,8 +701,8 @@ new #[Layout('layouts.app')] #[Title('Working Days & Holiday Calendar')] class e
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Description / Official Order Reference') }}</label>
-                <textarea wire:model="holDescription" rows="2" placeholder="{{ __('e.g. As per WB Govt. Finance Department Holiday List 2026') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg"></textarea>
+                <label for="fld-pages-admin-attendance-calendar-13" class="block text-xs font-semibold text-foreground mb-1">{{ __('Description / Official Order Reference') }}</label>
+                <textarea id="fld-pages-admin-attendance-calendar-13" aria-label="Hol Description" name="holDescription" wire:model="holDescription" rows="2" placeholder="{{ __('e.g. As per WB Govt. Finance Department Holiday List 2026') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg"></textarea>
             </div>
 
             <div class="pt-4 border-t border-border flex justify-end gap-2">

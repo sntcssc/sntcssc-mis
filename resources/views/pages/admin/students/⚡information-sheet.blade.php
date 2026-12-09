@@ -339,7 +339,7 @@ new #[Layout('layouts.app')] #[Title('Student Detailed Information Sheets')] cla
         <div class="flex flex-wrap items-center gap-2">
             <!-- Include Supporting Documents Toggle -->
             <label class="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg border border-border bg-card hover:bg-muted cursor-pointer transition select-none shadow-xs">
-                <input
+                <input name="includeDocuments"
                     type="checkbox"
                     wire:model.live="includeDocuments"
                     class="rounded border-input text-primary focus:ring-ring h-4 w-4"
@@ -404,7 +404,7 @@ new #[Layout('layouts.app')] #[Title('Student Detailed Information Sheets')] cla
                 <!-- Search Input -->
                 <div class="relative">
                     <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
-                    <input
+                    <input aria-label="Search" name="search"
                         type="text"
                         wire:model.live.debounce.300ms="search"
                         placeholder="{{ __('Search candidate name, ID, URN...') }}"
@@ -420,8 +420,8 @@ new #[Layout('layouts.app')] #[Title('Student Detailed Information Sheets')] cla
                 <!-- Filters -->
                 <div class="space-y-2">
                     <div>
-                        <label class="text-[11px] font-medium text-muted-foreground mb-1 block">{{ __('Filter by Batch') }}</label>
-                        <select wire:model.live="batchFilter" class="h-8 w-full rounded-md border border-input bg-card px-2 text-xs shadow-xs outline-none">
+                        <label for="fld-pages-admin-students-information-1" class="text-[11px] font-medium text-muted-foreground mb-1 block">{{ __('Filter by Batch') }}</label>
+                        <select id="fld-pages-admin-students-information-1" aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="h-8 w-full rounded-md border border-input bg-card px-2 text-xs shadow-xs outline-none">
                             <option value="">{{ __('All Batches') }}</option>
                             @foreach($this->batches as $batch)
                                 <option value="{{ $batch->id }}">{{ $batch->name }}</option>
@@ -430,8 +430,8 @@ new #[Layout('layouts.app')] #[Title('Student Detailed Information Sheets')] cla
                     </div>
 
                     <div>
-                        <label class="text-[11px] font-medium text-muted-foreground mb-1 block">{{ __('Filter by Course') }}</label>
-                        <select wire:model.live="courseFilter" class="h-8 w-full rounded-md border border-input bg-card px-2 text-xs shadow-xs outline-none">
+                        <label for="fld-pages-admin-students-information-2" class="text-[11px] font-medium text-muted-foreground mb-1 block">{{ __('Filter by Course') }}</label>
+                        <select id="fld-pages-admin-students-information-2" aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="h-8 w-full rounded-md border border-input bg-card px-2 text-xs shadow-xs outline-none">
                             <option value="">{{ __('All Courses') }}</option>
                             @foreach($this->courses as $course)
                                 <option value="{{ $course->id }}">{{ $course->code }} - {{ $course->name }}</option>
@@ -441,8 +441,8 @@ new #[Layout('layouts.app')] #[Title('Student Detailed Information Sheets')] cla
 
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="text-[11px] font-medium text-muted-foreground mb-1 block">{{ __('Category') }}</label>
-                            <select wire:model.live="categoryFilter" class="h-8 w-full rounded-md border border-input bg-card px-2 text-xs shadow-xs outline-none">
+                            <label for="fld-pages-admin-students-information-3" class="text-[11px] font-medium text-muted-foreground mb-1 block">{{ __('Category') }}</label>
+                            <select id="fld-pages-admin-students-information-3" aria-label="Category Filter" name="categoryFilter" wire:model.live="categoryFilter" class="h-8 w-full rounded-md border border-input bg-card px-2 text-xs shadow-xs outline-none">
                                 <option value="">{{ __('All') }}</option>
                                 <option value="UR">UR</option>
                                 <option value="SC">SC</option>
@@ -453,8 +453,8 @@ new #[Layout('layouts.app')] #[Title('Student Detailed Information Sheets')] cla
                             </select>
                         </div>
                         <div>
-                            <label class="text-[11px] font-medium text-muted-foreground mb-1 block">{{ __('Status') }}</label>
-                            <select wire:model.live="statusFilter" class="h-8 w-full rounded-md border border-input bg-card px-2 text-xs shadow-xs outline-none">
+                            <label for="fld-pages-admin-students-information-4" class="text-[11px] font-medium text-muted-foreground mb-1 block">{{ __('Status') }}</label>
+                            <select id="fld-pages-admin-students-information-4" aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="h-8 w-full rounded-md border border-input bg-card px-2 text-xs shadow-xs outline-none">
                                 <option value="">{{ __('All') }}</option>
                                 <option value="active">{{ __('Active') }}</option>
                                 <option value="inactive">{{ __('Inactive') }}</option>
@@ -493,7 +493,7 @@ new #[Layout('layouts.app')] #[Title('Student Detailed Information Sheets')] cla
                             wire:click="toggleStudent({{ $candidate->id }})"
                             class="flex items-center gap-2.5 p-2 rounded-lg cursor-pointer transition-colors text-xs {{ $isSelected ? 'bg-primary/10 border border-primary/30' : 'hover:bg-muted/70' }}"
                         >
-                            <input
+                            <input aria-label="Input 7" name="input_7"
                                 type="checkbox"
                                 value="{{ $candidate->id }}"
                                 {{ $isSelected ? 'checked' : '' }}
@@ -527,7 +527,7 @@ new #[Layout('layouts.app')] #[Title('Student Detailed Information Sheets')] cla
                 @if($this->candidateList->total() > 0)
                     <div class="pt-2.5 border-t border-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
                         <div class="flex items-center gap-1.5">
-                            <select
+                            <select name="perPage"
                                 wire:model.live="perPage"
                                 aria-label="{{ __('Rows per page') }}"
                                 class="h-7 rounded-md border border-input bg-card px-1.5 text-[11px] text-foreground outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[2px] focus-visible:ring-ring/50"

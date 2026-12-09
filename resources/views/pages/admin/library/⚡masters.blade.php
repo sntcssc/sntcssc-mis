@@ -517,7 +517,7 @@ new #[Layout('layouts.app')] #[Title('Library Master Data')] class extends Compo
 
         <div class="relative w-full sm:w-72">
             <x-icon name="magnifying-glass" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
+            <input aria-label="Search" name="search"
                 type="text"
                 wire:model.live.debounce.300ms="search"
                 placeholder="{{ __('Search records...') }}"
@@ -701,26 +701,26 @@ new #[Layout('layouts.app')] #[Title('Library Master Data')] class extends Compo
                 <h3 class="font-bold text-base text-zinc-900 dark:text-zinc-100">{{ $editingCategoryId ? __('Edit Category') : __('New Category') }}</h3>
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-xs font-semibold mb-1">{{ __('Name *') }}</label>
-                        <input type="text" wire:model="catName" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" />
+                        <label for="fld-pages-admin-library-masters-1" class="block text-xs font-semibold mb-1">{{ __('Name *') }}</label>
+                        <input id="fld-pages-admin-library-masters-1" aria-label="Cat Name" name="catName" type="text" wire:model="catName" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" />
                         @error('catName') <span class="text-xs text-rose-600">{{ $message }}</span> @enderror
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold mb-1">{{ __('Code *') }}</label>
-                        <input type="text" wire:model="catCode" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 uppercase" placeholder="e.g. POL" />
+                        <label for="fld-pages-admin-library-masters-2" class="block text-xs font-semibold mb-1">{{ __('Code *') }}</label>
+                        <input id="fld-pages-admin-library-masters-2" aria-label="e.g. POL" name="catCode" type="text" wire:model="catCode" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 uppercase" placeholder="e.g. POL" />
                         @error('catCode') <span class="text-xs text-rose-600">{{ $message }}</span> @enderror
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold mb-1">{{ __('DDC Classification') }}</label>
-                        <input type="text" wire:model="catDdc" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="e.g. 320" />
+                        <label for="fld-pages-admin-library-masters-3" class="block text-xs font-semibold mb-1">{{ __('DDC Classification') }}</label>
+                        <input id="fld-pages-admin-library-masters-3" aria-label="e.g. 320" name="catDdc" type="text" wire:model="catDdc" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="e.g. 320" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold mb-1">{{ __('Description') }}</label>
-                        <textarea wire:model="catDescription" rows="2" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800"></textarea>
+                        <label for="fld-pages-admin-library-masters-4" class="block text-xs font-semibold mb-1">{{ __('Description') }}</label>
+                        <textarea id="fld-pages-admin-library-masters-4" aria-label="Cat Description" name="catDescription" wire:model="catDescription" rows="2" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800"></textarea>
                     </div>
                     <div class="pt-1">
                         <label class="inline-flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" wire:model="catActive" class="rounded border-zinc-300 dark:border-zinc-700 text-teal-600 focus:ring-teal-500" />
+                            <input name="catActive" type="checkbox" wire:model="catActive" class="rounded border-zinc-300 dark:border-zinc-700 text-teal-600 focus:ring-teal-500" />
                             <span class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Category is Active & Available in Catalog') }}</span>
                         </label>
                     </div>
@@ -740,34 +740,34 @@ new #[Layout('layouts.app')] #[Title('Library Master Data')] class extends Compo
                 <h3 class="font-bold text-base text-zinc-900 dark:text-zinc-100">{{ $editingAuthorId ? __('Edit Author') : __('New Author') }}</h3>
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-xs font-semibold mb-1">{{ __('Author Name *') }}</label>
-                        <input type="text" wire:model="authorName" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('e.g. Bipan Chandra') }}" />
+                        <label for="fld-pages-admin-library-masters-5" class="block text-xs font-semibold mb-1">{{ __('Author Name *') }}</label>
+                        <input id="fld-pages-admin-library-masters-5" aria-label="Author Name" name="authorName" type="text" wire:model="authorName" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('e.g. Bipan Chandra') }}" />
                         @error('authorName') <span class="text-xs text-rose-600">{{ $message }}</span> @enderror
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold mb-1">{{ __('Country / Nationality') }}</label>
-                            <input type="text" wire:model="authorNationality" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('e.g. Indian') }}" />
+                            <label for="fld-pages-admin-library-masters-6" class="block text-xs font-semibold mb-1">{{ __('Country / Nationality') }}</label>
+                            <input id="fld-pages-admin-library-masters-6" aria-label="Author Nationality" name="authorNationality" type="text" wire:model="authorNationality" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('e.g. Indian') }}" />
                             @error('authorNationality') <span class="text-xs text-rose-600">{{ $message }}</span> @enderror
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold mb-1">{{ __('Contact Email') }}</label>
-                            <input type="email" wire:model="authorEmail" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('author@example.com') }}" />
+                            <label for="fld-pages-admin-library-masters-7" class="block text-xs font-semibold mb-1">{{ __('Contact Email') }}</label>
+                            <input id="fld-pages-admin-library-masters-7" aria-label="Author Email" name="authorEmail" type="email" wire:model="authorEmail" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('author@example.com') }}" />
                             @error('authorEmail') <span class="text-xs text-rose-600">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold mb-1">{{ __('Official Website / Profile URL') }}</label>
-                        <input type="url" wire:model="authorWebsite" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('https://...') }}" />
+                        <label for="fld-pages-admin-library-masters-8" class="block text-xs font-semibold mb-1">{{ __('Official Website / Profile URL') }}</label>
+                        <input id="fld-pages-admin-library-masters-8" aria-label="Author Website" name="authorWebsite" type="url" wire:model="authorWebsite" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('https://...') }}" />
                         @error('authorWebsite') <span class="text-xs text-rose-600">{{ $message }}</span> @enderror
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold mb-1">{{ __('Biography / Background') }}</label>
-                        <textarea wire:model="authorBio" rows="2" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('Author biography, achievements or academic affiliation...') }}"></textarea>
+                        <label for="fld-pages-admin-library-masters-9" class="block text-xs font-semibold mb-1">{{ __('Biography / Background') }}</label>
+                        <textarea id="fld-pages-admin-library-masters-9" aria-label="Author Bio" name="authorBio" wire:model="authorBio" rows="2" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('Author biography, achievements or academic affiliation...') }}"></textarea>
                     </div>
                     <div class="pt-1">
                         <label class="inline-flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" wire:model="authorActive" class="rounded border-zinc-300 dark:border-zinc-700 text-teal-600 focus:ring-teal-500" />
+                            <input name="authorActive" type="checkbox" wire:model="authorActive" class="rounded border-zinc-300 dark:border-zinc-700 text-teal-600 focus:ring-teal-500" />
                             <span class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Author is Active & Creditable in Catalog') }}</span>
                         </label>
                     </div>
@@ -787,40 +787,40 @@ new #[Layout('layouts.app')] #[Title('Library Master Data')] class extends Compo
                 <h3 class="font-bold text-base text-zinc-900 dark:text-zinc-100">{{ $editingPublisherId ? __('Edit Publisher') : __('New Publisher') }}</h3>
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-xs font-semibold mb-1">{{ __('Publisher Name *') }}</label>
-                        <input type="text" wire:model="pubName" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('e.g. Oxford University Press') }}" />
+                        <label for="fld-pages-admin-library-masters-10" class="block text-xs font-semibold mb-1">{{ __('Publisher Name *') }}</label>
+                        <input id="fld-pages-admin-library-masters-10" aria-label="Pub Name" name="pubName" type="text" wire:model="pubName" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('e.g. Oxford University Press') }}" />
                         @error('pubName') <span class="text-xs text-rose-600">{{ $message }}</span> @enderror
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold mb-1">{{ __('Contact Person') }}</label>
-                            <input type="text" wire:model="pubContact" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('Representative name') }}" />
+                            <label for="fld-pages-admin-library-masters-11" class="block text-xs font-semibold mb-1">{{ __('Contact Person') }}</label>
+                            <input id="fld-pages-admin-library-masters-11" aria-label="Pub Contact" name="pubContact" type="text" wire:model="pubContact" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('Representative name') }}" />
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold mb-1">{{ __('Email') }}</label>
-                            <input type="email" wire:model="pubEmail" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('publisher@example.com') }}" />
+                            <label for="fld-pages-admin-library-masters-12" class="block text-xs font-semibold mb-1">{{ __('Email') }}</label>
+                            <input id="fld-pages-admin-library-masters-12" aria-label="Pub Email" name="pubEmail" type="email" wire:model="pubEmail" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('publisher@example.com') }}" />
                             @error('pubEmail') <span class="text-xs text-rose-600">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold mb-1">{{ __('Phone') }}</label>
-                            <input type="text" wire:model="pubPhone" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('+91 98765 43210') }}" />
+                            <label for="fld-pages-admin-library-masters-13" class="block text-xs font-semibold mb-1">{{ __('Phone') }}</label>
+                            <input id="fld-pages-admin-library-masters-13" aria-label="Pub Phone" name="pubPhone" type="text" wire:model="pubPhone" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('+91 98765 43210') }}" />
                             @error('pubPhone') <span class="text-xs text-rose-600">{{ $message }}</span> @enderror
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold mb-1">{{ __('Website') }}</label>
-                            <input type="url" wire:model="pubWebsite" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('https://...') }}" />
+                            <label for="fld-pages-admin-library-masters-14" class="block text-xs font-semibold mb-1">{{ __('Website') }}</label>
+                            <input id="fld-pages-admin-library-masters-14" aria-label="Pub Website" name="pubWebsite" type="url" wire:model="pubWebsite" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('https://...') }}" />
                             @error('pubWebsite') <span class="text-xs text-rose-600">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold mb-1">{{ __('Postal / Office Address') }}</label>
-                        <textarea wire:model="pubAddress" rows="2" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('Headquarters or dispatch address...') }}"></textarea>
+                        <label for="fld-pages-admin-library-masters-15" class="block text-xs font-semibold mb-1">{{ __('Postal / Office Address') }}</label>
+                        <textarea id="fld-pages-admin-library-masters-15" aria-label="Pub Address" name="pubAddress" wire:model="pubAddress" rows="2" class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800" placeholder="{{ __('Headquarters or dispatch address...') }}"></textarea>
                     </div>
                     <div class="pt-1">
                         <label class="inline-flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" wire:model="pubActive" class="rounded border-zinc-300 dark:border-zinc-700 text-teal-600 focus:ring-teal-500" />
+                            <input name="pubActive" type="checkbox" wire:model="pubActive" class="rounded border-zinc-300 dark:border-zinc-700 text-teal-600 focus:ring-teal-500" />
                             <span class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">{{ __('Publisher is Active & Available in Catalog') }}</span>
                         </label>
                     </div>
@@ -872,8 +872,8 @@ new #[Layout('layouts.app')] #[Title('Library Master Data')] class extends Compo
 
                 <form wire:submit="submitImport" class="space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-900 dark:text-zinc-100 mb-1">{{ __('Select CSV or Excel (.xlsx/.xls) File *') }}</label>
-                        <input
+                        <label for="fld-pages-admin-library-masters-16" class="block text-xs font-semibold text-zinc-900 dark:text-zinc-100 mb-1">{{ __('Select CSV or Excel (.xlsx/.xls) File *') }}</label>
+                        <input id="fld-pages-admin-library-masters-16" aria-label="Import File" name="importFile"
                             type="file"
                             wire:model="importFile"
                             accept=".csv,.xlsx,.xls"

@@ -1268,8 +1268,8 @@ new class extends Component {
 
             <!-- Microphone Selection -->
             <div class="space-y-1.5 text-xs">
-                <label class="font-semibold text-muted-foreground">{{ __('Microphone Input') }}</label>
-                <select
+                <label for="fld-components-chat-call-overlay-1" class="font-semibold text-muted-foreground">{{ __('Microphone Input') }}</label>
+                <select id="fld-components-chat-call-overlay-1" aria-label="Selected Mic Id" name="selectedMicId"
                     x-model="selectedMicId"
                     @change="switchMicrophoneDevice(selectedMicId)"
                     class="w-full px-3 py-2 rounded-xl bg-muted/60 border border-input text-xs focus:ring-2 focus:ring-primary focus:outline-none"
@@ -1282,8 +1282,8 @@ new class extends Component {
 
             <!-- Camera Selection (Video calls) -->
             <div class="space-y-1.5 text-xs" x-show="callType === 'video'">
-                <label class="font-semibold text-muted-foreground">{{ __('Camera Input') }}</label>
-                <select
+                <label for="fld-components-chat-call-overlay-2" class="font-semibold text-muted-foreground">{{ __('Camera Input') }}</label>
+                <select id="fld-components-chat-call-overlay-2" aria-label="Selected Camera Id" name="selectedCameraId"
                     x-model="selectedCameraId"
                     @change="switchCameraDevice(selectedCameraId)"
                     class="w-full px-3 py-2 rounded-xl bg-muted/60 border border-input text-xs focus:ring-2 focus:ring-primary focus:outline-none"
@@ -1296,8 +1296,8 @@ new class extends Component {
 
             <!-- Speaker Selection -->
             <div class="space-y-1.5 text-xs" x-show="availableSpeakers.length > 0">
-                <label class="font-semibold text-muted-foreground">{{ __('Speaker / Audio Output') }}</label>
-                <select
+                <label for="fld-components-chat-call-overlay-3" class="font-semibold text-muted-foreground">{{ __('Speaker / Audio Output') }}</label>
+                <select id="fld-components-chat-call-overlay-3" aria-label="Selected Speaker Id" name="selectedSpeakerId"
                     x-model="selectedSpeakerId"
                     @change="switchAudioOutputDevice(selectedSpeakerId)"
                     class="w-full px-3 py-2 rounded-xl bg-muted/60 border border-input text-xs focus:ring-2 focus:ring-primary focus:outline-none"
@@ -1356,7 +1356,7 @@ new class extends Component {
             <div class="p-4 border-b border-border bg-background">
                 <div class="relative">
                     <x-icon name="search" class="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                    <input
+                    <input aria-label="Invite Search Query" name="inviteSearchQuery"
                         type="text"
                         wire:model.live.debounce.250ms="inviteSearchQuery"
                         placeholder="{{ __('Search users by name or email…') }}"

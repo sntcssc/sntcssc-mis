@@ -316,34 +316,52 @@ class MockInterviewApiController extends Controller
             'remarks' => 'nullable|string',
         ]);
 
-        // If assigning as chairperson, ensure existing chairperson is downgraded or replaced
-        if ($validated['role'] === MockInterviewSessionMember::ROLE_CHAIRPERSON) {
-            $session->sessionMembers()
-                ->where('role', MockInterviewSessionMember::ROLE_CHAIRPERSON)
-                ->where('interview_board_member_id', '!=', $validated['interview_board_member_id'])
-                ->update(['role' => MockInterviewSessionMember::ROLE_MEMBER]);
+        try {
+            $sessionMember = DB::transaction(function () use ($session, $validated) {
+                // If assigning as chairperson, ensure existing chairperson is downgraded or replaced
+                if ($validated['role'] === MockInterviewSessionMember::ROLE_CHAIRPERSON) {
+                    $session->sessionMembers()
+                        ->where('role', MockInterviewSessionMember::ROLE_CHAIRPERSON)
+                        ->where('interview_board_member_id', '!=', $validated['interview_board_member_id'])
+                        ->update(['role' => MockInterviewSessionMember::ROLE_MEMBER]);
+                }
+
+                $sessionMember = MockInterviewSessionMember::updateOrCreate(
+                    [
+                        'mock_interview_session_id' => $session->id,
+                        'interview_board_member_id' => $validated['interview_board_member_id'],
+                    ],
+                    [
+                        'role' => $validated['role'],
+                        'order_index' => $validated['order_index'] ?? ($validated['role'] === 'chairperson' ? 1 : 2),
+                        'attendance_status' => $validated['attendance_status'] ?? MockInterviewSessionMember::STATUS_CONFIRMED,
+                        'remarks' => $validated['remarks'] ?? null,
+                    ]
+                );
+
+                AuditLogService::log(
+                    event: 'mock_interview_member_assigned',
+                    description: "Assigned board member #{$validated['interview_board_member_id']} ({$validated['role']}) to session {$session->session_code}",
+                    auditable: $sessionMember
+                );
+
+                return $sessionMember;
+            });
+
+            $status = $sessionMember->wasRecentlyCreated ? Response::HTTP_CREATED : Response::HTTP_OK;
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Board member assigned to session successfully.',
+                'data' => $sessionMember->load('boardMember'),
+            ], $status);
+        } catch (Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to assign board member to session.',
+                'error' => $e->getMessage(),
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
-
-        $sessionMember = MockInterviewSessionMember::updateOrCreate(
-            [
-                'mock_interview_session_id' => $session->id,
-                'interview_board_member_id' => $validated['interview_board_member_id'],
-            ],
-            [
-                'role' => $validated['role'],
-                'order_index' => $validated['order_index'] ?? ($validated['role'] === 'chairperson' ? 1 : 2),
-                'attendance_status' => $validated['attendance_status'] ?? MockInterviewSessionMember::STATUS_CONFIRMED,
-                'remarks' => $validated['remarks'] ?? null,
-            ]
-        );
-
-        $status = $sessionMember->wasRecentlyCreated ? Response::HTTP_CREATED : Response::HTTP_OK;
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Board member assigned to session successfully.',
-            'data' => $sessionMember->load('boardMember'),
-        ], $status);
     }
 
     /**
@@ -355,12 +373,28 @@ class MockInterviewApiController extends Controller
             ->where('interview_board_member_id', $memberId)
             ->firstOrFail();
 
-        $sessionMember->delete();
+        try {
+            DB::transaction(function () use ($sessionMember, $sessionId, $memberId) {
+                AuditLogService::log(
+                    event: 'mock_interview_member_removed',
+                    description: "Removed board member #{$memberId} from session #{$sessionId}",
+                    auditable: $sessionMember
+                );
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Board member removed from session successfully.',
-        ]);
+                $sessionMember->delete();
+            });
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Board member removed from session successfully.',
+            ]);
+        } catch (Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to remove board member from session.',
+                'error' => $e->getMessage(),
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
     }
 
     /**
@@ -390,26 +424,44 @@ class MockInterviewApiController extends Controller
             'status' => 'nullable|in:scheduled,reported,interviewing,completed,absent,rescheduled',
         ]);
 
-        $nextSeq = $validated['sequence_number']
-            ?? (($session->candidates()->max('sequence_number') ?: 0) + 1);
+        try {
+            $candidate = DB::transaction(function () use ($session, $validated) {
+                $nextSeq = $validated['sequence_number']
+                    ?? (($session->candidates()->max('sequence_number') ?: 0) + 1);
 
-        $candidate = MockInterviewCandidate::updateOrCreate(
-            [
-                'mock_interview_session_id' => $session->id,
-                'user_id' => $validated['user_id'],
-            ],
-            array_merge($validated, [
-                'sequence_number' => $nextSeq,
-                'duration_minutes' => $validated['duration_minutes'] ?? $session->default_interview_duration ?? 30,
-                'venue_address' => $validated['venue_address'] ?? $session->venue_address,
-            ])
-        );
+                $candidate = MockInterviewCandidate::updateOrCreate(
+                    [
+                        'mock_interview_session_id' => $session->id,
+                        'user_id' => $validated['user_id'],
+                    ],
+                    array_merge($validated, [
+                        'sequence_number' => $nextSeq,
+                        'duration_minutes' => $validated['duration_minutes'] ?? $session->default_interview_duration ?? 30,
+                        'venue_address' => $validated['venue_address'] ?? $session->venue_address,
+                    ])
+                );
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Candidate student added into session successfully.',
-            'data' => $candidate->load(['user', 'batch', 'course']),
-        ], Response::HTTP_CREATED);
+                AuditLogService::log(
+                    event: 'mock_interview_candidate_assigned',
+                    description: "Assigned candidate user #{$validated['user_id']} to session {$session->session_code}",
+                    auditable: $candidate
+                );
+
+                return $candidate;
+            });
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Candidate student added into session successfully.',
+                'data' => $candidate->load(['user', 'batch', 'course']),
+            ], Response::HTTP_CREATED);
+        } catch (Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to assign candidate to session.',
+                'error' => $e->getMessage(),
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
     }
 
     /**
@@ -438,13 +490,29 @@ class MockInterviewApiController extends Controller
             'board_feedback' => 'nullable|string',
         ]);
 
-        $candidate->update($validated);
+        try {
+            DB::transaction(function () use ($candidate, $validated) {
+                $candidate->update($validated);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Candidate details updated successfully.',
-            'data' => $candidate->fresh(['user', 'batch', 'course']),
-        ]);
+                AuditLogService::log(
+                    event: 'mock_interview_candidate_updated',
+                    description: "Updated mock interview candidate #{$candidate->id}",
+                    auditable: $candidate
+                );
+            });
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Candidate details updated successfully.',
+                'data' => $candidate->fresh(['user', 'batch', 'course']),
+            ]);
+        } catch (Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update candidate details.',
+                'error' => $e->getMessage(),
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
     }
 
     /**
@@ -453,12 +521,29 @@ class MockInterviewApiController extends Controller
     public function removeCandidate(int $candidateId): JsonResponse
     {
         $candidate = MockInterviewCandidate::findOrFail($candidateId);
-        $candidate->delete();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Candidate removed from session successfully.',
-        ]);
+        try {
+            DB::transaction(function () use ($candidate) {
+                AuditLogService::log(
+                    event: 'mock_interview_candidate_removed',
+                    description: "Removed mock interview candidate #{$candidate->id} from session #{$candidate->mock_interview_session_id}",
+                    auditable: $candidate
+                );
+
+                $candidate->delete();
+            });
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Candidate removed from session successfully.',
+            ]);
+        } catch (Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to remove candidate from session.',
+                'error' => $e->getMessage(),
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
     }
 
     /**
@@ -640,13 +725,31 @@ class MockInterviewApiController extends Controller
             'status' => 'nullable|in:active,inactive',
         ]);
 
-        $member = InterviewBoardMember::create($validated);
+        try {
+            $member = DB::transaction(function () use ($validated) {
+                $member = InterviewBoardMember::create($validated);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Board member created successfully.',
-            'data' => $member,
-        ], Response::HTTP_CREATED);
+                AuditLogService::log(
+                    event: 'mock_interview_board_member_created',
+                    description: "Created Board Panelist Profile: {$member->name}",
+                    auditable: $member
+                );
+
+                return $member;
+            });
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Board member created successfully.',
+                'data' => $member,
+            ], Response::HTTP_CREATED);
+        } catch (Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create board member.',
+                'error' => $e->getMessage(),
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
     }
 
     /**

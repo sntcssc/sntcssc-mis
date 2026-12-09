@@ -261,12 +261,12 @@ new #[Layout('layouts.app')] #[Title('Admission OTR Integration Settings')] clas
                 <div class="space-y-4">
                     {{-- Base URL --}}
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1.5">
+                        <label for="fld-pages-admin-settings-otr-1" class="block text-xs font-semibold text-foreground mb-1.5">
                             {{ __('Admission OTR Portal Base URL') }} <span class="text-destructive">*</span>
                         </label>
                         <div class="relative">
                             <x-icon name="link" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
-                            <input
+                            <input id="fld-pages-admin-settings-otr-1" aria-label="https://admission.sntcssc.in or http://127.0.0.1:8000" name="form.base_url"
                                 type="url"
                                 wire:model.defer="form.base_url"
                                 placeholder="https://admission.sntcssc.in or http://127.0.0.1:8000"
@@ -280,12 +280,12 @@ new #[Layout('layouts.app')] #[Title('Admission OTR Integration Settings')] clas
 
                     {{-- API Key --}}
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1.5">
+                        <label for="fld-pages-admin-settings-otr-2" class="block text-xs font-semibold text-foreground mb-1.5">
                             {{ __('Admission OTR API Key (Bearer Token)') }} <span class="text-destructive">*</span>
                         </label>
                         <div class="relative">
                             <x-icon name="database" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
-                            <input
+                            <input id="fld-pages-admin-settings-otr-2" aria-label="adm_live_..." name="form.api_key"
                                 type="{{ $revealApiKey ? 'text' : 'password' }}"
                                 wire:model.defer="form.api_key"
                                 placeholder="adm_live_..."
@@ -308,10 +308,10 @@ new #[Layout('layouts.app')] #[Title('Admission OTR Integration Settings')] clas
                     {{-- Timeout & Controls --}}
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1.5">
+                            <label for="fld-pages-admin-settings-otr-3" class="block text-xs font-semibold text-foreground mb-1.5">
                                 {{ __('Request Timeout (Seconds)') }}
                             </label>
-                            <input
+                            <input id="fld-pages-admin-settings-otr-3" aria-label="Timeout" name="form.timeout"
                                 type="number"
                                 wire:model.defer="form.timeout"
                                 min="5"
@@ -374,10 +374,10 @@ new #[Layout('layouts.app')] #[Title('Admission OTR Integration Settings')] clas
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {{-- Default Course --}}
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1.5">
+                        <label for="fld-pages-admin-settings-otr-4" class="block text-xs font-semibold text-foreground mb-1.5">
                             {{ __('Default Course for Imports') }}
                         </label>
-                        <select
+                        <select id="fld-pages-admin-settings-otr-4" aria-label="Default Course Id" name="form.default_course_id"
                             wire:model.defer="form.default_course_id"
                             class="h-10 w-full rounded-lg border border-input bg-card px-3 text-xs shadow-xs outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-foreground"
                         >
@@ -393,10 +393,10 @@ new #[Layout('layouts.app')] #[Title('Admission OTR Integration Settings')] clas
 
                     {{-- Default Batch --}}
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1.5">
+                        <label for="fld-pages-admin-settings-otr-5" class="block text-xs font-semibold text-foreground mb-1.5">
                             {{ __('Default Batch for Imports') }}
                         </label>
-                        <select
+                        <select id="fld-pages-admin-settings-otr-5" aria-label="Default Batch Id" name="form.default_batch_id"
                             wire:model.defer="form.default_batch_id"
                             class="h-10 w-full rounded-lg border border-input bg-card px-3 text-xs shadow-xs outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-foreground"
                         >
@@ -414,7 +414,7 @@ new #[Layout('layouts.app')] #[Title('Admission OTR Integration Settings')] clas
                 <div class="space-y-4 pt-2 border-t border-border">
                     {{-- Toggle: Update Existing Profiles --}}
                     <label class="flex items-start gap-3 cursor-pointer">
-                        <input
+                        <input name="form.update_existing_profiles"
                             type="checkbox"
                             wire:model.defer="form.update_existing_profiles"
                             class="mt-0.5 rounded border-input text-primary focus:ring-primary/20 h-4 w-4"
@@ -429,7 +429,7 @@ new #[Layout('layouts.app')] #[Title('Admission OTR Integration Settings')] clas
 
                     {{-- Toggle: Download Documents --}}
                     <label class="flex items-start gap-3 cursor-pointer">
-                        <input
+                        <input name="form.download_documents"
                             type="checkbox"
                             wire:model.defer="form.download_documents"
                             class="mt-0.5 rounded border-input text-primary focus:ring-primary/20 h-4 w-4"
@@ -444,7 +444,7 @@ new #[Layout('layouts.app')] #[Title('Admission OTR Integration Settings')] clas
 
                     {{-- Toggle: Auto Sync --}}
                     <label class="flex items-start gap-3 cursor-pointer">
-                        <input
+                        <input name="form.auto_sync_enabled"
                             type="checkbox"
                             wire:model.defer="form.auto_sync_enabled"
                             class="mt-0.5 rounded border-input text-primary focus:ring-primary/20 h-4 w-4"
@@ -459,10 +459,10 @@ new #[Layout('layouts.app')] #[Title('Admission OTR Integration Settings')] clas
 
                     @if($form['auto_sync_enabled'])
                         <div class="pl-7 pt-2 max-w-xs">
-                            <label class="block text-xs font-semibold text-foreground mb-1">
+                            <label for="fld-pages-admin-settings-otr-6" class="block text-xs font-semibold text-foreground mb-1">
                                 {{ __('Sync Frequency') }}
                             </label>
-                            <select
+                            <select id="fld-pages-admin-settings-otr-6" aria-label="Auto Sync Frequency" name="form.auto_sync_frequency"
                                 wire:model.defer="form.auto_sync_frequency"
                                 class="h-9 w-full rounded-lg border border-input bg-card px-3 text-xs shadow-xs outline-none focus:border-primary text-foreground"
                             >

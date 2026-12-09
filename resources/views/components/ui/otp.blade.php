@@ -64,7 +64,7 @@
 >
     <div class="flex items-center justify-center gap-2">
         <template x-for="(digit, index) in digits" :key="index">
-            <input
+            <input aria-label="Digits Index" name="digits_index_"
                 type="text"
                 inputmode="numeric"
                 autocomplete="one-time-code"

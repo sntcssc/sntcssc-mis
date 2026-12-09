@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Setting;
 use App\Models\TeamInvitation;
 use App\Support\Toast;
 use Illuminate\Support\Facades\Auth;
@@ -14,7 +15,7 @@ new class extends Component {
 
     public function mount(): void
     {
-        if (! Auth::user()?->isAdmin()) {
+        if (! Auth::user()?->isAdmin() || ! Setting::teamsEnabled()) {
             $this->showPendingInvitationsModal = false;
 
             return;
@@ -31,7 +32,7 @@ new class extends Component {
     #[Computed]
     public function pendingInvitations(): \Illuminate\Support\Collection
     {
-        if (! Auth::user()?->isAdmin()) {
+        if (! Auth::user()?->isAdmin() || ! Setting::teamsEnabled()) {
             return collect();
         }
 
@@ -55,6 +56,7 @@ new class extends Component {
 
     public function acceptInvitation(string $code): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
         abort_unless(Auth::user()?->isAdmin(), 403, __('Team functionality is strictly restricted to administrators.'));
 
         $invitation = $this->findPendingInvitation($code);
@@ -81,6 +83,7 @@ new class extends Component {
 
     public function declineInvitation(string $code): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
         abort_unless(Auth::user()?->isAdmin(), 403, __('Team functionality is strictly restricted to administrators.'));
 
         $invitation = $this->findPendingInvitation($code);
@@ -114,7 +117,7 @@ new class extends Component {
 }; ?>
 
 <div>
-    @if (auth()->user()?->isAdmin() && $this->pendingInvitations->isNotEmpty())
+    @if (auth()->user()?->isAdmin() && \App\Models\Setting::teamsEnabled() && $this->pendingInvitations->isNotEmpty())
         <x-ui.modal name="pending-invitations" max-width="max-w-md" :title="__('Pending team invitations')" :description="__('Accept or decline the teams you have been invited to join.')">
             <div data-test="pending-invitations-modal" class="space-y-4">
                 @foreach ($this->pendingInvitations as $invitation)

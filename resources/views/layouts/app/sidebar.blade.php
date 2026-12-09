@@ -236,7 +236,7 @@
                         ['icon' => 'user', 'label' => __('Profile settings'), 'href' => route('profile.edit'), 'active' => request()->routeIs('profile.edit')],
                         ['icon' => 'lock', 'label' => __('Security'), 'href' => route('security.edit'), 'active' => request()->routeIs('security.edit')],
                         ['icon' => 'palette', 'label' => __('Appearance'), 'href' => route('appearance.edit'), 'active' => request()->routeIs('appearance.edit'), 'permission' => 'settings.appearance'],
-                        ['icon' => 'users', 'label' => __('Teams'), 'href' => route('teams.index'), 'active' => request()->routeIs('teams.*'), 'permission' => 'settings.general', 'admin_only' => true],
+                        ...(\App\Models\Setting::teamsEnabled() ? [['icon' => 'users', 'label' => __('Teams'), 'href' => route('teams.index'), 'active' => request()->routeIs('teams.*'), 'permission' => 'teams.view', 'admin_only' => true]] : []),
                         ['icon' => 'message-square', 'label' => __('Live Chat & Calls'), 'href' => route('admin.settings.chat'), 'active' => request()->routeIs('admin.settings.chat'), 'permission' => 'settings.general'],
                         ['icon' => 'video', 'label' => __('Online Meetings'), 'href' => route('admin.settings.meetings'), 'active' => request()->routeIs('admin.settings.meetings'), 'permission' => 'settings.general'],
                         ['icon' => 'book', 'label' => __('Library Policy'), 'href' => route('admin.settings.library'), 'active' => request()->routeIs('admin.settings.library'), 'permission' => 'library.settings.manage'],

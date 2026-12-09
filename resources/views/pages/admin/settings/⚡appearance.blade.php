@@ -240,9 +240,9 @@ new #[Layout('layouts.app')] #[Title('Appearance & Theme Settings')] class exten
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Primary Light Accent') }} *</label>
+                    <label for="fld-pages-admin-settings-appearance-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Primary Light Accent') }} *</label>
                     <div class="flex items-center gap-2.5 mt-2">
-                        <input
+                        <input id="fld-pages-admin-settings-appearance-1" aria-label="Primary Color" name="form.primary_color"
                             type="color"
                             wire:model.live="form.primary_color"
                             class="h-9 w-12 rounded border border-input bg-transparent cursor-pointer p-0.5"
@@ -256,9 +256,9 @@ new #[Layout('layouts.app')] #[Title('Appearance & Theme Settings')] class exten
                 </div>
 
                 <div>
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Primary Dark Accent') }}</label>
+                    <label for="fld-pages-admin-settings-appearance-2" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Primary Dark Accent') }}</label>
                     <div class="flex items-center gap-2.5 mt-2">
-                        <input
+                        <input id="fld-pages-admin-settings-appearance-2" aria-label="Primary Dark Color" name="form.primary_dark_color"
                             type="color"
                             wire:model.live="form.primary_dark_color"
                             class="h-9 w-12 rounded border border-input bg-transparent cursor-pointer p-0.5"

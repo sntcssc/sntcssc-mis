@@ -2,12 +2,16 @@
 
 use App\Actions\Teams\CreateTeam;
 use App\Data\UserTeam;
+use App\Models\Setting;
 use App\Models\Team;
 use App\Rules\TeamName;
+use App\Services\AuditLogService;
 use App\Support\Toast;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -17,12 +21,14 @@ new #[Title('Teams')] class extends Component {
 
     public function mount(): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
         abort_unless(Auth::user()?->isAdmin(), 403, __('Team functionality is strictly restricted to administrators.'));
         Gate::authorize('viewAny', Team::class);
     }
 
     public function createTeam(CreateTeam $createTeam): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
         abort_unless(Auth::user()?->isAdmin(), 403, __('Team functionality is strictly restricted to administrators.'));
         Gate::authorize('create', Team::class);
 
@@ -30,19 +36,25 @@ new #[Title('Teams')] class extends Component {
             'name' => ['required', 'string', 'max:255', new TeamName],
         ]);
 
-        $team = $createTeam->handle(Auth::user(), $validated['name']);
+        try {
+            $team = $createTeam->handle(Auth::user(), $validated['name']);
 
-        $this->dispatch('close-modal', name: 'create-team');
+            $this->dispatch('close-modal', name: 'create-team');
 
-        $this->reset('name');
+            $this->reset('name');
 
-        Toast::dispatch($this, 'success', __('Team created.'));
+            Toast::dispatch($this, 'success', __('Team created.'));
 
-        $this->redirectRoute('teams.edit', ['team' => $team->slug], navigate: true);
+            $this->redirectRoute('teams.edit', ['team' => $team->slug], navigate: true);
+        } catch (\Throwable $e) {
+            Log::error('Failed to create team: '.$e->getMessage(), ['exception' => $e]);
+            Toast::dispatch($this, 'error', __('Failed to create team. Please try again.'));
+        }
     }
 
     public function leaveTeam(int $teamId): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
         abort_unless(Auth::user()?->isAdmin(), 403, __('Team functionality is strictly restricted to administrators.'));
 
         $team = Team::findOrFail($teamId);
@@ -50,23 +62,38 @@ new #[Title('Teams')] class extends Component {
 
         Gate::authorize('leave', $team);
 
-        $fallbackTeam = $user->isCurrentTeam($team)
-            ? $user->fallbackTeam($team)
-            : null;
+        try {
+            DB::transaction(function () use ($team, $user) {
+                $fallbackTeam = $user->isCurrentTeam($team)
+                    ? $user->fallbackTeam($team)
+                    : null;
 
-        $team->memberships()
-            ->where('user_id', $user->id)
-            ->delete();
+                $team->memberships()
+                    ->where('user_id', $user->id)
+                    ->delete();
 
-        if ($fallbackTeam) {
-            $user->switchTeam($fallbackTeam);
+                if ($fallbackTeam) {
+                    $user->switchTeam($fallbackTeam);
+                }
+
+                AuditLogService::log(
+                    event: 'team_left',
+                    description: "User '{$user->name}' left team '{$team->name}'.",
+                    auditable: $team,
+                    userId: $user->id,
+                    teamId: $team->id,
+                );
+            });
+
+            $this->dispatch('close-modal', name: "leave-team-{$teamId}");
+
+            Toast::dispatch($this, 'success', __('You left the team ":name"', ['name' => $team->name]));
+
+            $this->redirectRoute('teams.index', navigate: true);
+        } catch (\Throwable $e) {
+            Log::error('Failed to leave team: '.$e->getMessage(), ['team_id' => $teamId, 'exception' => $e]);
+            Toast::dispatch($this, 'error', __('Failed to leave team. Please try again.'));
         }
-
-        $this->dispatch('close-modal', name: "leave-team-{$teamId}");
-
-        Toast::dispatch($this, 'success', __('You left the team ":name"', ['name' => $team->name]));
-
-        $this->redirectRoute('teams.index', navigate: true);
     }
 
     /**
@@ -75,7 +102,7 @@ new #[Title('Teams')] class extends Component {
     #[Computed]
     public function teams(): Collection
     {
-        if (! Auth::user()?->isAdmin()) {
+        if (! Auth::user()?->isAdmin() || ! Setting::teamsEnabled()) {
             return collect();
         }
 

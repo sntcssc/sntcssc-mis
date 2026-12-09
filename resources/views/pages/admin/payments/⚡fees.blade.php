@@ -148,8 +148,13 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
             })
             ->when($this->statusFilter !== 'all', function (Builder $query) {
                 if ($this->statusFilter === 'overdue') {
-                    $query->whereIn('status', [StudentFeeInvoice::STATUS_PENDING, StudentFeeInvoice::STATUS_PARTIAL])
-                        ->where('due_date', '<', now()->toDateString());
+                    $query->where(function (Builder $oq) {
+                        $oq->where('status', StudentFeeInvoice::STATUS_OVERDUE)
+                            ->orWhere(function (Builder $pq) {
+                                $pq->whereIn('status', [StudentFeeInvoice::STATUS_PENDING, StudentFeeInvoice::STATUS_PARTIAL])
+                                    ->where('due_date', '<', now()->toDateString());
+                            });
+                    });
                 } else {
                     $query->where('status', $this->statusFilter);
                 }
@@ -648,12 +653,14 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
                         'partial' => __('Partially Paid'),
                         'paid' => __('Fully Paid'),
                         'overdue' => __('Overdue Only'),
+                        'cancelled' => __('Cancelled'),
+                        'waived' => __('Waived'),
                     ]"
                 />
             </div>
 
             <div>
-                <select wire:model.live="feeTypeFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Fee Type Filter" name="feeTypeFilter" wire:model.live="feeTypeFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Fee Types') }}</option>
                     @foreach($feeTypes as $ft)
                         <option value="{{ $ft->id }}">{{ $ft->name }}</option>
@@ -663,7 +670,7 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
 
             @if($this->isMonthlyTuitionSelected)
                 <div>
-                    <select wire:model.live="monthFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs" aria-label="{{ __('Tuition Month') }}">
+                    <select name="monthFilter" wire:model.live="monthFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs" aria-label="{{ __('Tuition Month') }}">
                         <option value="all">{{ __('All Months') }}</option>
                         @foreach(range(1, 12) as $mNum)
                             <option value="{{ $mNum }}">{{ \Carbon\Carbon::create()->month($mNum)->format('F') }}</option>
@@ -673,7 +680,7 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
             @endif
 
             <div>
-                <select wire:model.live="batchFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Batches') }}</option>
                     @foreach($batches as $b)
                         <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -682,7 +689,7 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
             </div>
 
             <div>
-                <select wire:model.live="courseFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                <select aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                     <option value="all">{{ __('All Courses') }}</option>
                     @foreach($courses as $c)
                         <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
@@ -863,7 +870,7 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
                         </div>
                     @else
                         <div class="space-y-1.5">
-                            <label class="block font-medium text-foreground text-xs">{{ __('Search & Select Student') }} *</label>
+                            <span class="block font-medium text-foreground text-xs">{{ __('Search & Select Student') }} *</span>
                             <div class="relative">
                                 <x-ui.input
                                     wire:model.live.debounce.300ms="studentSearch"
@@ -903,8 +910,8 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
                     <div class="space-y-3 pt-2 border-t border-border text-xs">
                         @if($studentPendingInvoices->isNotEmpty())
                             <div>
-                                <label class="block font-medium text-foreground mb-1">{{ __('Target Invoice or Ad-hoc Collection') }} *</label>
-                                <select wire:model.live="selectedInvoiceId" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                                <label for="fld-pages-admin-payments-fees-1" class="block font-medium text-foreground mb-1">{{ __('Target Invoice or Ad-hoc Collection') }} *</label>
+                                <select id="fld-pages-admin-payments-fees-1" aria-label="Selected Invoice Id" name="selectedInvoiceId" wire:model.live="selectedInvoiceId" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                                     <option value="0">{{ __('+ Record Ad-hoc / New Direct Fee Payment') }}</option>
                                     @foreach($studentPendingInvoices as $pi)
                                         <option value="{{ $pi->id }}">
@@ -918,8 +925,8 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
                         @if($isAdHoc || empty($selectedInvoiceId))
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div>
-                                    <label class="block font-medium text-foreground mb-1">{{ __('Fee Category / Type') }} *</label>
-                                    <select wire:model.live="selectedFeeTypeId" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                                    <label for="fld-pages-admin-payments-fees-2" class="block font-medium text-foreground mb-1">{{ __('Fee Category / Type') }} *</label>
+                                    <select id="fld-pages-admin-payments-fees-2" aria-label="Selected Fee Type Id" name="selectedFeeTypeId" wire:model.live="selectedFeeTypeId" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                                         @foreach($feeTypes as $ft)
                                             <option value="{{ $ft->id }}">{{ $ft->name }} ({{ strtoupper($ft->code) }})</option>
                                         @endforeach
@@ -927,8 +934,8 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
                                 </div>
 
                                 <div>
-                                    <label class="block font-medium text-foreground mb-1">{{ __('Billing Month (for Tuition)') }}</label>
-                                    <select wire:model.live="periodMonth" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                                    <label for="fld-pages-admin-payments-fees-3" class="block font-medium text-foreground mb-1">{{ __('Billing Month (for Tuition)') }}</label>
+                                    <select id="fld-pages-admin-payments-fees-3" aria-label="Period Month" name="periodMonth" wire:model.live="periodMonth" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                                         <option value="">{{ __('None / One-Time Fee') }}</option>
                                         @for($m = 1; $m <= 12; $m++)
                                             <option value="{{ $m }}">{{ \Carbon\Carbon::create(null, $m, 1)->format('F') }}</option>
@@ -1000,8 +1007,8 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
                             />
 
                             <div>
-                                <label class="block font-medium text-foreground mb-1">{{ __('Payment Mode') }} *</label>
-                                <select wire:model="collectMethod" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
+                                <label for="fld-pages-admin-payments-fees-4" class="block font-medium text-foreground mb-1">{{ __('Payment Mode') }} *</label>
+                                <select id="fld-pages-admin-payments-fees-4" aria-label="Collect Method" name="collectMethod" wire:model="collectMethod" class="w-full h-9 rounded-lg border border-border bg-background px-3 text-xs">
                                     <option value="cash">{{ __('Cash In Hand') }}</option>
                                     <option value="static_qr">{{ __('Static UPI QR / BHIM / GPay') }}</option>
                                     <option value="upi">{{ __('Direct UPI Transfer (VPA)') }}</option>
@@ -1175,7 +1182,7 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
                     <p class="text-muted-foreground">{{ __('Select channels to dispatch automated overdue / pending fee notifications:') }}</p>
 
                     <label class="flex items-center gap-2.5 p-2 rounded-lg border border-border hover:bg-muted/40 cursor-pointer">
-                        <input type="checkbox" wire:model="reminderChannels" value="database" class="rounded border-border text-primary focus:ring-primary">
+                        <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="database" class="rounded border-border text-primary focus:ring-primary">
                         <div>
                             <div class="font-medium text-foreground">{{ __('In-App Notification') }}</div>
                             <div class="text-[11px] text-muted-foreground">{{ __('Shows banner & dashboard inbox alert to student') }}</div>
@@ -1183,7 +1190,7 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
                     </label>
 
                     <label class="flex items-center gap-2.5 p-2 rounded-lg border border-border hover:bg-muted/40 cursor-pointer">
-                        <input type="checkbox" wire:model="reminderChannels" value="email" class="rounded border-border text-primary focus:ring-primary">
+                        <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="email" class="rounded border-border text-primary focus:ring-primary">
                         <div>
                             <div class="font-medium text-foreground">{{ __('Official Email Alert') }}</div>
                             <div class="text-[11px] text-muted-foreground">{{ __('Dispatched via institutional SMTP mailer') }}</div>
@@ -1191,7 +1198,7 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
                     </label>
 
                     <label class="flex items-center gap-2.5 p-2 rounded-lg border border-border hover:bg-muted/40 cursor-pointer">
-                        <input type="checkbox" wire:model="reminderChannels" value="sms" class="rounded border-border text-primary focus:ring-primary">
+                        <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="sms" class="rounded border-border text-primary focus:ring-primary">
                         <div>
                             <div class="font-medium text-foreground">{{ __('SMS Notification') }}</div>
                             <div class="text-[11px] text-muted-foreground">{{ __('Sends DLT compliant SMS alert to student mobile') }}</div>
@@ -1199,7 +1206,7 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
                     </label>
 
                     <label class="flex items-center gap-2.5 p-2 rounded-lg border border-border hover:bg-muted/40 cursor-pointer">
-                        <input type="checkbox" wire:model="reminderChannels" value="whatsapp" class="rounded border-border text-primary focus:ring-primary">
+                        <input name="reminderChannels" type="checkbox" wire:model="reminderChannels" value="whatsapp" class="rounded border-border text-primary focus:ring-primary">
                         <div>
                             <div class="font-medium text-foreground">{{ __('WhatsApp Alert') }}</div>
                             <div class="text-[11px] text-muted-foreground">{{ __('Logs and routes notification via WhatsApp channel') }}</div>
@@ -1237,12 +1244,12 @@ new #[Layout('layouts.app')] #[Title('Fee Management & Invoices')] class extends
                     </p>
 
                     <div>
-                        <input type="file" wire:model="importFile" class="block w-full text-xs text-muted-foreground file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:opacity-90"/>
+                        <input aria-label="Import File" name="importFile" type="file" wire:model="importFile" class="block w-full text-xs text-muted-foreground file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:opacity-90"/>
                         @error('importFile') <span class="text-rose-600 text-[11px] block mt-1">{{ $message }}</span> @enderror
                     </div>
 
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" wire:model="importAutoApprove" class="rounded border-border text-primary focus:ring-primary"/>
+                        <input name="importAutoApprove" type="checkbox" wire:model="importAutoApprove" class="rounded border-border text-primary focus:ring-primary"/>
                         <span class="text-foreground">{{ __('Automatically verify and clear imported payments (settle invoices immediately)') }}</span>
                     </label>
 

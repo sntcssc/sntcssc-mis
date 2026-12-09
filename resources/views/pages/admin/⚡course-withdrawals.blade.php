@@ -485,7 +485,7 @@ new #[Layout('layouts.app')] #[Title('Course Withdrawal Requests')] class extend
                 <!-- Search input -->
                 <div class="relative flex-1">
                     <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                    <input
+                    <input aria-label="Search" name="search"
                         type="text"
                         wire:model.live.debounce.300ms="search"
                         placeholder="{{ __('Search request #, student name, ID, course, or reason...') }}"
@@ -509,14 +509,14 @@ new #[Layout('layouts.app')] #[Title('Course Withdrawal Requests')] class extend
 
             <!-- Course & Batch dropdowns -->
             <div class="flex items-center gap-2">
-                <select wire:model.live="courseFilter" class="h-9 rounded-lg border border-input bg-background px-2.5 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                <select aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="h-9 rounded-lg border border-input bg-background px-2.5 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                     <option value="">{{ __('All Courses') }}</option>
                     @foreach($this->courses as $c)
                         <option value="{{ $c->id }}">{{ $c->code }} - {{ $c->name }}</option>
                     @endforeach
                 </select>
 
-                <select wire:model.live="batchFilter" class="h-9 rounded-lg border border-input bg-background px-2.5 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                <select aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="h-9 rounded-lg border border-input bg-background px-2.5 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring">
                     <option value="">{{ __('All Batches') }}</option>
                     @foreach($this->batches as $b)
                         <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -717,7 +717,7 @@ new #[Layout('layouts.app')] #[Title('Course Withdrawal Requests')] class extend
                                 {{ __('Attached Proof Document') }}
                             </span>
                             <a
-                                href="{{ Storage::url($reviewingRequest->supporting_document) }}"
+                                href="{{ \App\Services\FileUploadService::url($reviewingRequest->supporting_document) }}"
                                 target="_blank"
                                 class="inline-flex items-center gap-1 text-primary hover:underline font-semibold"
                             >
@@ -767,10 +767,10 @@ new #[Layout('layouts.app')] #[Title('Course Withdrawal Requests')] class extend
                     <div class="space-y-3 pt-2 border-t border-border">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="text-xs font-semibold text-foreground block mb-1">
+                                <label for="fld-pages-admin-course-withdrawals-1" class="text-xs font-semibold text-foreground block mb-1">
                                     {{ __('Effective Discontinuation Date') }} *
                                 </label>
-                                <input
+                                <input id="fld-pages-admin-course-withdrawals-1" aria-label="Effective Date" name="effectiveDate"
                                     type="date"
                                     wire:model="effectiveDate"
                                     class="w-full h-9 rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring"
@@ -781,10 +781,10 @@ new #[Layout('layouts.app')] #[Title('Course Withdrawal Requests')] class extend
                         </div>
 
                         <div>
-                            <label class="text-xs font-semibold text-foreground block mb-1">
+                            <label for="fld-pages-admin-course-withdrawals-2" class="text-xs font-semibold text-foreground block mb-1">
                                 {{ __('Administrative Remarks / Decision Notes') }}
                             </label>
-                            <textarea
+                            <textarea id="fld-pages-admin-course-withdrawals-2" aria-label="Admin Notes" name="adminNotes"
                                 wire:model="adminNotes"
                                 rows="3"
                                 placeholder="{{ __('Enter official findings, fee adjustment notes, or reasons for approval/rejection...') }}"
@@ -873,7 +873,7 @@ new #[Layout('layouts.app')] #[Title('Course Withdrawal Requests')] class extend
 
                     <div class="p-2.5 bg-muted/40 rounded-lg border border-border">
                         <label class="flex items-center gap-2 cursor-pointer text-xs">
-                            <input
+                            <input name="revertForm.activate_user"
                                 type="checkbox"
                                 wire:model="revertForm.activate_user"
                                 class="rounded border-input text-primary focus:ring-ring"

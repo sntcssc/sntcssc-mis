@@ -100,7 +100,7 @@ class OfflineGateway implements PaymentGatewayInterface
     {
         return [
             'enabled' => (bool) Setting::get('payment.offline_cash_enabled', true),
-            'instructions' => Setting::get('payment.offline_cash_instructions', 'Pay cash directly at Accounts Counter, Room 102, Administrative Block between 10:00 AM and 4:00 PM on working days and collect official signed receipt.'),
+            'instructions' => Setting::get('payment.offline_cash_instructions', 'Pay directly at the SNTCSSC Office, Annexe Building, Ground Floor, using the UPI QR Code between 10:00 AM and 4:00 PM on working days and collect the official payment receipt.'),
         ];
     }
 

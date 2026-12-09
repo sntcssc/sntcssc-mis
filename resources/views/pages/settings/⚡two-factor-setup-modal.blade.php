@@ -254,7 +254,7 @@ new class extends Component {
                             <x-icon name="loader-2" class="h-4 w-4 text-muted-foreground animate-spin"/>
                         </div>
                     @else
-                        <input
+                        <input aria-label="Input 1" name="input_1"
                             type="text"
                             readonly
                             value="{{ $manualSetupKey }}"

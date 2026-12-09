@@ -323,10 +323,10 @@ new #[Layout('layouts.app')] #[Title('Notification & Channel Settings')] class e
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
             <!-- Transport Mode -->
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <label for="fld-pages-admin-settings-notificatio-1" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Transport Driver') }}
                 </label>
-                <select wire:model.live="form.realtime_driver" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <select id="fld-pages-admin-settings-notificatio-1" aria-label="Realtime Driver" name="form.realtime_driver" wire:model.live="form.realtime_driver" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="hybrid">{{ __('Hybrid (Auto WebSocket + Fallback Poll)') }}</option>
                     <option value="polling">{{ __('Livewire Polling Only (wire:poll)') }}</option>
                     <option value="broadcasting">{{ __('Broadcasting / Reverb WebSockets') }}</option>
@@ -338,10 +338,10 @@ new #[Layout('layouts.app')] #[Title('Notification & Channel Settings')] class e
 
             <!-- Polling Interval -->
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <label for="fld-pages-admin-settings-notificatio-2" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Polling Interval') }}
                 </label>
-                <select wire:model.live="form.poll_interval" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <select id="fld-pages-admin-settings-notificatio-2" aria-label="Poll Interval" name="form.poll_interval" wire:model.live="form.poll_interval" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="3s">3 {{ __('Seconds (Recommended for Realtime)') }}</option>
                     <option value="5s">5 {{ __('Seconds') }}</option>
                     <option value="10s">10 {{ __('Seconds') }}</option>
@@ -479,10 +479,10 @@ new #[Layout('layouts.app')] #[Title('Notification & Channel Settings')] class e
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <!-- Driver Selection -->
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <label for="fld-pages-admin-settings-notificatio-3" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('WhatsApp Driver') }}
                 </label>
-                <select wire:model.live="form.whatsapp_driver" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <select id="fld-pages-admin-settings-notificatio-3" aria-label="Whatsapp Driver" name="form.whatsapp_driver" wire:model.live="form.whatsapp_driver" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="meta">{{ __('Meta WhatsApp Cloud API (Official)') }}</option>
                     <option value="twilio">{{ __('Twilio WhatsApp API') }}</option>
                     <option value="ultramsg">{{ __('UltraMsg API') }}</option>
@@ -493,30 +493,30 @@ new #[Layout('layouts.app')] #[Title('Notification & Channel Settings')] class e
             <!-- Meta Cloud API Fields -->
             @if ($form['whatsapp_driver'] === 'meta')
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                    <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                         {{ __('Phone Number ID') }}
-                    </label>
+                    </span>
                     <x-ui.input wire:model="form.whatsapp_phone_number_id" placeholder="e.g. 104829384920194" />
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                    <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                         {{ __('Business Account ID (WABA ID)') }}
-                    </label>
+                    </span>
                     <x-ui.input wire:model="form.whatsapp_business_account_id" placeholder="e.g. 849201948291038" />
                 </div>
 
                 <div class="md:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                    <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                         {{ __('Access Token / Permanent Token') }}
-                    </label>
+                    </span>
                     <x-ui.input type="password" wire:model="form.whatsapp_api_token" placeholder="EAABw..." />
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                    <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                         {{ __('Graph API Base URL') }}
-                    </label>
+                    </span>
                     <x-ui.input wire:model="form.whatsapp_base_url" placeholder="https://graph.facebook.com/v21.0" />
                 </div>
             @endif
@@ -524,23 +524,23 @@ new #[Layout('layouts.app')] #[Title('Notification & Channel Settings')] class e
             <!-- Twilio Fields -->
             @if ($form['whatsapp_driver'] === 'twilio')
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                    <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                         {{ __('Twilio Account SID') }}
-                    </label>
+                    </span>
                     <x-ui.input wire:model="form.whatsapp_twilio_sid" placeholder="AC..." />
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                    <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                         {{ __('Twilio Auth Token') }}
-                    </label>
+                    </span>
                     <x-ui.input type="password" wire:model="form.whatsapp_twilio_token" placeholder="Auth Token" />
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                    <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                         {{ __('From WhatsApp Number') }}
-                    </label>
+                    </span>
                     <x-ui.input wire:model="form.whatsapp_twilio_from" placeholder="+14155238886" />
                 </div>
             @endif
@@ -548,16 +548,16 @@ new #[Layout('layouts.app')] #[Title('Notification & Channel Settings')] class e
             <!-- UltraMsg Fields -->
             @if ($form['whatsapp_driver'] === 'ultramsg')
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                    <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                         {{ __('UltraMsg Instance ID') }}
-                    </label>
+                    </span>
                     <x-ui.input wire:model="form.whatsapp_ultramsg_instance_id" placeholder="instance9876" />
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                    <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                         {{ __('UltraMsg Token') }}
-                    </label>
+                    </span>
                     <x-ui.input type="password" wire:model="form.whatsapp_ultramsg_token" placeholder="Token" />
                 </div>
             @endif
@@ -566,9 +566,9 @@ new #[Layout('layouts.app')] #[Title('Notification & Channel Settings')] class e
         <!-- WhatsApp Test Tool -->
         <div class="p-4 rounded-xl border border-border bg-secondary/30 flex flex-col sm:flex-row items-end gap-3 mt-3">
             <div class="flex-1 w-full space-y-1">
-                <label class="block text-xs font-medium text-foreground">
+                <span class="block text-xs font-medium text-foreground">
                     {{ __('Send Test WhatsApp Message') }}
-                </label>
+                </span>
                 <div class="flex gap-2">
                     <x-ui.input wire:model="testWhatsAppPhone" placeholder="+919876543210" class="flex-1" />
                     <x-ui.input wire:model="testWhatsAppMessage" placeholder="{{ __('Custom test message (optional)') }}" class="flex-1 hidden md:block" />
@@ -602,10 +602,10 @@ new #[Layout('layouts.app')] #[Title('Notification & Channel Settings')] class e
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <!-- Driver Selection -->
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <label for="fld-pages-admin-settings-notificatio-4" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Telegram Driver') }}
                 </label>
-                <select wire:model.live="form.telegram_driver" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <select id="fld-pages-admin-settings-notificatio-4" aria-label="Telegram Driver" name="form.telegram_driver" wire:model.live="form.telegram_driver" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="telegram">{{ __('Telegram Bot API (Official)') }}</option>
                     <option value="log">{{ __('Log Driver (Testing / Development)') }}</option>
                 </select>
@@ -613,9 +613,9 @@ new #[Layout('layouts.app')] #[Title('Notification & Channel Settings')] class e
 
             <!-- Bot Token -->
             <div class="md:col-span-2">
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Telegram Bot Token') }}
-                </label>
+                </span>
                 <x-ui.input type="password" wire:model="form.telegram_bot_token" placeholder="123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ..." />
                 <p class="text-[11px] text-muted-foreground mt-1">
                     {{ __('Create a bot via @BotFather on Telegram to obtain this token.') }}
@@ -624,18 +624,18 @@ new #[Layout('layouts.app')] #[Title('Notification & Channel Settings')] class e
 
             <!-- Default Chat ID -->
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Default Chat ID / Channel') }}
-                </label>
+                </span>
                 <x-ui.input wire:model="form.telegram_default_chat_id" placeholder="e.g. -100123456789 or @channel" />
             </div>
 
             <!-- Parse Mode -->
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <label for="fld-pages-admin-settings-notificatio-5" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Message Formatting') }}
                 </label>
-                <select wire:model="form.telegram_parse_mode" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <select id="fld-pages-admin-settings-notificatio-5" aria-label="Telegram Parse Mode" name="form.telegram_parse_mode" wire:model="form.telegram_parse_mode" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="HTML">HTML</option>
                     <option value="Markdown">Markdown</option>
                     <option value="MarkdownV2">MarkdownV2</option>
@@ -646,9 +646,9 @@ new #[Layout('layouts.app')] #[Title('Notification & Channel Settings')] class e
         <!-- Telegram Test Tool -->
         <div class="p-4 rounded-xl border border-border bg-secondary/30 flex flex-col sm:flex-row items-end gap-3 mt-3">
             <div class="flex-1 w-full space-y-1">
-                <label class="block text-xs font-medium text-foreground">
+                <span class="block text-xs font-medium text-foreground">
                     {{ __('Send Test Telegram Message') }}
-                </label>
+                </span>
                 <div class="flex gap-2">
                     <x-ui.input wire:model="testTelegramChatId" placeholder="{{ __('Chat ID or Channel (e.g. -100...)') }}" class="flex-1" />
                     <x-ui.input wire:model="testTelegramMessage" placeholder="{{ __('Custom test message (optional)') }}" class="flex-1 hidden md:block" />
@@ -674,10 +674,10 @@ new #[Layout('layouts.app')] #[Title('Notification & Channel Settings')] class e
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <label for="fld-pages-admin-settings-notificatio-6" class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Target Channel') }}
                 </label>
-                <select wire:model="sandboxChannel" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <select id="fld-pages-admin-settings-notificatio-6" aria-label="Sandbox Channel" name="sandboxChannel" wire:model="sandboxChannel" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="database">{{ __('In-App Bell & WebSockets (Database)') }}</option>
                     <option value="email">{{ __('Email') }}</option>
                     <option value="sms">{{ __('SMS') }}</option>
@@ -688,16 +688,16 @@ new #[Layout('layouts.app')] #[Title('Notification & Channel Settings')] class e
             </div>
 
             <div class="sm:col-span-3">
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Notification Title') }}
-                </label>
+                </span>
                 <x-ui.input wire:model="sandboxTitle" />
             </div>
 
             <div class="sm:col-span-4">
-                <label class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <span class="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
                     {{ __('Notification Body / Content') }}
-                </label>
+                </span>
                 <x-ui.textarea wire:model="sandboxMessage" rows="2" />
             </div>
         </div>

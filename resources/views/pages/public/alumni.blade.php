@@ -165,7 +165,7 @@ new #[Layout('layouts.public')] #[Title('SNTCSSC Alumni Wall of Fame')] class ex
                 <!-- Search Box -->
                 <div class="relative w-full sm:w-80">
                     <x-icon name="search" class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
+                    <input aria-label="Search" name="search"
                         type="text"
                         wire:model.live.debounce.350ms="search"
                         placeholder="{{ __('Search by officer name, service, or posting...') }}"

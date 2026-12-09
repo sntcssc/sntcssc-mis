@@ -304,7 +304,7 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
         <div class="flex flex-col sm:flex-row gap-3">
             <div class="relative flex-1">
                 <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search activities, exams, holidays, workshops...') }}"
@@ -322,7 +322,7 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
             </div>
 
             <div class="w-full sm:w-64">
-                <select
+                <select aria-label="Category Filter" name="categoryFilter"
                     wire:model.live="categoryFilter"
                     class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
                 >

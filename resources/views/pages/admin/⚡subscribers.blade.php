@@ -471,7 +471,7 @@ new #[Layout('layouts.app')] #[Title('Newsletter & WhatsApp Subscribers')] class
             <div class="flex flex-wrap items-center gap-2">
                 <div class="relative w-full sm:w-56">
                     <x-icon name="search" class="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground"/>
-                    <input
+                    <input aria-label="Search" name="search"
                         wire:model.live.debounce.300ms="search"
                         type="search"
                         placeholder="{{ __('Search email, phone, name...') }}"
@@ -479,14 +479,14 @@ new #[Layout('layouts.app')] #[Title('Newsletter & WhatsApp Subscribers')] class
                     />
                 </div>
 
-                <select wire:model.live="statusFilter" class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
+                <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
                     <option value="all">{{ __('All Statuses') }}</option>
                     <option value="active">{{ __('Active') }}</option>
                     <option value="unsubscribed">{{ __('Unsubscribed') }}</option>
                     <option value="bounced">{{ __('Bounced') }}</option>
                 </select>
 
-                <select wire:model.live="sourceFilter" class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
+                <select aria-label="Source Filter" name="sourceFilter" wire:model.live="sourceFilter" class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
                     <option value="all">{{ __('All Sources') }}</option>
                     <option value="welcome_page">{{ __('Welcome Page') }}</option>
                     <option value="admin_manual">{{ __('Admin Manual') }}</option>
@@ -532,7 +532,7 @@ new #[Layout('layouts.app')] #[Title('Newsletter & WhatsApp Subscribers')] class
                 <thead class="bg-secondary/40 text-muted-foreground uppercase text-[10px] tracking-wider border-b border-border">
                     <tr>
                         <th class="p-3 w-8 text-center">
-                            <input
+                            <input aria-label="Select All" name="selectAll"
                                 type="checkbox"
                                 wire:model.live="selectAll"
                                 class="rounded border-border text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"
@@ -551,7 +551,7 @@ new #[Layout('layouts.app')] #[Title('Newsletter & WhatsApp Subscribers')] class
                     @forelse ($subscribers as $sub)
                         <tr wire:key="subscriber-row-{{ $sub->id }}" class="hover:bg-secondary/15 transition-colors">
                             <td class="p-3 text-center">
-                                <input
+                                <input aria-label="Selected Ids" name="selectedIds"
                                     type="checkbox"
                                     wire:model.live="selectedIds"
                                     value="{{ $sub->id }}"
@@ -677,13 +677,13 @@ new #[Layout('layouts.app')] #[Title('Newsletter & WhatsApp Subscribers')] class
         <form wire:submit="saveSubscriber" class="space-y-5 pt-1">
             {{-- Channel Type --}}
             <div class="space-y-1.5">
-                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
                     {{ __('Subscription Channels') }} <span class="text-destructive">*</span>
-                </label>
+                </span>
                 <div class="grid grid-cols-3 gap-2">
                     @foreach (['email' => ['label' => __('Email Only'), 'icon' => 'mail'], 'whatsapp' => ['label' => __('WhatsApp Only'), 'icon' => 'smartphone'], 'both' => ['label' => __('Both Channels'), 'icon' => 'layers']] as $cType => $cMeta)
                         <label class="relative flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-all {{ $subscriberForm['type'] === $cType ? 'border-primary bg-primary/10 ring-2 ring-primary/20 text-foreground font-semibold' : 'border-border bg-background text-muted-foreground hover:bg-secondary/40' }}">
-                            <input type="radio" wire:model.live="subscriberForm.type" value="{{ $cType }}" class="sr-only"/>
+                            <input name="subscriberForm.type" type="radio" wire:model.live="subscriberForm.type" value="{{ $cType }}" class="sr-only"/>
                             <x-icon :name="$cMeta['icon']" class="h-4 w-4 text-primary shrink-0"/>
                             <span class="text-xs">{{ $cMeta['label'] }}</span>
                         </label>
@@ -710,18 +710,18 @@ new #[Layout('layouts.app')] #[Title('Newsletter & WhatsApp Subscribers')] class
                 </div>
 
                 <div class="space-y-1.5">
-                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
+                    <label for="fld-pages-admin-subscribers-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
                         {{ __('WhatsApp / Mobile Number') }}
                     </label>
                     <div class="flex gap-2">
-                        <select wire:model="subscriberForm.country_code" class="py-2 px-2 text-xs bg-background rounded-lg border border-border text-foreground font-mono w-20 shrink-0">
+                        <select id="fld-pages-admin-subscribers-1" aria-label="Country Code" name="subscriberForm.country_code" wire:model="subscriberForm.country_code" class="py-2 px-2 text-xs bg-background rounded-lg border border-border text-foreground font-mono w-20 shrink-0">
                             <option value="+91">+91</option>
                             <option value="+1">+1</option>
                             <option value="+44">+44</option>
                             <option value="+971">+971</option>
                             <option value="+880">+880</option>
                         </select>
-                        <input
+                        <input aria-label="9876543210" name="subscriberForm.phone"
                             type="tel"
                             wire:model="subscriberForm.phone"
                             placeholder="9876543210"
@@ -816,7 +816,7 @@ new #[Layout('layouts.app')] #[Title('Newsletter & WhatsApp Subscribers')] class
         <form wire:submit="processImport" class="space-y-5 pt-1">
             <div class="space-y-1.5 p-4 rounded-xl border border-dashed border-border bg-secondary/20 text-center">
                 <x-icon name="upload" class="h-8 w-8 text-primary mx-auto opacity-70 mb-2"/>
-                <input
+                <input aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".csv,.txt"

@@ -83,7 +83,7 @@
             </div>
         </div>
 
-        @if (auth()->user()?->isAdmin())
+        @if (auth()->user()?->isAdmin() && \App\Models\Setting::teamsEnabled())
             <livewire:create-team-modal/>
         @endif
         @php

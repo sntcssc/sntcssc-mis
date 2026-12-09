@@ -5,7 +5,7 @@
         ['label' => __('Security'), 'href' => route('security.edit'), 'active' => request()->routeIs('security.edit')],
     ];
 
-    if ($user?->isAdmin()) {
+    if ($user?->isAdmin() && \App\Models\Setting::teamsEnabled() && ($user->hasRole('Super Administrator') || $user->can('teams.view'))) {
         $tabs[] = ['label' => __('Teams'), 'href' => route('teams.index'), 'active' => request()->routeIs('teams.*')];
     }
 

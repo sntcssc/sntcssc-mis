@@ -69,7 +69,7 @@ new #[Layout('layouts.app')] #[Title('Payment Gateway Settings')] class extends 
         'offline_upi_id' => 'sntcssc@indianbk',
         'offline_upi_payee_name' => 'SNTCSSC Kolkata',
         'offline_cash_enabled' => true,
-        'offline_cash_instructions' => 'Pay cash directly at Accounts Counter, Room 102, Administrative Block between 10:00 AM and 4:00 PM on working days and collect official signed receipt.',
+        'offline_cash_instructions' => 'Pay directly at the SNTCSSC Office, Annexe Building, Ground Floor, using the UPI QR Code between 10:00 AM and 4:00 PM on working days and collect the official payment receipt.',
     ];
 
     public function mount(): void
@@ -383,7 +383,7 @@ new #[Layout('layouts.app')] #[Title('Payment Gateway Settings')] class extends 
 
                 <div class="space-y-1">
                     <div class="flex items-center justify-between">
-                        <label class="text-xs font-semibold text-foreground">{{ __('Razorpay Key Secret') }}</label>
+                        <span class="text-xs font-semibold text-foreground">{{ __('Razorpay Key Secret') }}</span>
                         @if($secretConfigured['razorpay_key_secret'])
                             <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
                                 <x-icon name="shield-check" class="h-3 w-3"/> {{ __('Encrypted Secret Saved') }}
@@ -402,7 +402,7 @@ new #[Layout('layouts.app')] #[Title('Payment Gateway Settings')] class extends 
 
                 <div class="space-y-1">
                     <div class="flex items-center justify-between">
-                        <label class="text-xs font-semibold text-foreground">{{ __('Razorpay Webhook Secret') }}</label>
+                        <span class="text-xs font-semibold text-foreground">{{ __('Razorpay Webhook Secret') }}</span>
                         @if($secretConfigured['razorpay_webhook_secret'])
                             <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
                                 <x-icon name="shield-check" class="h-3 w-3"/> {{ __('Secret Saved') }}
@@ -459,7 +459,7 @@ new #[Layout('layouts.app')] #[Title('Payment Gateway Settings')] class extends 
 
                 <div class="sm:col-span-2 space-y-1">
                     <div class="flex items-center justify-between">
-                        <label class="text-xs font-semibold text-foreground">{{ __('PhonePe Salt Key') }}</label>
+                        <span class="text-xs font-semibold text-foreground">{{ __('PhonePe Salt Key') }}</span>
                         @if($secretConfigured['phonepe_salt_key'])
                             <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
                                 <x-icon name="shield-check" class="h-3 w-3"/> {{ __('Encrypted Salt Key Saved') }}
@@ -540,7 +540,7 @@ new #[Layout('layouts.app')] #[Title('Payment Gateway Settings')] class extends 
 
                 <div class="sm:col-span-3 space-y-1">
                     <div class="flex items-center justify-between">
-                        <label class="text-xs font-semibold text-foreground">{{ __('CCAVenue Working Key (AES-128 Key)') }}</label>
+                        <span class="text-xs font-semibold text-foreground">{{ __('CCAVenue Working Key (AES-128 Key)') }}</span>
                         @if($secretConfigured['ccavenue_working_key'])
                             <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
                                 <x-icon name="shield-check" class="h-3 w-3"/> {{ __('Encrypted Key Saved') }}
@@ -562,10 +562,10 @@ new #[Layout('layouts.app')] #[Title('Payment Gateway Settings')] class extends 
                 <div class="sm:col-span-3 rounded-xl border border-border bg-muted/30 p-4 space-y-3">
                     <div class="flex items-center justify-between">
                         <div class="space-y-0.5">
-                            <label class="text-xs font-semibold text-foreground flex items-center gap-2">
+                            <span class="text-xs font-semibold text-foreground flex items-center gap-2">
                                 <x-icon name="file-text" class="h-4 w-4 text-primary"/>
                                 {{ __('Billing Information Step on Checkout Page') }}
-                            </label>
+                            </span>
                             <p class="text-[11px] text-muted-foreground">
                                 {{ __('Enable if your CCAvenue merchant account still requires the customer billing details form on the gateway checkout page.') }}
                             </p>
@@ -702,7 +702,7 @@ new #[Layout('layouts.app')] #[Title('Payment Gateway Settings')] class extends 
                     <div class="pt-3 border-t border-border/60">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                             <div>
-                                <label class="text-xs font-bold text-foreground block">{{ __('Custom QR Code Image (Standee / Bank UPI Sticker)') }}</label>
+                                <span class="text-xs font-bold text-foreground block">{{ __('Custom QR Code Image (Standee / Bank UPI Sticker)') }}</span>
                                 <p class="text-[11px] text-muted-foreground">{{ __('Upload your official Bank or Merchant UPI QR image. If uploaded, students will see this image during checkout instead of the auto-generated QR code.') }}</p>
                             </div>
                             @if($existingCustomQrUrl || $customQrImage)
@@ -745,7 +745,7 @@ new #[Layout('layouts.app')] #[Title('Payment Gateway Settings')] class extends 
                                 </div>
 
                                 <div>
-                                    <input type="file" wire:model="customQrImage" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="block w-full text-xs text-muted-foreground file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:opacity-90"/>
+                                    <input aria-label="Custom Qr Image" name="customQrImage" type="file" wire:model="customQrImage" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="block w-full text-xs text-muted-foreground file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:opacity-90"/>
                                     @error('customQrImage') <span class="text-rose-600 text-[11px] block mt-1">{{ $message }}</span> @enderror
                                     <span wire:loading wire:target="customQrImage" class="text-[11px] text-primary animate-pulse block mt-1">{{ __('Processing QR image upload...') }}</span>
                                 </div>

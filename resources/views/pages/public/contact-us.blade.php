@@ -260,16 +260,16 @@ new #[Layout('layouts.public')] #[Title('Contact Us')] class extends Component {
                         >
                             {{-- Bot honeypot field (hidden) --}}
                             <div class="hidden" aria-hidden="true">
-                                <input type="text" wire:model="website_url_hp" tabindex="-1" autocomplete="off">
+                                <input aria-label="Website Url Hp" name="website_url_hp" type="text" wire:model="website_url_hp" tabindex="-1" autocomplete="off">
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {{-- Full Name --}}
                                 <div>
-                                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
+                                    <label for="fld-pages-public-contact-us-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
                                         {{ __('Full Name') }} <span class="text-destructive">*</span>
                                     </label>
-                                    <input
+                                    <input id="fld-pages-public-contact-us-1" aria-label="Name" name="form.name"
                                         type="text"
                                         wire:model="form.name"
                                         placeholder="{{ __('e.g. Subhas Chandra Bose') }}"
@@ -281,10 +281,10 @@ new #[Layout('layouts.public')] #[Title('Contact Us')] class extends Component {
 
                                 {{-- Email Address --}}
                                 <div>
-                                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
+                                    <label for="fld-pages-public-contact-us-2" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
                                         {{ __('Email Address') }} <span class="text-destructive">*</span>
                                     </label>
-                                    <input
+                                    <input id="fld-pages-public-contact-us-2" aria-label="Email" name="form.email"
                                         type="email"
                                         wire:model="form.email"
                                         placeholder="{{ __('name@example.com') }}"
@@ -298,10 +298,10 @@ new #[Layout('layouts.public')] #[Title('Contact Us')] class extends Component {
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {{-- Mobile Number --}}
                                 <div>
-                                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
+                                    <label for="fld-pages-public-contact-us-3" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
                                         {{ __('Mobile Number') }} <span class="text-destructive">*</span>
                                     </label>
-                                    <input
+                                    <input id="fld-pages-public-contact-us-3" aria-label="Mobile" name="form.mobile"
                                         type="tel"
                                         wire:model="form.mobile"
                                         placeholder="{{ __('+91 98765 43210') }}"
@@ -313,10 +313,10 @@ new #[Layout('layouts.public')] #[Title('Contact Us')] class extends Component {
 
                                 {{-- WhatsApp Number --}}
                                 <div>
-                                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
+                                    <label for="fld-pages-public-contact-us-4" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
                                         {{ __('WhatsApp Number') }} <span class="text-muted-foreground/60 font-normal">({{ __('Optional') }})</span>
                                     </label>
-                                    <input
+                                    <input id="fld-pages-public-contact-us-4" aria-label="Whatsapp" name="form.whatsapp"
                                         type="tel"
                                         wire:model="form.whatsapp"
                                         placeholder="{{ __('Same as mobile or WhatsApp #') }}"
@@ -329,10 +329,10 @@ new #[Layout('layouts.public')] #[Title('Contact Us')] class extends Component {
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {{-- Pre-defined Department --}}
                                 <div>
-                                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
+                                    <label for="fld-pages-public-contact-us-5" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
                                         {{ __('Department / Inquiry Category') }}
                                     </label>
-                                    <select
+                                    <select id="fld-pages-public-contact-us-5" aria-label="Department Id" name="form.department_id"
                                         wire:model.live="form.department_id"
                                         class="h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                                     >
@@ -346,10 +346,10 @@ new #[Layout('layouts.public')] #[Title('Contact Us')] class extends Component {
 
                                 {{-- Pre-defined Subject --}}
                                 <div>
-                                    <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
+                                    <label for="fld-pages-public-contact-us-6" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
                                         {{ __('Specific Topic / Subject') }}
                                     </label>
-                                    <select
+                                    <select id="fld-pages-public-contact-us-6" aria-label="Subject Id" name="form.subject_id"
                                         wire:model="form.subject_id"
                                         class="h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                                     >
@@ -364,10 +364,10 @@ new #[Layout('layouts.public')] #[Title('Contact Us')] class extends Component {
 
                             {{-- Custom Subject fallback --}}
                             <div>
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
+                                <label for="fld-pages-public-contact-us-7" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
                                     {{ __('Subject / Title of Request') }} <span class="text-muted-foreground/60 font-normal">({{ __('Optional brief title') }})</span>
                                 </label>
-                                <input
+                                <input id="fld-pages-public-contact-us-7" aria-label="Custom Subject" name="form.custom_subject"
                                     type="text"
                                     wire:model="form.custom_subject"
                                     placeholder="{{ __('e.g. Query regarding Prelims Mock Test Series schedule') }}"
@@ -378,10 +378,10 @@ new #[Layout('layouts.public')] #[Title('Contact Us')] class extends Component {
 
                             {{-- Message Textarea --}}
                             <div>
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
+                                <label for="fld-pages-public-contact-us-8" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
                                     {{ __('Your Message / Detailed Query') }} <span class="text-destructive">*</span>
                                 </label>
-                                <textarea
+                                <textarea id="fld-pages-public-contact-us-8" aria-label="Message" name="form.message"
                                     wire:model="form.message"
                                     rows="5"
                                     placeholder="{{ __('Please describe your query with any relevant details, batch names, or requirements…') }}"

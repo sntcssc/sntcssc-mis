@@ -121,7 +121,7 @@ new #[Layout('layouts.app')] #[Title('My Support Tickets')] class extends Compon
             <div class="flex flex-wrap items-center gap-2">
                 <div class="relative w-full sm:w-56">
                     <x-icon name="search" class="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground"/>
-                    <input
+                    <input aria-label="Search" name="search"
                         wire:model.live.debounce.300ms="search"
                         type="search"
                         placeholder="{{ __('Search subject, #ID...') }}"
@@ -129,7 +129,7 @@ new #[Layout('layouts.app')] #[Title('My Support Tickets')] class extends Compon
                     />
                 </div>
 
-                <select
+                <select aria-label="Category Filter" name="categoryFilter"
                     wire:model.live="categoryFilter"
                     class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary text-foreground"
                 >

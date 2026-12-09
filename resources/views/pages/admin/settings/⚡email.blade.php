@@ -211,7 +211,7 @@ new #[Layout('layouts.app')] #[Title('Email Provider Settings')] class extends C
                 <label class="relative flex flex-col p-4 rounded-xl border cursor-pointer transition-all {{ $form['verification_mode'] === 'otp' ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'border-border bg-card hover:bg-secondary/20' }}">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <input
+                            <input name="form.verification_mode"
                                 type="radio"
                                 wire:model.live="form.verification_mode"
                                 value="otp"
@@ -229,7 +229,7 @@ new #[Layout('layouts.app')] #[Title('Email Provider Settings')] class extends C
                 <label class="relative flex flex-col p-4 rounded-xl border cursor-pointer transition-all {{ $form['verification_mode'] === 'link' ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'border-border bg-card hover:bg-secondary/20' }}">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <input
+                            <input name="form.verification_mode"
                                 type="radio"
                                 wire:model.live="form.verification_mode"
                                 value="link"

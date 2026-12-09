@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Enums\TeamPermission;
+use App\Models\Setting;
 use App\Models\Team;
 use App\Models\User;
 
@@ -10,10 +11,14 @@ class TeamPolicy
 {
     /**
      * Perform pre-authorization checks.
-     * All team functionality is strictly restricted to administrators.
+     * All team functionality is strictly restricted to administrators and requires Teams to be enabled.
      */
     public function before(User $user, string $ability): ?bool
     {
+        if (! Setting::teamsEnabled()) {
+            return false;
+        }
+
         if (! $user->isAdmin()) {
             return false;
         }
@@ -26,7 +31,7 @@ class TeamPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->isAdmin();
+        return $user->isAdmin() && ($user->hasRole('Super Administrator') || $user->can('teams.view'));
     }
 
     /**
@@ -34,7 +39,7 @@ class TeamPolicy
      */
     public function view(User $user, Team $team): bool
     {
-        return $user->isAdmin() && ($user->hasRole('Super Administrator') || $user->belongsToTeam($team));
+        return $user->isAdmin() && ($user->hasRole('Super Administrator') || ($user->can('teams.view') && $user->belongsToTeam($team)));
     }
 
     /**
@@ -42,7 +47,7 @@ class TeamPolicy
      */
     public function create(User $user): bool
     {
-        return $user->isAdmin();
+        return $user->isAdmin() && ($user->hasRole('Super Administrator') || $user->can('teams.create'));
     }
 
     /**
@@ -50,7 +55,7 @@ class TeamPolicy
      */
     public function update(User $user, Team $team): bool
     {
-        return $user->isAdmin() && ($user->hasRole('Super Administrator') || $user->hasTeamPermission($team, TeamPermission::UpdateTeam));
+        return $user->isAdmin() && ($user->hasRole('Super Administrator') || ($user->can('teams.edit') && $user->hasTeamPermission($team, TeamPermission::UpdateTeam)));
     }
 
     /**
@@ -69,7 +74,7 @@ class TeamPolicy
      */
     public function addMember(User $user, Team $team): bool
     {
-        return $user->isAdmin() && ($user->hasRole('Super Administrator') || $user->hasTeamPermission($team, TeamPermission::AddMember));
+        return $user->isAdmin() && ($user->hasRole('Super Administrator') || ($user->can('teams.edit') && $user->hasTeamPermission($team, TeamPermission::AddMember)));
     }
 
     /**
@@ -77,7 +82,7 @@ class TeamPolicy
      */
     public function updateMember(User $user, Team $team): bool
     {
-        return $user->isAdmin() && ($user->hasRole('Super Administrator') || $user->hasTeamPermission($team, TeamPermission::UpdateMember));
+        return $user->isAdmin() && ($user->hasRole('Super Administrator') || ($user->can('teams.edit') && $user->hasTeamPermission($team, TeamPermission::UpdateMember)));
     }
 
     /**
@@ -85,7 +90,7 @@ class TeamPolicy
      */
     public function removeMember(User $user, Team $team): bool
     {
-        return $user->isAdmin() && ($user->hasRole('Super Administrator') || $user->hasTeamPermission($team, TeamPermission::RemoveMember));
+        return $user->isAdmin() && ($user->hasRole('Super Administrator') || ($user->can('teams.edit') && $user->hasTeamPermission($team, TeamPermission::RemoveMember)));
     }
 
     /**
@@ -93,7 +98,7 @@ class TeamPolicy
      */
     public function inviteMember(User $user, Team $team): bool
     {
-        return $user->isAdmin() && ($user->hasRole('Super Administrator') || $user->hasTeamPermission($team, TeamPermission::CreateInvitation));
+        return $user->isAdmin() && ($user->hasRole('Super Administrator') || ($user->can('teams.edit') && $user->hasTeamPermission($team, TeamPermission::CreateInvitation)));
     }
 
     /**
@@ -101,7 +106,7 @@ class TeamPolicy
      */
     public function cancelInvitation(User $user, Team $team): bool
     {
-        return $user->isAdmin() && ($user->hasRole('Super Administrator') || $user->hasTeamPermission($team, TeamPermission::CancelInvitation));
+        return $user->isAdmin() && ($user->hasRole('Super Administrator') || ($user->can('teams.edit') && $user->hasTeamPermission($team, TeamPermission::CancelInvitation)));
     }
 
     /**
@@ -111,6 +116,6 @@ class TeamPolicy
     {
         return $user->isAdmin()
             && ! $team->is_personal
-            && ($user->hasRole('Super Administrator') || $user->hasTeamPermission($team, TeamPermission::DeleteTeam));
+            && ($user->hasRole('Super Administrator') || ($user->can('teams.delete') && $user->hasTeamPermission($team, TeamPermission::DeleteTeam)));
     }
 }

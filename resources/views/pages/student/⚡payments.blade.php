@@ -852,7 +852,7 @@ new #[Layout('layouts.app')] #[Title('Student Fees & Payment Portal')] class ext
             </div>
 
             <div>
-                <select wire:model.live="feeTypeFilter" class="h-8 rounded-lg border border-border bg-background px-2.5 text-xs">
+                <select aria-label="Fee Type Filter" name="feeTypeFilter" wire:model.live="feeTypeFilter" class="h-8 rounded-lg border border-border bg-background px-2.5 text-xs">
                     <option value="all">{{ __('All Fee Categories') }}</option>
                     @foreach($feeTypes as $ft)
                         <option value="{{ $ft->id }}">{{ $ft->name }}</option>
@@ -1023,11 +1023,11 @@ new #[Layout('layouts.app')] #[Title('Student Fees & Payment Portal')] class ext
 
                 {{-- Gateway Selector --}}
                 <div class="space-y-2">
-                    <label class="block text-xs font-bold text-foreground uppercase tracking-wider">{{ __('Choose Payment Method') }}</label>
+                    <span class="block text-xs font-bold text-foreground uppercase tracking-wider">{{ __('Choose Payment Method') }}</span>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         @foreach($availableGateways as $id => $gw)
                             <label class="flex items-center gap-3 p-3.5 rounded-xl border {{ $selectedGateway === $id ? 'border-primary bg-primary/5 ring-2 ring-primary/40' : 'border-border bg-card hover:bg-muted/40' }} cursor-pointer transition-all">
-                                <input type="radio" wire:model.live="selectedGateway" value="{{ $id }}" class="text-primary focus:ring-primary"/>
+                                <input name="selectedGateway" type="radio" wire:model.live="selectedGateway" value="{{ $id }}" class="text-primary focus:ring-primary"/>
                                 <div class="flex-1">
                                     <div class="flex items-center justify-between">
                                         <span class="font-bold text-xs text-foreground">{{ $gw->name() }}</span>
@@ -1148,8 +1148,8 @@ new #[Layout('layouts.app')] #[Title('Student Fees & Payment Portal')] class ext
                             </div>
 
                             <div>
-                                <label class="block font-medium text-foreground mb-1">{{ __('Upload Payment Screenshot / Slip') }}</label>
-                                <input type="file" wire:model="offlineProofFile" class="block w-full text-xs text-muted-foreground file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:opacity-90"/>
+                                <label for="fld-pages-student-payments-1" class="block font-medium text-foreground mb-1">{{ __('Upload Payment Screenshot / Slip') }}</label>
+                                <input id="fld-pages-student-payments-1" aria-label="Offline Proof File" name="offlineProofFile" type="file" wire:model="offlineProofFile" class="block w-full text-xs text-muted-foreground file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:opacity-90"/>
                                 @error('offlineProofFile') <span class="text-rose-600 text-[11px] block mt-1">{{ $message }}</span> @enderror
                             </div>
 

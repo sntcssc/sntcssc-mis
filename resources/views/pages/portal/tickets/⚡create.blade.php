@@ -100,15 +100,15 @@ new #[Layout('layouts.app')] #[Title('Open Support Ticket')] class extends Compo
         <form wire:submit="submitTicket" class="space-y-6">
             {{-- Step 1: Select Category --}}
             <div class="space-y-3">
-                <label class="text-xs font-bold text-foreground uppercase tracking-wider block">
+                <span class="text-xs font-bold text-foreground uppercase tracking-wider block">
                     {{ __('1. Select Query Category') }} <span class="text-destructive">*</span>
-                </label>
+                </span>
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                     @foreach ($categories as $cat)
                         <label
                             class="relative flex flex-col p-3.5 rounded-xl border cursor-pointer transition-all {{ $category_id === $cat->id ? 'border-primary bg-primary/5 ring-2 ring-primary/20' : 'border-border bg-background hover:bg-secondary/30' }}"
                         >
-                            <input
+                            <input name="category_id"
                                 type="radio"
                                 wire:model.live="category_id"
                                 value="{{ $cat->id }}"
@@ -131,13 +131,13 @@ new #[Layout('layouts.app')] #[Title('Open Support Ticket')] class extends Compo
 
             {{-- Step 2: Priority Selection --}}
             <div class="space-y-2">
-                <label class="text-xs font-bold text-foreground uppercase tracking-wider block">
+                <span class="text-xs font-bold text-foreground uppercase tracking-wider block">
                     {{ __('2. Urgency / Priority Level') }} <span class="text-destructive">*</span>
-                </label>
+                </span>
                 <div class="flex flex-wrap items-center gap-2">
                     @foreach (['low' => __('Low (General Query)'), 'medium' => __('Medium (Standard Support)'), 'high' => __('High (Urgent Academic/Fee)'), 'urgent' => __('Urgent (Critical System Issue)')] as $key => $label)
                         <label class="cursor-pointer">
-                            <input type="radio" wire:model="priority" value="{{ $key }}" class="sr-only"/>
+                            <input name="priority" type="radio" wire:model="priority" value="{{ $key }}" class="sr-only"/>
                             <span class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors {{ $priority === $key ? 'border-primary bg-primary text-primary-foreground font-semibold shadow-2xs' : 'border-border bg-background text-muted-foreground hover:text-foreground' }}">
                                 {{ $label }}
                             </span>
@@ -150,10 +150,10 @@ new #[Layout('layouts.app')] #[Title('Open Support Ticket')] class extends Compo
             {{-- Step 3: Subject & Description --}}
             <div class="space-y-4">
                 <div>
-                    <label class="text-xs font-bold text-foreground uppercase tracking-wider block mb-1.5">
+                    <label for="fld-pages-portal-tickets-create-1" class="text-xs font-bold text-foreground uppercase tracking-wider block mb-1.5">
                         {{ __('3. Subject Summary') }} <span class="text-destructive">*</span>
                     </label>
-                    <input
+                    <input id="fld-pages-portal-tickets-create-1" aria-label="Subject" name="subject"
                         type="text"
                         wire:model="subject"
                         placeholder="{{ __('e.g. Unable to download Mock Test #3 Question Paper') }}"
@@ -163,10 +163,10 @@ new #[Layout('layouts.app')] #[Title('Open Support Ticket')] class extends Compo
                 </div>
 
                 <div>
-                    <label class="text-xs font-bold text-foreground uppercase tracking-wider block mb-1.5">
+                    <label for="fld-pages-portal-tickets-create-2" class="text-xs font-bold text-foreground uppercase tracking-wider block mb-1.5">
                         {{ __('4. Detailed Description') }} <span class="text-destructive">*</span>
                     </label>
-                    <textarea
+                    <textarea id="fld-pages-portal-tickets-create-2" aria-label="Description" name="description"
                         wire:model="description"
                         rows="6"
                         placeholder="{{ __('Please describe your issue in detail, including steps to reproduce, course name, batch, or error messages encountered...') }}"
@@ -178,14 +178,14 @@ new #[Layout('layouts.app')] #[Title('Open Support Ticket')] class extends Compo
 
             {{-- Step 4: Attachments --}}
             <div class="space-y-2 p-4 rounded-xl border border-border bg-secondary/15">
-                <label class="text-xs font-bold text-foreground uppercase tracking-wider block">
+                <label for="fld-pages-portal-tickets-create-3" class="text-xs font-bold text-foreground uppercase tracking-wider block">
                     {{ __('5. Supporting Documents / Screenshots (Optional)') }}
                 </label>
                 <p class="text-[11px] text-muted-foreground">
                     {{ __('Attach screenshots, fee payment receipts, PDF notes, or logs. Max 10MB per file.') }}
                 </p>
 
-                <input
+                <input id="fld-pages-portal-tickets-create-3" aria-label="Attachments" name="attachments"
                     type="file"
                     wire:model="attachments"
                     multiple

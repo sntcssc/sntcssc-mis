@@ -13,6 +13,11 @@
         'lg' => 'h-11',
     ];
 
+    $wireModel = $attributes->wire('model')->value();
+    $resolvedName = $attributes->get('name') ?: ($wireModel ?: 'password');
+    $resolvedId = $attributes->get('id') ?: ('password-'.preg_replace('/[^a-zA-Z0-9_-]/', '-', $resolvedName));
+    $resolvedAriaLabel = $attributes->get('aria-label') ?: ($label ? null : ($attributes->get('placeholder') ?: __('Password')));
+
     $inputClasses = trim(($sizes[$size] ?? $sizes['default'])
         .' flex w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 shadow-xs transition-[color,box-shadow] outline-none'
         .' placeholder:text-muted-foreground'
@@ -24,14 +29,14 @@
 
 <div {{ $attributes->only(['class', 'data-test']) }} x-data="{ visible: false }">
     @if ($label)
-        <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <label for="{{ $resolvedId }}" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             {{ $label }}@if ($attributes->get('required')) <span class="text-destructive">*</span>@endif
         </label>
     @endif
 
     <div class="relative {{ $label ? 'mt-2' : '' }}">
         <input
-            {{ $attributes->except(['class', 'data-test', 'type'])->merge(['class' => $inputClasses, 'type' => 'password']) }}
+            {{ $attributes->except(['class', 'data-test', 'type'])->merge(array_filter(['id' => $resolvedId, 'name' => $resolvedName, 'aria-label' => $resolvedAriaLabel, 'class' => $inputClasses, 'type' => 'password'])) }}
             x-bind:type="visible ? 'text' : 'password'"
         />
         <button

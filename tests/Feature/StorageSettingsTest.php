@@ -305,4 +305,36 @@ class StorageSettingsTest extends TestCase
         $reloadOutput = Blade::render('<x-ui.toasts />');
         $this->assertStringNotContainsString('Flashed one-time alert', $reloadOutput);
     }
+
+    public function test_public_storage_link_points_to_storage_app_public(): void
+    {
+        $this->assertSame(
+            realpath(storage_path('app/public')),
+            realpath(public_path('storage'))
+        );
+    }
+
+    public function test_file_upload_service_url_preserves_external_urls_and_resolves_public_disk(): void
+    {
+        $externalUrl = 'https://drive.google.com/file/d/123/view';
+        $this->assertSame($externalUrl, FileUploadService::url($externalUrl));
+
+        $expectedPublicUrl = rtrim((string) config('filesystems.disks.public.url'), '/').'/avatars/sample.jpg';
+        $this->assertSame($expectedPublicUrl, FileUploadService::url('avatars/sample.jpg'));
+    }
+
+    public function test_system_settings_link_storage_verifies_symlink(): void
+    {
+        Livewire::actingAs($this->superAdmin)
+            ->test('pages::admin.settings.system')
+            ->call('linkStorage')
+            ->assertDispatched('toast', function ($event, $params) {
+                return $params['type'] === 'success';
+            });
+
+        $this->assertSame(
+            realpath(storage_path('app/public')),
+            realpath(public_path('storage'))
+        );
+    }
 }

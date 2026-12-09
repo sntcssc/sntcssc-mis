@@ -132,13 +132,13 @@ new #[Layout('layouts.app')] #[Title('My Attendance & Timesheet')] class extends
 
         <div class="flex items-center gap-2">
             <!-- Year & Month Selectors -->
-            <select wire:model.live="selectedYear" class="px-3 py-1.5 text-xs bg-background border border-border rounded-lg font-mono">
+            <select aria-label="Selected Year" name="selectedYear" wire:model.live="selectedYear" class="px-3 py-1.5 text-xs bg-background border border-border rounded-lg font-mono">
                 @for($y = Carbon::now()->year; $y >= Carbon::now()->year - 2; $y--)
                     <option value="{{ $y }}">{{ $y }}</option>
                 @endfor
             </select>
 
-            <select wire:model.live="selectedMonth" class="px-3 py-1.5 text-xs bg-background border border-border rounded-lg font-mono">
+            <select aria-label="Selected Month" name="selectedMonth" wire:model.live="selectedMonth" class="px-3 py-1.5 text-xs bg-background border border-border rounded-lg font-mono">
                 @for($m = 1; $m <= 12; $m++)
                     <option value="{{ $m }}">{{ Carbon::create(2026, $m, 1)->format('F') }}</option>
                 @endfor

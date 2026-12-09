@@ -219,21 +219,21 @@
                     </div>
                     <div class="flex items-center gap-1.5 ml-2">
                         <span class="text-muted-foreground font-medium">{{ __('Brush Size:') }}</span>
-                        <input type="range" x-model="brushSize" min="2" max="24" class="w-24 accent-primary" />
+                        <input aria-label="Brush Size" name="brushSize" type="range" x-model="brushSize" min="2" max="24" class="w-24 accent-primary" />
                         <span x-text="brushSize + 'px'" class="text-muted-foreground font-mono"></span>
                     </div>
                 </div>
 
                 <!-- Text Tab Options -->
                 <div x-show="activeTab === 'text'" class="flex flex-wrap items-center gap-2 flex-1">
-                    <input
+                    <input aria-label="New Text" name="newText"
                         type="text"
                         x-model="newText"
                         @keydown.enter.prevent="addTextOverlay()"
                         placeholder="{{ __('Type text to overlay…') }}"
                         class="rounded-lg border border-border bg-background px-3 py-1 text-xs text-foreground flex-1 min-w-[140px] focus:border-primary focus:outline-none"
                     />
-                    <select x-model="textColor" class="rounded-lg border border-border bg-background px-2 py-1 text-xs">
+                    <select aria-label="Text Color" name="textColor" x-model="textColor" class="rounded-lg border border-border bg-background px-2 py-1 text-xs">
                         <option value="#ffffff">{{ __('White') }}</option>
                         <option value="#000000">{{ __('Black') }}</option>
                         <option value="#ef4444">{{ __('Red') }}</option>
@@ -241,7 +241,7 @@
                         <option value="#22c55e">{{ __('Green') }}</option>
                         <option value="#eab308">{{ __('Yellow') }}</option>
                     </select>
-                    <select x-model="textSize" class="rounded-lg border border-border bg-background px-2 py-1 text-xs">
+                    <select aria-label="Text Size" name="textSize" x-model="textSize" class="rounded-lg border border-border bg-background px-2 py-1 text-xs">
                         <option value="18">18px</option>
                         <option value="24">24px</option>
                         <option value="32">32px</option>

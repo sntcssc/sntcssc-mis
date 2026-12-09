@@ -535,16 +535,16 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
 
                     {{-- Driver Selection --}}
                     <div class="p-4 rounded-lg border border-border bg-secondary/20 space-y-2">
-                        <label class="text-sm font-medium text-foreground">{{ __('Active CAPTCHA Provider') }}</label>
+                        <span class="text-sm font-medium text-foreground">{{ __('Active CAPTCHA Provider') }}</span>
                         <div class="grid grid-cols-2 gap-2">
                             <label class="flex items-center gap-2.5 p-2.5 rounded-md border cursor-pointer transition-all {{ $form['driver'] === 'google' ? 'border-primary bg-primary/10 text-primary font-medium' : 'border-border bg-card text-muted-foreground hover:text-foreground' }}">
-                                <input type="radio" wire:model.live="form.driver" value="google" class="sr-only">
+                                <input name="form.driver" type="radio" wire:model.live="form.driver" value="google" class="sr-only">
                                 <x-icon name="globe" class="h-4 w-4 shrink-0"/>
                                 <span class="text-xs">{{ __('Google reCAPTCHA') }}</span>
                             </label>
 
                             <label class="flex items-center gap-2.5 p-2.5 rounded-md border cursor-pointer transition-all {{ $form['driver'] === 'custom' ? 'border-primary bg-primary/10 text-primary font-medium' : 'border-border bg-card text-muted-foreground hover:text-foreground' }}">
-                                <input type="radio" wire:model.live="form.driver" value="custom" class="sr-only">
+                                <input name="form.driver" type="radio" wire:model.live="form.driver" value="custom" class="sr-only">
                                 <x-icon name="cpu" class="h-4 w-4 shrink-0"/>
                                 <span class="text-xs">{{ __('Custom CAPTCHA') }}</span>
                             </label>
@@ -554,10 +554,10 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
 
                 {{-- Protected Forms Checkboxes --}}
                 <div class="space-y-3 pt-2">
-                    <label class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Protected MIS Forms') }}</label>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{{ __('Protected MIS Forms') }}</span>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <label class="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:bg-secondary/30 transition-colors cursor-pointer">
-                            <input type="checkbox" wire:model="form.on_login" class="h-4 w-4 rounded border-input text-primary focus:ring-ring cursor-pointer">
+                            <input name="form.on_login" type="checkbox" wire:model="form.on_login" class="h-4 w-4 rounded border-input text-primary focus:ring-ring cursor-pointer">
                             <div>
                                 <p class="text-xs font-medium text-foreground">{{ __('User Sign In') }}</p>
                                 <p class="text-[11px] text-muted-foreground">{{ __('Password & OTP sign in') }}</p>
@@ -565,7 +565,7 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                         </label>
 
                         <label class="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:bg-secondary/30 transition-colors cursor-pointer">
-                            <input type="checkbox" wire:model="form.on_register" class="h-4 w-4 rounded border-input text-primary focus:ring-ring cursor-pointer">
+                            <input name="form.on_register" type="checkbox" wire:model="form.on_register" class="h-4 w-4 rounded border-input text-primary focus:ring-ring cursor-pointer">
                             <div>
                                 <p class="text-xs font-medium text-foreground">{{ __('Registration') }}</p>
                                 <p class="text-[11px] text-muted-foreground">{{ __('New student/user signup') }}</p>
@@ -573,7 +573,7 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                         </label>
 
                         <label class="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:bg-secondary/30 transition-colors cursor-pointer">
-                            <input type="checkbox" wire:model="form.on_forgot_password" class="h-4 w-4 rounded border-input text-primary focus:ring-ring cursor-pointer">
+                            <input name="form.on_forgot_password" type="checkbox" wire:model="form.on_forgot_password" class="h-4 w-4 rounded border-input text-primary focus:ring-ring cursor-pointer">
                             <div>
                                 <p class="text-xs font-medium text-foreground">{{ __('Password Reset') }}</p>
                                 <p class="text-[11px] text-muted-foreground">{{ __('Forgot password requests') }}</p>
@@ -581,7 +581,7 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                         </label>
 
                         <label class="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:bg-secondary/30 transition-colors cursor-pointer">
-                            <input type="checkbox" wire:model="form.on_contact" class="h-4 w-4 rounded border-input text-primary focus:ring-ring cursor-pointer">
+                            <input name="form.on_contact" type="checkbox" wire:model="form.on_contact" class="h-4 w-4 rounded border-input text-primary focus:ring-ring cursor-pointer">
                             <div>
                                 <p class="text-xs font-medium text-foreground">{{ __('Contact Us') }}</p>
                                 <p class="text-[11px] text-muted-foreground">{{ __('Public inquiry submissions') }}</p>
@@ -618,8 +618,8 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                        <label class="text-xs font-medium text-foreground">{{ __('reCAPTCHA Version') }}</label>
-                        <select
+                        <label for="fld-pages-admin-settings-captcha-1" class="text-xs font-medium text-foreground">{{ __('reCAPTCHA Version') }}</label>
+                        <select id="fld-pages-admin-settings-captcha-1" aria-label="Google Version" name="form.google_version"
                             wire:model.live="form.google_version"
                             class="mt-1.5 w-full h-10 px-3 rounded-lg border border-input bg-background text-sm text-foreground shadow-xs focus:ring-2 focus:ring-ring/50 outline-none cursor-pointer"
                         >
@@ -630,8 +630,8 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                     </div>
 
                     <div>
-                        <label class="text-xs font-medium text-foreground">{{ __('API Endpoint Domain') }}</label>
-                        <select
+                        <label for="fld-pages-admin-settings-captcha-2" class="text-xs font-medium text-foreground">{{ __('API Endpoint Domain') }}</label>
+                        <select id="fld-pages-admin-settings-captcha-2" aria-label="Google Domain" name="form.google_domain"
                             wire:model="form.google_domain"
                             class="mt-1.5 w-full h-10 px-3 rounded-lg border border-input bg-background text-sm text-foreground shadow-xs focus:ring-2 focus:ring-ring/50 outline-none cursor-pointer"
                         >
@@ -641,8 +641,8 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                     </div>
 
                     <div>
-                        <label class="text-xs font-medium text-foreground">{{ __('Google Site Key (Public Key)') }}</label>
-                        <input
+                        <label for="fld-pages-admin-settings-captcha-3" class="text-xs font-medium text-foreground">{{ __('Google Site Key (Public Key)') }}</label>
+                        <input id="fld-pages-admin-settings-captcha-3" aria-label="6Lxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" name="form.google_site_key"
                             type="text"
                             wire:model="form.google_site_key"
                             placeholder="6Lxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
@@ -652,13 +652,13 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
 
                     <div x-data="{ showSecret: false }">
                         <div class="flex items-center justify-between">
-                            <label class="text-xs font-medium text-foreground">{{ __('Google Secret Key (Private Key)') }}</label>
+                            <label for="fld-pages-admin-settings-captcha-4" class="text-xs font-medium text-foreground">{{ __('Google Secret Key (Private Key)') }}</label>
                             <button type="button" x-on:click="showSecret = !showSecret" class="text-[11px] text-muted-foreground hover:text-foreground cursor-pointer">
                                 <span x-show="!showSecret">{{ __('Reveal') }}</span>
                                 <span x-show="showSecret" x-cloak>{{ __('Hide') }}</span>
                             </button>
                         </div>
-                        <input
+                        <input id="fld-pages-admin-settings-captcha-4" aria-label="6Lxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" name="form.google_secret_key"
                             :type="showSecret ? 'text' : 'password'"
                             wire:model="form.google_secret_key"
                             placeholder="6Lxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
@@ -669,10 +669,10 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                     @if ($form['google_version'] === 'v3')
                         <div class="md:col-span-2 p-4 rounded-lg border border-primary/20 bg-primary/5 space-y-2">
                             <div class="flex items-center justify-between">
-                                <label class="text-xs font-semibold text-foreground">{{ __('reCAPTCHA v3 Minimum Confidence Score') }}: <span class="font-mono text-primary">{{ $form['google_score_threshold'] }}</span></label>
+                                <label for="fld-pages-admin-settings-captcha-5" class="text-xs font-semibold text-foreground">{{ __('reCAPTCHA v3 Minimum Confidence Score') }}: <span class="font-mono text-primary">{{ $form['google_score_threshold'] }}</span></label>
                                 <span class="text-[11px] text-muted-foreground">{{ __('Scores below this threshold are blocked as automated bots.') }}</span>
                             </div>
-                            <input
+                            <input id="fld-pages-admin-settings-captcha-5" aria-label="Google Score Threshold" name="form.google_score_threshold"
                                 type="range"
                                 min="0.1"
                                 max="0.9"
@@ -716,8 +716,8 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     {{-- Character Type Selection --}}
                     <div>
-                        <label class="text-xs font-medium text-foreground">{{ __('Challenge Content Mode') }}</label>
-                        <select
+                        <label for="fld-pages-admin-settings-captcha-6" class="text-xs font-medium text-foreground">{{ __('Challenge Content Mode') }}</label>
+                        <select id="fld-pages-admin-settings-captcha-6" aria-label="Custom Char Type" name="form.custom_char_type"
                             wire:model.live="form.custom_char_type"
                             wire:change="refreshSimulator"
                             class="mt-1.5 w-full h-10 px-3 rounded-lg border border-input bg-background text-sm text-foreground shadow-xs focus:ring-2 focus:ring-ring/50 outline-none cursor-pointer"
@@ -733,10 +733,10 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                     {{-- Code Length --}}
                     <div>
                         <div class="flex items-center justify-between">
-                            <label class="text-xs font-medium text-foreground">{{ __('Challenge Code Length') }}</label>
+                            <label for="fld-pages-admin-settings-captcha-7" class="text-xs font-medium text-foreground">{{ __('Challenge Code Length') }}</label>
                             <span class="text-xs font-mono font-bold text-primary">{{ $form['custom_length'] }} chars</span>
                         </div>
-                        <input
+                        <input id="fld-pages-admin-settings-captcha-7" aria-label="Custom Length" name="form.custom_length"
                             type="range"
                             min="3"
                             max="8"
@@ -756,10 +756,10 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                     {{-- Noise Lines Slider --}}
                     <div>
                         <div class="flex items-center justify-between">
-                            <label class="text-xs font-medium text-foreground">{{ __('Wavy Noise Lines') }}</label>
+                            <label for="fld-pages-admin-settings-captcha-8" class="text-xs font-medium text-foreground">{{ __('Wavy Noise Lines') }}</label>
                             <span class="text-xs font-mono font-bold text-primary">{{ $form['custom_noise_lines'] }} lines</span>
                         </div>
-                        <input
+                        <input id="fld-pages-admin-settings-captcha-8" aria-label="Custom Noise Lines" name="form.custom_noise_lines"
                             type="range"
                             min="0"
                             max="6"
@@ -773,10 +773,10 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                     {{-- Noise Dots Slider --}}
                     <div>
                         <div class="flex items-center justify-between">
-                            <label class="text-xs font-medium text-foreground">{{ __('Scatter Noise Dots') }}</label>
+                            <label for="fld-pages-admin-settings-captcha-9" class="text-xs font-medium text-foreground">{{ __('Scatter Noise Dots') }}</label>
                             <span class="text-xs font-mono font-bold text-primary">{{ $form['custom_noise_dots'] }} dots</span>
                         </div>
-                        <input
+                        <input id="fld-pages-admin-settings-captcha-9" aria-label="Custom Noise Dots" name="form.custom_noise_dots"
                             type="range"
                             min="0"
                             max="80"
@@ -789,8 +789,8 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
 
                     {{-- TTL / Expiry --}}
                     <div>
-                        <label class="text-xs font-medium text-foreground">{{ __('Challenge Expiry (Minutes)') }}</label>
-                        <select
+                        <label for="fld-pages-admin-settings-captcha-10" class="text-xs font-medium text-foreground">{{ __('Challenge Expiry (Minutes)') }}</label>
+                        <select id="fld-pages-admin-settings-captcha-10" aria-label="Custom Expire Minutes" name="form.custom_expire_minutes"
                             wire:model="form.custom_expire_minutes"
                             class="mt-1.5 w-full h-10 px-3 rounded-lg border border-input bg-background text-sm text-foreground shadow-xs focus:ring-2 focus:ring-ring/50 outline-none cursor-pointer"
                         >
@@ -803,8 +803,8 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
 
                     {{-- Max Attempts --}}
                     <div>
-                        <label class="text-xs font-medium text-foreground">{{ __('Max Failed Attempts Per Token') }}</label>
-                        <select
+                        <label for="fld-pages-admin-settings-captcha-11" class="text-xs font-medium text-foreground">{{ __('Max Failed Attempts Per Token') }}</label>
+                        <select id="fld-pages-admin-settings-captcha-11" aria-label="Custom Max Attempts" name="form.custom_max_attempts"
                             wire:model="form.custom_max_attempts"
                             class="mt-1.5 w-full h-10 px-3 rounded-lg border border-input bg-background text-sm text-foreground shadow-xs focus:ring-2 focus:ring-ring/50 outline-none cursor-pointer"
                         >
@@ -819,7 +819,7 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-3 border-t border-border">
                     <div class="space-y-3">
                         <label class="flex items-center gap-3 p-3 rounded-lg border border-border bg-secondary/20 cursor-pointer">
-                            <input
+                            <input name="form.custom_case_sensitive"
                                 type="checkbox"
                                 wire:model.live="form.custom_case_sensitive"
                                 class="h-4 w-4 rounded border-input text-primary focus:ring-ring cursor-pointer"
@@ -831,7 +831,7 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                         </label>
 
                         <label class="flex items-center gap-3 p-3 rounded-lg border border-border bg-secondary/20 cursor-pointer">
-                            <input
+                            <input name="form.custom_distortion"
                                 type="checkbox"
                                 wire:model.live="form.custom_distortion"
                                 wire:change="refreshSimulator"
@@ -909,7 +909,7 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                             @endif
 
                             <div class="flex-1 w-full">
-                                <input
+                                <input aria-label="Tester Answer" name="testerAnswer"
                                     type="text"
                                     wire:model="testerAnswer"
                                     wire:keydown.enter="submitTester"
@@ -970,7 +970,7 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                 <div class="flex flex-wrap items-center gap-2.5">
                     <div class="relative">
                         <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"/>
-                        <input
+                        <input aria-label="Search" name="search"
                             type="text"
                             wire:model.live.debounce.300ms="search"
                             placeholder="{{ __('Search by IP, session, user agent…') }}"
@@ -983,7 +983,7 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                         @endif
                     </div>
 
-                    <select
+                    <select aria-label="Status" name="tableFilters.status"
                         wire:model.live="tableFilters.status"
                         class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus:ring-[2px] focus:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground"
                     >
@@ -994,7 +994,7 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                         <option value="blocked">{{ __('Blocked') }}</option>
                     </select>
 
-                    <select
+                    <select aria-label="Driver" name="tableFilters.driver"
                         wire:model.live="tableFilters.driver"
                         class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus:ring-[2px] focus:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground"
                     >
@@ -1003,7 +1003,7 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
                         <option value="google">{{ __('Google reCAPTCHA') }}</option>
                     </select>
 
-                    <select
+                    <select aria-label="Action" name="tableFilters.action"
                         wire:model.live="tableFilters.action"
                         class="h-9 rounded-md border border-input bg-transparent px-3 text-xs shadow-xs outline-none cursor-pointer focus:ring-[2px] focus:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground"
                     >
@@ -1243,8 +1243,8 @@ new #[Layout('layouts.app')] #[Title('reCAPTCHA & Bot Defense Settings')] class 
             </p>
 
             <div>
-                <label class="text-xs font-medium text-foreground">{{ __('Retention Period') }}</label>
-                <select
+                <label for="fld-pages-admin-settings-captcha-12" class="text-xs font-medium text-foreground">{{ __('Retention Period') }}</label>
+                <select id="fld-pages-admin-settings-captcha-12" aria-label="Prune Days" name="pruneDays"
                     wire:model="pruneDays"
                     class="mt-1.5 w-full h-10 px-3 rounded-lg border border-input bg-background text-sm text-foreground shadow-xs outline-none cursor-pointer focus:ring-2 focus:ring-ring/50"
                 >

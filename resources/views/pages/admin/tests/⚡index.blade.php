@@ -665,7 +665,7 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
             <!-- Search -->
             <div class="lg:col-span-2 relative">
                 <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search test title, code, venue...') }}"
@@ -675,7 +675,7 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
 
             <!-- Batch Filter -->
             <div>
-                <select wire:model.live="batchFilter" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
+                <select aria-label="Batch Filter" name="batchFilter" wire:model.live="batchFilter" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
                     <option value="">{{ __('All Batches') }}</option>
                     @foreach($this->batches as $b)
                         <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -685,7 +685,7 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
 
             <!-- Course Filter -->
             <div>
-                <select wire:model.live="courseFilter" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
+                <select aria-label="Course Filter" name="courseFilter" wire:model.live="courseFilter" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
                     <option value="">{{ __('All Courses') }}</option>
                     @foreach($this->courses as $c)
                         <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
@@ -695,7 +695,7 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
 
             <!-- Stage Filter -->
             <div>
-                <select wire:model.live="stageFilter" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
+                <select aria-label="Stage Filter" name="stageFilter" wire:model.live="stageFilter" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
                     <option value="">{{ __('All Stages') }}</option>
                     <option value="prelims">{{ __('Prelims') }}</option>
                     <option value="mains">{{ __('Mains') }}</option>
@@ -705,7 +705,7 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
 
             <!-- Type Filter -->
             <div>
-                <select wire:model.live="typeFilter" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
+                <select aria-label="Type Filter" name="typeFilter" wire:model.live="typeFilter" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>option]:bg-popover [&>option]:text-popover-foreground">
                     <option value="">{{ __('All Types') }}</option>
                     <option value="mcq">{{ __('MCQ (Objective)') }}</option>
                     <option value="descriptive">{{ __('Descriptive') }}</option>
@@ -1120,8 +1120,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
             <!-- Basic Details -->
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Test Title') }} <span class="text-destructive">*</span></label>
-                    <input
+                    <label for="fld-pages-admin-tests-index-1" class="block text-xs font-semibold text-foreground mb-1">{{ __('Test Title') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-tests-index-1" aria-label="e.g. UPSC Prelims Mock Test #4 - GS & CSAT" name="form.title"
                         type="text"
                         wire:model="form.title"
                         placeholder="e.g. UPSC Prelims Mock Test #4 - GS & CSAT"
@@ -1131,8 +1131,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Test Code') }} <span class="text-destructive">*</span></label>
-                    <input
+                    <label for="fld-pages-admin-tests-index-2" class="block text-xs font-semibold text-foreground mb-1">{{ __('Test Code') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-tests-index-2" aria-label="e.g. TEST-2026-0004" name="form.code"
                         type="text"
                         wire:model="form.code"
                         placeholder="e.g. TEST-2026-0004"
@@ -1145,8 +1145,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
             <!-- Stage, Type, Test For, Test Number -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-secondary/30 p-3 rounded-lg border border-border/60">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Stage') }} <span class="text-destructive">*</span></label>
-                    <select wire:model="form.test_stage" class="h-9 w-full rounded-md border border-input bg-card px-2.5 text-xs shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                    <label for="fld-pages-admin-tests-index-3" class="block text-xs font-semibold text-foreground mb-1">{{ __('Stage') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-tests-index-3" aria-label="Test Stage" name="form.test_stage" wire:model="form.test_stage" class="h-9 w-full rounded-md border border-input bg-card px-2.5 text-xs shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
                         <option value="prelims">{{ __('Prelims') }}</option>
                         <option value="mains">{{ __('Mains') }}</option>
                         <option value="interview_prep">{{ __('Interview Prep') }}</option>
@@ -1154,8 +1154,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Type') }} <span class="text-destructive">*</span></label>
-                    <select wire:model="form.test_type" class="h-9 w-full rounded-md border border-input bg-card px-2.5 text-xs shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                    <label for="fld-pages-admin-tests-index-4" class="block text-xs font-semibold text-foreground mb-1">{{ __('Type') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-tests-index-4" aria-label="Test Type" name="form.test_type" wire:model="form.test_type" class="h-9 w-full rounded-md border border-input bg-card px-2.5 text-xs shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
                         <option value="mcq">{{ __('MCQ (Objective)') }}</option>
                         <option value="descriptive">{{ __('Descriptive') }}</option>
                         <option value="essay">{{ __('Essay') }}</option>
@@ -1164,8 +1164,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Test Purpose') }} <span class="text-destructive">*</span></label>
-                    <select wire:model="form.test_for" class="h-9 w-full rounded-md border border-input bg-card px-2.5 text-xs shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                    <label for="fld-pages-admin-tests-index-5" class="block text-xs font-semibold text-foreground mb-1">{{ __('Test Purpose') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-tests-index-5" aria-label="Test For" name="form.test_for" wire:model="form.test_for" class="h-9 w-full rounded-md border border-input bg-card px-2.5 text-xs shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
                         <option value="mock_test">{{ __('Mock Test') }}</option>
                         <option value="class_test">{{ __('Class Test') }}</option>
                         <option value="full_length_test">{{ __('Full Length Test') }}</option>
@@ -1175,8 +1175,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Test Number') }} <span class="text-destructive">*</span></label>
-                    <input
+                    <label for="fld-pages-admin-tests-index-6" class="block text-xs font-semibold text-foreground mb-1">{{ __('Test Number') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-tests-index-6" aria-label="Test Number" name="form.test_number"
                         type="number"
                         wire:model="form.test_number"
                         min="1"
@@ -1188,8 +1188,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
             <!-- Batch, Course, Section Target -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Academic Batch') }} <span class="text-destructive">*</span></label>
-                    <select wire:model="form.batch_id" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                    <label for="fld-pages-admin-tests-index-7" class="block text-xs font-semibold text-foreground mb-1">{{ __('Academic Batch') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-tests-index-7" aria-label="Batch Id" name="form.batch_id" wire:model="form.batch_id" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                         <option value="">{{ __('Select Batch') }}</option>
                         @foreach($this->batches as $b)
                             <option value="{{ $b->id }}">{{ $b->name }} ({{ $b->academic_year }})</option>
@@ -1199,8 +1199,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Course') }} <span class="text-destructive">*</span></label>
-                    <select wire:model.live="form.course_id" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                    <label for="fld-pages-admin-tests-index-8" class="block text-xs font-semibold text-foreground mb-1">{{ __('Course') }} <span class="text-destructive">*</span></label>
+                    <select id="fld-pages-admin-tests-index-8" aria-label="Course Id" name="form.course_id" wire:model.live="form.course_id" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                         <option value="">{{ __('Select Course') }}</option>
                         @foreach($this->courses as $c)
                             <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->code }})</option>
@@ -1210,8 +1210,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Section') }}</label>
-                    <select wire:model="form.section_id" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                    <label for="fld-pages-admin-tests-index-9" class="block text-xs font-semibold text-foreground mb-1">{{ __('Section') }}</label>
+                    <select id="fld-pages-admin-tests-index-9" aria-label="Section Id" name="form.section_id" wire:model="form.section_id" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                         <option value="">{{ __('All Sections of this Course') }}</option>
                         @foreach($this->availableSections as $sec)
                             <option value="{{ $sec->id }}">{{ $sec->name }} (Sec {{ $sec->code }})</option>
@@ -1238,7 +1238,7 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                     @foreach($subjects as $index => $subj)
                         <div class="grid grid-cols-12 gap-2 items-center bg-card p-2 rounded-md border border-border/60" wire:key="subj-row-{{ $index }}">
                             <div class="col-span-12 sm:col-span-4">
-                                <input
+                                <input aria-label="Subject Name" name="subjects.____index___.subject_name"
                                     type="text"
                                     wire:model.live.debounce.300ms="subjects.{{ $index }}.subject_name"
                                     placeholder="{{ __('Subject Name (e.g. General Studies)') }}"
@@ -1246,7 +1246,7 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                                 />
                             </div>
                             <div class="col-span-4 sm:col-span-2">
-                                <input
+                                <input aria-label="Subject Code" name="subjects.____index___.subject_code"
                                     type="text"
                                     wire:model.live.debounce.300ms="subjects.{{ $index }}.subject_code"
                                     placeholder="{{ __('Code (GS-1)') }}"
@@ -1254,7 +1254,7 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                                 />
                             </div>
                             <div class="col-span-4 sm:col-span-2">
-                                <input
+                                <input aria-label="Questions Count" name="subjects.____index___.questions_count"
                                     type="number"
                                     wire:model.live.debounce.300ms="subjects.{{ $index }}.questions_count"
                                     placeholder="{{ __('Questions') }}"
@@ -1287,8 +1287,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
             <!-- Marks & Schedule -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Maximum Marks') }} <span class="text-destructive">*</span></label>
-                    <input
+                    <label for="fld-pages-admin-tests-index-10" class="block text-xs font-semibold text-foreground mb-1">{{ __('Maximum Marks') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-tests-index-10" aria-label="Total Marks" name="form.total_marks"
                         type="number"
                         step="0.5"
                         wire:model="form.total_marks"
@@ -1297,8 +1297,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Qualifying / Pass Marks') }}</label>
-                    <input
+                    <label for="fld-pages-admin-tests-index-11" class="block text-xs font-semibold text-foreground mb-1">{{ __('Qualifying / Pass Marks') }}</label>
+                    <input id="fld-pages-admin-tests-index-11" aria-label="Optional" name="form.pass_marks"
                         type="number"
                         step="0.5"
                         wire:model="form.pass_marks"
@@ -1308,8 +1308,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Total Questions') }}</label>
-                    <input
+                    <label for="fld-pages-admin-tests-index-12" class="block text-xs font-semibold text-foreground mb-1">{{ __('Total Questions') }}</label>
+                    <input id="fld-pages-admin-tests-index-12" aria-label="Total Questions" name="form.total_questions"
                         type="number"
                         wire:model="form.total_questions"
                         class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
@@ -1317,8 +1317,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Mode of Test') }}</label>
-                    <select wire:model="form.mode" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                    <label for="fld-pages-admin-tests-index-13" class="block text-xs font-semibold text-foreground mb-1">{{ __('Mode of Test') }}</label>
+                    <select id="fld-pages-admin-tests-index-13" aria-label="Mode" name="form.mode" wire:model="form.mode" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
                         <option value="offline">{{ __('Offline (Classroom OMR)') }}</option>
                         <option value="online">{{ __('Online CBT') }}</option>
                         <option value="hybrid">{{ __('Hybrid') }}</option>
@@ -1329,8 +1329,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
             <!-- Schedule Timing & Venue -->
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-secondary/20 p-3 rounded-lg border border-border/60">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Test Date') }} <span class="text-destructive">*</span></label>
-                    <input
+                    <label for="fld-pages-admin-tests-index-14" class="block text-xs font-semibold text-foreground mb-1">{{ __('Test Date') }} <span class="text-destructive">*</span></label>
+                    <input id="fld-pages-admin-tests-index-14" aria-label="Test Date" name="form.test_date"
                         type="date"
                         wire:model="form.test_date"
                         class="h-9 w-full rounded-md border border-input bg-card px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
@@ -1339,8 +1339,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Time') }}</label>
-                    <input
+                    <label for="fld-pages-admin-tests-index-15" class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Time') }}</label>
+                    <input id="fld-pages-admin-tests-index-15" aria-label="10:00 AM" name="form.start_time"
                         type="text"
                         wire:model="form.start_time"
                         placeholder="10:00 AM"
@@ -1349,8 +1349,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('End Time') }}</label>
-                    <input
+                    <label for="fld-pages-admin-tests-index-16" class="block text-xs font-semibold text-foreground mb-1">{{ __('End Time') }}</label>
+                    <input id="fld-pages-admin-tests-index-16" aria-label="12:00 PM" name="form.end_time"
                         type="text"
                         wire:model="form.end_time"
                         placeholder="12:00 PM"
@@ -1359,8 +1359,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Duration (Mins)') }}</label>
-                    <input
+                    <label for="fld-pages-admin-tests-index-17" class="block text-xs font-semibold text-foreground mb-1">{{ __('Duration (Mins)') }}</label>
+                    <input id="fld-pages-admin-tests-index-17" aria-label="Duration Minutes" name="form.duration_minutes"
                         type="number"
                         wire:model="form.duration_minutes"
                         min="10"
@@ -1371,8 +1371,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
 
             <!-- Venue / Room -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Venue / Classroom / Online Link') }}</label>
-                <input
+                <label for="fld-pages-admin-tests-index-18" class="block text-xs font-semibold text-foreground mb-1">{{ __('Venue / Classroom / Online Link') }}</label>
+                <input id="fld-pages-admin-tests-index-18" aria-label="e.g. SNTCSSC Salt Lake Campus - Hall 3 / Online Portal" name="form.venue_room"
                     type="text"
                     wire:model="form.venue_room"
                     placeholder="e.g. SNTCSSC Salt Lake Campus - Hall 3 / Online Portal"
@@ -1383,10 +1383,10 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
             <!-- File Uploads: Question Paper & Model Answer -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 border border-border rounded-lg p-3 bg-muted/10">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-tests-index-19" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Question Paper (PDF / DOC)') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-tests-index-19" aria-label="Question Paper File" name="questionPaperFile"
                         type="file"
                         wire:model="questionPaperFile"
                         accept=".pdf,.doc,.docx"
@@ -1401,10 +1401,10 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">
+                    <label for="fld-pages-admin-tests-index-20" class="block text-xs font-semibold text-foreground mb-1">
                         {{ __('Model Answer & Explanations (PDF)') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-tests-index-20" aria-label="Model Answer File" name="modelAnswerFile"
                         type="file"
                         wire:model="modelAnswerFile"
                         accept=".pdf,.doc,.docx"
@@ -1424,7 +1424,7 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 <div class="flex items-center justify-between">
                     <div>
                         <label class="text-xs font-bold text-foreground cursor-pointer flex items-center gap-2">
-                            <input
+                            <input name="form.notify_students"
                                 type="checkbox"
                                 wire:model="form.notify_students"
                                 class="rounded border-input text-primary focus:ring-primary h-4 w-4"
@@ -1440,19 +1440,19 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
                 @if($form['notify_students'])
                     <div class="flex flex-wrap items-center gap-4 ml-6 pt-2 border-t border-border/60 text-xs">
                         <label class="flex items-center gap-1.5 cursor-pointer">
-                            <input type="checkbox" wire:model="form.notification_channels" value="in_app" class="rounded text-primary h-3.5 w-3.5" />
+                            <input name="form.notification_channels" type="checkbox" wire:model="form.notification_channels" value="in_app" class="rounded text-primary h-3.5 w-3.5" />
                             <span>{{ __('In-App Portal') }}</span>
                         </label>
                         <label class="flex items-center gap-1.5 cursor-pointer">
-                            <input type="checkbox" wire:model="form.notification_channels" value="email" class="rounded text-primary h-3.5 w-3.5" />
+                            <input name="form.notification_channels" type="checkbox" wire:model="form.notification_channels" value="email" class="rounded text-primary h-3.5 w-3.5" />
                             <span>{{ __('Email Notice') }}</span>
                         </label>
                         <label class="flex items-center gap-1.5 cursor-pointer">
-                            <input type="checkbox" wire:model="form.notification_channels" value="whatsapp" class="rounded text-primary h-3.5 w-3.5" />
+                            <input name="form.notification_channels" type="checkbox" wire:model="form.notification_channels" value="whatsapp" class="rounded text-primary h-3.5 w-3.5" />
                             <span class="text-emerald-500 font-medium">{{ __('WhatsApp Message') }}</span>
                         </label>
                         <label class="flex items-center gap-1.5 cursor-pointer">
-                            <input type="checkbox" wire:model="form.notification_channels" value="sms" class="rounded text-primary h-3.5 w-3.5" />
+                            <input name="form.notification_channels" type="checkbox" wire:model="form.notification_channels" value="sms" class="rounded text-primary h-3.5 w-3.5" />
                             <span>{{ __('SMS') }}</span>
                         </label>
                     </div>
@@ -1461,8 +1461,8 @@ new #[Layout('layouts.app')] #[Title('Mock Tests & Examinations Management')] cl
 
             <!-- Instructions -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Examination Instructions for Candidates') }}</label>
-                <textarea
+                <label for="fld-pages-admin-tests-index-21" class="block text-xs font-semibold text-foreground mb-1">{{ __('Examination Instructions for Candidates') }}</label>
+                <textarea id="fld-pages-admin-tests-index-21" aria-label="Enter guidelines, pen requirements, negative marking rules..." name="form.instructions"
                     wire:model="form.instructions"
                     rows="3"
                     placeholder="Enter guidelines, pen requirements, negative marking rules..."

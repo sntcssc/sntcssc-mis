@@ -407,7 +407,7 @@ new #[Layout('layouts.app')] #[Title('Pages Management')] class extends Componen
             {{-- Search Bar --}}
             <div class="relative w-full sm:w-80">
                 <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search by title, slug, or content…') }}"
@@ -417,7 +417,7 @@ new #[Layout('layouts.app')] #[Title('Pages Management')] class extends Componen
 
             {{-- Status & Trash Filters --}}
             <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
-                <select
+                <select aria-label="Status Filter" name="statusFilter"
                     wire:model.live="statusFilter"
                     class="h-9 rounded-md border border-input bg-card px-3 text-xs sm:text-sm shadow-xs outline-none focus-visible:border-ring"
                 >
@@ -736,10 +736,10 @@ new #[Layout('layouts.app')] #[Title('Pages Management')] class extends Componen
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-muted/40 p-4 rounded-xl border border-border">
                             {{-- Slug --}}
                             <div class="sm:col-span-1">
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                                <label for="fld-pages-admin-pages-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                     {{ __('URL Slug') }} <span class="text-destructive">*</span>
                                 </label>
-                                <input
+                                <input id="fld-pages-admin-pages-1" aria-label="Slug" name="form.slug"
                                     type="text"
                                     wire:model="form.slug"
                                     placeholder="{{ __('e.g. scholarship-policy') }}"
@@ -751,10 +751,10 @@ new #[Layout('layouts.app')] #[Title('Pages Management')] class extends Componen
 
                             {{-- Status --}}
                             <div class="sm:col-span-1">
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                                <label for="fld-pages-admin-pages-2" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                     {{ __('Publication Status') }} <span class="text-destructive">*</span>
                                 </label>
-                                <select
+                                <select id="fld-pages-admin-pages-2" aria-label="Status" name="form.status"
                                     wire:model="form.status"
                                     class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring"
                                 >
@@ -766,10 +766,10 @@ new #[Layout('layouts.app')] #[Title('Pages Management')] class extends Componen
 
                             {{-- Sort Order --}}
                             <div class="sm:col-span-1">
-                                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                                <label for="fld-pages-admin-pages-3" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                     {{ __('Sort Order') }}
                                 </label>
-                                <input
+                                <input id="fld-pages-admin-pages-3" aria-label="Sort Order" name="form.sort_order"
                                     type="number"
                                     wire:model="form.sort_order"
                                     class="h-9 w-full rounded-md border border-input bg-card px-3 text-xs shadow-xs outline-none focus-visible:border-ring"
@@ -805,10 +805,10 @@ new #[Layout('layouts.app')] #[Title('Pages Management')] class extends Componen
                                 <div x-show="'{{ $activeLocale }}' === '{{ $lang->code }}'" class="space-y-4" wire:key="tab-{{ $lang->code }}">
                                     {{-- Title --}}
                                     <div>
-                                        <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                                        <label for="fld-pages-admin-pages-4-{{ $loop->index }}" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
                                             {{ __('Page Title') }} ({{ $lang->name }})@if ($lang->code === 'en') <span class="text-destructive">*</span>@endif
                                         </label>
-                                        <input
+                                        <input id="fld-pages-admin-pages-4-{{ $loop->index }}" aria-label="Title" name="translations.____lang-_code___.title"
                                             type="text"
                                             wire:model="translations.{{ $lang->code }}.title"
                                             wire:blur="generateSlug"
@@ -838,10 +838,10 @@ new #[Layout('layouts.app')] #[Title('Pages Management')] class extends Componen
 
                                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                             <div>
-                                                <label class="text-[10px] font-semibold uppercase text-muted-foreground block mb-1">
+                                                <label for="fld-pages-admin-pages-5-{{ $loop->index }}" class="text-[10px] font-semibold uppercase text-muted-foreground block mb-1">
                                                     {{ __('SEO Meta Title') }}
                                                 </label>
-                                                <input
+                                                <input id="fld-pages-admin-pages-5-{{ $loop->index }}" aria-label="Meta Title" name="translations.____lang-_code___.meta_title"
                                                     type="text"
                                                     wire:model="translations.{{ $lang->code }}.meta_title"
                                                     placeholder="{{ __('Custom title for search engines (defaults to page title)') }}"
@@ -850,10 +850,10 @@ new #[Layout('layouts.app')] #[Title('Pages Management')] class extends Componen
                                             </div>
 
                                             <div>
-                                                <label class="text-[10px] font-semibold uppercase text-muted-foreground block mb-1">
+                                                <label for="fld-pages-admin-pages-6-{{ $loop->index }}" class="text-[10px] font-semibold uppercase text-muted-foreground block mb-1">
                                                     {{ __('SEO Meta Keywords') }}
                                                 </label>
-                                                <input
+                                                <input id="fld-pages-admin-pages-6-{{ $loop->index }}" aria-label="Meta Keywords" name="translations.____lang-_code___.meta_keywords"
                                                     type="text"
                                                     wire:model="translations.{{ $lang->code }}.meta_keywords"
                                                     placeholder="{{ __('comma, separated, keywords') }}"
@@ -863,10 +863,10 @@ new #[Layout('layouts.app')] #[Title('Pages Management')] class extends Componen
                                         </div>
 
                                         <div>
-                                            <label class="text-[10px] font-semibold uppercase text-muted-foreground block mb-1">
+                                            <label for="fld-pages-admin-pages-7-{{ $loop->index }}" class="text-[10px] font-semibold uppercase text-muted-foreground block mb-1">
                                                 {{ __('SEO Meta Description') }}
                                             </label>
-                                            <textarea
+                                            <textarea id="fld-pages-admin-pages-7-{{ $loop->index }}" aria-label="Meta Description" name="translations.____lang-_code___.meta_description"
                                                 wire:model="translations.{{ $lang->code }}.meta_description"
                                                 rows="2"
                                                 placeholder="{{ __('150-160 characters summary for Google / Bing search result snippets…') }}"

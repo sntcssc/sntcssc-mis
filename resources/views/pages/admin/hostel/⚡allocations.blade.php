@@ -633,8 +633,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
             <!-- Status -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Status') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-allocations-1" class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Status') }}</label>
+                <select id="fld-pages-admin-hostel-allocations-1" aria-label="Status Filter" name="statusFilter"
                     wire:model.live="statusFilter"
                     class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >
@@ -647,8 +647,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
             <!-- Resident Type -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Resident') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-allocations-2" class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Resident') }}</label>
+                <select id="fld-pages-admin-hostel-allocations-2" aria-label="Resident Type Filter" name="residentTypeFilter"
                     wire:model.live="residentTypeFilter"
                     class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >
@@ -660,8 +660,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
             <!-- Building -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Building') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-allocations-3" class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Building') }}</label>
+                <select id="fld-pages-admin-hostel-allocations-3" aria-label="Building Filter" name="buildingFilter"
                     wire:model.live="buildingFilter"
                     class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >
@@ -674,8 +674,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
             <!-- Floor -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Floor') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-allocations-4" class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Floor') }}</label>
+                <select id="fld-pages-admin-hostel-allocations-4" aria-label="Floor Filter" name="floorFilter"
                     wire:model.live="floorFilter"
                     class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                     @disabled(! $buildingFilter)
@@ -689,8 +689,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
             <!-- Room Configuration -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Room Type') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-allocations-5" class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Room Type') }}</label>
+                <select id="fld-pages-admin-hostel-allocations-5" aria-label="Room Type Filter" name="roomTypeFilter"
                     wire:model.live="roomTypeFilter"
                     class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >
@@ -702,8 +702,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
             <!-- Hardcopy Status -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Hardcopy Form') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-allocations-6" class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Hardcopy Form') }}</label>
+                <select id="fld-pages-admin-hostel-allocations-6" aria-label="Hard Copy Filter" name="hardCopyFilter"
                     wire:model.live="hardCopyFilter"
                     class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >
@@ -715,8 +715,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
             <!-- Softcopy Status -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Softcopy Form') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-allocations-7" class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Softcopy Form') }}</label>
+                <select id="fld-pages-admin-hostel-allocations-7" aria-label="Soft Copy Filter" name="softCopyFilter"
                     wire:model.live="softCopyFilter"
                     class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >
@@ -728,7 +728,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
             <!-- Expiring Filter Toggle -->
             <div>
-                <label class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Urgency') }}</label>
+                <span class="block text-[11px] font-semibold text-muted-foreground uppercase mb-1">{{ __('Urgency') }}</span>
                 <button
                     type="button"
                     wire:click="$toggle('expiringFilter')"
@@ -746,7 +746,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
         <!-- Search Bar with Live Indicators -->
         <div class="relative">
-            <input
+            <input aria-label="Search" name="search"
                 type="text"
                 wire:model.live.debounce.300ms="search"
                 placeholder="{{ __('Search dynamically by student name, email, student ID / URN, enrollment ID, course, batch, section, room or bed number...') }}"
@@ -1030,8 +1030,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Spreadsheet File (.xlsx, .csv)') }} *</label>
-                <input
+                <label for="fld-pages-admin-hostel-allocations-8" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Spreadsheet File (.xlsx, .csv)') }} *</label>
+                <input id="fld-pages-admin-hostel-allocations-8" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     accept=".csv,.xlsx,.xls,.txt"
@@ -1085,8 +1085,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
         <form wire:submit="saveAllocation" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Resident Type') }} *</label>
-                    <select
+                    <label for="fld-pages-admin-hostel-allocations-9" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Resident Type') }} *</label>
+                    <select id="fld-pages-admin-hostel-allocations-9" aria-label="Form Resident Type" name="formResidentType"
                         wire:model.live="formResidentType"
                         class="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                     >
@@ -1096,8 +1096,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Resident / Student') }} *</label>
-                    <select
+                    <label for="fld-pages-admin-hostel-allocations-10" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Resident / Student') }} *</label>
+                    <select id="fld-pages-admin-hostel-allocations-10" aria-label="Form User Id" name="formUserId"
                         wire:model="formUserId"
                         class="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                         required
@@ -1116,7 +1116,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
             <!-- Previous Batch Student Toggle -->
             <div class="p-3.5 rounded-xl border border-amber-500/30 bg-amber-500/5 space-y-2">
                 <label class="flex items-center gap-2 text-xs font-bold text-amber-900 dark:text-amber-200 cursor-pointer">
-                    <input type="checkbox" wire:model.live="formIsPreviousBatch" class="rounded text-primary focus:ring-primary" />
+                    <input name="formIsPreviousBatch" type="checkbox" wire:model.live="formIsPreviousBatch" class="rounded text-primary focus:ring-primary" />
                     <span>{{ __('Previous Batch Student / Historical Resident') }}</span>
                 </label>
                 <p class="text-[11px] text-muted-foreground">
@@ -1125,8 +1125,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
                 @if ($formIsPreviousBatch)
                     <div class="pt-2">
-                        <label class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Past Batch Name / Academic Reference') }} *</label>
-                        <input
+                        <label for="fld-pages-admin-hostel-allocations-11" class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Past Batch Name / Academic Reference') }} *</label>
+                        <input id="fld-pages-admin-hostel-allocations-11" aria-label="Form Previous Batch Name" name="formPreviousBatchName"
                             type="text"
                             wire:model="formPreviousBatchName"
                             placeholder="{{ __('e.g. UPSC Prelims 2023, WBCS Foundation 2022') }}"
@@ -1146,8 +1146,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                     <!-- Building -->
                     <div>
-                        <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Building') }} *</label>
-                        <select
+                        <label for="fld-pages-admin-hostel-allocations-12" class="block text-[11px] text-muted-foreground mb-1">{{ __('Building') }} *</label>
+                        <select id="fld-pages-admin-hostel-allocations-12" aria-label="Form Building Id" name="formBuildingId"
                             wire:model.live="formBuildingId"
                             class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                             required
@@ -1161,8 +1161,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
                     <!-- Floor -->
                     <div>
-                        <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Floor') }} *</label>
-                        <select
+                        <label for="fld-pages-admin-hostel-allocations-13" class="block text-[11px] text-muted-foreground mb-1">{{ __('Floor') }} *</label>
+                        <select id="fld-pages-admin-hostel-allocations-13" aria-label="Form Floor Id" name="formFloorId"
                             wire:model.live="formFloorId"
                             class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                             required
@@ -1177,8 +1177,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
                     <!-- Room -->
                     <div>
-                        <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Room') }} *</label>
-                        <select
+                        <label for="fld-pages-admin-hostel-allocations-14" class="block text-[11px] text-muted-foreground mb-1">{{ __('Room') }} *</label>
+                        <select id="fld-pages-admin-hostel-allocations-14" aria-label="Form Room Id" name="formRoomId"
                             wire:model.live="formRoomId"
                             class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                             required
@@ -1195,8 +1195,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
                     <!-- Bed -->
                     <div>
-                        <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Available Bed') }} *</label>
-                        <select
+                        <label for="fld-pages-admin-hostel-allocations-15" class="block text-[11px] text-muted-foreground mb-1">{{ __('Available Bed') }} *</label>
+                        <select id="fld-pages-admin-hostel-allocations-15" aria-label="Form Bed Id" name="formBedId"
                             wire:model="formBedId"
                             class="w-full h-9 px-2 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                             required
@@ -1220,8 +1220,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Start Date / Check-In') }} *</label>
-                        <input
+                        <label for="fld-pages-admin-hostel-allocations-16" class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Start Date / Check-In') }} *</label>
+                        <input id="fld-pages-admin-hostel-allocations-16" aria-label="Form Start Date" name="formStartDate"
                             type="date"
                             wire:model="formStartDate"
                             class="w-full h-9 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -1230,8 +1230,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Duration Mode') }}</label>
-                        <select
+                        <label for="fld-pages-admin-hostel-allocations-17" class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Duration Mode') }}</label>
+                        <select id="fld-pages-admin-hostel-allocations-17" aria-label="Form Duration Type" name="formDurationType"
                             wire:model.live="formDurationType"
                             class="w-full h-9 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                         >
@@ -1245,8 +1245,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
 
                     @if (in_array($formDurationType, ['days', 'months', 'years'], true))
                         <div>
-                            <label class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Duration Value') }} *</label>
-                            <input
+                            <label for="fld-pages-admin-hostel-allocations-18" class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Duration Value') }} *</label>
+                            <input id="fld-pages-admin-hostel-allocations-18" aria-label="Form Duration Value" name="formDurationValue"
                                 type="number"
                                 wire:model="formDurationValue"
                                 min="1"
@@ -1257,8 +1257,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
                         </div>
                     @elseif ($formDurationType === 'custom')
                         <div>
-                            <label class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Custom End Date') }} *</label>
-                            <input
+                            <label for="fld-pages-admin-hostel-allocations-19" class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Custom End Date') }} *</label>
+                            <input id="fld-pages-admin-hostel-allocations-19" aria-label="Form Custom End Date" name="formCustomEndDate"
                                 type="date"
                                 wire:model="formCustomEndDate"
                                 class="w-full h-9 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -1279,14 +1279,14 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="space-y-2">
                         <label class="flex items-center gap-2 text-xs text-foreground cursor-pointer font-medium">
-                            <input type="checkbox" wire:model.live="formHardCopySubmitted" class="rounded text-primary focus:ring-primary" />
+                            <input name="formHardCopySubmitted" type="checkbox" wire:model.live="formHardCopySubmitted" class="rounded text-primary focus:ring-primary" />
                             <span>{{ __('Hardcopy Admission Form Submitted') }}</span>
                         </label>
 
                         @if ($formHardCopySubmitted)
                             <div>
-                                <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Submission Date') }}</label>
-                                <input
+                                <label for="fld-pages-admin-hostel-allocations-20" class="block text-[11px] text-muted-foreground mb-1">{{ __('Submission Date') }}</label>
+                                <input id="fld-pages-admin-hostel-allocations-20" aria-label="Form Hard Copy Submitted At" name="formHardCopySubmittedAt"
                                     type="date"
                                     wire:model="formHardCopySubmittedAt"
                                     class="w-full h-8 px-2.5 text-xs rounded-md border border-border bg-background"
@@ -1296,8 +1296,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
                     </div>
 
                     <div>
-                        <label class="block text-[11px] text-muted-foreground mb-1">{{ __('Upload Signed Softcopy Form (PDF / Image)') }}</label>
-                        <input
+                        <label for="fld-pages-admin-hostel-allocations-21" class="block text-[11px] text-muted-foreground mb-1">{{ __('Upload Signed Softcopy Form (PDF / Image)') }}</label>
+                        <input id="fld-pages-admin-hostel-allocations-21" aria-label="Form Soft Copy File" name="formSoftCopyFile"
                             type="file"
                             wire:model="formSoftCopyFile"
                             accept=".pdf,image/*"
@@ -1308,8 +1308,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Allotment Remarks & Notes') }}</label>
-                <textarea
+                <label for="fld-pages-admin-hostel-allocations-22" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Allotment Remarks & Notes') }}</label>
+                <textarea id="fld-pages-admin-hostel-allocations-22" aria-label="Form Remarks" name="formRemarks"
                     wire:model="formRemarks"
                     rows="2"
                     placeholder="{{ __('Any special accommodation instructions, medical considerations...') }}"
@@ -1342,8 +1342,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
     <x-ui.modal name="allocation-extend-modal" max-width="max-w-md" :title="__('Extend Accommodation Timeline')">
         <form wire:submit="processExtension" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('New Extended End Date') }} *</label>
-                <input
+                <label for="fld-pages-admin-hostel-allocations-23" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('New Extended End Date') }} *</label>
+                <input id="fld-pages-admin-hostel-allocations-23" aria-label="Extend New End Date" name="extendNewEndDate"
                     type="date"
                     wire:model="extendNewEndDate"
                     class="w-full h-10 px-3 text-sm rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -1353,8 +1353,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Extension Reason / Notes') }}</label>
-                <textarea
+                <label for="fld-pages-admin-hostel-allocations-24" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Extension Reason / Notes') }}</label>
+                <textarea id="fld-pages-admin-hostel-allocations-24" aria-label="Extend Notes" name="extendNotes"
                     wire:model="extendNotes"
                     rows="3"
                     placeholder="{{ __('e.g. Preparation for Mains examination, course extended by department...') }}"
@@ -1387,8 +1387,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
     <x-ui.modal name="allocation-vacate-modal" max-width="max-w-md" :title="__('Vacate Resident & Release Bed')">
         <form wire:submit="processVacate" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Actual Vacated Date') }} *</label>
-                <input
+                <label for="fld-pages-admin-hostel-allocations-25" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Actual Vacated Date') }} *</label>
+                <input id="fld-pages-admin-hostel-allocations-25" aria-label="Vacate Date" name="vacateDate"
                     type="date"
                     wire:model="vacateDate"
                     class="w-full h-10 px-3 text-sm rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -1397,8 +1397,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Room Allocations & Residents Regist
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Remarks / Dues Cleared') }}</label>
-                <textarea
+                <label for="fld-pages-admin-hostel-allocations-26" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Remarks / Dues Cleared') }}</label>
+                <textarea id="fld-pages-admin-hostel-allocations-26" aria-label="Vacate Remarks" name="vacateRemarks"
                     wire:model="vacateRemarks"
                     rows="3"
                     placeholder="{{ __('Keys returned, room condition verified...') }}"

@@ -2027,13 +2027,13 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
                     <!-- File Attachment Upload -->
                     <label class="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary cursor-pointer" title="{{ __('Attach File / Image') }}">
                         <x-icon name="paperclip" class="h-5 w-5" />
-                        <input type="file" wire:model="attachments" multiple class="hidden" />
+                        <input name="attachments" type="file" wire:model="attachments" multiple class="hidden" />
                     </label>
 
                     <!-- Edit Image & Send Button -->
                     <label class="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary cursor-pointer" title="{{ __('Edit & Crop Image before sending') }}">
                         <x-icon name="crop" class="h-5 w-5" />
-                        <input
+                        <input name="input_2"
                             type="file"
                             accept="image/*"
                             class="hidden"
@@ -2056,7 +2056,7 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
                     <!-- Text Composer -->
                     <div class="flex-1">
                         @if ($editingMessageId)
-                            <textarea
+                            <textarea aria-label="Editing Text" name="editingText"
                                 wire:model="editingText"
                                 rows="1"
                                 wire:keydown.enter.prevent="saveEdit"
@@ -2064,7 +2064,7 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
                                 class="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-none max-h-32"
                             ></textarea>
                         @else
-                            <textarea
+                            <textarea aria-label="Message Text" name="messageText"
                                 x-ref="composerInput"
                                 wire:model="messageText"
                                 @input="onComposerInput()"
@@ -2517,11 +2517,11 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
                 <div class="space-y-3 pt-1 border-t border-border/50 text-xs">
                     <!-- Microphone Selector -->
                     <div class="space-y-1.5" x-show="audioInputs.length > 0">
-                        <label class="font-semibold text-muted-foreground flex items-center gap-1.5">
+                        <label for="fld-pages-portal-chat-1" class="font-semibold text-muted-foreground flex items-center gap-1.5">
                             <x-icon name="mic" class="h-3.5 w-3.5" />
                             <span>{{ __('Microphone') }}</span>
                         </label>
-                        <select
+                        <select id="fld-pages-portal-chat-1" aria-label="Selected Audio Input" name="selectedAudioInput"
                             x-model="selectedAudioInput"
                             @change="onAudioInputChange()"
                             class="w-full px-3 py-2 rounded-xl bg-secondary/40 border border-input text-xs focus:ring-2 focus:ring-primary focus:outline-none"
@@ -2534,11 +2534,11 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
 
                     <!-- Camera Selector (Video calls) -->
                     <div class="space-y-1.5" x-show="callType === 'video' && videoInputs.length > 0">
-                        <label class="font-semibold text-muted-foreground flex items-center gap-1.5">
+                        <label for="fld-pages-portal-chat-2" class="font-semibold text-muted-foreground flex items-center gap-1.5">
                             <x-icon name="video" class="h-3.5 w-3.5" />
                             <span>{{ __('Camera') }}</span>
                         </label>
-                        <select
+                        <select id="fld-pages-portal-chat-2" aria-label="Selected Video Input" name="selectedVideoInput"
                             x-model="selectedVideoInput"
                             @change="onVideoInputChange()"
                             class="w-full px-3 py-2 rounded-xl bg-secondary/40 border border-input text-xs focus:ring-2 focus:ring-primary focus:outline-none"
@@ -2552,10 +2552,10 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
                     <!-- Speaker Selector & Sound Test -->
                     <div class="space-y-1.5" x-show="audioOutputs.length > 0">
                         <div class="flex items-center justify-between">
-                            <label class="font-semibold text-muted-foreground flex items-center gap-1.5">
+                            <span class="font-semibold text-muted-foreground flex items-center gap-1.5">
                                 <x-icon name="volume-2" class="h-3.5 w-3.5" />
                                 <span>{{ __('Speaker / Output') }}</span>
-                            </label>
+                            </span>
                             <button
                                 type="button"
                                 @click="testSpeakerSound()"
@@ -2566,7 +2566,7 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
                                 <span>{{ __('Test Audio Chime') }}</span>
                             </button>
                         </div>
-                        <select
+                        <select aria-label="Selected Audio Output" name="selectedAudioOutput"
                             x-model="selectedAudioOutput"
                             @change="onAudioOutputChange()"
                             class="w-full px-3 py-2 rounded-xl bg-secondary/40 border border-input text-xs focus:ring-2 focus:ring-primary focus:outline-none"
@@ -2704,7 +2704,7 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
         <div class="space-y-4">
             <!-- Group Avatar Upload -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Group Display Picture (Optional)') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Group Display Picture (Optional)') }}</span>
                 <div class="flex items-center gap-3">
                     <div class="h-12 w-12 rounded-full bg-secondary border border-border flex items-center justify-center overflow-hidden shrink-0">
                         @if ($newGroupAvatarPath)
@@ -2721,7 +2721,7 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
                         >
                             <x-icon name="upload" class="h-3.5 w-3.5" />
                             <span>{{ __('Upload & Crop Image') }}</span>
-                            <input
+                            <input name="input_8"
                                 type="file"
                                 accept="image/*"
                                 class="hidden"
@@ -2746,22 +2746,22 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Group Title') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Group Title') }}</span>
                 <x-ui.input wire:model="groupTitle" placeholder="{{ __('e.g. UPSC Batch 2026') }}" />
                 @error('groupTitle') <span class="text-xs text-rose-500">{{ $message }}</span> @enderror
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Description (Optional)') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Description (Optional)') }}</span>
                 <x-ui.textarea wire:model="groupDescription" rows="2" placeholder="{{ __('Purpose of this group…') }}" />
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Select Members') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Select Members') }}</span>
                 <div class="max-h-40 overflow-y-auto space-y-1 rounded-lg border border-border p-2">
                     @foreach ($newChatUsers as $u)
                         <label class="flex items-center gap-2 text-xs p-1 rounded hover:bg-secondary cursor-pointer select-none">
-                            <input type="checkbox" wire:model="groupSelectedMembers" value="{{ $u->id }}" class="rounded border-border text-primary" />
+                            <input name="groupSelectedMembers" type="checkbox" wire:model="groupSelectedMembers" value="{{ $u->id }}" class="rounded border-border text-primary" />
                             <span>{{ $u->name }} ({{ $u->email }})</span>
                         </label>
                     @endforeach
@@ -2787,7 +2787,7 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
         <div class="space-y-4">
             <!-- Channel Avatar Upload -->
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Channel Display Picture (Optional)') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Channel Display Picture (Optional)') }}</span>
                 <div class="flex items-center gap-3">
                     <div class="h-12 w-12 rounded-full bg-secondary border border-border flex items-center justify-center overflow-hidden shrink-0">
                         @if ($newChannelAvatarPath)
@@ -2804,7 +2804,7 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
                         >
                             <x-icon name="upload" class="h-3.5 w-3.5" />
                             <span>{{ __('Upload & Crop Image') }}</span>
-                            <input
+                            <input name="input_10"
                                 type="file"
                                 accept="image/*"
                                 class="hidden"
@@ -2829,13 +2829,13 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Channel Name') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Channel Name') }}</span>
                 <x-ui.input wire:model="channelTitle" placeholder="{{ __('e.g. Official Announcements') }}" />
                 @error('channelTitle') <span class="text-xs text-rose-500">{{ $message }}</span> @enderror
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Channel Description') }}</label>
+                <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Channel Description') }}</span>
                 <x-ui.textarea wire:model="channelDescription" rows="2" placeholder="{{ __('Official news, circulars, and updates.') }}" />
             </div>
 
@@ -2865,7 +2865,7 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
             <div class="max-h-60 overflow-y-auto space-y-1 rounded-lg border border-border p-2">
                 @foreach ($newChatUsers as $u)
                     <label class="flex items-center gap-2 text-xs p-1.5 rounded hover:bg-secondary cursor-pointer select-none">
-                        <input type="checkbox" wire:model="addMemberSelectedIds" value="{{ $u->id }}" class="rounded border-border text-primary" />
+                        <input name="addMemberSelectedIds" type="checkbox" wire:model="addMemberSelectedIds" value="{{ $u->id }}" class="rounded border-border text-primary" />
                         <span>{{ $u->name }} ({{ $u->email }})</span>
                     </label>
                 @endforeach
@@ -2888,7 +2888,7 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
             <div class="space-y-4">
                 <!-- Display Picture Upload & Preview -->
                 <div class="p-3.5 rounded-xl border border-border bg-secondary/30 space-y-3">
-                    <label class="block text-xs font-semibold text-foreground">{{ __('Group / Channel Display Picture') }}</label>
+                    <span class="block text-xs font-semibold text-foreground">{{ __('Group / Channel Display Picture') }}</span>
                     <div class="flex items-center gap-3">
                         <div class="relative shrink-0">
                             @if (! $removeAvatar && $newEditAvatarPath)
@@ -2911,7 +2911,7 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
                                 >
                                     <x-icon name="crop" class="h-3.5 w-3.5" />
                                     <span>{{ __('Upload & Edit Picture') }}</span>
-                                    <input
+                                    <input name="input_12"
                                         type="file"
                                         accept="image/*"
                                         class="hidden"
@@ -2952,19 +2952,19 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Conversation Title') }}</label>
+                    <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Conversation Title') }}</span>
                     <x-ui.input wire:model="editTitle" placeholder="{{ __('Title') }}" />
                     @error('editTitle') <span class="text-xs text-rose-500">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Description') }}</label>
+                    <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Description') }}</span>
                     <x-ui.textarea wire:model="editDescription" rows="2" placeholder="{{ __('Description') }}" />
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Posting Permissions') }}</label>
-                    <select wire:model="editPostingPermission" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
+                    <label for="fld-pages-portal-chat-3" class="block text-xs font-semibold text-foreground mb-1">{{ __('Posting Permissions') }}</label>
+                    <select id="fld-pages-portal-chat-3" aria-label="Edit Posting Permission" name="editPostingPermission" wire:model="editPostingPermission" class="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:ring-1 focus:ring-primary outline-none">
                         <option value="all">{{ __('Everyone in conversation can post') }}</option>
                         <option value="admins_only">{{ __('Only Admins & Owners can post') }}</option>
                         <option value="permitted_only">{{ __('Only specific permitted members can post') }}</option>
@@ -2973,11 +2973,11 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
 
                 @if ($editPostingPermission === 'permitted_only')
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Permitted Posters') }}</label>
+                        <span class="block text-xs font-semibold text-foreground mb-1">{{ __('Permitted Posters') }}</span>
                         <div class="max-h-36 overflow-y-auto space-y-1 rounded-lg border border-border p-2">
                             @foreach ($activeConversation->participants as $p)
                                 <label class="flex items-center gap-2 text-xs p-1 rounded hover:bg-secondary cursor-pointer select-none">
-                                    <input type="checkbox" wire:model="editAllowedPosterIds" value="{{ $p->user_id }}" class="rounded border-border text-primary" />
+                                    <input name="editAllowedPosterIds" type="checkbox" wire:model="editAllowedPosterIds" value="{{ $p->user_id }}" class="rounded border-border text-primary" />
                                     <span>{{ $p->user?->name }}</span>
                                 </label>
                             @endforeach
@@ -3018,9 +3018,9 @@ new #[Layout('layouts.app')] #[Title('Live Chat')] class extends Component {
 
                 <!-- Invite Link Bar -->
                 <div class="space-y-1.5 text-left">
-                    <label class="block text-xs font-semibold text-foreground">{{ __('Sharable Invite Link') }}</label>
+                    <label for="fld-pages-portal-chat-4" class="block text-xs font-semibold text-foreground">{{ __('Sharable Invite Link') }}</label>
                     <div class="flex items-center gap-2">
-                        <input
+                        <input id="fld-pages-portal-chat-4" aria-label="Input 15" name="input_15"
                             type="text"
                             readonly
                             value="{{ $inviteUrl }}"

@@ -410,7 +410,7 @@ new #[Layout('layouts.app')] #[Title('Cron Jobs & Scheduled Tasks')] class exten
         <div class="flex items-center gap-2.5 w-full lg:w-auto">
             <div class="relative flex-1 sm:w-64">
                 <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search by name, command...') }}"
@@ -657,10 +657,10 @@ new #[Layout('layouts.app')] #[Title('Cron Jobs & Scheduled Tasks')] class exten
 
                         {{-- Artisan Command --}}
                         <div class="space-y-1.5">
-                            <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                            <label for="fld-pages-admin-system-cron-jobs-1" class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                                 {{ __('Artisan Command') }} *
                             </label>
-                            <input
+                            <input id="fld-pages-admin-system-cron-jobs-1" aria-label="Command" name="command"
                                 type="text"
                                 wire:model="command"
                                 placeholder="{{ __('e.g., model:prune or auth:clear-resets') }}"
@@ -673,10 +673,10 @@ new #[Layout('layouts.app')] #[Title('Cron Jobs & Scheduled Tasks')] class exten
 
                         {{-- Frequency Preset Selector --}}
                         <div class="space-y-1.5">
-                            <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                            <label for="fld-pages-admin-system-cron-jobs-2" class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                                 {{ __('Schedule Frequency') }} *
                             </label>
-                            <select
+                            <select id="fld-pages-admin-system-cron-jobs-2" aria-label="Frequency Preset" name="frequencyPreset"
                                 wire:model.live="frequencyPreset"
                                 class="h-9 w-full rounded-lg border border-input bg-transparent px-3 text-xs outline-none focus:border-ring"
                             >
@@ -698,10 +698,10 @@ new #[Layout('layouts.app')] #[Title('Cron Jobs & Scheduled Tasks')] class exten
                         {{-- Custom Cron Expression --}}
                         @if ($frequencyPreset === 'custom')
                             <div class="space-y-1.5 p-3 rounded-lg bg-secondary/30 border border-border">
-                                <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                                <label for="fld-pages-admin-system-cron-jobs-3" class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                                     {{ __('Custom Cron Expression (5 fields: min hour day month weekday)') }} *
                                 </label>
-                                <input
+                                <input id="fld-pages-admin-system-cron-jobs-3" aria-label="0 0 * * *" name="customExpression"
                                     type="text"
                                     wire:model.live.debounce.300ms="customExpression"
                                     placeholder="0 0 * * *"
@@ -714,10 +714,10 @@ new #[Layout('layouts.app')] #[Title('Cron Jobs & Scheduled Tasks')] class exten
 
                         {{-- Arguments (Optional JSON) --}}
                         <div class="space-y-1.5">
-                            <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                            <label for="fld-pages-admin-system-cron-jobs-4" class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                                 {{ __('Command Arguments (JSON format, optional)') }}
                             </label>
-                            <textarea
+                            <textarea id="fld-pages-admin-system-cron-jobs-4" aria-label="Arguments Text" name="argumentsText"
                                 wire:model="argumentsText"
                                 rows="2"
                                 placeholder='{"--hours": 168}'
@@ -728,10 +728,10 @@ new #[Layout('layouts.app')] #[Title('Cron Jobs & Scheduled Tasks')] class exten
 
                         {{-- Description --}}
                         <div class="space-y-1.5">
-                            <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                            <label for="fld-pages-admin-system-cron-jobs-5" class="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                                 {{ __('Description (Optional)') }}
                             </label>
-                            <textarea
+                            <textarea id="fld-pages-admin-system-cron-jobs-5" aria-label="Description" name="description"
                                 wire:model="description"
                                 rows="2"
                                 placeholder="{{ __('Explain the purpose of this scheduled task...') }}"
@@ -742,17 +742,17 @@ new #[Layout('layouts.app')] #[Title('Cron Jobs & Scheduled Tasks')] class exten
                         {{-- Execution Flags --}}
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-border">
                             <label class="flex items-center gap-2 text-xs font-medium cursor-pointer">
-                                <input type="checkbox" wire:model="is_active" class="rounded border-input text-primary focus:ring-primary h-4 w-4"/>
+                                <input name="is_active" type="checkbox" wire:model="is_active" class="rounded border-input text-primary focus:ring-primary h-4 w-4"/>
                                 <span>{{ __('Active Schedule') }}</span>
                             </label>
 
                             <label class="flex items-center gap-2 text-xs font-medium cursor-pointer">
-                                <input type="checkbox" wire:model="run_in_background" class="rounded border-input text-primary focus:ring-primary h-4 w-4"/>
+                                <input name="run_in_background" type="checkbox" wire:model="run_in_background" class="rounded border-input text-primary focus:ring-primary h-4 w-4"/>
                                 <span>{{ __('Run in Background') }}</span>
                             </label>
 
                             <label class="flex items-center gap-2 text-xs font-medium cursor-pointer">
-                                <input type="checkbox" wire:model="without_overlapping" class="rounded border-input text-primary focus:ring-primary h-4 w-4"/>
+                                <input name="without_overlapping" type="checkbox" wire:model="without_overlapping" class="rounded border-input text-primary focus:ring-primary h-4 w-4"/>
                                 <span>{{ __('Without Overlapping') }}</span>
                             </label>
                         </div>

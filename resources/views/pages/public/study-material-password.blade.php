@@ -25,7 +25,7 @@
         <form method="POST" action="{{ route('study-materials.public-share', ['token' => $material->share_token]) }}" class="space-y-4">
             @csrf
             <div>
-                <input type="password" name="password" required autofocus placeholder="{{ __('Enter access password...') }}"
+                <input aria-label="Password" type="password" name="password" required autofocus placeholder="{{ __('Enter access password...') }}"
                        class="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm focus:ring-2 focus:ring-primary focus:outline-none" />
             </div>
 

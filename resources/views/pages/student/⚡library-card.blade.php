@@ -82,7 +82,7 @@ new #[Layout('layouts.app')] #[Title('Digital Library Membership Card')] class e
         </span>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <label class="flex items-center gap-2 cursor-pointer">
-                <input
+                <input name="withDepositDetails"
                     type="checkbox"
                     wire:model.live="withDepositDetails"
                     class="w-4 h-4 text-blue-600 rounded border-zinc-300 dark:border-zinc-700 focus:ring-blue-500"
@@ -93,7 +93,7 @@ new #[Layout('layouts.app')] #[Title('Digital Library Membership Card')] class e
             </label>
 
             <label class="flex items-center gap-2 cursor-pointer">
-                <input
+                <input name="withIssuedBooks"
                     type="checkbox"
                     wire:model.live="withIssuedBooks"
                     class="w-4 h-4 text-blue-600 rounded border-zinc-300 dark:border-zinc-700 focus:ring-blue-500"

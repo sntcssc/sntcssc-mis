@@ -905,7 +905,7 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
             <div class="flex flex-wrap items-center gap-2">
                 <div class="flex items-center gap-1.5">
                     <span class="text-xs font-semibold text-muted-foreground whitespace-nowrap">{{ __('Academic Session:') }}</span>
-                    <select
+                    <select aria-label="Year Filter" name="yearFilter"
                         wire:model.live="yearFilter"
                         class="rounded-lg border border-border bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
                     >
@@ -1029,7 +1029,7 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
             <!-- Search Input -->
             <div class="relative lg:col-span-2">
                 <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search by title, code, venue, department, description...') }}"
@@ -1048,7 +1048,7 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
 
             <!-- Category Filter -->
             <div>
-                <select
+                <select aria-label="Category Filter" name="categoryFilter"
                     wire:model.live="categoryFilter"
                     class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
                 >
@@ -1066,7 +1066,7 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
 
             <!-- Status Filter -->
             <div>
-                <select
+                <select aria-label="Status Filter" name="statusFilter"
                     wire:model.live="statusFilter"
                     class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
                 >
@@ -1081,7 +1081,7 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
 
             <!-- Target Audience Filter -->
             <div>
-                <select
+                <select aria-label="Audience Filter" name="audienceFilter"
                     wire:model.live="audienceFilter"
                     class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
                 >
@@ -1577,8 +1577,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
         <form wire:submit.prevent="saveCalendar" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Academic Year') }} *</label>
-                    <input
+                    <label for="fld-pages-admin-academic-calendar-1" class="block text-xs font-semibold text-foreground mb-1">{{ __('Academic Year') }} *</label>
+                    <input id="fld-pages-admin-academic-calendar-1" aria-label="e.g. 2026-2027" name="calendarForm.academic_year"
                         type="text"
                         wire:model="calendarForm.academic_year"
                         placeholder="e.g. 2026-2027"
@@ -1588,8 +1588,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Calendar Title') }} *</label>
-                    <input
+                    <label for="fld-pages-admin-academic-calendar-2" class="block text-xs font-semibold text-foreground mb-1">{{ __('Calendar Title') }} *</label>
+                    <input id="fld-pages-admin-academic-calendar-2" aria-label="e.g. Annual Academic Calendar 2026-2027" name="calendarForm.title"
                         type="text"
                         wire:model="calendarForm.title"
                         placeholder="e.g. Annual Academic Calendar 2026-2027"
@@ -1599,8 +1599,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Date') }} *</label>
-                    <input
+                    <label for="fld-pages-admin-academic-calendar-3" class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Date') }} *</label>
+                    <input id="fld-pages-admin-academic-calendar-3" aria-label="Start Date" name="calendarForm.start_date"
                         type="date"
                         wire:model="calendarForm.start_date"
                         class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-primary/40 focus:outline-none"
@@ -1609,8 +1609,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('End Date') }} *</label>
-                    <input
+                    <label for="fld-pages-admin-academic-calendar-4" class="block text-xs font-semibold text-foreground mb-1">{{ __('End Date') }} *</label>
+                    <input id="fld-pages-admin-academic-calendar-4" aria-label="End Date" name="calendarForm.end_date"
                         type="date"
                         wire:model="calendarForm.end_date"
                         class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-primary/40 focus:outline-none"
@@ -1619,8 +1619,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Total Working Days') }}</label>
-                    <input
+                    <label for="fld-pages-admin-academic-calendar-5" class="block text-xs font-semibold text-foreground mb-1">{{ __('Total Working Days') }}</label>
+                    <input id="fld-pages-admin-academic-calendar-5" aria-label="Total Working Days" name="calendarForm.total_working_days"
                         type="number"
                         wire:model="calendarForm.total_working_days"
                         min="0"
@@ -1629,8 +1629,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Instructional Days') }}</label>
-                    <input
+                    <label for="fld-pages-admin-academic-calendar-6" class="block text-xs font-semibold text-foreground mb-1">{{ __('Instructional Days') }}</label>
+                    <input id="fld-pages-admin-academic-calendar-6" aria-label="Total Instructional Days" name="calendarForm.total_instructional_days"
                         type="number"
                         wire:model="calendarForm.total_instructional_days"
                         min="0"
@@ -1639,8 +1639,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Annual Motto or Institutional Theme') }}</label>
-                    <input
+                    <label for="fld-pages-admin-academic-calendar-7" class="block text-xs font-semibold text-foreground mb-1">{{ __('Annual Motto or Institutional Theme') }}</label>
+                    <input id="fld-pages-admin-academic-calendar-7" aria-label="e.g. Excellence in Civil Services Guidance & Administrative Leadership" name="calendarForm.theme_or_motto"
                         type="text"
                         wire:model="calendarForm.theme_or_motto"
                         placeholder="e.g. Excellence in Civil Services Guidance & Administrative Leadership"
@@ -1649,8 +1649,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Overview / Description') }}</label>
-                    <textarea
+                    <label for="fld-pages-admin-academic-calendar-8" class="block text-xs font-semibold text-foreground mb-1">{{ __('Overview / Description') }}</label>
+                    <textarea id="fld-pages-admin-academic-calendar-8" aria-label="Description" name="calendarForm.description"
                         wire:model="calendarForm.description"
                         rows="2"
                         class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-primary/40 focus:outline-none"
@@ -1658,8 +1658,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Publication Status') }}</label>
-                    <select
+                    <label for="fld-pages-admin-academic-calendar-9" class="block text-xs font-semibold text-foreground mb-1">{{ __('Publication Status') }}</label>
+                    <select id="fld-pages-admin-academic-calendar-9" aria-label="Status" name="calendarForm.status"
                         wire:model="calendarForm.status"
                         class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-primary/40 focus:outline-none"
                     >
@@ -1671,7 +1671,7 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
 
                 <div class="flex items-center pt-5">
                     <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-foreground">
-                        <input type="checkbox" wire:model="calendarForm.is_current" class="rounded border-border text-primary focus:ring-primary" />
+                        <input name="calendarForm.is_current" type="checkbox" wire:model="calendarForm.is_current" class="rounded border-border text-primary focus:ring-primary" />
                         <span>{{ __('Set as currently active academic calendar') }}</span>
                     </label>
                 </div>
@@ -1685,8 +1685,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                     </h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Upload Document (PDF / DOCX)') }}</label>
-                            <input
+                            <label for="fld-pages-admin-academic-calendar-10" class="block text-xs font-semibold text-foreground mb-1">{{ __('Upload Document (PDF / DOCX)') }}</label>
+                            <input id="fld-pages-admin-academic-calendar-10" aria-label="Initial File" name="initialFile"
                                 type="file"
                                 wire:model="initialFile"
                                 class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90 cursor-pointer"
@@ -1695,8 +1695,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Approval Authority') }}</label>
-                            <input
+                            <label for="fld-pages-admin-academic-calendar-11" class="block text-xs font-semibold text-foreground mb-1">{{ __('Approval Authority') }}</label>
+                            <input id="fld-pages-admin-academic-calendar-11" aria-label="e.g. Academic Council" name="calendarForm.approved_by"
                                 type="text"
                                 wire:model="calendarForm.approved_by"
                                 placeholder="e.g. Academic Council"
@@ -1734,8 +1734,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
 
             <div class="space-y-3.5">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Select Revised File (PDF / DOCX / XLSX)') }} *</label>
-                    <input
+                    <label for="fld-pages-admin-academic-calendar-12" class="block text-xs font-semibold text-foreground mb-1">{{ __('Select Revised File (PDF / DOCX / XLSX)') }} *</label>
+                    <input id="fld-pages-admin-academic-calendar-12" aria-label="Revision File" name="revisionFile"
                         type="file"
                         wire:model="revisionFile"
                         class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90 cursor-pointer"
@@ -1745,8 +1745,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Version Code') }} *</label>
-                        <input
+                        <label for="fld-pages-admin-academic-calendar-13" class="block text-xs font-semibold text-foreground mb-1">{{ __('Version Code') }} *</label>
+                        <input id="fld-pages-admin-academic-calendar-13" aria-label="e.g. v1.2" name="revisionForm.version_code"
                             type="text"
                             wire:model="revisionForm.version_code"
                             placeholder="e.g. v1.2"
@@ -1756,8 +1756,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Revision Title') }} *</label>
-                        <input
+                        <label for="fld-pages-admin-academic-calendar-14" class="block text-xs font-semibold text-foreground mb-1">{{ __('Revision Title') }} *</label>
+                        <input id="fld-pages-admin-academic-calendar-14" aria-label="e.g. Mid-Term Vacation & Test Reschedule" name="revisionForm.version_title"
                             type="text"
                             wire:model="revisionForm.version_title"
                             placeholder="e.g. Mid-Term Vacation & Test Reschedule"
@@ -1767,8 +1767,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Approved By') }}</label>
-                        <input
+                        <label for="fld-pages-admin-academic-calendar-15" class="block text-xs font-semibold text-foreground mb-1">{{ __('Approved By') }}</label>
+                        <input id="fld-pages-admin-academic-calendar-15" aria-label="e.g. Academic Council / Director" name="revisionForm.approved_by"
                             type="text"
                             wire:model="revisionForm.approved_by"
                             placeholder="e.g. Academic Council / Director"
@@ -1777,8 +1777,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Effective Date') }}</label>
-                        <input
+                        <label for="fld-pages-admin-academic-calendar-16" class="block text-xs font-semibold text-foreground mb-1">{{ __('Effective Date') }}</label>
+                        <input id="fld-pages-admin-academic-calendar-16" aria-label="Effective From" name="revisionForm.effective_from"
                             type="date"
                             wire:model="revisionForm.effective_from"
                             class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-primary/40 focus:outline-none"
@@ -1787,8 +1787,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Changelog / Revision Summary (What was modified?)') }} *</label>
-                    <textarea
+                    <label for="fld-pages-admin-academic-calendar-17" class="block text-xs font-semibold text-foreground mb-1">{{ __('Changelog / Revision Summary (What was modified?)') }} *</label>
+                    <textarea id="fld-pages-admin-academic-calendar-17" aria-label="Change Summary" name="revisionForm.change_summary"
                         wire:model="revisionForm.change_summary"
                         rows="3"
                         placeholder="{{ __('Detail what changes or adjustments were made in this calendar revision...') }}"
@@ -1815,8 +1815,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
         <form wire:submit.prevent="saveActivity" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Activity / Event Title') }} *</label>
-                    <input
+                    <label for="fld-pages-admin-academic-calendar-18" class="block text-xs font-semibold text-foreground mb-1">{{ __('Activity / Event Title') }} *</label>
+                    <input id="fld-pages-admin-academic-calendar-18" aria-label="e.g. UPSC Prelims Mock Assessment Drive - Series 1" name="activityForm.title"
                         type="text"
                         wire:model="activityForm.title"
                         placeholder="e.g. UPSC Prelims Mock Assessment Drive - Series 1"
@@ -1826,8 +1826,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Category') }} *</label>
-                    <select
+                    <label for="fld-pages-admin-academic-calendar-19" class="block text-xs font-semibold text-foreground mb-1">{{ __('Category') }} *</label>
+                    <select id="fld-pages-admin-academic-calendar-19" aria-label="Category" name="activityForm.category"
                         wire:model="activityForm.category"
                         class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-primary/40 focus:outline-none"
                     >
@@ -1843,8 +1843,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Status') }} *</label>
-                    <select
+                    <label for="fld-pages-admin-academic-calendar-20" class="block text-xs font-semibold text-foreground mb-1">{{ __('Status') }} *</label>
+                    <select id="fld-pages-admin-academic-calendar-20" aria-label="Status" name="activityForm.status"
                         wire:model="activityForm.status"
                         class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-primary/40 focus:outline-none"
                     >
@@ -1857,8 +1857,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Date') }} *</label>
-                    <input
+                    <label for="fld-pages-admin-academic-calendar-21" class="block text-xs font-semibold text-foreground mb-1">{{ __('Start Date') }} *</label>
+                    <input id="fld-pages-admin-academic-calendar-21" aria-label="Start Date" name="activityForm.start_date"
                         type="date"
                         wire:model="activityForm.start_date"
                         class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-primary/40 focus:outline-none"
@@ -1867,8 +1867,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('End Date (Optional)') }}</label>
-                    <input
+                    <label for="fld-pages-admin-academic-calendar-22" class="block text-xs font-semibold text-foreground mb-1">{{ __('End Date (Optional)') }}</label>
+                    <input id="fld-pages-admin-academic-calendar-22" aria-label="End Date" name="activityForm.end_date"
                         type="date"
                         wire:model="activityForm.end_date"
                         class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-primary/40 focus:outline-none"
@@ -1877,8 +1877,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Target Audience') }}</label>
-                    <select
+                    <label for="fld-pages-admin-academic-calendar-23" class="block text-xs font-semibold text-foreground mb-1">{{ __('Target Audience') }}</label>
+                    <select id="fld-pages-admin-academic-calendar-23" aria-label="Target Audience" name="activityForm.target_audience"
                         wire:model="activityForm.target_audience"
                         class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-primary/40 focus:outline-none"
                     >
@@ -1891,8 +1891,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('In-Charge Department') }}</label>
-                    <input
+                    <label for="fld-pages-admin-academic-calendar-24" class="block text-xs font-semibold text-foreground mb-1">{{ __('In-Charge Department') }}</label>
+                    <input id="fld-pages-admin-academic-calendar-24" aria-label="e.g. Examination Cell / Academics" name="activityForm.department"
                         type="text"
                         wire:model="activityForm.department"
                         placeholder="e.g. Examination Cell / Academics"
@@ -1901,8 +1901,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Delivery Mode') }}</label>
-                    <select
+                    <label for="fld-pages-admin-academic-calendar-25" class="block text-xs font-semibold text-foreground mb-1">{{ __('Delivery Mode') }}</label>
+                    <select id="fld-pages-admin-academic-calendar-25" aria-label="Venue Mode" name="activityForm.venue_mode"
                         wire:model="activityForm.venue_mode"
                         class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:ring-2 focus:ring-primary/40 focus:outline-none"
                     >
@@ -1913,8 +1913,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Venue Details or Online Link') }}</label>
-                    <input
+                    <label for="fld-pages-admin-academic-calendar-26" class="block text-xs font-semibold text-foreground mb-1">{{ __('Venue Details or Online Link') }}</label>
+                    <input id="fld-pages-admin-academic-calendar-26" aria-label="e.g. Exam Halls A, B & C or Zoom Link" name="activityForm.venue_or_link"
                         type="text"
                         wire:model="activityForm.venue_or_link"
                         placeholder="e.g. Exam Halls A, B & C or Zoom Link"
@@ -1923,8 +1923,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Description & Student Instructions') }}</label>
-                    <textarea
+                    <label for="fld-pages-admin-academic-calendar-27" class="block text-xs font-semibold text-foreground mb-1">{{ __('Description & Student Instructions') }}</label>
+                    <textarea id="fld-pages-admin-academic-calendar-27" aria-label="Description" name="activityForm.description"
                         wire:model="activityForm.description"
                         rows="2"
                         placeholder="{{ __('Details, milestones, or instructions for this activity...') }}"
@@ -1934,7 +1934,7 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
 
                 <div class="flex items-center pt-2">
                     <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-foreground">
-                        <input type="checkbox" wire:model="activityForm.is_tentative" class="rounded border-border text-primary focus:ring-primary" />
+                        <input name="activityForm.is_tentative" type="checkbox" wire:model="activityForm.is_tentative" class="rounded border-border text-primary focus:ring-primary" />
                         <span>{{ __('Dates are tentative (Subject to revision)') }}</span>
                     </label>
                 </div>
@@ -1972,8 +1972,8 @@ new #[Layout('layouts.app')] #[Title('Academic Calendar')] class extends Compone
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Select Spreadsheet (.xlsx, .csv)') }} *</label>
-                <input
+                <label for="fld-pages-admin-academic-calendar-28" class="block text-xs font-semibold text-foreground mb-1">{{ __('Select Spreadsheet (.xlsx, .csv)') }} *</label>
+                <input id="fld-pages-admin-academic-calendar-28" aria-label="Import File" name="importFile"
                     type="file"
                     wire:model="importFile"
                     class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90 cursor-pointer"

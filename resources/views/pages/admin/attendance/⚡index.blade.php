@@ -45,7 +45,20 @@ new #[Layout('layouts.app')] #[Title('Attendance Command Center')] class extends
     public function mount(): void
     {
         if (empty($this->selectedDate)) {
-            $this->selectedDate = Carbon::today()->toDateString();
+            $today = Carbon::today()->toDateString();
+            if (Attendance::whereDate('date', $today)->exists()) {
+                $this->selectedDate = $today;
+            } else {
+                $latest = Attendance::whereDate('date', '<=', $today)->max('date');
+                $this->selectedDate = $latest ? Carbon::parse($latest)->toDateString() : $today;
+            }
+        }
+
+        if ($this->batchFilter === '' && $this->userTypeFilter !== 'staff') {
+            $latestBatch = Batch::latestBatch($this->courseFilter ? (int) $this->courseFilter : null);
+            if ($latestBatch) {
+                $this->batchFilter = (string) $latestBatch->id;
+            }
         }
     }
 
@@ -64,6 +77,18 @@ new #[Layout('layouts.app')] #[Title('Attendance Command Center')] class extends
         $this->resetPage();
     }
 
+    public function updatingBatchFilter(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedCourseFilter(): void
+    {
+        $this->resetPage();
+        $latestBatch = Batch::latestBatch($this->courseFilter ? (int) $this->courseFilter : null);
+        $this->batchFilter = $latestBatch ? (string) $latestBatch->id : '';
+    }
+
     #[Computed]
     public function courses()
     {
@@ -76,7 +101,7 @@ new #[Layout('layouts.app')] #[Title('Attendance Command Center')] class extends
         return Batch::when($this->courseFilter, function ($q) {
             $q->whereHas('courses', fn ($cq) => $cq->where('courses.id', $this->courseFilter));
         })
-            ->orderBy('name')
+            ->latestFirst()
             ->get();
     }
 
@@ -97,19 +122,33 @@ new #[Layout('layouts.app')] #[Title('Attendance Command Center')] class extends
 
         $staffRate = $totalStaff > 0 ? round(($staffPresent / $totalStaff) * 100, 1) : 0;
 
-        // 2. Student Statistics
-        $totalActiveStudents = Enrollment::where('status', 'active')->distinct('user_id')->count('user_id');
+        // 2. Student Statistics (scoped by selected batch & course filters)
+        $totalActiveStudents = Enrollment::where('status', 'active')
+            ->when($this->batchFilter, fn (Builder $q) => $q->where('batch_id', (int) $this->batchFilter))
+            ->when($this->courseFilter, fn (Builder $q) => $q->where('course_id', (int) $this->courseFilter))
+            ->distinct('user_id')
+            ->count('user_id');
 
         $studentsPresent = Attendance::where('date', $date)
             ->where('user_type', 'student')
+            ->when($this->batchFilter, fn (Builder $q) => $q->where('batch_id', (int) $this->batchFilter))
+            ->when($this->courseFilter, fn (Builder $q) => $q->where('course_id', (int) $this->courseFilter))
             ->whereIn('status', [Attendance::STATUS_PRESENT, Attendance::STATUS_LATE, Attendance::STATUS_HALF_DAY])
             ->count();
 
-        $studentRate = $totalActiveStudents > 0 ? round(($studentsPresent / $totalActiveStudents) * 100, 1) : 0;
+        $studentRate = $totalActiveStudents > 0 ? min(100, round(($studentsPresent / $totalActiveStudents) * 100, 1)) : 0;
 
-        // 3. Totals
-        $todayAbsents = Attendance::where('date', $date)->where('status', Attendance::STATUS_ABSENT)->count();
-        $todayLeaves = Attendance::where('date', $date)->where('status', Attendance::STATUS_ON_LEAVE)->count();
+        // 3. Totals (scoped by selected batch & course filters)
+        $todayAbsents = Attendance::where('date', $date)
+            ->when($this->batchFilter, fn (Builder $q) => $q->where('batch_id', (int) $this->batchFilter))
+            ->when($this->courseFilter, fn (Builder $q) => $q->where('course_id', (int) $this->courseFilter))
+            ->where('status', Attendance::STATUS_ABSENT)
+            ->count();
+        $todayLeaves = Attendance::where('date', $date)
+            ->when($this->batchFilter, fn (Builder $q) => $q->where('batch_id', (int) $this->batchFilter))
+            ->when($this->courseFilter, fn (Builder $q) => $q->where('course_id', (int) $this->courseFilter))
+            ->where('status', Attendance::STATUS_ON_LEAVE)
+            ->count();
         $onlineDevices = BiometricDevice::online()->count();
         $totalDevices = BiometricDevice::count();
 
@@ -137,7 +176,7 @@ new #[Layout('layouts.app')] #[Title('Attendance Command Center')] class extends
             ->when($this->userTypeFilter !== 'all', fn (Builder $q) => $q->where('user_type', $this->userTypeFilter))
             ->when($this->statusFilter, fn (Builder $q) => $q->where('status', $this->statusFilter))
             ->when($this->courseFilter, fn (Builder $q) => $q->where('course_id', $this->courseFilter))
-            ->when($this->batchFilter, fn (Builder $q) => $q->where('batch_id', $this->batchFilter))
+            ->when($this->batchFilter && $this->userTypeFilter !== 'staff', fn (Builder $q) => $q->where('batch_id', $this->batchFilter))
             ->when($this->search, function (Builder $q) {
                 $q->whereHas('user', function ($uq) {
                     $uq->where('name', 'like', "%{$this->search}%")
@@ -358,8 +397,8 @@ new #[Layout('layouts.app')] #[Title('Attendance Command Center')] class extends
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             <!-- Date Filter -->
             <div>
-                <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Date') }}</label>
-                <input
+                <label for="fld-pages-admin-attendance-index-1" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Date') }}</label>
+                <input id="fld-pages-admin-attendance-index-1" aria-label="Selected Date" name="selectedDate"
                     type="date"
                     wire:model.live="selectedDate"
                     class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary"
@@ -368,8 +407,8 @@ new #[Layout('layouts.app')] #[Title('Attendance Command Center')] class extends
 
             <!-- Role / Type Filter -->
             <div>
-                <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Target Role') }}</label>
-                <select
+                <label for="fld-pages-admin-attendance-index-2" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Target Role') }}</label>
+                <select id="fld-pages-admin-attendance-index-2" aria-label="User Type Filter" name="userTypeFilter"
                     wire:model.live="userTypeFilter"
                     class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary"
                 >
@@ -381,8 +420,8 @@ new #[Layout('layouts.app')] #[Title('Attendance Command Center')] class extends
 
             <!-- Status Filter -->
             <div>
-                <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Status') }}</label>
-                <select
+                <label for="fld-pages-admin-attendance-index-3" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Status') }}</label>
+                <select id="fld-pages-admin-attendance-index-3" aria-label="Status Filter" name="statusFilter"
                     wire:model.live="statusFilter"
                     class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary"
                 >
@@ -397,8 +436,8 @@ new #[Layout('layouts.app')] #[Title('Attendance Command Center')] class extends
 
             <!-- Course Filter -->
             <div>
-                <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Course') }}</label>
-                <select
+                <label for="fld-pages-admin-attendance-index-4" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Course') }}</label>
+                <select id="fld-pages-admin-attendance-index-4" aria-label="Course Filter" name="courseFilter"
                     wire:model.live="courseFilter"
                     class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary"
                 >
@@ -411,8 +450,8 @@ new #[Layout('layouts.app')] #[Title('Attendance Command Center')] class extends
 
             <!-- Batch Filter -->
             <div>
-                <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Batch') }}</label>
-                <select
+                <label for="fld-pages-admin-attendance-index-5" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Batch') }}</label>
+                <select id="fld-pages-admin-attendance-index-5" aria-label="Batch Filter" name="batchFilter"
                     wire:model.live="batchFilter"
                     class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary"
                 >
@@ -425,9 +464,9 @@ new #[Layout('layouts.app')] #[Title('Attendance Command Center')] class extends
 
             <!-- Search -->
             <div>
-                <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Search User') }}</label>
+                <label for="fld-pages-admin-attendance-index-6" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Search User') }}</label>
                 <div class="relative">
-                    <input
+                    <input id="fld-pages-admin-attendance-index-6" aria-label="Search" name="search"
                         type="text"
                         wire:model.live.debounce.300ms="search"
                         placeholder="{{ __('Name, ID, Email...') }}"

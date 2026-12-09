@@ -544,7 +544,7 @@ new #[Layout('layouts.app')] #[Title('Site Modes & Access Control')] class exten
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label class="flex items-start gap-3 rounded-lg border border-border p-4 cursor-pointer">
-                    <input type="checkbox" wire:model="warnNonProduction" class="mt-0.5 rounded border-border"/>
+                    <input name="warnNonProduction" type="checkbox" wire:model="warnNonProduction" class="mt-0.5 rounded border-border"/>
                     <div>
                         <p class="text-sm font-medium">{{ __('Show Warning Banner in Non-Production') }}</p>
                         <p class="text-xs text-muted-foreground">{{ __('Displays an environment notice whenever APP_ENV is not production.') }}</p>
@@ -552,7 +552,7 @@ new #[Layout('layouts.app')] #[Title('Site Modes & Access Control')] class exten
                 </label>
 
                 <label class="flex items-start gap-3 rounded-lg border border-border p-4 cursor-pointer">
-                    <input type="checkbox" wire:model="restrictNonProduction" class="mt-0.5 rounded border-border"/>
+                    <input name="restrictNonProduction" type="checkbox" wire:model="restrictNonProduction" class="mt-0.5 rounded border-border"/>
                     <div>
                         <p class="text-sm font-medium">{{ __('Require Auth / Access Code in Non-Production') }}</p>
                         <p class="text-xs text-muted-foreground">{{ __('Blocks anonymous visitors in non-production even when mode is set to Production.') }}</p>
@@ -572,7 +572,7 @@ new #[Layout('layouts.app')] #[Title('Site Modes & Access Control')] class exten
     @if ($activeTab === 'policies')
         <div class="flex items-center justify-between">
             <label class="inline-flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
-                <input type="checkbox" wire:model.live="showTrashed" class="rounded border-border"/>
+                <input name="showTrashed" type="checkbox" wire:model.live="showTrashed" class="rounded border-border"/>
                 {{ __('Show soft-deleted policies') }}
             </label>
         </div>
@@ -652,19 +652,19 @@ new #[Layout('layouts.app')] #[Title('Site Modes & Access Control')] class exten
             <div class="rounded-xl border border-border bg-card p-5 space-y-4">
                 <h2 class="text-sm font-semibold">{{ __('Add Access Rule / Invite Code') }}</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                    <select wire:model="rulePolicyId" class="h-10 rounded-lg border border-border bg-background px-3 text-xs">
+                    <select aria-label="Rule Policy Id" name="rulePolicyId" wire:model="rulePolicyId" class="h-10 rounded-lg border border-border bg-background px-3 text-xs">
                         @foreach ($this->policies as $p)
                             <option value="{{ $p->id }}">{{ $p->name }} ({{ $p->mode->shortLabel() }})</option>
                         @endforeach
                     </select>
-                    <select wire:model="ruleType" class="h-10 rounded-lg border border-border bg-background px-3 text-xs">
+                    <select aria-label="Rule Type" name="ruleType" wire:model="ruleType" class="h-10 rounded-lg border border-border bg-background px-3 text-xs">
                         <option value="invite_code">{{ __('Invite Code') }}</option>
                         <option value="ip">{{ __('IP / CIDR') }}</option>
                         <option value="email">{{ __('User Email') }}</option>
                         <option value="domain">{{ __('Email Domain') }}</option>
                     </select>
-                    <input type="text" wire:model="ruleValue" placeholder="{{ __('Value (code, IP, email...)') }}" class="h-10 rounded-lg border border-border bg-background px-3 text-xs"/>
-                    <input type="text" wire:model="ruleLabel" placeholder="{{ __('Label (optional)') }}" class="h-10 rounded-lg border border-border bg-background px-3 text-xs"/>
+                    <input aria-label="Rule Value" name="ruleValue" type="text" wire:model="ruleValue" placeholder="{{ __('Value (code, IP, email...)') }}" class="h-10 rounded-lg border border-border bg-background px-3 text-xs"/>
+                    <input aria-label="Rule Label" name="ruleLabel" type="text" wire:model="ruleLabel" placeholder="{{ __('Label (optional)') }}" class="h-10 rounded-lg border border-border bg-background px-3 text-xs"/>
                     <x-ui.button wire:click="addAccessRule">{{ __('Add Rule') }}</x-ui.button>
                 </div>
             </div>
@@ -709,7 +709,7 @@ new #[Layout('layouts.app')] #[Title('Site Modes & Access Control')] class exten
     {{-- Tab 4: Logs --}}
     @if ($activeTab === 'logs')
         <div class="flex items-center justify-between gap-3">
-            <select wire:model.live="logEventFilter" class="h-9 rounded-lg border border-border bg-background px-3 text-xs">
+            <select aria-label="Log Event Filter" name="logEventFilter" wire:model.live="logEventFilter" class="h-9 rounded-lg border border-border bg-background px-3 text-xs">
                 <option value="">{{ __('All Events') }}</option>
                 <option value="mode_switched">{{ __('Mode Switched') }}</option>
                 <option value="access_denied">{{ __('Access Denied') }}</option>
@@ -763,8 +763,8 @@ new #[Layout('layouts.app')] #[Title('Site Modes & Access Control')] class exten
                 {{ __('You are about to switch the active site mode to :mode.', ['mode' => strtoupper($pendingMode)]) }}
             </p>
             <div>
-                <label class="block text-xs font-medium mb-1">{{ __('Audit Reason (Optional)') }}</label>
-                <input type="text" wire:model="switchReason" placeholder="{{ __('e.g. Opening QA UAT window') }}" class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm"/>
+                <label for="fld-pages-admin-settings-site-modes-1" class="block text-xs font-medium mb-1">{{ __('Audit Reason (Optional)') }}</label>
+                <input id="fld-pages-admin-settings-site-modes-1" aria-label="Switch Reason" name="switchReason" type="text" wire:model="switchReason" placeholder="{{ __('e.g. Opening QA UAT window') }}" class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm"/>
             </div>
             <div class="flex justify-end gap-2">
                 <x-ui.button variant="outline" wire:click="$set('showSwitchModal', false)">{{ __('Cancel') }}</x-ui.button>
@@ -783,16 +783,16 @@ new #[Layout('layouts.app')] #[Title('Site Modes & Access Control')] class exten
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-medium mb-1">{{ __('Mode') }}</label>
-                    <select wire:model="policyMode" class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm">
+                    <label for="fld-pages-admin-settings-site-modes-2" class="block text-xs font-medium mb-1">{{ __('Mode') }}</label>
+                    <select id="fld-pages-admin-settings-site-modes-2" aria-label="Policy Mode" name="policyMode" wire:model="policyMode" class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm">
                         @foreach (\App\Enums\SiteMode::options() as $val => $lbl)
                             <option value="{{ $val }}">{{ $lbl }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium mb-1">{{ __('Access Level') }}</label>
-                    <select wire:model="policyAccessLevel" class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm">
+                    <label for="fld-pages-admin-settings-site-modes-3" class="block text-xs font-medium mb-1">{{ __('Access Level') }}</label>
+                    <select id="fld-pages-admin-settings-site-modes-3" aria-label="Policy Access Level" name="policyAccessLevel" wire:model="policyAccessLevel" class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm">
                         @foreach (\App\Enums\SiteModeAccessLevel::options() as $val => $lbl)
                             <option value="{{ $val }}">{{ $lbl }}</option>
                         @endforeach
@@ -800,34 +800,34 @@ new #[Layout('layouts.app')] #[Title('Site Modes & Access Control')] class exten
                 </div>
             </div>
             <div>
-                <label class="block text-xs font-medium mb-1">{{ __('Policy Name') }}</label>
-                <input type="text" wire:model="policyName" class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm"/>
+                <label for="fld-pages-admin-settings-site-modes-4" class="block text-xs font-medium mb-1">{{ __('Policy Name') }}</label>
+                <input id="fld-pages-admin-settings-site-modes-4" aria-label="Policy Name" name="policyName" type="text" wire:model="policyName" class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm"/>
             </div>
             <div>
-                <label class="block text-xs font-medium mb-1">{{ __('Warning Title') }}</label>
-                <input type="text" wire:model="policyWarningTitle" class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm"/>
+                <label for="fld-pages-admin-settings-site-modes-5" class="block text-xs font-medium mb-1">{{ __('Warning Title') }}</label>
+                <input id="fld-pages-admin-settings-site-modes-5" aria-label="Policy Warning Title" name="policyWarningTitle" type="text" wire:model="policyWarningTitle" class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm"/>
             </div>
             <div>
-                <label class="block text-xs font-medium mb-1">{{ __('Warning Message') }}</label>
-                <textarea wire:model="policyWarningMessage" rows="3" class="w-full rounded-lg border border-border bg-background p-3 text-sm"></textarea>
+                <label for="fld-pages-admin-settings-site-modes-6" class="block text-xs font-medium mb-1">{{ __('Warning Message') }}</label>
+                <textarea id="fld-pages-admin-settings-site-modes-6" aria-label="Policy Warning Message" name="policyWarningMessage" wire:model="policyWarningMessage" rows="3" class="w-full rounded-lg border border-border bg-background p-3 text-sm"></textarea>
             </div>
             <div class="grid grid-cols-2 gap-3">
                 <label class="flex items-center gap-2 text-xs">
-                    <input type="checkbox" wire:model="policyIsActive"/> {{ __('Active') }}
+                    <input name="policyIsActive" type="checkbox" wire:model="policyIsActive"/> {{ __('Active') }}
                 </label>
                 <label class="flex items-center gap-2 text-xs">
-                    <input type="checkbox" wire:model="policyBlockWrites"/> {{ __('Block Writes in Demo') }}
+                    <input name="policyBlockWrites" type="checkbox" wire:model="policyBlockWrites"/> {{ __('Block Writes in Demo') }}
                 </label>
                 <label class="flex items-center gap-2 text-xs">
-                    <input type="checkbox" wire:model="policyIsDismissible"/> {{ __('Dismissible Banner') }}
+                    <input name="policyIsDismissible" type="checkbox" wire:model="policyIsDismissible"/> {{ __('Dismissible Banner') }}
                 </label>
                 <label class="flex items-center gap-2 text-xs">
-                    <input type="checkbox" wire:model="policyShowEnvBadge"/> {{ __('Show ENV Badge') }}
+                    <input name="policyShowEnvBadge" type="checkbox" wire:model="policyShowEnvBadge"/> {{ __('Show ENV Badge') }}
                 </label>
             </div>
             <div>
-                <label class="block text-xs font-medium mb-1">{{ __('Allowed IPs / CIDRs (comma-separated)') }}</label>
-                <input type="text" wire:model="policyAllowedIpsText" placeholder="127.0.0.1, 10.0.0.0/8" class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm"/>
+                <label for="fld-pages-admin-settings-site-modes-7" class="block text-xs font-medium mb-1">{{ __('Allowed IPs / CIDRs (comma-separated)') }}</label>
+                <input id="fld-pages-admin-settings-site-modes-7" aria-label="127.0.0.1, 10.0.0.0/8" name="policyAllowedIpsText" type="text" wire:model="policyAllowedIpsText" placeholder="127.0.0.1, 10.0.0.0/8" class="w-full h-10 rounded-lg border border-border bg-background px-3 text-sm"/>
             </div>
             <div class="flex justify-end gap-2">
                 <x-ui.button variant="outline" wire:click="$set('showPolicyModal', false)">{{ __('Cancel') }}</x-ui.button>

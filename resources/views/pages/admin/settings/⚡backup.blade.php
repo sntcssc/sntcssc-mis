@@ -606,7 +606,7 @@ new #[Layout('layouts.app')] #[Title('Database & Backups')] class extends Compon
                 {{-- Search Input --}}
                 <div class="relative w-full sm:w-64">
                     <x-icon name="search" class="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground"/>
-                    <input
+                    <input aria-label="Search" name="search"
                         wire:model.live.debounce.300ms="search"
                         type="search"
                         placeholder="{{ __('Search by filename, UUID...') }}"
@@ -615,7 +615,7 @@ new #[Layout('layouts.app')] #[Title('Database & Backups')] class extends Compon
                 </div>
 
                 {{-- Type Filter --}}
-                <select
+                <select aria-label="Type Filter" name="typeFilter"
                     wire:model.live="typeFilter"
                     class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary text-foreground"
                 >
@@ -625,7 +625,7 @@ new #[Layout('layouts.app')] #[Title('Database & Backups')] class extends Compon
                 </select>
 
                 {{-- Status Filter --}}
-                <select
+                <select aria-label="Status Filter" name="statusFilter"
                     wire:model.live="statusFilter"
                     class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary text-foreground"
                 >
@@ -664,7 +664,7 @@ new #[Layout('layouts.app')] #[Title('Database & Backups')] class extends Compon
                 <thead class="bg-secondary/40 text-muted-foreground uppercase text-[10px] tracking-wider border-b border-border">
                     <tr>
                         <th class="p-3 w-8 text-center">
-                            <input
+                            <input aria-label="Select All" name="selectAll"
                                 type="checkbox"
                                 wire:model.live="selectAll"
                                 class="rounded border-border text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"
@@ -684,7 +684,7 @@ new #[Layout('layouts.app')] #[Title('Database & Backups')] class extends Compon
                     @forelse ($backups as $b)
                         <tr wire:key="backup-row-{{ $b->id }}" class="hover:bg-secondary/15 transition-colors">
                             <td class="p-3 text-center">
-                                <input
+                                <input aria-label="Selected Ids" name="selectedIds"
                                     type="checkbox"
                                     wire:model.live="selectedIds"
                                     value="{{ $b->id }}"

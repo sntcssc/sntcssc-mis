@@ -1,8 +1,13 @@
 <?php
 
+use App\Models\Setting;
 use App\Models\Team;
+use App\Services\AuditLogService;
 use App\Support\Toast;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Livewire\Component;
 
 new class extends Component {
@@ -21,6 +26,7 @@ new class extends Component {
         ?string $modalName = null,
     ): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
         abort_unless(Auth::user()?->isAdmin(), 403, __('Team functionality is strictly restricted to administrators.'));
         $this->team = $team;
         $this->invitationCode = $invitationCode ?? '';
@@ -30,6 +36,7 @@ new class extends Component {
 
     public function cancelInvitation(): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
         abort_unless(Auth::user()?->isAdmin(), 403, __('Team functionality is strictly restricted to administrators.'));
         $invitation = $this->team->invitations()->where('code', $this->invitationCode)->firstOrFail();
 
@@ -39,13 +46,30 @@ new class extends Component {
 
         Gate::authorize('cancelInvitation', $this->team);
 
-        $invitation->delete();
+        try {
+            DB::transaction(function () use ($invitation) {
+                $email = $invitation->email;
+                $invitation->delete();
 
-        $this->dispatch('close-modal', name: $this->modalName);
+                AuditLogService::log(
+                    event: 'team_invitation_cancelled',
+                    description: "Cancelled team invitation for '{$email}' on team '{$this->team->name}'.",
+                    auditable: $this->team,
+                    oldValues: ['email' => $email, 'code' => $this->invitationCode],
+                    userId: Auth::id(),
+                    teamId: $this->team->id,
+                );
+            });
 
-        Toast::dispatch($this, 'success', __('Invitation cancelled.'));
+            $this->dispatch('close-modal', name: $this->modalName);
 
-        $this->redirectRoute('teams.edit', ['team' => $this->team->slug], navigate: true);
+            Toast::dispatch($this, 'success', __('Invitation cancelled.'));
+
+            $this->redirectRoute('teams.edit', ['team' => $this->team->slug], navigate: true);
+        } catch (\Throwable $e) {
+            Log::error('Failed to cancel team invitation: '.$e->getMessage(), ['team_id' => $this->team->id, 'exception' => $e]);
+            Toast::dispatch($this, 'error', __('Failed to cancel invitation. Please try again.'));
+        }
     }
 }; ?>
 

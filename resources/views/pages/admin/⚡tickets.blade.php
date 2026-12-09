@@ -345,7 +345,7 @@ new #[Layout('layouts.app')] #[Title('Support Tickets Helpdesk')] class extends 
             <div class="flex flex-wrap items-center gap-2 flex-1">
                 <div class="relative w-full sm:w-60">
                     <x-icon name="search" class="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground"/>
-                    <input
+                    <input aria-label="Search" name="search"
                         wire:model.live.debounce.300ms="search"
                         type="search"
                         placeholder="{{ __('Search ticket #, subject, user...') }}"
@@ -354,7 +354,7 @@ new #[Layout('layouts.app')] #[Title('Support Tickets Helpdesk')] class extends 
                 </div>
 
                 {{-- Status Filter --}}
-                <select wire:model.live="statusFilter" class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
+                <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
                     <option value="all">{{ __('All Statuses') }}</option>
                     <option value="open">{{ __('Open') }}</option>
                     <option value="in_progress">{{ __('In Progress') }}</option>
@@ -365,7 +365,7 @@ new #[Layout('layouts.app')] #[Title('Support Tickets Helpdesk')] class extends 
                 </select>
 
                 {{-- Priority Filter --}}
-                <select wire:model.live="priorityFilter" class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
+                <select aria-label="Priority Filter" name="priorityFilter" wire:model.live="priorityFilter" class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
                     <option value="all">{{ __('All Priorities') }}</option>
                     <option value="urgent">{{ __('Urgent') }}</option>
                     <option value="high">{{ __('High') }}</option>
@@ -374,7 +374,7 @@ new #[Layout('layouts.app')] #[Title('Support Tickets Helpdesk')] class extends 
                 </select>
 
                 {{-- Category Filter --}}
-                <select wire:model.live="categoryFilter" class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
+                <select aria-label="Category Filter" name="categoryFilter" wire:model.live="categoryFilter" class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
                     <option value="all">{{ __('All Categories') }}</option>
                     @foreach ($categories as $cat)
                         <option value="{{ $cat->id }}">{{ $cat->name }}</option>
@@ -382,7 +382,7 @@ new #[Layout('layouts.app')] #[Title('Support Tickets Helpdesk')] class extends 
                 </select>
 
                 {{-- Assignee Filter --}}
-                <select wire:model.live="assigneeFilter" class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
+                <select aria-label="Assignee Filter" name="assigneeFilter" wire:model.live="assigneeFilter" class="py-1.5 px-3 text-xs bg-background rounded-lg border border-border text-foreground">
                     <option value="all">{{ __('All Assignees') }}</option>
                     <option value="unassigned">{{ __('Unassigned') }}</option>
                     @foreach ($staffUsers as $staff)
@@ -444,7 +444,7 @@ new #[Layout('layouts.app')] #[Title('Support Tickets Helpdesk')] class extends 
                     <thead class="bg-secondary/40 text-muted-foreground uppercase text-[10px] tracking-wider border-b border-border">
                         <tr>
                             <th class="p-3 w-8 text-center">
-                                <input
+                                <input aria-label="Select All" name="selectAll"
                                     type="checkbox"
                                     wire:model.live="selectAll"
                                     class="rounded border-border text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"
@@ -465,7 +465,7 @@ new #[Layout('layouts.app')] #[Title('Support Tickets Helpdesk')] class extends 
                         @forelse ($tickets as $t)
                             <tr wire:key="admin-ticket-row-{{ $t->id }}" class="hover:bg-secondary/15 transition-colors">
                                 <td class="p-3 text-center">
-                                    <input
+                                    <input aria-label="Selected Ids" name="selectedIds"
                                         type="checkbox"
                                         wire:model.live="selectedIds"
                                         value="{{ $t->id }}"
@@ -639,10 +639,10 @@ new #[Layout('layouts.app')] #[Title('Support Tickets Helpdesk')] class extends 
             />
 
             <div class="space-y-1.5">
-                <label class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
+                <label for="fld-pages-admin-tickets-1" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
                     {{ __('Detailed Description') }} <span class="text-destructive">*</span>
                 </label>
-                <textarea
+                <textarea id="fld-pages-admin-tickets-1" aria-label="Provide full description, problem details, course reference, or contact notes..." name="createForm.description"
                     wire:model="createForm.description"
                     rows="5"
                     class="w-full px-3.5 py-2 text-xs bg-background rounded-lg border border-border focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary text-foreground placeholder:text-muted-foreground font-sans resize-y"

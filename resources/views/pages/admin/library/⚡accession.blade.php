@@ -496,7 +496,7 @@ new #[Layout('layouts.app')] #[Title('Book Accessioning Register')] class extend
         <div class="flex-1 flex flex-col sm:flex-row gap-3">
             <div class="relative flex-1">
                 <x-icon name="search" class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search accession no, barcode, title, shelf, supplier, invoice...') }}"
@@ -504,7 +504,7 @@ new #[Layout('layouts.app')] #[Title('Book Accessioning Register')] class extend
                 />
             </div>
 
-            <select wire:model.live="statusFilter" class="px-3 py-2 text-sm bg-background border border-border rounded-lg focus:ring-2 focus:ring-teal-500 sm:w-40">
+            <select aria-label="Status Filter" name="statusFilter" wire:model.live="statusFilter" class="px-3 py-2 text-sm bg-background border border-border rounded-lg focus:ring-2 focus:ring-teal-500 sm:w-40">
                 <option value="">{{ __('All Statuses') }}</option>
                 <option value="available">{{ __('Available') }}</option>
                 <option value="issued">{{ __('Issued') }}</option>
@@ -514,7 +514,7 @@ new #[Layout('layouts.app')] #[Title('Book Accessioning Register')] class extend
                 <option value="written_off">{{ __('Written Off') }}</option>
             </select>
 
-            <select wire:model.live="conditionFilter" class="px-3 py-2 text-sm bg-background border border-border rounded-lg focus:ring-2 focus:ring-teal-500 sm:w-40">
+            <select aria-label="Condition Filter" name="conditionFilter" wire:model.live="conditionFilter" class="px-3 py-2 text-sm bg-background border border-border rounded-lg focus:ring-2 focus:ring-teal-500 sm:w-40">
                 <option value="">{{ __('All Conditions') }}</option>
                 <option value="new">{{ __('New') }}</option>
                 <option value="good">{{ __('Good') }}</option>
@@ -539,7 +539,7 @@ new #[Layout('layouts.app')] #[Title('Book Accessioning Register')] class extend
                 <thead class="bg-muted/40 border-b border-border text-xs uppercase font-semibold text-muted-foreground">
                     <tr>
                         <th class="w-10 px-3 py-3 text-center">
-                            <input type="checkbox" wire:model.live="selectAll" class="rounded border-border text-teal-600 focus:ring-teal-500" />
+                            <input aria-label="Select All" name="selectAll" type="checkbox" wire:model.live="selectAll" class="rounded border-border text-teal-600 focus:ring-teal-500" />
                         </th>
                         <th class="px-3 py-3 cursor-pointer" wire:click="sortBy('accession_no')">
                             {{ __('Accession No') }}
@@ -558,7 +558,7 @@ new #[Layout('layouts.app')] #[Title('Book Accessioning Register')] class extend
                     @forelse($this->copies as $copy)
                         <tr class="hover:bg-muted/30 transition-colors {{ in_array($copy->id, $selectedCopyIds) ? 'bg-teal-50/40 dark:bg-teal-950/20' : '' }}">
                             <td class="w-10 px-3 py-3 text-center">
-                                <input type="checkbox" value="{{ $copy->id }}" wire:model.live="selectedCopyIds" class="rounded border-border text-teal-600 focus:ring-teal-500" />
+                                <input aria-label="Selected Copy Ids" name="selectedCopyIds" type="checkbox" value="{{ $copy->id }}" wire:model.live="selectedCopyIds" class="rounded border-border text-teal-600 focus:ring-teal-500" />
                             </td>
                             <td class="px-3 py-3 font-mono font-bold text-foreground">
                                 {{ $copy->accession_no }}
@@ -643,8 +643,8 @@ new #[Layout('layouts.app')] #[Title('Book Accessioning Register')] class extend
     <x-ui.modal name="accession-form-modal" :title="__('Accession Books (Acquisition Register)')" maxWidth="2xl">
         <form wire:submit="saveAccession" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Book Master Title') }} *</label>
-                <select wire:model.live="accessionForm.book_id" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" required>
+                <label for="fld-pages-admin-library-accession-1" class="block text-xs font-semibold text-foreground mb-1">{{ __('Book Master Title') }} *</label>
+                <select id="fld-pages-admin-library-accession-1" aria-label="Book Id" name="accessionForm.book_id" wire:model.live="accessionForm.book_id" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" required>
                     <option value="">{{ __('Select Title from Catalog') }}</option>
                     @foreach($this->books as $b)
                         <option value="{{ $b->id }}">{{ $b->title }} ({{ $b->isbn ?: 'No ISBN' }})</option>
@@ -655,12 +655,12 @@ new #[Layout('layouts.app')] #[Title('Book Accessioning Register')] class extend
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Number of Copies') }} *</label>
-                    <input type="number" min="1" max="100" wire:model="accessionForm.copies_count" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg font-bold text-teal-600" required />
+                    <label for="fld-pages-admin-library-accession-2" class="block text-xs font-semibold text-foreground mb-1">{{ __('Number of Copies') }} *</label>
+                    <input id="fld-pages-admin-library-accession-2" aria-label="Copies Count" name="accessionForm.copies_count" type="number" min="1" max="100" wire:model="accessionForm.copies_count" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg font-bold text-teal-600" required />
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Accession Mode') }} *</label>
-                    <select wire:model.live="accessionForm.accession_mode" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                    <label for="fld-pages-admin-library-accession-3" class="block text-xs font-semibold text-foreground mb-1">{{ __('Accession Mode') }} *</label>
+                    <select id="fld-pages-admin-library-accession-3" aria-label="Accession Mode" name="accessionForm.accession_mode" wire:model.live="accessionForm.accession_mode" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
                         <option value="auto">{{ __('Auto-Generated Sequential (Recommended)') }}</option>
                         <option value="manual">{{ __('Manual Accession Number') }}</option>
                     </select>
@@ -669,67 +669,67 @@ new #[Layout('layouts.app')] #[Title('Book Accessioning Register')] class extend
 
             @if($accessionForm['accession_mode'] === 'manual')
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Manual Accession Number') }} *</label>
-                    <input type="text" wire:model="accessionForm.manual_accession_no" placeholder="{{ __('e.g. ACC-2026-99999') }}" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg font-mono uppercase" required />
+                    <label for="fld-pages-admin-library-accession-4" class="block text-xs font-semibold text-foreground mb-1">{{ __('Manual Accession Number') }} *</label>
+                    <input id="fld-pages-admin-library-accession-4" aria-label="Manual Accession No" name="accessionForm.manual_accession_no" type="text" wire:model="accessionForm.manual_accession_no" placeholder="{{ __('e.g. ACC-2026-99999') }}" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg font-mono uppercase" required />
                     <span class="text-[11px] text-muted-foreground mt-0.5 block">{{ __('Must be strictly unique across the entire permanent accession ledger.') }}</span>
                 </div>
             @else
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Accession Prefix') }} *</label>
-                    <input type="text" wire:model="accessionForm.accession_prefix" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg font-mono uppercase" required />
+                    <label for="fld-pages-admin-library-accession-5" class="block text-xs font-semibold text-foreground mb-1">{{ __('Accession Prefix') }} *</label>
+                    <input id="fld-pages-admin-library-accession-5" aria-label="Accession Prefix" name="accessionForm.accession_prefix" type="text" wire:model="accessionForm.accession_prefix" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg font-mono uppercase" required />
                 </div>
             @endif
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Acquisition Date') }} *</label>
-                    <input type="date" wire:model="accessionForm.acquisition_date" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" required />
+                    <label for="fld-pages-admin-library-accession-6" class="block text-xs font-semibold text-foreground mb-1">{{ __('Acquisition Date') }} *</label>
+                    <input id="fld-pages-admin-library-accession-6" aria-label="Acquisition Date" name="accessionForm.acquisition_date" type="date" wire:model="accessionForm.acquisition_date" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" required />
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Purchase Cost Per Copy (₹)') }} *</label>
-                    <input type="number" step="0.01" wire:model="accessionForm.purchase_cost" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" required />
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-                <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Shelf Location / Cupboard') }} *</label>
-                    <input type="text" wire:model="accessionForm.shelf_location" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" placeholder="{{ __('e.g. Stack A, Rack 02, Shelf 3') }}" required />
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Classification / Call Number') }}</label>
-                    <input type="text" wire:model="accessionForm.classification_number" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-library-accession-7" class="block text-xs font-semibold text-foreground mb-1">{{ __('Purchase Cost Per Copy (₹)') }} *</label>
+                    <input id="fld-pages-admin-library-accession-7" aria-label="Purchase Cost" name="accessionForm.purchase_cost" type="number" step="0.01" wire:model="accessionForm.purchase_cost" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" required />
                 </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Supplier / Vendor Details') }}</label>
-                    <input type="text" wire:model="accessionForm.supplier_details" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-library-accession-8" class="block text-xs font-semibold text-foreground mb-1">{{ __('Shelf Location / Cupboard') }} *</label>
+                    <input id="fld-pages-admin-library-accession-8" aria-label="Shelf Location" name="accessionForm.shelf_location" type="text" wire:model="accessionForm.shelf_location" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" placeholder="{{ __('e.g. Stack A, Rack 02, Shelf 3') }}" required />
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Invoice Number') }}</label>
-                    <input type="text" wire:model="accessionForm.invoice_number" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-library-accession-9" class="block text-xs font-semibold text-foreground mb-1">{{ __('Classification / Call Number') }}</label>
+                    <input id="fld-pages-admin-library-accession-9" aria-label="Classification Number" name="accessionForm.classification_number" type="text" wire:model="accessionForm.classification_number" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label for="fld-pages-admin-library-accession-10" class="block text-xs font-semibold text-foreground mb-1">{{ __('Supplier / Vendor Details') }}</label>
+                    <input id="fld-pages-admin-library-accession-10" aria-label="Supplier Details" name="accessionForm.supplier_details" type="text" wire:model="accessionForm.supplier_details" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" />
+                </div>
+                <div>
+                    <label for="fld-pages-admin-library-accession-11" class="block text-xs font-semibold text-foreground mb-1">{{ __('Invoice Number') }}</label>
+                    <input id="fld-pages-admin-library-accession-11" aria-label="Invoice Number" name="accessionForm.invoice_number" type="text" wire:model="accessionForm.invoice_number" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" />
                 </div>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Funding Source / Grant') }}</label>
-                <input type="text" wire:model="accessionForm.funding_source" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" placeholder="{{ __('e.g. State Grant, Institutional Fund, Donation') }}" />
+                <label for="fld-pages-admin-library-accession-12" class="block text-xs font-semibold text-foreground mb-1">{{ __('Funding Source / Grant') }}</label>
+                <input id="fld-pages-admin-library-accession-12" aria-label="Funding Source" name="accessionForm.funding_source" type="text" wire:model="accessionForm.funding_source" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" placeholder="{{ __('e.g. State Grant, Institutional Fund, Donation') }}" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Initial Physical Condition') }}</label>
-                    <select wire:model="accessionForm.book_condition" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                    <label for="fld-pages-admin-library-accession-13" class="block text-xs font-semibold text-foreground mb-1">{{ __('Initial Physical Condition') }}</label>
+                    <select id="fld-pages-admin-library-accession-13" aria-label="Book Condition" name="accessionForm.book_condition" wire:model="accessionForm.book_condition" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
                         <option value="new">{{ __('New') }}</option>
                         <option value="good">{{ __('Good') }}</option>
                         <option value="fair">{{ __('Fair') }}</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Initial Circulation Status') }}</label>
-                    <select wire:model="accessionForm.status" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                    <label for="fld-pages-admin-library-accession-14" class="block text-xs font-semibold text-foreground mb-1">{{ __('Initial Circulation Status') }}</label>
+                    <select id="fld-pages-admin-library-accession-14" aria-label="Status" name="accessionForm.status" wire:model="accessionForm.status" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
                         <option value="available">{{ __('Available') }}</option>
                         <option value="under_maintenance">{{ __('Under Maintenance') }}</option>
                     </select>
@@ -751,8 +751,8 @@ new #[Layout('layouts.app')] #[Title('Book Accessioning Register')] class extend
     <x-ui.modal name="condition-update-modal" :title="__('Update Copy Condition & Relocation')" maxWidth="md">
         <form wire:submit="submitConditionUpdate" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Physical Condition') }} *</label>
-                <select wire:model="newCondition" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                <label for="fld-pages-admin-library-accession-15" class="block text-xs font-semibold text-foreground mb-1">{{ __('Physical Condition') }} *</label>
+                <select id="fld-pages-admin-library-accession-15" aria-label="New Condition" name="newCondition" wire:model="newCondition" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
                     <option value="new">{{ __('New') }}</option>
                     <option value="good">{{ __('Good') }}</option>
                     <option value="fair">{{ __('Fair') }}</option>
@@ -763,8 +763,8 @@ new #[Layout('layouts.app')] #[Title('Book Accessioning Register')] class extend
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Circulation Status') }} *</label>
-                <select wire:model="newStatus" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                <label for="fld-pages-admin-library-accession-16" class="block text-xs font-semibold text-foreground mb-1">{{ __('Circulation Status') }} *</label>
+                <select id="fld-pages-admin-library-accession-16" aria-label="New Status" name="newStatus" wire:model="newStatus" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
                     <option value="available">{{ __('Available for Issue') }}</option>
                     <option value="under_maintenance">{{ __('Under Maintenance / Binding') }}</option>
                     <option value="lost">{{ __('Mark as Lost') }}</option>
@@ -773,13 +773,13 @@ new #[Layout('layouts.app')] #[Title('Book Accessioning Register')] class extend
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Shelf Location') }} *</label>
-                <input type="text" wire:model="newShelfLocation" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" required />
+                <label for="fld-pages-admin-library-accession-17" class="block text-xs font-semibold text-foreground mb-1">{{ __('Shelf Location') }} *</label>
+                <input id="fld-pages-admin-library-accession-17" aria-label="New Shelf Location" name="newShelfLocation" type="text" wire:model="newShelfLocation" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" required />
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Audit Notes / Justification') }}</label>
-                <textarea wire:model="historyNotes" rows="2" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" placeholder="{{ __('Reason for condition downgrade, binding repair, or stack relocation...') }}"></textarea>
+                <label for="fld-pages-admin-library-accession-18" class="block text-xs font-semibold text-foreground mb-1">{{ __('Audit Notes / Justification') }}</label>
+                <textarea id="fld-pages-admin-library-accession-18" aria-label="History Notes" name="historyNotes" wire:model="historyNotes" rows="2" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg" placeholder="{{ __('Reason for condition downgrade, binding repair, or stack relocation...') }}"></textarea>
             </div>
 
             <div class="pt-4 border-t border-border flex justify-end gap-2">
@@ -880,8 +880,8 @@ new #[Layout('layouts.app')] #[Title('Book Accessioning Register')] class extend
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Select CSV or Excel (.xlsx) File') }} *</label>
-                <input type="file" wire:model="importFile" accept=".csv,.xlsx,.xls" class="w-full text-xs file:mr-2 file:py-2 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100" required />
+                <label for="fld-pages-admin-library-accession-19" class="block text-xs font-semibold text-foreground mb-1">{{ __('Select CSV or Excel (.xlsx) File') }} *</label>
+                <input id="fld-pages-admin-library-accession-19" aria-label="Import File" name="importFile" type="file" wire:model="importFile" accept=".csv,.xlsx,.xls" class="w-full text-xs file:mr-2 file:py-2 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100" required />
                 @error('importFile') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
             </div>
 

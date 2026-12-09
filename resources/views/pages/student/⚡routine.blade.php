@@ -578,7 +578,7 @@ new #[Layout('layouts.app')] #[Title('My Classes & Routine Schedule')] class ext
             <div class="p-3 border-b border-border bg-muted/20 flex flex-wrap items-center justify-between gap-2">
                 <div class="relative w-full sm:w-72">
                     <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                    <input
+                    <input aria-label="Search" name="search"
                         type="search"
                         wire:model.live.debounce.300ms="search"
                         placeholder="{{ __('Search subject, topic, or faculty...') }}"
@@ -587,13 +587,13 @@ new #[Layout('layouts.app')] #[Title('My Classes & Routine Schedule')] class ext
                 </div>
 
                 <div class="flex items-center gap-2 text-xs">
-                    <select wire:model.live="typeFilter" class="rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
+                    <select aria-label="Type Filter" name="typeFilter" wire:model.live="typeFilter" class="rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
                         <option value="">{{ __('All Types (Regular & Optional)') }}</option>
                         <option value="regular">{{ __('Regular Classes') }}</option>
                         <option value="optional">{{ __('Optional Classes') }}</option>
                     </select>
 
-                    <select wire:model.live="modeFilter" class="rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
+                    <select aria-label="Mode Filter" name="modeFilter" wire:model.live="modeFilter" class="rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-none">
                         <option value="">{{ __('All Modes') }}</option>
                         <option value="offline">{{ __('Offline (Classroom)') }}</option>
                         <option value="online">{{ __('Online (Video)') }}</option>

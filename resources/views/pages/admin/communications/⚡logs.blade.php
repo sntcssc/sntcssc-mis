@@ -349,7 +349,7 @@ new #[Layout('layouts.app')] #[Title('Communications Delivery Logs')] class exte
         <div class="flex flex-wrap items-center gap-2.5 flex-1">
             <div class="relative flex-1 min-w-[200px] sm:max-w-xs">
                 <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"/>
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search recipient, subject, content...') }}"
@@ -385,7 +385,7 @@ new #[Layout('layouts.app')] #[Title('Communications Delivery Logs')] class exte
             </div>
 
             {{-- Status Filter --}}
-            <select
+            <select aria-label="Status Filter" name="statusFilter"
                 wire:model.live="statusFilter"
                 class="h-9 rounded-lg border border-input bg-transparent px-2.5 text-xs outline-none focus:border-ring text-muted-foreground"
             >
@@ -396,7 +396,7 @@ new #[Layout('layouts.app')] #[Title('Communications Delivery Logs')] class exte
             </select>
 
             {{-- Date Filter --}}
-            <select
+            <select aria-label="Date Filter" name="dateFilter"
                 wire:model.live="dateFilter"
                 class="h-9 rounded-lg border border-input bg-transparent px-2.5 text-xs outline-none focus:border-ring text-muted-foreground"
             >
@@ -448,7 +448,7 @@ new #[Layout('layouts.app')] #[Title('Communications Delivery Logs')] class exte
                 <thead class="border-b border-border bg-secondary/30 text-muted-foreground uppercase text-[10px] font-semibold tracking-wider">
                     <tr>
                         <th class="w-10 px-4 py-3 text-center">
-                            <input
+                            <input aria-label="Select All" name="selectAll"
                                 type="checkbox"
                                 wire:model.live="selectAll"
                                 class="rounded border-input text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"
@@ -466,7 +466,7 @@ new #[Layout('layouts.app')] #[Title('Communications Delivery Logs')] class exte
                     @forelse ($logs as $log)
                         <tr class="hover:bg-secondary/15 transition-colors {{ in_array((string) $log->id, $selectedLogs) ? 'bg-primary/5' : '' }}">
                             <td class="px-4 py-3.5 text-center">
-                                <input
+                                <input aria-label="Selected Logs" name="selectedLogs"
                                     type="checkbox"
                                     wire:model.live="selectedLogs"
                                     value="{{ (string) $log->id }}"

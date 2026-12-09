@@ -541,7 +541,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 p-4 rounded-2xl border border-border bg-card shadow-xs">
         <div class="flex flex-wrap items-center gap-3">
             <!-- Floor Filter -->
-            <select
+            <select aria-label="Selected Floor Id" name="selectedFloorId"
                 wire:model.live="selectedFloorId"
                 class="h-9 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
             >
@@ -552,7 +552,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
             </select>
 
             <!-- Room Type -->
-            <select
+            <select aria-label="Room Type Filter" name="roomTypeFilter"
                 wire:model.live="roomTypeFilter"
                 class="h-9 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
             >
@@ -562,7 +562,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
             </select>
 
             <!-- Gender Indicator Filter -->
-            <select
+            <select aria-label="Gender Filter" name="genderFilter"
                 wire:model.live="genderFilter"
                 class="h-9 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
             >
@@ -573,7 +573,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
             </select>
 
             <!-- Room Status Filter -->
-            <select
+            <select aria-label="Status Filter" name="statusFilter"
                 wire:model.live="statusFilter"
                 class="h-9 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
             >
@@ -586,7 +586,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
 
             <!-- Search input -->
             <div class="relative">
-                <input
+                <input aria-label="Search" name="search"
                     type="text"
                     wire:model.live.debounce.300ms="search"
                     placeholder="{{ __('Search room or resident...') }}"
@@ -878,7 +878,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Resident Type -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Resident Category') }} *</label>
+                    <span class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Resident Category') }} *</span>
                     <div class="grid grid-cols-2 gap-2">
                         <label class="flex items-center gap-2 p-2 rounded-lg border border-border bg-background cursor-pointer text-xs font-medium">
                             <input type="radio" value="student" wire:model.live="residentType" name="resType" />
@@ -893,8 +893,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
 
                 <!-- Select User -->
                 <div>
-                    <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Select Person to Accommodate') }} *</label>
-                    <select
+                    <label for="fld-pages-admin-hostel-rooms-board-1" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Select Person to Accommodate') }} *</label>
+                    <select id="fld-pages-admin-hostel-rooms-board-1" aria-label="Selected User Id" name="selectedUserId"
                         wire:model="selectedUserId"
                         class="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                         required
@@ -913,7 +913,7 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
             <!-- Previous Batch Student Toggle -->
             <div class="p-3.5 rounded-xl border border-amber-500/30 bg-amber-500/5 space-y-2">
                 <label class="flex items-center gap-2 text-xs font-bold text-amber-900 dark:text-amber-200 cursor-pointer">
-                    <input type="checkbox" wire:model.live="isPreviousBatchStudent" class="rounded text-primary focus:ring-primary" />
+                    <input name="isPreviousBatchStudent" type="checkbox" wire:model.live="isPreviousBatchStudent" class="rounded text-primary focus:ring-primary" />
                     <span>{{ __('Previous Batch Student / Historical Resident') }}</span>
                 </label>
                 <p class="text-[11px] text-muted-foreground">
@@ -922,8 +922,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
 
                 @if ($isPreviousBatchStudent)
                     <div class="pt-2">
-                        <label class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Past Batch Name / Academic Reference') }} *</label>
-                        <input
+                        <label for="fld-pages-admin-hostel-rooms-board-2" class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Past Batch Name / Academic Reference') }} *</label>
+                        <input id="fld-pages-admin-hostel-rooms-board-2" aria-label="Previous Batch Name" name="previousBatchName"
                             type="text"
                             wire:model="previousBatchName"
                             placeholder="{{ __('e.g. UPSC Prelims 2023, WBCS Foundation 2022') }}"
@@ -942,8 +942,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Start Date / Check-In') }} *</label>
-                        <input
+                        <label for="fld-pages-admin-hostel-rooms-board-3" class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Start Date / Check-In') }} *</label>
+                        <input id="fld-pages-admin-hostel-rooms-board-3" aria-label="Start Date" name="startDate"
                             type="date"
                             wire:model="startDate"
                             class="w-full h-9 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -953,8 +953,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Timeline Calculation') }}</label>
-                        <select
+                        <label for="fld-pages-admin-hostel-rooms-board-4" class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Timeline Calculation') }}</label>
+                        <select id="fld-pages-admin-hostel-rooms-board-4" aria-label="Duration Type" name="durationType"
                             wire:model.live="durationType"
                             class="w-full h-9 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                         >
@@ -968,8 +968,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
 
                     @if (in_array($durationType, ['days', 'months', 'years'], true))
                         <div>
-                            <label class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Duration Value') }} *</label>
-                            <input
+                            <label for="fld-pages-admin-hostel-rooms-board-5" class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Duration Value') }} *</label>
+                            <input id="fld-pages-admin-hostel-rooms-board-5" aria-label="Duration Value" name="durationValue"
                                 type="number"
                                 wire:model="durationValue"
                                 min="1"
@@ -979,8 +979,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
                         </div>
                     @elseif ($durationType === 'custom')
                         <div>
-                            <label class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Specific End Date') }} *</label>
-                            <input
+                            <label for="fld-pages-admin-hostel-rooms-board-6" class="block text-[11px] font-semibold text-foreground uppercase mb-1">{{ __('Specific End Date') }} *</label>
+                            <input id="fld-pages-admin-hostel-rooms-board-6" aria-label="Custom End Date" name="customEndDate"
                                 type="date"
                                 wire:model="customEndDate"
                                 class="w-full h-9 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -996,23 +996,23 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
                 <!-- Hard Copy Tracking -->
                 <div class="p-3 rounded-xl border border-border bg-background space-y-2">
                     <label class="flex items-center gap-2 text-xs font-bold text-foreground cursor-pointer">
-                        <input type="checkbox" wire:model.live="hardCopySubmitted" class="rounded text-primary focus:ring-primary" />
+                        <input name="hardCopySubmitted" type="checkbox" wire:model.live="hardCopySubmitted" class="rounded text-primary focus:ring-primary" />
                         <span>{{ __('Hard-Copy Form Submitted to Office') }}</span>
                     </label>
 
                     @if ($hardCopySubmitted)
                         <div class="space-y-2 pt-1">
                             <div>
-                                <label class="block text-[11px] text-muted-foreground mb-0.5">{{ __('Date Received') }}</label>
-                                <input
+                                <label for="fld-pages-admin-hostel-rooms-board-7" class="block text-[11px] text-muted-foreground mb-0.5">{{ __('Date Received') }}</label>
+                                <input id="fld-pages-admin-hostel-rooms-board-7" aria-label="Hard Copy Submitted At" name="hardCopySubmittedAt"
                                     type="date"
                                     wire:model="hardCopySubmittedAt"
                                     class="w-full h-8 px-2 text-xs rounded-md border border-border bg-background"
                                 />
                             </div>
                             <div>
-                                <label class="block text-[11px] text-muted-foreground mb-0.5">{{ __('Filing Shelf / Ref No') }}</label>
-                                <input
+                                <label for="fld-pages-admin-hostel-rooms-board-8" class="block text-[11px] text-muted-foreground mb-0.5">{{ __('Filing Shelf / Ref No') }}</label>
+                                <input id="fld-pages-admin-hostel-rooms-board-8" aria-label="Hard Copy Notes" name="hardCopyNotes"
                                     type="text"
                                     wire:model="hardCopyNotes"
                                     placeholder="{{ __('e.g. File #Hostel-2026/Ganga') }}"
@@ -1025,10 +1025,10 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
 
                 <!-- Soft Copy Upload -->
                 <div class="p-3 rounded-xl border border-border bg-background space-y-2">
-                    <label class="block text-xs font-bold text-foreground">
+                    <label for="fld-pages-admin-hostel-rooms-board-9" class="block text-xs font-bold text-foreground">
                         {{ __('Upload Soft-Copy Form (Optional)') }}
                     </label>
-                    <input
+                    <input id="fld-pages-admin-hostel-rooms-board-9" aria-label="Soft Copy File" name="softCopyFile"
                         type="file"
                         wire:model="softCopyFile"
                         accept=".pdf,.jpg,.jpeg,.png"
@@ -1043,8 +1043,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
 
             <!-- Remarks / Notes -->
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Remarks / Administrative Notes (Optional)') }}</label>
-                <textarea
+                <label for="fld-pages-admin-hostel-rooms-board-10" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Remarks / Administrative Notes (Optional)') }}</label>
+                <textarea id="fld-pages-admin-hostel-rooms-board-10" aria-label="Remarks" name="remarks"
                     wire:model="remarks"
                     rows="2"
                     placeholder="{{ __('Special room requirements, medical alerts, fee concessions, or hostel office notes...') }}"
@@ -1319,8 +1319,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
     <x-ui.modal name="board-extend-modal" max-width="max-w-md" :title="__('Extend Room Accommodation')">
         <form wire:submit="processExtension" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('New Extended End Date') }} *</label>
-                <input
+                <label for="fld-pages-admin-hostel-rooms-board-11" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('New Extended End Date') }} *</label>
+                <input id="fld-pages-admin-hostel-rooms-board-11" aria-label="New End Date" name="newEndDate"
                     type="date"
                     wire:model="newEndDate"
                     class="w-full h-10 px-3 text-sm rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -1330,8 +1330,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Extension Notes') }}</label>
-                <textarea
+                <label for="fld-pages-admin-hostel-rooms-board-12" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Extension Notes') }}</label>
+                <textarea id="fld-pages-admin-hostel-rooms-board-12" aria-label="Extension Notes" name="extensionNotes"
                     wire:model="extensionNotes"
                     rows="3"
                     placeholder="{{ __('Reason for extension...') }}"
@@ -1365,8 +1365,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
     <x-ui.modal name="board-vacate-modal" max-width="max-w-md" :title="__('Vacate Resident from Bed')">
         <form wire:submit="processVacate" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Vacated Date') }} *</label>
-                <input
+                <label for="fld-pages-admin-hostel-rooms-board-13" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Vacated Date') }} *</label>
+                <input id="fld-pages-admin-hostel-rooms-board-13" aria-label="Vacate Date" name="vacateDate"
                     type="date"
                     wire:model="vacateDate"
                     class="w-full h-10 px-3 text-sm rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
@@ -1375,8 +1375,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Remarks') }}</label>
-                <textarea
+                <label for="fld-pages-admin-hostel-rooms-board-14" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Remarks') }}</label>
+                <textarea id="fld-pages-admin-hostel-rooms-board-14" aria-label="Vacate Remarks" name="vacateRemarks"
                     wire:model="vacateRemarks"
                     rows="3"
                     placeholder="{{ __('Dues cleared, room key handed over, etc.') }}"
@@ -1410,8 +1410,8 @@ new #[Layout('layouts.app')] #[Title('Hostel Visual Room Board')] class extends 
     <x-ui.modal name="board-room-status-modal" max-width="max-w-sm" :title="__('Change Room Status')">
         <form wire:submit="updateRoomStatus" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Room Status') }}</label>
-                <select
+                <label for="fld-pages-admin-hostel-rooms-board-15" class="block text-xs font-semibold text-foreground uppercase mb-1">{{ __('Room Status') }}</label>
+                <select id="fld-pages-admin-hostel-rooms-board-15" aria-label="New Room Status" name="newRoomStatus"
                     wire:model="newRoomStatus"
                     class="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:outline-none"
                 >

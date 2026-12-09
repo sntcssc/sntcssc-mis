@@ -364,8 +364,8 @@ new #[Layout('layouts.app')] #[Title('Biometric Machine Integration Hub')] class
             <form wire:submit="simulatePunch" class="space-y-3">
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Biometric PIN / Student ID / Roll') }} *</label>
-                        <input
+                        <label for="fld-pages-admin-attendance-biometric-1" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Biometric PIN / Student ID / Roll') }} *</label>
+                        <input id="fld-pages-admin-attendance-biometric-1" aria-label="Sim Pin" name="simPin"
                             type="text"
                             wire:model="simPin"
                             placeholder="{{ __('e.g. 2026001 or STU-101') }}"
@@ -373,8 +373,8 @@ new #[Layout('layouts.app')] #[Title('Biometric Machine Integration Hub')] class
                         />
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Punch Type') }}</label>
-                        <select wire:model="simPunchType" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
+                        <label for="fld-pages-admin-attendance-biometric-2" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Punch Type') }}</label>
+                        <select id="fld-pages-admin-attendance-biometric-2" aria-label="Sim Punch Type" name="simPunchType" wire:model="simPunchType" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
                             <option value="check_in">{{ __('Check-In (In)') }}</option>
                             <option value="check_out">{{ __('Check-Out (Out)') }}</option>
                             <option value="auto">{{ __('Auto-Detect') }}</option>
@@ -496,20 +496,20 @@ new #[Layout('layouts.app')] #[Title('Biometric Machine Integration Hub')] class
     <x-ui.modal name="device-form-modal" :title="$isEditing ? __('Edit Biometric Machine') : __('Register Biometric Machine')">
         <form wire:submit="saveDevice" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Device Name') }} *</label>
-                <input type="text" wire:model="deviceName" placeholder="{{ __('e.g. Main Gate Face Scanner') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg" />
+                <label for="fld-pages-admin-attendance-biometric-3" class="block text-xs font-semibold text-foreground mb-1">{{ __('Device Name') }} *</label>
+                <input id="fld-pages-admin-attendance-biometric-3" aria-label="Device Name" name="deviceName" type="text" wire:model="deviceName" placeholder="{{ __('e.g. Main Gate Face Scanner') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg" />
                 @error('deviceName') <span class="text-xs text-rose-600 mt-1 block">{{ $message }}</span> @enderror
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Serial Number') }} *</label>
-                    <input type="text" wire:model="deviceSerialNumber" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-attendance-biometric-4" class="block text-xs font-semibold text-foreground mb-1">{{ __('Serial Number') }} *</label>
+                    <input id="fld-pages-admin-attendance-biometric-4" aria-label="Device Serial Number" name="deviceSerialNumber" type="text" wire:model="deviceSerialNumber" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                     @error('deviceSerialNumber') <span class="text-xs text-rose-600 mt-1 block">{{ $message }}</span> @enderror
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Device Type') }} *</label>
-                    <select wire:model="deviceType" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
+                    <label for="fld-pages-admin-attendance-biometric-5" class="block text-xs font-semibold text-foreground mb-1">{{ __('Device Type') }} *</label>
+                    <select id="fld-pages-admin-attendance-biometric-5" aria-label="Device Type" name="deviceType" wire:model="deviceType" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
                         <option value="hybrid">{{ __('Hybrid (Fingerprint + Face + Card)') }}</option>
                         <option value="fingerprint">{{ __('Fingerprint Scanner') }}</option>
                         <option value="facial_recognition">{{ __('Facial Recognition Terminal') }}</option>
@@ -520,23 +520,23 @@ new #[Layout('layouts.app')] #[Title('Biometric Machine Integration Hub')] class
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('IP Address') }}</label>
-                    <input type="text" wire:model="deviceIp" placeholder="192.168.1.200" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-attendance-biometric-6" class="block text-xs font-semibold text-foreground mb-1">{{ __('IP Address') }}</label>
+                    <input id="fld-pages-admin-attendance-biometric-6" aria-label="192.168.1.200" name="deviceIp" type="text" wire:model="deviceIp" placeholder="192.168.1.200" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Port') }} *</label>
-                    <input type="number" wire:model="devicePort" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
+                    <label for="fld-pages-admin-attendance-biometric-7" class="block text-xs font-semibold text-foreground mb-1">{{ __('Port') }} *</label>
+                    <input id="fld-pages-admin-attendance-biometric-7" aria-label="Device Port" name="devicePort" type="number" wire:model="devicePort" class="w-full px-3 py-2 text-xs font-mono bg-background border border-border rounded-lg" />
                 </div>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Physical Location') }}</label>
-                <input type="text" wire:model="deviceLocation" placeholder="{{ __('Academic Building Block A, Ground Floor') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg" />
+                <label for="fld-pages-admin-attendance-biometric-8" class="block text-xs font-semibold text-foreground mb-1">{{ __('Physical Location') }}</label>
+                <input id="fld-pages-admin-attendance-biometric-8" aria-label="Device Location" name="deviceLocation" type="text" wire:model="deviceLocation" placeholder="{{ __('Academic Building Block A, Ground Floor') }}" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg" />
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">{{ __('Connection Status') }}</label>
-                <select wire:model="deviceStatus" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
+                <label for="fld-pages-admin-attendance-biometric-9" class="block text-xs font-semibold text-foreground mb-1">{{ __('Connection Status') }}</label>
+                <select id="fld-pages-admin-attendance-biometric-9" aria-label="Device Status" name="deviceStatus" wire:model="deviceStatus" class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg">
                     <option value="online">{{ __('Online') }}</option>
                     <option value="offline">{{ __('Offline') }}</option>
                     <option value="maintenance">{{ __('Maintenance') }}</option>

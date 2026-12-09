@@ -723,7 +723,7 @@ new #[Layout('layouts.app')] #[Title('Localization & Language Settings')] class 
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <select
+                        <select aria-label="Selected Locale" name="selectedLocale"
                             wire:model.live="selectedLocale"
                             class="h-9 rounded-md border border-input bg-transparent px-3 pr-8 text-xs font-medium shadow-xs outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                         >
@@ -738,7 +738,7 @@ new #[Layout('layouts.app')] #[Title('Localization & Language Settings')] class 
                 <div class="flex items-center justify-between gap-3">
                     <div class="relative flex-1 max-w-sm">
                         <x-icon name="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none"/>
-                        <input
+                        <input aria-label="Translation Search" name="translationSearch"
                             type="text"
                             wire:model.live.debounce.250ms="translationSearch"
                             placeholder="{{ __('Search phrases or translations…') }}"
@@ -782,7 +782,7 @@ new #[Layout('layouts.app')] #[Title('Localization & Language Settings')] class 
                                 </button>
                             </div>
 
-                            <input
+                            <input aria-label="Key" name="translations.____key___"
                                 type="text"
                                 wire:model.defer="translations.{{ $key }}"
                                 class="h-8 w-full rounded-md border border-input bg-background px-3 text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[2px] focus-visible:ring-ring/40"

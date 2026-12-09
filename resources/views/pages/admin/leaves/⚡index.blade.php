@@ -290,8 +290,8 @@ new #[Layout('layouts.app')] #[Title('Leave Management Desk & Approvals')] class
         <!-- Filter Controls -->
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             <div>
-                <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Category') }}</label>
-                <select wire:model.live="categoryFilter" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
+                <label for="fld-pages-admin-leaves-index-1" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Category') }}</label>
+                <select id="fld-pages-admin-leaves-index-1" aria-label="Category Filter" name="categoryFilter" wire:model.live="categoryFilter" class="w-full px-3 py-1.5 text-xs bg-background border border-border rounded-lg">
                     <option value="">{{ __('All Categories') }}</option>
                     @foreach($this->categories as $cat)
                         <option value="{{ $cat->id }}">{{ $cat->name }}</option>
@@ -300,9 +300,9 @@ new #[Layout('layouts.app')] #[Title('Leave Management Desk & Approvals')] class
             </div>
 
             <div>
-                <label class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Search Applicant') }}</label>
+                <label for="fld-pages-admin-leaves-index-2" class="block text-xs font-medium text-muted-foreground mb-1">{{ __('Search Applicant') }}</label>
                 <div class="relative">
-                    <input
+                    <input id="fld-pages-admin-leaves-index-2" aria-label="Search" name="search"
                         type="text"
                         wire:model.live.debounce.300ms="search"
                         placeholder="{{ __('Name, Application No, Email, ID...') }}"
@@ -469,10 +469,10 @@ new #[Layout('layouts.app')] #[Title('Leave Management Desk & Approvals')] class
     <x-ui.modal name="leave-action-modal" :title="$actionType === 'approve' ? __('Approve Leave Request') : __('Disapprove Leave Request')">
         <form wire:submit="submitAction" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-foreground mb-1">
+                <label for="fld-pages-admin-leaves-index-3" class="block text-xs font-semibold text-foreground mb-1">
                     {{ $actionType === 'approve' ? __('Approval Remarks / Instructions') : __('Rejection Reason (Mandatory)') }} *
                 </label>
-                <textarea
+                <textarea id="fld-pages-admin-leaves-index-3" aria-label="Action Remarks" name="actionRemarks"
                     wire:model="actionRemarks"
                     rows="3"
                     class="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary"
@@ -537,7 +537,7 @@ new #[Layout('layouts.app')] #[Title('Leave Management Desk & Approvals')] class
                     @if($viewingApplication->attachment_path)
                         <div>
                             <span class="text-[10px] text-muted-foreground block">{{ __('Attachment / Document') }}</span>
-                            <a href="{{ Storage::url($viewingApplication->attachment_path) }}" target="_blank" class="text-primary hover:underline font-medium flex items-center gap-1">
+                            <a href="{{ \App\Services\FileUploadService::url($viewingApplication->attachment_path) }}" target="_blank" class="text-primary hover:underline font-medium flex items-center gap-1">
                                 <x-icon name="file-text" class="w-3.5 h-3.5" />
                                 {{ __('View Supporting Document') }}
                             </a>

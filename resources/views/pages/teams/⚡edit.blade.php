@@ -2,12 +2,15 @@
 
 use App\Data\TeamPermissions;
 use App\Enums\TeamRole;
+use App\Models\Setting;
 use App\Models\Team;
 use App\Rules\TeamName;
+use App\Services\AuditLogService;
 use App\Support\Toast;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
@@ -31,6 +34,7 @@ new class extends Component
 
     public function mount(Team $team): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
         abort_unless(Auth::user()?->isAdmin(), 403, __('Team functionality is strictly restricted to administrators.'));
         Gate::authorize('view', $team);
 
@@ -42,6 +46,7 @@ new class extends Component
 
     public function updateTeam(): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
         abort_unless(Auth::user()?->isAdmin(), 403, __('Team functionality is strictly restricted to administrators.'));
         Gate::authorize('update', $this->teamModel);
 
@@ -49,25 +54,42 @@ new class extends Component
             'teamName' => ['required', 'string', 'max:255', new TeamName],
         ]);
 
-        $team = DB::transaction(function () use ($validated) {
-            $team = Team::whereKey($this->teamModel->id)->lockForUpdate()->firstOrFail();
+        try {
+            $team = DB::transaction(function () use ($validated) {
+                $team = Team::whereKey($this->teamModel->id)->lockForUpdate()->firstOrFail();
+                $oldName = $team->name;
 
-            $team->update(['name' => $validated['teamName']]);
+                $team->update(['name' => $validated['teamName']]);
 
-            return $team;
-        });
+                AuditLogService::log(
+                    event: 'team_updated',
+                    description: "Updated team '{$oldName}' to '{$team->name}'.",
+                    auditable: $team,
+                    oldValues: ['name' => $oldName],
+                    newValues: ['name' => $team->name],
+                    userId: Auth::id(),
+                    teamId: $team->id,
+                );
 
-        $this->teamModel = $team;
+                return $team;
+            });
 
-        $this->populateTeamData();
+            $this->teamModel = $team;
 
-        Toast::dispatch($this, 'success', __('Team updated.'));
+            $this->populateTeamData();
 
-        $this->redirectRoute('teams.edit', ['team' => $this->teamModel->fresh()->slug], navigate: true);
+            Toast::dispatch($this, 'success', __('Team updated.'));
+
+            $this->redirectRoute('teams.edit', ['team' => $this->teamModel->fresh()->slug], navigate: true);
+        } catch (\Throwable $e) {
+            Log::error('Failed to update team: '.$e->getMessage(), ['team_id' => $this->teamModel->id, 'exception' => $e]);
+            Toast::dispatch($this, 'error', __('Failed to update team. Please try again.'));
+        }
     }
 
     public function updateMember(int $userId, string $role): void
     {
+        abort_unless(Setting::teamsEnabled(), 403, __('Team functionality is currently disabled in system settings.'));
         abort_unless(Auth::user()?->isAdmin(), 403, __('Team functionality is strictly restricted to administrators.'));
         Gate::authorize('updateMember', $this->teamModel);
 
@@ -75,14 +97,35 @@ new class extends Component
             'role' => ['required', 'string', Rule::enum(TeamRole::class)],
         ])->validate();
 
-        $this->teamModel->memberships()
-            ->where('user_id', $userId)
-            ->firstOrFail()
-            ->update(['role' => TeamRole::from($validated['role'])]);
+        try {
+            DB::transaction(function () use ($userId, $validated) {
+                $membership = $this->teamModel->memberships()
+                    ->where('user_id', $userId)
+                    ->lockForUpdate()
+                    ->firstOrFail();
 
-        $this->populateTeamData();
+                $oldRole = $membership->role?->value;
+                $newRole = TeamRole::from($validated['role']);
+                $membership->update(['role' => $newRole]);
 
-        Toast::dispatch($this, 'success', __('Member role updated.'));
+                AuditLogService::log(
+                    event: 'team_member_role_updated',
+                    description: "Updated member #{$userId} role in team '{$this->teamModel->name}' from '{$oldRole}' to '{$newRole->value}'.",
+                    auditable: $this->teamModel,
+                    oldValues: ['user_id' => $userId, 'role' => $oldRole],
+                    newValues: ['user_id' => $userId, 'role' => $newRole->value],
+                    userId: Auth::id(),
+                    teamId: $this->teamModel->id,
+                );
+            });
+
+            $this->populateTeamData();
+
+            Toast::dispatch($this, 'success', __('Member role updated.'));
+        } catch (\Throwable $e) {
+            Log::error('Failed to update team member role: '.$e->getMessage(), ['team_id' => $this->teamModel->id, 'user_id' => $userId, 'exception' => $e]);
+            Toast::dispatch($this, 'error', __('Failed to update member role. Please try again.'));
+        }
     }
 
     private function populateTeamData(): void

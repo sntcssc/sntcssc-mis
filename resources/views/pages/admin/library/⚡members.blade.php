@@ -505,7 +505,7 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
     <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col sm:flex-row items-center gap-3">
         <div class="relative flex-1 w-full">
             <x-icon name="magnifying-glass" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
+            <input aria-label="Search" name="search"
                 type="text"
                 wire:model.live.debounce.300ms="search"
                 placeholder="{{ __('Search by member name, card #, student ID, email, or phone...') }}"
@@ -514,7 +514,7 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
         </div>
 
         <div class="flex items-center gap-2 w-full sm:w-auto">
-            <select
+            <select aria-label="Type Filter" name="typeFilter"
                 wire:model.live="typeFilter"
                 class="w-full sm:w-40 px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-blue-500"
             >
@@ -524,7 +524,7 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
                 <option value="staff">{{ __('Staff') }}</option>
             </select>
 
-            <select
+            <select aria-label="Status Filter" name="statusFilter"
                 wire:model.live="statusFilter"
                 class="w-full sm:w-36 px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-blue-500"
             >
@@ -691,11 +691,11 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
                     <!-- Link User (Optional / Search) -->
                     @if(!$editingMemberId)
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                            <label for="fld-pages-admin-library-members-1" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                 {{ __('Quick Link System User (Student or Staff)') }}
                             </label>
                             <div class="relative">
-                                <input
+                                <input id="fld-pages-admin-library-members-1" aria-label="User Search Query" name="userSearchQuery"
                                     type="text"
                                     wire:model.live.debounce.300ms="userSearchQuery"
                                     placeholder="{{ __('Type user name or roll number to auto-fill...') }}"
@@ -726,10 +726,10 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                            <label for="fld-pages-admin-library-members-2" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                 {{ __('Membership Type *') }}
                             </label>
-                            <select
+                            <select id="fld-pages-admin-library-members-2" aria-label="Member Type" name="memberType"
                                 wire:model="memberType"
                                 class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-blue-500"
                             >
@@ -740,10 +740,10 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                            <label for="fld-pages-admin-library-members-3" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                 {{ __('Student ID / Roll No') }}
                             </label>
-                            <input
+                            <input id="fld-pages-admin-library-members-3" aria-label="Student Id" name="studentId"
                                 type="text"
                                 wire:model="studentId"
                                 placeholder="{{ __('e.g., STU-2026-0042') }}"
@@ -753,10 +753,10 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-admin-library-members-4" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Full Name *') }}
                         </label>
-                        <input
+                        <input id="fld-pages-admin-library-members-4" aria-label="Name" name="name"
                             type="text"
                             wire:model="name"
                             placeholder="{{ __('Enter member full name') }}"
@@ -767,10 +767,10 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                            <label for="fld-pages-admin-library-members-5" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                 {{ __('Email Address') }}
                             </label>
-                            <input
+                            <input id="fld-pages-admin-library-members-5" aria-label="Email" name="email"
                                 type="email"
                                 wire:model="email"
                                 placeholder="{{ __('email@domain.com') }}"
@@ -779,10 +779,10 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                            <label for="fld-pages-admin-library-members-6" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                 {{ __('Phone Number') }}
                             </label>
-                            <input
+                            <input id="fld-pages-admin-library-members-6" aria-label="Phone" name="phone"
                                 type="text"
                                 wire:model="phone"
                                 placeholder="{{ __('+91 9876543210') }}"
@@ -793,10 +793,10 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
 
                     <div class="grid grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                            <label for="fld-pages-admin-library-members-7" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                 {{ __('Max Borrow Quota *') }}
                             </label>
-                            <input
+                            <input id="fld-pages-admin-library-members-7" aria-label="Max Books Allowed" name="maxBooksAllowed"
                                 type="number"
                                 wire:model="maxBooksAllowed"
                                 min="1"
@@ -806,10 +806,10 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                            <label for="fld-pages-admin-library-members-8" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                 {{ __('Deposit Override (₹)') }}
                             </label>
-                            <input
+                            <input id="fld-pages-admin-library-members-8" aria-label="Security Deposit Override" name="securityDepositOverride"
                                 type="number"
                                 step="0.01"
                                 wire:model="securityDepositOverride"
@@ -818,10 +818,10 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                            <label for="fld-pages-admin-library-members-9" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                 {{ __('Card Status *') }}
                             </label>
-                            <select
+                            <select id="fld-pages-admin-library-members-9" aria-label="Status" name="status"
                                 wire:model="status"
                                 class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-blue-500"
                             >
@@ -833,10 +833,10 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-admin-library-members-10" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Membership Expiry Date') }}
                         </label>
-                        <input
+                        <input id="fld-pages-admin-library-members-10" aria-label="Expiry Date" name="expiryDate"
                             type="date"
                             wire:model="expiryDate"
                             class="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-blue-500"
@@ -844,10 +844,10 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                        <label for="fld-pages-admin-library-members-11" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                             {{ __('Administrative Notes') }}
                         </label>
-                        <textarea
+                        <textarea id="fld-pages-admin-library-members-11" aria-label="Notes" name="notes"
                             wire:model="notes"
                             rows="2"
                             placeholder="{{ __('Special permissions, address verification notes...') }}"
@@ -903,7 +903,7 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
                         </span>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                             <label class="flex items-center gap-2 cursor-pointer">
-                                <input
+                                <input name="cardWithDeposit"
                                     type="checkbox"
                                     wire:model.live="cardWithDeposit"
                                     class="w-4 h-4 text-blue-600 rounded border-zinc-300 dark:border-zinc-700 focus:ring-blue-500"
@@ -914,7 +914,7 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
                             </label>
 
                             <label class="flex items-center gap-2 cursor-pointer">
-                                <input
+                                <input name="cardWithIssuedBooks"
                                     type="checkbox"
                                     wire:model.live="cardWithIssuedBooks"
                                     class="w-4 h-4 text-blue-600 rounded border-zinc-300 dark:border-zinc-700 focus:ring-blue-500"
@@ -1079,8 +1079,8 @@ new #[Layout('layouts.app')] #[Title('Library Member Directory')] class extends 
 
                 <form wire:submit="submitImport" class="space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-900 dark:text-zinc-100 mb-1">{{ __('Select CSV or Excel (.xlsx/.xls) File *') }}</label>
-                        <input
+                        <label for="fld-pages-admin-library-members-12" class="block text-xs font-semibold text-zinc-900 dark:text-zinc-100 mb-1">{{ __('Select CSV or Excel (.xlsx/.xls) File *') }}</label>
+                        <input id="fld-pages-admin-library-members-12" aria-label="Import File" name="importFile"
                             type="file"
                             wire:model="importFile"
                             accept=".csv,.xlsx,.xls"
